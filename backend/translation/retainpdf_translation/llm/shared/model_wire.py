@@ -800,7 +800,8 @@ def anthropic_usage(data: dict[str, Any]) -> dict[str, Any] | None:
 
 def looks_like_thinking_rejection(response_text: str) -> bool:
     text = (response_text or "").lower()
-    return any(marker in text for marker in ("thinking", "reasoning", "effort", "output_config", "budget"))
+    # chat_template_kwargs：通用开关和自定义地址上的 Qwen3 会发它，严格的服务回「Extra inputs are not permitted」时报错里只有这个字段名
+    return any(marker in text for marker in ("thinking", "reasoning", "effort", "output_config", "budget", "chat_template_kwargs"))
 
 
 # ---------------------------------------------------------------------------
@@ -919,11 +920,45 @@ def _gpt_efforts(model: str) -> tuple[list[str], str] | None:
     return ["minimal", "low", "medium", "high"], "medium"
 
 
-def _switch_menu(off: dict[str, Any], on: dict[str, Any], *, auto: str) -> ThinkingMenu:
-    """只有开关的模型（Qwen、DeepSeek）：off 是关，low…max 都是开；auto 按实测规则或服务商默认。"""
-    levels = [_level("off", off), _level("on", on)]
+def _switch_menu(off: tuple[dict[str, Any], ...], on: tuple[dict[str, Any], ...], *, auto: str) -> ThinkingMenu:
+    """只有开关的模型（Qwen、DeepSeek）：off 是关，low…max 都是开；auto 按实测规则或服务商默认。``off`` / ``on`` 是按偏好排的字段候选。"""
+    levels = [_level("off", *off), _level("on", *on)]
     mapping = (("auto", auto), ("off", "off"), *((setting, "on") for setting in ("low", "medium", "high", "max")))
     return ThinkingMenu(levels=tuple(levels), by_setting=mapping)
+
+
+def _is_hybrid_qwen3(name: str) -> bool:
+    """能开关思考的 Qwen3（名字带 qwen3，大小写不管，比如用户自定义的 Qwen3.8-27B-Uncensored）。2507 起分出来的 Instruct（不思考）、
+    Thinking（关不掉）和 Coder 没有开关，不算。"""
+    return "qwen3" in name and not re.search(r"instruct|thinking|coder", name)
+
+
+def _qwen3_switch(on: bool) -> tuple[dict[str, Any], ...]:
+    """Qwen3 开关思考的字段：vLLM、SGLang、llama.cpp 这些自己部署的认 ``chat_template_kwargs.enable_thinking``，DashScope 和照它写的中转认
+    顶层 ``enable_thinking``。不认的字段这些服务一般忽略，所以先两个一起发；严格的服务回 400 再一个一个试，最后不加。"""
+    return (
+        {"enable_thinking": on, "chat_template_kwargs": {"enable_thinking": on}},
+        {"chat_template_kwargs": {"enable_thinking": on}},
+        {"enable_thinking": on},
+    )
+
+
+def _generic_switch(on: bool, *, responses: bool = False) -> tuple[dict[str, Any], ...]:
+    """认不出的模型（地址不是 api.openai.com）给一个通用开关（2026-11-27 用户定「加入」）。不知道服务认哪种写法，
+    挑几种常见的：顶层 ``enable_thinking``（DashScope 和照它写的中转）、``chat_template_kwargs`` 的 ``enable_thinking`` / ``thinking``
+    （vLLM、SGLang、llama.cpp 上的 Qwen3、GLM、DeepSeek 混合思考模型）；关的时候再带 effort ``none``（Chat 是 ``reasoning_effort``，
+    Ollama 等认；Responses 是 ``reasoning.effort``，DashScope 的 /responses 实测能关）。
+    先一起发，回 400 再少发几样，最后不加。服务一般忽略不认的字段，所以模型本身不思考、或服务不认这些写法时，这个开关不起作用。
+    ``responses``：Responses 协议（2026-11-27，用户自定义的 Qwen3.8-27B-Uncensored 走的是它，Chat 那份覆盖不到）。"""
+    template = {"chat_template_kwargs": {"enable_thinking": on, "thinking": on}}
+    effort_none = {"reasoning": {"effort": "none"}} if responses else {"reasoning_effort": "none"}
+    candidates: list[dict[str, Any]] = []
+    if not on:
+        candidates.append({"enable_thinking": False, **template, **effort_none})
+    candidates += [{"enable_thinking": on, **template}, template, {"enable_thinking": on}]
+    if not on and responses:
+        candidates.append(effort_none)
+    return tuple(candidates)
 
 
 def thinking_menu(*, protocol: Any, model: str, base_url: str) -> ThinkingMenu | None:
@@ -934,7 +969,10 @@ def thinking_menu(*, protocol: Any, model: str, base_url: str) -> ThinkingMenu |
     - DashScope（Qwen）：off / on（``enable_thinking``）。auto 对 qwen3.8-flash 是 off（实测规则），其余按开（服务商默认）。
     - DeepSeek：off / on（``thinking.type``）。auto 不加字段：名字带 reasoner 的按开，其余按关（服务商默认）。
     - 智谱：off / low / medium / high / max（``reasoning_effort``；关思考是 ``thinking.type = disabled``，关不掉的退到 low）。
+    - 别的地址上的 Qwen3（按模型名认，自己部署或中转的；2026-11-27）：off / on，见 ``_qwen3_switch``。auto 不加字段，按 Qwen3 默认开。
     - GPT（按模型名认，OpenAI Chat 和 Responses 都是）：见 ``_gpt_efforts``。
+    - 别的（地址不是 api.openai.com 的认不出的模型，OpenAI Chat 和 Responses 都算；2026-11-27）：通用的 off / on，见 ``_generic_switch``。
+      Responses 上名字带 qwen3 的也走它。auto 不加字段，报 on。api.openai.com 上认不出的（gpt-4o 这类不推理的）仍然是 None。
     """
     protocol = normalize_protocol(protocol)
     if protocol == PROTOCOL_ANTHROPIC:
@@ -943,17 +981,22 @@ def thinking_menu(*, protocol: Any, model: str, base_url: str) -> ThinkingMenu |
     name = str(model or "").strip().lower()
     if protocol == PROTOCOL_OPENAI and host == "dashscope.aliyuncs.com":
         auto = "off" if _auto_openai_thinking(model=model, host=host).get("enable_thinking") is False else "on"
-        return _switch_menu({"enable_thinking": False}, {"enable_thinking": True}, auto=auto)
+        return _switch_menu(({"enable_thinking": False},), ({"enable_thinking": True},), auto=auto)
     if protocol == PROTOCOL_OPENAI and host == "api.deepseek.com":
-        return _switch_menu({"thinking": {"type": "disabled"}}, {"thinking": {"type": "enabled"}},
+        return _switch_menu(({"thinking": {"type": "disabled"}},), ({"thinking": {"type": "enabled"}},),
                             auto="on" if "reasoner" in name else "off")
     if protocol == PROTOCOL_OPENAI and host == "open.bigmodel.cn":
         levels = [_level("off", {"thinking": {"type": "disabled"}}, {"reasoning_effort": "low"})]
         levels += [_level(effort, {"reasoning_effort": effort}) for effort in ("low", "medium", "high", "max")]
         # 不传时的默认：glm-5.3-flash 实测是 max（见 _auto_openai_thinking），别的 GLM 按同样算
         return _menu(levels, lambda setting: openai_thinking_candidates(model=model, base_url=base_url, thinking=setting), default="max")
+    if protocol == PROTOCOL_OPENAI and _is_hybrid_qwen3(name):
+        return _switch_menu(_qwen3_switch(False), _qwen3_switch(True), auto="on")
     gpt = _gpt_efforts(name)
     if gpt is None:
+        if protocol in (PROTOCOL_OPENAI, PROTOCOL_OPENAI_RESPONSES) and host != "api.openai.com":
+            responses = protocol == PROTOCOL_OPENAI_RESPONSES
+            return _switch_menu(_generic_switch(False, responses=responses), _generic_switch(True, responses=responses), auto="on")
         return None
     efforts, default = gpt
     if protocol == PROTOCOL_OPENAI_RESPONSES:

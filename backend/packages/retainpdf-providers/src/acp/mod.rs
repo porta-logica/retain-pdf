@@ -20,6 +20,7 @@ mod install;
 mod openui;
 mod pi;
 mod registry;
+mod summarize;
 
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
@@ -31,8 +32,9 @@ use serde::{Deserialize, Serialize};
 pub use bridge::{run_bridge, AgentProcess, BridgeOut, SessionDefaults, CLOSE_AGENT_ENDED};
 pub use install::{AgentInstallView, InstallMethod, InstallState, AGENTS_DIR_NAME, DEFAULT_INSTALL_ENV, NODE_DIR_ENV};
 pub use openui::{default_openui_check_dir, default_openui_dir, NODE_BIN_ENV, OPENUI_CHECK_DIR_ENV, OPENUI_DIR_ENV};
-pub use pi::PI_AGENT_ID;
+pub use pi::{remove_pi_sessions, PiSessionsRemoved, PI_AGENT_ID};
 pub use registry::{AgentDistribution, AgentKind, AgentView, BUILTIN_AGENT_ID};
+pub use summarize::{summarize_ask_conversation, AskSummary};
 
 /// 自带 agent 的模型配置、密钥交给子进程的环境变量（Python `retainpdf_ask_agent` 读）。
 pub const ASK_ENV_MODEL: &str = "RETAIN_ASK_MODEL";
@@ -45,6 +47,9 @@ pub const ASK_ENV_JOB_ID: &str = "RETAIN_ASK_JOB_ID";
 pub const ASK_ENV_DOCUMENT_ID: &str = "RETAIN_ASK_DOCUMENT_ID";
 pub const ASK_ENV_BACKEND_URL: &str = "RETAIN_ASK_BACKEND_URL";
 pub const ASK_ENV_BACKEND_KEY: &str = "RETAIN_ASK_BACKEND_KEY";
+/// 自带 Python agent 接着哪个阅读页提问对话（握手带了 `conversation_id` 才给，2026-11-26）：会话开始时经后端取上下文（记忆、最近几轮），
+/// 记忆的出处也记它。后端地址和密钥（上面两个）有密钥就给，没带书也给（记忆工具要用）。
+pub const ASK_ENV_CONVERSATION_ID: &str = "RETAIN_ASK_CONVERSATION_ID";
 /// `job_id` 最长多少字节（合并阅读的虚拟任务 `merged-<64>-<16>` 是 88）。
 const MAX_JOB_ID_BYTES: usize = 200;
 const ASK_PROTOCOLS: [&str; 3] = ["openai", "openai_responses", "anthropic"];
@@ -133,6 +138,10 @@ pub struct AcpConnectQuery {
     /// 阅读页正在读的任务（合并阅读的虚拟任务 `merged-…` 也行）：给了，自带 agent 就能用工具读这本书。本机 agent 不看它。
     #[serde(default)]
     pub job_id: String,
+    /// 阅读页提问的对话（`/ai/ask-conversations` 的编号，2026-11-26）：给了，自带 Python agent 开会话时自己取上下文、记忆出处记它。
+    /// 别的 agent 不看它。
+    #[serde(default)]
+    pub conversation_id: String,
 }
 
 /// 自带 agent 读的那本书：握手的 `job_id`（路由核过存在、多用户下核过归属）和它的书编号。
@@ -160,6 +169,21 @@ pub fn ask_job_id(query: &AcpConnectQuery) -> Result<Option<String>, AppError> {
         return Err(AppError::bad_request("job_id may only contain letters, digits, '-', '_', '.' and ':'"));
     }
     Ok(Some(job_id.to_string()))
+}
+
+/// 握手里的 `conversation_id`：空的当没给；字符不对 400（只许字母、数字、`-_.:`，它要拼进 agent 调的地址）。
+/// 不查存不存在：agent 取上下文时 404 就当没有前文，照常回答。
+pub fn ask_conversation_id(query: &AcpConnectQuery) -> Result<Option<String>, AppError> {
+    let conversation_id = query.conversation_id.trim();
+    if conversation_id.is_empty() {
+        return Ok(None);
+    }
+    let valid = conversation_id.len() <= MAX_JOB_ID_BYTES
+        && conversation_id.bytes().all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_' | b'.' | b':'));
+    if !valid {
+        return Err(AppError::bad_request("conversation_id may only contain letters, digits, '-', '_', '.' and ':'"));
+    }
+    Ok(Some(conversation_id.to_string()))
 }
 
 /// 后端自己的地址：监听 `0.0.0.0` / `::`（所有地址）时换成回环地址，IPv6 加方括号。
@@ -266,6 +290,22 @@ fn book_env(config: &AcpConfig, book: Option<&AskBook>) -> Vec<(String, String)>
     }
 }
 
+/// 自带 agent（Python 的和 pi 的）要的后端那几个环境变量：读书的（有书时）、记忆和取上下文的（不要书，有密钥就给后端地址和密钥），
+/// 握手带了对话时再给 `RETAIN_ASK_CONVERSATION_ID`（2026-11-26）。
+pub(super) fn ask_backend_env(config: &AcpConfig, book: Option<&AskBook>, conversation_id: Option<String>) -> Vec<(String, String)> {
+    let mut env = book_env(config, book);
+    if env.is_empty() {
+        if let Some(key) = reading_key(config) {
+            env.push((ASK_ENV_BACKEND_URL.into(), config.backend_url.clone()));
+            env.push((ASK_ENV_BACKEND_KEY.into(), key));
+        }
+    }
+    if let Some(conversation_id) = conversation_id {
+        env.push((ASK_ENV_CONVERSATION_ID.into(), conversation_id));
+    }
+    env
+}
+
 fn builtin_process(
     config: &AcpConfig,
     query: &AcpConnectQuery,
@@ -273,6 +313,7 @@ fn builtin_process(
     book: Option<&AskBook>,
 ) -> Result<AgentProcess, AppError> {
     let settings = model_settings(config, query)?;
+    let conversation_id = ask_conversation_id(query)?;
     let mut env = vec![
         (ASK_ENV_MODEL.into(), settings.model),
         (ASK_ENV_BASE_URL.into(), settings.base_url),
@@ -280,7 +321,7 @@ fn builtin_process(
         (ASK_ENV_THINKING.into(), settings.thinking),
         (ASK_ENV_API_KEY.into(), settings.secret),
     ];
-    env.extend(book_env(config, book));
+    env.extend(ask_backend_env(config, book, conversation_id));
     env.extend(openui::openui_env(config));
     Ok(AgentProcess {
         program: PathBuf::from(&config.python_bin),

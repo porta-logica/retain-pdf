@@ -9,6 +9,7 @@ import { compactNumber, emptyTurn, turnFooterItems } from "../../../packages/ask
 import { toInitialMessages, toStoredMessages } from "../../../packages/ask/src/acp/messages.ts";
 import { splitMath } from "../../../packages/ask/src/window/AskQuote.tsx";
 import { shortAgentName } from "../../../packages/ask/src/window/AskHeader.tsx";
+import { QUOTE_LIMIT, answerSelectionText, rangeText, splitQuote, withQuote } from "../../../packages/ask/src/window/answer-quote.tsx";
 
 const pages = (segments) => segments.filter((segment) => segment.type === "page").map((segment) => segment.page);
 
@@ -78,6 +79,39 @@ test("名字短写：「RetainPDF 自带模型」→「自带模型」，别的�
   assert.equal(shortAgentName("Claude Code"), "Claude Code");
 });
 
+test("回答里选字引用回复：引用写成「> 」放在问题前面、拆得回来；公式换回 TeX；只认回答里的选区；超长截断", () => {
+  const sent = withQuote("第一行\n第二行", "这句什么意思？");
+  assert.equal(sent, "> 第一行\n> 第二行\n\n这句什么意思？");
+  assert.deepEqual(splitQuote(sent), { quote: "第一行\n第二行", rest: "这句什么意思？" });
+  assert.equal(withQuote("引的", "  "), "  ", "问题是空的不加（发不出去）");
+  assert.equal(withQuote("", "问"), "问");
+  assert.equal(splitQuote("> 只是一行大于号开头的问题"), null, "后面没空行不算引用");
+  assert.equal(splitQuote("普通的问"), null);
+
+  const dom = new JSDOM(`<div id="win"><div data-role="assistant"><p>质能 <span class="katex"><span class="katex-mathml"><math><semantics><annotation encoding="application/x-tex">E=mc^2</annotation></semantics></math></span><span class="katex-html">E=mc2</span></span> 是</p><p>第二段</p></div><div data-role="user"><p>我的问</p></div></div>`);
+  const doc = dom.window.document;
+  const win = doc.getElementById("win");
+  const [first, second] = doc.querySelectorAll('[data-role="assistant"] p');
+  const range = doc.createRange();
+  range.setStart(first.firstChild, 0);
+  range.setEnd(second.firstChild, 3);
+  assert.equal(rangeText(range, doc), "质能 $E=mc^2$ 是\n第二段", "公式不重复、段落换行");
+  const selection = dom.window.getSelection();
+  selection.removeAllRanges();
+  selection.addRange(range);
+  assert.equal(answerSelectionText(win, selection), "质能 $E=mc^2$ 是\n第二段");
+  const mine = doc.createRange();
+  mine.selectNodeContents(doc.querySelector('[data-role="user"] p'));
+  selection.removeAllRanges();
+  selection.addRange(mine);
+  assert.equal(answerSelectionText(win, selection), "", "选在自己的问题上不算");
+  assert.equal(answerSelectionText(null, selection), "");
+  first.textContent = "字".repeat(QUOTE_LIMIT + 20);
+  const long = doc.createRange();
+  long.selectNodeContents(first);
+  assert.equal([...rangeText(long, doc)].length, QUOTE_LIMIT + 1, "截断加「…」");
+});
+
 test("真把窗口画出来：常问一点就问；回答里的页码点了交给宿主跳页；引用的公式画出来；贴右边 / 放大切换；Esc 关", async () => {
   const dom = new JSDOM("<!doctype html><html><body></body></html>", { url: "http://localhost/", pretendToBeVisual: true });
   const keys = ["window", "document", "navigator", "HTMLElement", "HTMLButtonElement", "HTMLTextAreaElement", "Element", "Node", "Event", "MouseEvent", "KeyboardEvent", "MutationObserver", "NodeFilter", "getComputedStyle", "requestAnimationFrame", "cancelAnimationFrame", "addEventListener", "removeEventListener", "dispatchEvent", "innerWidth", "innerHeight"];
@@ -101,6 +135,7 @@ test("真把窗口画出来：常问一点就问；回答里的页码点了交�
         { id: "codex", name: "Codex", available: false, install: "npm install -g codex-acp" },
       ],
       openSession: async ({ agentId }, handlers) => ({
+        sessionId: "sess-1",
         prompt: async (blocks) => {
           prompts.push({ agentId, blocks });
           handlers.onUpdate({ sessionUpdate: "agent_message_chunk", content: { type: "text", text: "见第 12 页。" } });
@@ -112,6 +147,7 @@ test("真把窗口画出来：常问一点就问；回答里的页码点了交�
     };
     const jumps = [];
     let closed = 0;
+    const turns = [];
     const host = document.createElement("div");
     document.body.appendChild(host);
     const root = createRoot(host);
@@ -123,25 +159,78 @@ test("真把窗口画出来：常问一点就问；回答里的页码点了交�
       }
       assert.fail(`等不到：${label}`);
     };
-    root.render(React.createElement(AskWindow, {
-      port,
-      context: { page: 56, label: "第 56 页 · 2.1", quote: { source: "where $ M_{A} $ is the mass", translated: "其中质量" }, preamble: "我在读一本书，第 56 页。" },
-      onClose: () => (closed += 1),
-      onJumpToPage: (page) => jumps.push(page),
-      pageCount: 100,
-    }));
+    const records = [];
+    const forks = [];
+    const CONTEXT = { page: 56, label: "第 56 页 · 2.1", quote: { source: "where $ M_{A} $ is the mass", translated: "其中质量" }, preamble: "我在读一本书，第 56 页。", meta: { retainpdf: { selection: { page: 56 } } } };
+    // 宿主：下一问的出处发出去就清掉。
+    function Host() {
+      const [context, setContext] = React.useState(CONTEXT);
+      return React.createElement(AskWindow, {
+        port,
+        context,
+        onContextUsed: () => setContext(null),
+        onContextClear: () => setContext(null),
+        onClose: () => (closed += 1),
+        onJumpToPage: (page) => jumps.push(page),
+        onTurnDone: (messages, agentId, sessionId) => turns.push({ count: messages.length, agentId, sessionId }),
+        onTurn: (turn) => records.push(turn),
+        onFork: (message) => forks.push(message),
+        pageCount: 100,
+      });
+    }
+    root.render(React.createElement(Host));
     await until(() => document.querySelector(".ask-starter") && /RetainPDF 自带模型/.test(document.querySelector(".ask-agent-trigger")?.getAttribute("title") || ""), "常问按钮和 agent 列表");
     const panel = document.querySelector(".ask-panel");
     assert.equal(panel.getAttribute("data-mode"), "float");
-    assert.ok(document.querySelector(".ask-quote .katex"), "引用里的公式画出来了");
+    assert.equal(document.querySelector(".ask-pending-label")?.textContent, "第 56 页 · 2.1", "输入框上面是下一问带的出处");
+    assert.equal(document.querySelector(".ask-quote"), null, "引的那段收着");
+    document.querySelector(".ask-pending-label").dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));
+    await until(() => document.querySelector(".ask-quote .katex"), "点开出处：引用里的公式画出来了");
     assert.ok(document.querySelector('.ask-install summary[aria-label="还能接的本机 agent"]'), "没装的 agent 收在插头图标里");
 
     document.querySelector(".ask-starter").dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));
     await until(() => document.querySelector(".aui-md-p .ask-page"), "回答里的页码");
     assert.equal(prompts.length, 1);
-    assert.equal(prompts[0].blocks[0].text, "我在读一本书，第 56 页。", "第一问前面带宿主给的出处");
+    assert.equal(prompts[0].blocks[0].text, "我在读一本书，第 56 页。", "这一问前面带宿主给的出处");
+    await until(() => !document.querySelector(".ask-pending"), "发出去以后出处清掉");
+    assert.equal(document.querySelector(".ask-question-where")?.textContent, "第 56 页 · 2.1", "问题上面写问的是哪儿");
     document.querySelector(".aui-md-p .ask-page").dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));
     assert.deepEqual(jumps, [12]);
+    await until(() => turns.length, "答完一轮交出去存");
+    assert.deepEqual(turns.at(-1), { count: 2, agentId: "a", sessionId: "sess-1" }, "存问答记录时带上答这一轮的 ACP 会话");
+    await until(() => records.length, "这一轮交给宿主追加");
+    const turn = records.at(-1);
+    assert.equal(turn.question.role, "user");
+    assert.equal(turn.answer.text, "见第 12 页。");
+    assert.equal(turn.context.label, "第 56 页 · 2.1", "带着发问时用的出处");
+    assert.deepEqual([turn.agentId, turn.sessionId, turn.memoryIds], ["a", "sess-1", []]);
+    assert.ok(turn.answerId && turn.startedAt > 0, "交出回答的消息编号和开始时刻");
+    document.querySelector(".ask-fork").dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));
+    assert.deepEqual(forks, [{ id: undefined, text: "见第 12 页。" }], "回答底下的「深挖」");
+
+    // 回答里选字 → 输入框上面「引用回答」→ 打字发出去：问题前面带「> 」引用，气泡里画成引用框。
+    const answerText = document.querySelector('[data-role="assistant"] .aui-md-p').firstChild;
+    const picked = document.createRange();
+    picked.setStart(answerText, 0);
+    picked.setEnd(answerText, 1);
+    document.getSelection().removeAllRanges();
+    document.getSelection().addRange(picked);
+    document.dispatchEvent(new dom.window.Event("selectionchange"));
+    await until(() => document.querySelector(".ask-reply-quote .ask-pending-label"), "输入框上面出引用");
+    assert.equal(document.querySelector(".ask-reply-quote .ask-pending-label").textContent, "引用回答 · 1 字");
+    const input = document.querySelector(".aui-composer-input");
+    Object.getOwnPropertyDescriptor(dom.window.HTMLTextAreaElement.prototype, "value").set.call(input, "为什么？");
+    input.dispatchEvent(new dom.window.Event("input", { bubbles: true }));
+    await settle();
+    document.querySelector(".aui-composer-send").dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));
+    await until(() => prompts.length === 2, "第二问发出去");
+    assert.equal(prompts[1].blocks.at(-1).text, "> 见\n\n为什么？", "引用放在问题前面");
+    await until(() => document.querySelector(".ask-user-quote"), "问题气泡里的引用框");
+    assert.equal(document.querySelector(".ask-user-quote").textContent, "见");
+    assert.equal(document.querySelector(".ask-reply-quote"), null, "发出去以后引用清掉");
+    document.dispatchEvent(new dom.window.Event("selectionchange"));
+    await settle(300);
+    assert.equal(document.querySelector(".ask-reply-quote"), null, "选区还在也不再冒出来");
 
     const button = (label) => [...document.querySelectorAll(".ask-head button")].find((element) => element.getAttribute("aria-label") === label);
     button("贴到右边").dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));

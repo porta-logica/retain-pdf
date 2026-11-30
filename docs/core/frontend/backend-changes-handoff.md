@@ -12,6 +12,101 @@
 
 ---
 
+## 阅读页提问：主对话按书分（feat/ask-main-per-book）
+
+2026-11-27，只增不改（前端已接：`feat/ask-main-per-book-web`，取主对话带这本书的 `document_id`、换书清掉窗口），见 [主对话和记忆](../../api/16-AI/02-主对话和记忆.md) 的「主对话按书分」，决定 [主对话按书分](../../ops/planning/reader-ask/20261127-主对话按书分.md)。
+用户反馈「主对话串了，好几个 pdf 打开都是同一个聊天框」，定为每本书一个主对话、用户层记忆照旧共用。契约 `ask-conversations.v1`：
+`getMainAskConversation` 多了可选的请求体 `EnsureAskMainConversationInput {document_id?}`，`ListAskConversationsQuery` 多 `document_id`。
+
+| 文件 | 现在 | 要改成 |
+|---|---|---|
+| 打开提问窗取主对话（`POST /api/v1/ai/ask-conversations/main`） | 不带请求体，所有书同一条 | 在书里带 `{"document_id": "<这本书>"}`，取或建这本书开着的主对话；没在书里（或不想分书）照旧不带，是全局那条。**老后端不认 `document_id`（请求体不认识的字段 400），前后端一起合** |
+| 归档、「归档并开新的主对话」 | 归档全局那条 | 归档的是这本书的主对话，再取就是这本书新的一条；别的书不受影响。`409 ask_main_conversation_open` 现在按书算 |
+| 历史 / 归档列表（`GET /api/v1/ai/ask-conversations`） | `kind`、`status`、`parent_id` 筛 | 要只看这本书的加 `document_id=<书>`（主对话是这本书的、副对话是开在这本书的）；返回的主对话 `document_id` 是它属于哪本书（`null` 是全局那条） |
+| 升级后的旧数据 | — | 以前那条全局主对话按书拆开了：每本书里问过的在那本书的主对话里，没有书的留在全局那条（不用前端做什么） |
+
+## 阅读页提问：消息记 agent 会话、删对话清 pi 会话文件（fix/ask-conversation-pi-sessions）
+
+2026-11-27，只增不改。前端真机测出来的：删了对话，`retainpdf-pi` 的会话文件还在。
+
+| 文件 | 现在 | 要改成 |
+|---|---|---|
+| 追加一轮（`POST /api/v1/ai/ask-conversations/{id}/messages`） | 不带会话 | 问和答都带 `session_id`：这一轮用的 ACP 会话的 `sessionId`（`session/new` 回的那个）。删对话时后端据此删 pi 的会话文件；不带就删不了。所有 agent 都带也没关系，没有会话文件的什么都不做 |
+
+## 阅读页提问：改一条已发出的问（feat/ask-edit-message）
+
+2026-11-26，只增不改，见 [主对话和记忆](../../api/16-AI/02-主对话和记忆.md) 的「改一条已发出的问」。用户定：后面的作废，从这里重问。
+契约 `ask-conversations.v1` 加了字段和一个端点（没写 `client_name`）。
+
+| 文件 | 现在 | 要改成 |
+|---|---|---|
+| 主对话里的问（编辑按钮） | 没有 | 点「编辑」改完提交：先 `POST /api/v1/ai/ask-conversations/{id}/messages/{message_id}/supersede`，再开新会话（自带 agent 取的上下文已经不带作废的）用改后的问去问，答完照常追加一轮，问那条带 `edited_from: <被改的那条>` |
+| 消息列表 | 每条都画 | 消息多了 `superseded_at`、`edited_from`：`superseded_at` 不是 null 的折叠成「已改写，点开看原来的」；`edited_from` 有值的问可以标「已编辑」。分页的 `compactions` 只剩生效的压缩点 |
+| 书上的「?」 | 照旧 | 不用改：作废的问后端已经不回 |
+
+## RetainPDF + pi 也有记忆和前文（feat/pi-ask-memory）
+
+2026-11-26，只增不改，见 [主对话和记忆](../../api/16-AI/02-主对话和记忆.md) 的「RetainPDF + pi 怎么用」。契约没改。
+
+| 文件 | 现在 | 要改成 |
+|---|---|---|
+| 阅读页提问的握手（连 `retainpdf-pi`） | 只给 `retainpdf` 带 `conversation_id` | `retainpdf-pi` 也带 `conversation_id`；带了以后它自己取前文（摘要 + 最近几轮 + 记忆），前端不要再把前几轮拼成文字带过去。pi-acp 的 `initialize` 没有 `_meta.retainpdf`，按 agent 编号认 |
+| 每一问 | `retainpdf` 用 `_meta.retainpdf.selection` | `retainpdf-pi` 收不到 `_meta`：照旧在问题前面写那段可读出处（「（RetainPDF 任务 …，第 N 页）」） |
+| 「已记住（撤销）」 | 看 `tool_call_update` 的 `_meta.retainpdf.memory` | `retainpdf-pi` 的卡片没有这个：一问答完后 `GET /api/v1/ai/memories?source_conversation_id=<对话>&created_after=<这一问开始的时间>`，有就画「已记住：……（撤销）」，编号放进追加回答的 `memory_ids`。工具名一样（`remember`、`search_memories`） |
+
+## 阅读页提问第二期：压缩主对话、后端写副对话结论（feat/ask-compaction）
+
+2026-11-26，只增不改，见 [主对话和记忆](../../api/16-AI/02-主对话和记忆.md) 的「压缩」。契约 `ask-conversations.v1` 只加字段和两个端点（没写 `client_name`）。
+用户定的：库是正本，压缩和副对话结论都由**后端**用设置里那条模型生成，和当前用的是哪个 agent 无关。
+
+| 文件 | 现在 | 要改成 |
+|---|---|---|
+| `frontend/web/src/features/reader/domain/ask-port.ts`（追加一轮） | 只看 `messages` | 返回多了 `compaction_due`：为 `true` 且设置里有模型时，随手 `POST /api/v1/ai/ask-conversations/{id}/compactions`，body `{connection: {model, base_url, api_protocol, thinking, credential_ref}}`（和自带 agent 握手同一套）。不用等它，失败（`409 ask_compaction_nothing` / `ask_compaction_stale`、`502 ask_summarize_failed`）下次再试 |
+| 消息列表 | 只有消息 | 分页返回多了 `compactions: [{compaction_id, covers_to_seq, created_at}]`（所有压缩点）：在 `seq == covers_to_seq` 那条后面画「之前的已压缩，点开看原文」；点开看摘要正文用 `GET …/compactions`，原文照旧在消息分页里 |
+| 副对话「结束」 | 前端给 `summary` | 可以改成只给 `summarize_with`（同上的 `connection`），后端总结成卡片再回填；给了 `summary` 照旧用它。后端要等模型（最多 180 秒），按钮要有进行中的样子；`502 ask_summarize_failed` 时副对话没结束，可以重试或让用户自己写 |
+| 本机 agent 的上下文 | `context.text` | 不用改：压过以后 `text` 里多一段「【之前对话的摘要】」，`summary`、`summary_covers_to_seq` 也在结构化字段里 |
+
+## 阅读页提问：全局主对话、副对话、记忆（feat/ask-main-conversation）
+
+2026-11-26，只增不改，见 [主对话和记忆](../../api/16-AI/02-主对话和记忆.md)，方案 [主对话、副对话和记忆](../../ops/planning/reader-ask/20261126-主对话副对话和记忆.md)。
+契约新增 `ask-conversations.v1`（`@retainpdf/contracts/ask-conversations`，端点还没写 `client_name`：前端接的时候连同生成客户端一起加）。
+旧的按书问答记录 `/documents/{id}/ask-threads` 原样留着、**只读保留**（不迁），新的问答不再往里写。
+
+用户定的（2026-11-26）：对话以后端库为正本，agent 只负责回答；一个全局主对话（不按书切），每条消息记自己属于哪本书；副对话结束时结论回到主对话；
+记忆分用户层（每次都带）和书层（按书取），agent 记的时候回答里显示「已记住（撤销）」；阅读页选中时**不弹任何东西**，主窗口只在发问时读当前选区。
+
+| 文件 | 现在 | 要改成 |
+|---|---|---|
+| `frontend/web/src/features/reader/domain/ask-port.ts` | 问答记录按书：`listAskThreads(documentId)`、建线程、每答完一轮 `PATCH` 整份 | 打开问答窗 `POST /ai/ask-conversations/main` 拿主对话，`GET …/{id}/messages?limit=` 读历史（往上滚用第一条的 `seq` 当 `before_seq`）；每答完一轮 `POST …/{id}/messages`，问和答一起，问带 `selection`（下一行）、`document_id`、`agent_id`、`client_message_id`（重试安全），答带 `thought`、`usage`、这一轮「已记住」的 `memory_ids` |
+| `frontend/packages/reader/src/ask/ask-context.ts`（`anchorPreamble`）、`contract.ts` 的 `AskContext` | 出处是一段字，新会话第一问前面带一次 | 照旧带那段字（本机 agent 只认字）；另在 `session/prompt` 的 `_meta.retainpdf.selection` 放结构化出处 `{document_id, job_id, translation_version, pane, page, item_ids, selected_text, section?, source_text?, translated_text?, prefix?, suffix?}`（只有 `page` 必填；选区换成块编号由前端做）。自带 agent 的 `initialize` 报了 `agentCapabilities._meta.retainpdf.selection` 时可以不带那段字 |
+| `frontend/packages/ask/src/acp/adapter.ts`（新开会话时把前几轮拼成「我：…你：…」） | 每次新会话都拼文字 | 自带 agent：握手多带 `conversation_id`（主对话或副对话的编号）；它报了 `agentCapabilities._meta.retainpdf.conversation` 就**不再拼**（它自己从后端取记忆和最近几轮）。本机 agent：`GET /ai/ask-conversations/{id}/context?document_id=<书>`，把返回的 `text`（记忆 + 最近几轮）放进新会话第一问前面 |
+| 问答窗的工具卡片 | 照 ACP 画 | `tool_call_update` 的 `_meta.retainpdf.memory` 有值（`{id, scope, text, category, document_id, created, replaced}`）就画成「已记住：……（撤销）」小条，撤销调 `DELETE /ai/memories/{id}`（被它替代的旧记忆会恢复）；`created: false` 是已经记过的，不画撤销 |
+| 副对话（新） | — | 回答上点「深挖」→ `POST /ai/ask-conversations` `{parent_id, forked_from_message_id, title, document_id}`，标题栏面包屑「主对话 › 标题」；结束 → `POST …/{id}/close` `{summary}`（第一期摘要前端给，比如让当前 agent 总结一句；第二期后端生成），回到主对话，返回的 `card`（`role: side_summary`）画成摘要卡片、能展开看副对话（`GET …/{side_id}/messages`） |
+| 书页上的「?」 | `listAskThreads` | 另取 `GET /documents/{id}/ask-messages`（所有对话里属于这本书、有页码的问）；旧的 `ask-threads` 照旧能画、能点开看 |
+| 记忆面板（新） | — | `GET /ai/memories?scope=&document_id=&q=&status=`、`PATCH /ai/memories/{id}`、`DELETE …`；用户自己加 `POST /ai/memories`（`origin` 不给就是 `user`） |
+| 设置里「让 AI 使用记忆」（新，用户 11-26 定） | — | 开关读 `GET /ai/ask-settings` 的 `memory_enabled`（默认开），改 `PATCH /ai/ask-settings` `{memory_enabled}`。存在后端库里，**不要**放进浏览器设置。关掉以后后端和自带 agent 自己就不读不记；前端只需在记忆面板上说明「AI 现在用不到这些记忆」，已经记下的照常能看、改、删 |
+| 主对话的「删除」（用户 11-26 定） | — | 界面上只给「归档并开新的主对话」（`PATCH …/{id}` `{status: "archived"}` 再 `POST …/main`）；只有归档过的主对话才给「删除」。删开着的主对话后端回 `409 ask_main_conversation_open`。副对话随时能删 |
+
+- 本机 agent 记的「已记住」第三期才有（经 `retainpdf mcp`）；到时前端每答完一轮按 `GET /ai/memories?source_conversation_id=…&created_after=…` 补画。
+- 新的错误：`409 ask_conversation_not_open`（往结束了的副对话追加）、`409 ask_main_conversation_open`（重开旧主对话时已有开着的；删开着的主对话）、
+  `409 ask_memory_limit`、`409 ask_memory_deleted`、`409 ask_memory_disabled`（「让 AI 使用记忆」关着时 agent 记记忆）、`409 ask_conversation_limit`。多用户模式下这批接口 `404`（全局数据没有归属）。
+- 压缩（主对话太长时的摘要、压缩点）第二期做，到时上下文接口的 `summary` 有值、消息分页带压缩点。
+
+## 删问答、删书时清 pi 会话：问答记录要带上 `session_id`（fix/derived-follow-edits）
+
+2026-11-26，只增不改，见 [阅读页提问](../../api/16-AI/01-阅读页提问.md) 问答记录一节的「删除」。删一次提问、删书时，后端按问答记录的
+`session_id` 删 `retainpdf-pi` 存在 `<数据目录>/ask-pi/sessions/` 下的会话文件（整段对话的第二份）。**现在前端建、改问答记录都不带
+`session_id`，库里全是空的，这条清理一个也对不上**——会话文件照旧只增不删。接口、契约没变（`session_id` 一直是可选字段）。
+
+| 文件 | 现在 | 要改成 |
+|---|---|---|
+| `frontend/web/src/features/reader/domain/ask-port.ts` 的 `askThreadsPort.create` / `update` | `{agent_id, anchor, messages}` / `{agent_id?, messages}` | 加 `session_id`：ACP `session/new` 回的 `sessionId`（同一次提问换了会话就带新的） |
+| `frontend/packages/reader/src/ask/use-ask-threads.ts` 调 `threads.create` / `threads.update` 的两处 | 只传 `agentId`、`anchor`、`messages` | 把当前会话的 `sessionId` 一起传给端口（端口的输入类型加一个可选的 `sessionId`） |
+
+其它 agent（`retainpdf`、本机 Claude Code、Codex）带上也没关系：后端只在 pi 的会话目录里按会话头认，对不上就不动。
+
+---
+
 ## 阅读页提问：自带 agent 报思考档位，会话里能改（feat/ask-thought-level）
 
 2026-11-26，只增不改，见 [阅读页提问](../../api/16-AI/01-阅读页提问.md) 的「思考强度：`configOptions` 和 `session/set_config_option`」
@@ -21,7 +116,7 @@
   `options` 是这个模型实际有的档位、从弱到强（按位置上色正好）。**没有 `category: "model"` 那一项**，模型照旧是前端合成的设置里存的连接，换模型带新握手参数重开会话。
 - `currentValue` 是握手的 `thinking` 换成的档位（换算写在接口文档里，和实际发的请求一致）。
 - `session/set_config_option(configId: "thought_level", value)` 只改下一问，回整份 `configOptions`；`value` 不在 `options` 里回 `-32602`。
-- 认不出的模型（不是 Claude、GPT，也不是 DashScope、DeepSeek、智谱的地址）不报 `configOptions`，前端照现在的做法不显示这一栏。
+- 认不出的模型（不是 Claude、GPT，也不是 DashScope、DeepSeek、智谱的地址）：2026-11-27 起，地址不是 `api.openai.com` 的（OpenAI Chat 和 Responses 都算）报通用的 `off` / `on`（Chat 上名字带 qwen3 的走 Qwen3 的开关），前端照开关画，不用改；`api.openai.com` 上认不出的（`gpt-4o`）仍然不报 `configOptions`，前端不显示这一栏。
 
 **前端不用改**：`frontend/packages/ask/src/acp/adapter.ts` 现在的写法（收 `configOptions`、开会话后用 `set_config_option` 设回上次选的、
 不在 `options` 里的跳过、收 `config_option_update`）正好对上。要留意的几处：

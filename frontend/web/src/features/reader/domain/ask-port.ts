@@ -19,14 +19,25 @@ import type {
 } from "@retainpdf/reader/contracts";
 
 import { API_PREFIX } from "@/platform/config/api-constants.js";
-import { createAskThread, deleteAskThread, getAskThread, listAiAgents, listAskThreads, updateAskThread } from "@retainpdf/api/ai";
+import { createAskThread, deleteAskThread, getAskThread, listAiAgents, listAskThreads, updateAskThread, type AskModelConnectionInput } from "@retainpdf/api/ai";
 import { apiBase, frontendApiKey, isLanSharedPage, isMockMode } from "@/platform/config/runtime.js";
 import { connectionValue, savedDefaultTranslationModel, savedTranslationConnections, type TranslationConnection } from "@/platform/config/translation-connections.js";
 import { loadBrowserStoredConfig, savePersistedBrowserStoredConfig } from "@/platform/config/persisted-config.js";
 import { createCredential, updateCredential } from "@/platform/api/domains/credentials.js";
 import { mockAskPort } from "@/platform/mock/ask-agent.js";
+import { askMemoriesPort, createAskConversationsPort } from "./ask-conversations-port.js";
 
 export const BUILTIN_AGENT_ID = "retainpdf";
+export const PI_AGENT_ID = "retainpdf-pi";
+
+/**
+ * RetainPDF + pi（后端 #231）：握手带了对话编号就自己取前文（摘要 + 最近几轮 + 记忆），但 pi-acp 的 initialize 不报 _meta.retainpdf，
+ * 按编号认：标上 conversation，窗口就不再把前几轮拼过去。出处那段字照写（它收不到 _meta）；「已记住」由阅读器一轮答完后查。
+ */
+export function withPiConversation<T extends { capabilities?: Record<string, boolean | undefined> }>(session: T, agentId: string, conversationId?: string): T {
+  if (agentId !== PI_AGENT_ID || !conversationId) return session;
+  return { ...session, capabilities: { ...session.capabilities, conversation: true } };
+}
 
 type AgentRow = { id?: string; name?: string; kind?: string; available?: boolean; reason?: string; launch?: string; install?: string };
 
@@ -135,8 +146,25 @@ export function builtinConnection(connections: readonly TranslationConnection[],
   return connections.find((item) => connectionValue(item) === wanted) || fallback;
 }
 
+/**
+ * 设置里那条模型连接（握手、压缩、副对话结论同一套字段，密钥只给凭据库编号）；没配模型是 null。
+ * 后端用它压缩主对话、写副对话结论（docs/api/16-AI/02-主对话和记忆.md）。
+ */
+export async function askModelConnection(): Promise<AskModelConnectionInput | null> {
+  const connection = defaultConnection();
+  const { query, missing } = builtinModelQuery(connection);
+  if (missing || !connection) return null;
+  return {
+    model: query.model!,
+    base_url: query.base_url || "",
+    api_protocol: (query.api_protocol || "openai") as AskModelConnectionInput["api_protocol"],
+    thinking: query.thinking || "",
+    credential_ref: await ensureAskCredential(connection),
+  };
+}
+
 async function openSession(
-  { agentId, jobId, config }: { agentId: string; jobId: string; config?: Readonly<Record<string, string | boolean>> },
+  { agentId, jobId, conversationId, config }: { agentId: string; jobId: string; conversationId?: string; config?: Readonly<Record<string, string | boolean>> },
   handlers: ReaderAskHandlers,
   builtinAgentIds: ReadonlySet<string>,
 ): Promise<ReaderAskSession> {
@@ -153,8 +181,10 @@ async function openSession(
   extra.query = { ...extra.query, credential_ref: await ensureAskCredential(connection) };
   // 自带 agent 自己读书（read_pages / search_book / view_page）：带上阅读页的任务编号（merged-… 也照传）。本机 agent 走 retainpdf mcp，不用。
   if (jobId) extra.query = { ...extra.query, job_id: jobId };
+  // 主对话 / 副对话的编号：自带 agent 开会话时自己取前文（记忆 + 摘要 + 最近几轮），记忆的出处也记它。
+  if (conversationId) extra.query = { ...extra.query, conversation_id: conversationId };
   // 握手、开会话、发问都在提问窗的包里（@retainpdf/ask/acp）；这里只拼地址：api_key、模型配置和凭据引用、job_id。
-  const session = await openAcpWebSocketSession(acpSocketUrl(apiBase(), agentId, frontendApiKey(), extra.query), handlers);
+  const session = withPiConversation(await openAcpWebSocketSession(acpSocketUrl(apiBase(), agentId, frontendApiKey(), extra.query), handlers), agentId, conversationId);
   // 模型这一项是我们加的（agent 自己报了就用它的）；换模型要换密钥和地址，只能重开会话。别的设置（思考强度……）照 agent 报的、交给 agent 改。
   const own = session.configOptions || [];
   if (own.some((option) => option.category === "model")) return session;
@@ -231,18 +261,30 @@ function toMessageInputs(messages: readonly ReaderAskMessage[]) {
   return messages.map((message) => ({ role: message.role, text: message.text, thought: message.thought ?? null, usage: message.usage ?? null }));
 }
 
+/** 建问答记录的请求体。session_id 是 ACP 的 sessionId：后端删问答、删书时按它清 retainpdf-pi 的会话文件（别的 agent 带上也不碍事）。 */
+export function toCreateThreadBody(input: Parameters<ReaderAskThreadsPort["create"]>[1]) {
+  return {
+    agent_id: input.agentId,
+    ...(input.sessionId ? { session_id: input.sessionId } : {}),
+    anchor: toAnchorRecord(input.anchor),
+    messages: toMessageInputs(input.messages),
+  };
+}
+
+/** 改问答记录的请求体：给了的才改（agent 换了、会话重开了带新的）。 */
+export function toPatchThreadBody(input: Parameters<ReaderAskThreadsPort["update"]>[2]) {
+  return {
+    ...(input.agentId ? { agent_id: input.agentId } : {}),
+    ...(input.sessionId ? { session_id: input.sessionId } : {}),
+    messages: toMessageInputs(input.messages),
+  };
+}
+
 const askThreadsPort: ReaderAskThreadsPort = {
   list: async (documentId) => ((await listAskThreads(API_PREFIX, documentId)).threads || []).map((row) => fromThreadRecord(row as ThreadRow)),
   get: async (documentId, threadId) => fromThreadRecord((await getAskThread(API_PREFIX, documentId, threadId)) as ThreadRow),
-  create: async (documentId, input) => fromThreadRecord((await createAskThread(API_PREFIX, documentId, {
-    agent_id: input.agentId,
-    anchor: toAnchorRecord(input.anchor),
-    messages: toMessageInputs(input.messages),
-  } as never)) as ThreadRow),
-  update: async (documentId, threadId, input) => fromThreadRecord((await updateAskThread(API_PREFIX, documentId, threadId, {
-    ...(input.agentId ? { agent_id: input.agentId } : {}),
-    messages: toMessageInputs(input.messages),
-  } as never)) as ThreadRow),
+  create: async (documentId, input) => fromThreadRecord((await createAskThread(API_PREFIX, documentId, toCreateThreadBody(input) as never)) as ThreadRow),
+  update: async (documentId, threadId, input) => fromThreadRecord((await updateAskThread(API_PREFIX, documentId, threadId, toPatchThreadBody(input) as never)) as ThreadRow),
   remove: async (documentId, threadId) => {
     await deleteAskThread(API_PREFIX, documentId, threadId);
   },
@@ -255,6 +297,8 @@ function createRealAskPort(): ReaderAskPort {
     listAgents: () => listAgents(builtinAgentIds),
     openSession: (options, handlers) => openSession(options, handlers, builtinAgentIds),
     threads: askThreadsPort,
+    conversations: createAskConversationsPort(askModelConnection),
+    memories: askMemoriesPort,
   };
 }
 
