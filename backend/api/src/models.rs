@@ -61,6 +61,14 @@ pub mod api {
         CreateTagInput, PatchTagInput, SetDocumentTagsInput, TagDeleteResultView, TagListView,
         AskAnchorInput, AskMessageInput, AskPointInput, AskThreadDeleteResultView, AskThreadListView, AskThreadView,
         CreateAskThreadInput, PatchAskThreadInput,
+        AppendAskMessagesInput, AppendAskMessagesView, AskContextQuery, AskContextView, AskConversationDeleteResultView,
+        AskConversationListView, AskConversationRecord, AskMemoryCreatedView, AskMemoryListView, AskMemoryRecord,
+        AskMessagePageView, CloseAskConversationInput, CloseAskConversationView, CreateAskMemoryInput,
+        CreateAskSideConversationInput, DocumentAskMessagesView, EnsureAskMainConversationInput, ListAskConversationsQuery,
+        ListAskMemoriesQuery,
+        ListAskMessagesQuery, PatchAskConversationInput, PatchAskMemoryInput, AskConversationMessageInput, AskSelectionInput,
+        AskSettingsRecord, PatchAskSettingsInput, AskCompactionListView, AskCompactionPointView, AskCompactionRecord, SupersedeAskMessagesView,
+        AskModelConnectionInput, CreateAskCompactionInput, CreateAskCompactionView,
     };
     pub use retainpdf_platform::{BackupItemView, BackupRestoreView, BackupStatusView};
     pub use retainpdf_providers::{ProviderErrorCatalogueView, ProviderErrorCodesQuery};

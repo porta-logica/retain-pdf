@@ -206,6 +206,36 @@ pub(super) const MIGRATIONS: &[Migration] = &[
         name: "ask_threads",
         sql: include_str!("v39_ask_threads.sql"),
     },
+    Migration {
+        version: 40,
+        name: "ask_conversations",
+        sql: include_str!("v40_ask_conversations.sql"),
+    },
+    Migration {
+        version: 41,
+        name: "ask_settings",
+        sql: include_str!("v41_ask_settings.sql"),
+    },
+    Migration {
+        version: 42,
+        name: "ask_compactions",
+        sql: include_str!("v42_ask_compactions.sql"),
+    },
+    Migration {
+        version: 43,
+        name: "ask_message_edits",
+        sql: include_str!("v43_ask_message_edits.sql"),
+    },
+    Migration {
+        version: 44,
+        name: "ask_message_sessions",
+        sql: include_str!("v44_ask_message_sessions.sql"),
+    },
+    Migration {
+        version: 45,
+        name: "ask_main_per_book",
+        sql: include_str!("v45_ask_main_per_book.sql"),
+    },
 ];
 
 #[cfg(test)]

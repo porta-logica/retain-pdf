@@ -1,24 +1,8 @@
-import type { ContentBlock, RequestPermissionRequest, RequestPermissionResponse } from "@agentclientprotocol/sdk";
-import type { AskConfigOption, AskPort } from "../contract.js";
+import type { ContentBlock } from "@agentclientprotocol/sdk";
+import type { AskConfigOption, AskContext, AskPort } from "../contract.js";
 import { type AskPart, type AskTurn } from "./parts.js";
-/** 等用户点的许可请求（按 toolCallId 认；窗口在那张工具卡片上画按钮）。 */
-export type PendingPermission = {
-    request: RequestPermissionRequest;
-    resolve: (response: RequestPermissionResponse) => void;
-};
-export declare class PermissionStore {
-    private pending;
-    private listeners;
-    private version;
-    add(request: RequestPermissionRequest): Promise<RequestPermissionResponse>;
-    get(toolCallId: string): PendingPermission | undefined;
-    all(): PendingPermission[];
-    /** 关窗 / 停下时，没回的都按取消回掉，agent 不会一直等。 */
-    cancelAll(): void;
-    subscribe: (listener: () => void) => () => boolean;
-    snapshot: () => number;
-    private bump;
-}
+import type { PermissionStore } from "./permissions.js";
+export { PermissionStore, type PendingPermission } from "./permissions.js";
 /** 一轮回答 → assistant-ui 的 content parts。 */
 export declare function toAssistantParts(parts: readonly AskPart[]): ({
     type: "text";
@@ -51,18 +35,28 @@ export declare function toAssistantParts(parts: readonly AskPart[]): ({
         status: "pending" | "in_progress" | "completed" | "failed";
         locations: string[];
         output: string;
+        memory?: import("../contract.js").AskMemoryNotice;
     };
     args: never;
 })[];
 export type AcpChatOptions = {
     port: AskPort;
     getAgentId: () => string;
-    /** 新会话第一问前面带的出处（宿主写好的一段字）；空的不带。 */
-    getPreamble: () => string;
+    /** 这一问问的是哪儿（发问那一刻读）；没有是 null。 */
+    getContext: () => AskContext | null;
     permissions: PermissionStore;
     now?: () => number;
     /** agent 的设置项变了（开了新会话、agent 推来 config_option_update、用户改了）。 */
     onConfig?: (options: AskConfigOption[]) => void;
+    /** 窗口打开时已经在对话里的消息编号（按顺序）：改了其中一条问、重新回答时，知道改的是哪条。 */
+    initialIds?: readonly string[];
+    /**
+     * 改了一条已经发过的问（或重新回答）：先交给宿主（后端把那条和它之后的作废），再开新会话用改后的问去问。
+     * 返回那一问原来的出处（这一问照用）；抛错就不问了，错误写在回答的位置。
+     */
+    onRewrite?: (questionId: string) => Promise<AskContext | null | void>;
+    /** 发问那一刻：哪条问题带了哪个出处（窗口在问题上面画小标签）。 */
+    onAsked?: (messageId: string, context: AskContext | null) => void;
     /** 用户选过的值（模型、思考强度……）：每开一个新会话再设一次。 */
     getDesiredConfig?: () => Readonly<Record<string, string | boolean>>;
 };
@@ -73,6 +67,7 @@ type RunPart = {
 };
 type RunOptions = {
     messages: readonly {
+        id?: string;
         role: string;
         content: readonly RunPart[];
         attachments?: readonly {
@@ -154,6 +149,16 @@ export declare function createAcpChatAdapter(options: AcpChatOptions): {
     prepare(): Promise<void>;
     /** 改一个设置项：会话开着就马上设；没开就等下次开会话（getDesiredConfig 里有）。 */
     setConfig(configId: string, value: string | boolean): Promise<boolean>;
+    /** 答最近一轮的会话的 sessionId（agent 没给就没有）。 */
+    sessionId: () => string;
+    /** 最近答完的一轮：用的出处、会话、这一轮记下的记忆编号。 */
+    lastRun: () => {
+        context: AskContext | null;
+        sessionId?: string;
+        memoryIds: string[];
+        startedAt?: number;
+        questionId?: string;
+        editedFrom?: string;
+    };
     close(): void;
 };
-export {};
