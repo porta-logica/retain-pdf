@@ -2,9 +2,9 @@
 
 # Embedded Backend Package
 
-RetainPDF maintains a single official product repository. The Rust API, AI service, Python pipeline, contracts, runtime resources and app Dockerfile together form the self-contained backend package under the root `backend/`, with no dependency on another GitHub repository, cross-repository tokens or MCP.
+RetainPDF maintains only one official product repository. The Rust API, AI service, Python pipeline, contracts, runtime resources, and the app Dockerfile are all part of a self-contained backend package located in the `backend/` directory. This package does not depend on any other GitHub repositories, cross-repository tokens, or the MCP.
 
-The root `backend-package.json` declares the package location:
+The `backend-package.json` file in the root directory defines the package location:
 
 ```json
 {
@@ -13,38 +13,38 @@ The root `backend-package.json` declares the package location:
 }
 ```
 
-The Git commit itself pins the same version of frontend, backend and contracts. The backend no longer maintains a second repository/revision/source-tree lock.
+The Git commit itself locks the same version of the frontend, backend, and contracts. The backend no longer maintains a second set of repository/revision/source-tree locks.
 
-## Single resolution entry point
+## Unified Resolution Entry Point
 
-Local scripts and CI should obtain the backend path via `.github/scripts/resolve_backend_source.py`, instead of repeatedly hard-coding `backend/` in commands. The resolver confirms that:
+Local scripts and CI should use the `.github/scripts/resolve_backend_source.py` script to obtain the backend path. Avoid hardcoding `backend/` directly in command executions. The resolver verifies:
 
-- the package is inside the current product Git repository;
-- the required Rust, Python, config and Docker files are complete;
-- the package used by CI or release commands has no uncommitted changes;
-- it outputs the current product revision and backend subtree tree, for cache and artifact naming.
+- That the package is located within the current product Git repository.
+- That all required Rust, Python, configuration, and Docker files are present.
+- That the package used by the CI or release command does not have any uncommitted changes.
+- That the current product revision and the backend subtree tree are output, for use in caching and artifact naming.
 
-Show the current package:
+To view the current package:
 
 ```bash
 python3 .github/scripts/resolve_backend_source.py --json
 ```
 
-For local development that needs to test uncommitted backend changes, use the wrapper, which does no shell expansion:
+For local development, use the wrapper script to test uncommitted backend changes:
 
 ```bash
 python3 .github/scripts/run_with_backend_source.py -- \
   cargo test --locked --workspace --manifest-path {backend}/api/Cargo.toml
 ```
 
-The wrapper allows in-progress changes in the current `backend/`, but still runs package path and layout validation. CI's `.github/actions/prepare-backend-source` does not allow a dirty package.
+The wrapper allows for in-progress changes within the current `backend/` directory while still performing package path and layout validation. The CI workflow `.github/actions/prepare-backend-source` does not allow for "dirty" packages (packages with uncommitted changes).
 
-## Code and release boundaries
+## Code and Release Boundaries
 
-- The backend components' Python packaging, Rust workspace, source archives and Docker builds remain independently verifiable.
-- Product and backend contract schemas must pass the parity check in the same PR.
-- Docker, desktop and local runs all consume the same `backend/` inside the current product commit.
-- CI only checks out the current product commit, then validates and consumes `backend/` in place.
-- Local backend copies outside the product repository may be used for self-contained verification, but are not product build inputs or a second release source.
+- The Python packaging, Rust workspace, source archiving, and Docker builds for backend components remain independently verifiable.
+- Product and backend contract schemas must be checked for parity within the same pull request.
+- The Docker image, desktop application, and local runtime all consume the same version of `backend/` included within the current product commit.
+- CI only checks out the current product commit and then validates and consumes the `backend/` locally.
+- Local copies of the backend outside of the product repository can be used for self-contained verification, but they are not inputs to the product build or a second release source.
 
-When adding backend capabilities, modify `backend/` directly and update tests, contracts and docs together. Do not manually copy changes from a local verification copy into the product artifact directory; changes worth keeping must enter the product's Git history.
+When adding new backend capabilities, modify the `backend/` directory directly, and synchronize updates to tests, contracts, and documentation. Do not manually copy changes from local verification copies to the product artifact directory. Any necessary changes must be committed to the product Git history.

@@ -1,0 +1,11 @@
+> English translation of [docs/ops/planning/translation-versions/README.md](../../../../../docs/ops/planning/translation-versions/README.md). The Chinese original is authoritative.
+
+# Translation Versions (Starting November 2026)
+
+A book can have multiple translation versions (a complete translation, a re-translation, or a partial re-translation of a few pages). The user interface allows switching between these versions.
+
+File names follow the format `YYYYMMDD-topic.md`. New decisions are added in new files, while older files are preserved without modification.
+
+| Date       | Document                                  | Content                                                                                                                                                                                                                                                                                                                                                        |
+|------------|-------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 2026-11-18 | [Translation Version - Phase 1](./20261118-译文版本第一期.md) | Current status (multiple tasks for a single book, reading always displays the latest version page by page, older translations cannot be easily retrieved); User-defined options (no option to select versions that are not the latest, the option to re-translate only a portion of the book while keeping the rest from the original version, the option to only hide versions, and the option to manually edit the current version); Table structure, how to associate versions when creating tasks, how to combine versions during reading, three new APIs, data backfilling, and features not included in Phase 1. |

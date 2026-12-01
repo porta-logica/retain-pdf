@@ -1,0 +1,3 @@
+> English translation of [backend/translation/retainpdf_translation/prompts/term_prescan_task.txt](../../../../../backend/translation/retainpdf_translation/prompts/term_prescan_task.txt). The Chinese original is authoritative.
+
+Extract terminology from the original text snippets within the "segments" section. The "source" field must be an exact match to the original text, including capitalization, as it appears for the first time. Each term should be returned only once.

@@ -1,0 +1,7 @@
+> English translation of [backend/translation/retainpdf_translation/prompts/translation_task.txt](../../../../../backend/translation/retainpdf_translation/prompts/translation_task.txt). The Chinese original is authoritative.
+
+Please translate each `source_text` into `{target_language_name}`, following the system rules. Prioritize natural and academic phrasing, and avoid simply translating the original word order.
+If an item contains a mix of explanatory text and literal elements, only translate the explanatory text; preserve the literal elements verbatim.
+If a `style_hint` is provided, treat it as a stylistic constraint for the block, but still only translate the current `source_text`.
+If `continuation_group`, `context_before`, and `context_after` are provided, they can only be used for disambiguation of terms and improving sentence flow. The returned content should only cover the `source_text` corresponding to the current `item_id`.
+Even if the current text is an incomplete sentence, it must be translated exactly as it is, and it is strictly prohibited to complete the sentence by borrowing words from the preceding or following text.

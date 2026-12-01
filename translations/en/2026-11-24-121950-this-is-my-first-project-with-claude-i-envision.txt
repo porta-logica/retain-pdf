@@ -1,0 +1,809 @@
+> English translation of [2026-11-24-121950-this-is-my-first-project-with-claude-i-envision.txt](../../../../../2026-11-24-121950-this-is-my-first-project-with-claude-i-envision.txt). The Chinese original is authoritative.
+
+▐▛███▛█ Claude Code v2.1.323
+▝▜██████▀ Opus 5.5 · API Usage Billing
+ ▝▝   ▝▝   ~/Projects/IdeaProjects/retain-pdf
+
+❯ This is my first project with Claude. I envision several goals with this.
+  I want to learn how to use agents. I have forked this project from
+  https://github.com/wxyhgk/retain-pdf.git.
+
+● Your message seems incomplete (it stopped at "I").
+
+  First, a note: the CLAUDE.md file in this repository was written by the original project author, and the rule is to reply in simplified Chinese, and to submit information in Chinese. If you are more comfortable with English, let me know, and I can help you modify the CLAUDE.md file to suit your needs. The first step in learning Claude Code in this project is usually to modify this file.
+
+  Also, some .idea/ files (IntelliJ configuration) have already been staged in the i18n branch, which are generally not meant to be committed. Consider adding them to .gitignore.
+
+  To learn how to use agents, you can start with these tasks:
+
+  1. Let the agent help you understand the code: For example, ask it to open an Explore agent to analyze the structure of backend/translation/. It will read a large number of files in the background and only return the conclusions, without cluttering our conversation.
+  2. Run several agents in parallel: Simultaneously ask several agents to investigate unrelated issues, such as "how to call APIs from the frontend" and "how is PDF parsing done".
+  3. Use a worktree for isolation: Let the agent make code changes in a separate git worktree, so it won't affect your current working directory.
+  4. Review the changes: Use skills like /code-review and /simplify to check the code you have modified.
+
+  Please complete your message: What are the "several goals" you mentioned? For example, learning how to use agents, doing i18n (perhaps translating the interface into English, based on the branch name), contributing code to the original project, or something else. Let me know, and we can start with a small, manageable task and learn as we go.
+
+✻ Crunched for 9s · done 10:18
+
+❯ I want to refactor the code in the current branch in order to make it more
+  language neutral. This includes: - define a framework where all boilerplate
+  texts can be made configurable by a language; - enable easy access to
+  translate the texts; - before proceeding with refactoring I want to review
+  the framework design.
+
+● This is a great opportunity to practice using agents. I will first ask three Explore agents
+  to simultaneously analyze the current state of: the frontend, the Rust backend, and the user-visible text in the Python pipeline. After I receive their findings, I will write a framework design for your review, and we will not modify the code until the design is approved.
+
+● 3 background agents launched (↓ to manage)
+   ├ Survey frontend UI strings
+   ├ Survey Rust backend strings
+   └ Survey Python pipeline strings
+
+● I have started three agents in the background to investigate where the user-visible text is located in this project:
+
+  - Frontend (frontend/): What framework is being used? Is there an existing i18n
+    library? Is the interface text hardcoded in the code? Which files contain the most Chinese characters? Does it have a desktop shell?
+  - Rust Backend: Chinese error messages, API responses, task statuses, and CLI
+    output, and how to separate what users can see from what is only logging or comments. Also, check if there are stable error codes, and if the requests include language settings.
+  - Python Pipeline: Chinese progress messages and error messages, and how to separate them from the prompts used for the large language model (prompts are part of the translation content and not considered interface text). Also, check if the target language can already be passed as a parameter.
+
+  Learning tip: The three agents are independent of each other, so you can send them all at once and run them in parallel. Each agent will only return the conclusions, and the large amount of content will not be included in our conversation.
+
+  Once they have all returned, I will write a framework design and place it in docs/ops/planning/i18n/. The content will include:
+
+  - Where the text is located (e.g., frontend uses JSON language packs, the backend returns error codes instead of Chinese sentences)
+  - How to name the keys
+  - How users can select their language, and which language is used if no selection is made
+  - How translators can easily edit these texts
+  - The steps involved in the migration
+
+  I will not modify any code until the design has been reviewed and approved.
+
+✻ Brewed for 18s · done 10:23
+
+● Auto mode lets Claude handle permission prompts automatically — Claude
+  checks each tool call for risky actions and prompt injection before
+  executing. Actions Claude identifies as safe are executed, while
+  actions Claude identifies as risky are blocked and Claude may try a
+  different approach. Ideal for long-running tasks. Sessions are
+  slightly more expensive. Claude can make mistakes that allow harmful
+  commands to run, it's recommended to only use in isolated
+  environments. Shift+Tab to change mode.
+
+● Agent "Survey frontend UI strings" finished · 4m 8s
+
+● The survey results from the frontend are back, and the Rust backend and Python agents are still running.
+
+  The frontend situation:
+
+  - No i18n foundation: There is no i18n
+    library, and there are no language pack files. The interface text is directly written in Chinese in the code.
+  - Wide scope: Approximately 900 source files contain Chinese characters, but some of them are just comments.
+  - Chinese characters are not only in the page components: They are also scattered in modules responsible for displaying text, such as job-failure-model.ts, narration.ts, and providers.ts.
+  - Tests will also be affected: The tests directly assert these Chinese strings, so you will need to update them when you make changes.
+  - Date format is hardcoded in zh-CN: In platform/utils/datetime.ts, packages/domain/src/job
+    /formatters.ts, and some other files, toLocale* is directly called.
+  - Build method: The main site uses React 19 + esbuild, and Vite is not used. Only packages/reader uses Vite. So, the chosen solution should not depend on Vite plugins.
+  - The Electron desktop shell has its own Chinese text: There are dialogues, startup screens, and error pages, which require a separate small language pack, or the current language can be passed through preload.
+
+  Once the other two agents return, I will write the design document and submit it for your review.
+
+✻ Worked for 5s · done 10:27
+
+● Agent "Survey Python pipeline strings" finished · 4m 6s
+
+● The survey results from the Python side are also back, and now only the Rust backend is running.
+
+  The Python pipeline situation:
+
+  - Relatively few texts that are actually visible to the user, approximately 180-200 lines:
+    - Progress messages: For example, "Starting the translation and rendering stage" in from_ocr_pipeline.py.
+    - Errors and hints: In files such as structured_errors.py, provider_failures.py, and upstream_error_codes.py, for example, "Please try again later".
+    - CLI output: Approximately 12 print statements.
+  - Prompts for the large language model need to be handled separately from interface text:
+    - The target language can already be passed as a parameter (target_language_name="Simplified Chinese"), but the prompt text itself is written in Chinese.
+    - It is not part of the interface text and should not be included in the interface language pack. It should be treated as "content that is translated based on the target language".
+    - There is a test that calculates the SHA256 of the prompt and compares it to a stored value. If the prompt is changed even by a single byte, this test will fail, so you need to consciously regenerate these values when making changes.
+  - Parts that do not need to be modified:
+    - Most of the Chinese characters are comments and docstrings, which can remain as is.
+    - There are no Chinese characters in the logs.
+    - Internal exceptions (approximately 44 places where raise is used) are for developers and should be decided on a case-by-case basis whether to translate them or not.
+  - Current situation: No i18n library is used, such as gettext.
+
+  Once the Rust backend returns, I will combine all three parts into a design document.
+
+✻ Crunched for 5s · done 10:28
+
+● Agent "Survey Rust backend strings" finished · 29m 57s
+
+● Write(docs/ops/planning/i18n/20261124-i18n-framework.md)
+  ⎿  Wrote 128 lines to docs/ops/planning/i18n/20261124-i18n-framework.md
+       1 # Interface Text Internationalization (i18n) Framework Design — For Review
+       2
+       3 Status: Draft, awaiting review, no code changes made yet.
+       4
+       5 ## 1. Current Situation (Surveyed on 2026-11-24)
+       6
+       7 | Part | User-Visible Text | Existing Foundation | Main Challenges |
+       8 |---|---|---|---|
+       9 | Frontend `frontend/web`, `packages/*` | Approximately 900 source files contain Chinese characters (including comments), hardcoded in TSX and modules responsible for displaying text. | No i18n library | Wide scope, scattered across components and display modules |
+     … +120 lines (~4 KB) (ctrl+o to expand)
+
+● Bash(printf '# i18n（Interface Text Internationalization）\n\n- [20261124-i18n-framework.md](2026
+      1124-i18n-framework.md)：Framework design draft, for review\n' >
+      docs/ops/planning/i18n/README.md && ls docs/ops/planning/…)
+  ⎿  20261124-i18n-framework.md
+     README.md
+  ⎿  Created docs/ops/planning/i18n/README.md (+3 -0)
+      1 +# i18n (Interface Text Internationalization)                                      
+      2 +                                                                
+      3 +- [20261124-i18n-framework.md](20261124-i18n-framework.md)：Framework
+        +design draft, for review                                                
+
+● The initial draft of the i18n framework is ready and is located in
+  docs/ops/planning/i18n/20261124-i18n-framework.md. A README.md file has also been added to the same directory. It has not been committed yet, and no code has been changed. Please review it.
+
+  The findings from the three agents are: The frontend, Rust backend, and Python pipeline do not use any i18n libraries, and the text visible to the user is directly written in Chinese. The approximate amount of code that needs to be changed is:
+
+  - Frontend: Approximately 900 files contain Chinese characters, some of which are just comments.
+  - Rust Backend: Chinese error messages, task progress text, and approximately 680 tests directly assert Chinese strings.
+  - Python Pipeline: Approximately 200 progress messages and error hints.
+
+  The core idea of the design is:
+
+  1. The backend only describes "what happened", and the frontend decides how to say it in what language. The interface includes the original Chinese message along with a message_key and params, so the existing frontend can continue to work as is.
+  2. Only one language pack is used, shared by all three codebases. It is located in the repository root at locales/<language>/*.json, with Chinese as the source language. If a string is not translated, it will be displayed in Chinese.
+  3. Translators do not need to touch the code.
+    There is a check script that will identify missing translations and inconsistencies in placeholders. It can be exported as a CSV file for translators to work with, or it can be connected to a translation platform like Weblate.
+  4. The frontend uses i18next. If you misspell a key, the compilation will fail. There is also a "pseudo-language" mode that allows you to easily see which texts have not yet been included in the language pack.
+  5. Prompts for the large language model are not included in the interface text.
+    It determines "what language to translate it to" and belongs to the category of "content that is translated based on the target language." This aspect will be defined separately in the future.
+
+  The most important thing before starting is: Some of the backend code makes judgments based on text, such as detail == "Task completed". When the text is translated, this judgment will no longer be valid, so it needs to be changed first.
+
+  Here are 5 questions that you need to answer (section 9 of the document):
+
+  1. Which languages should be supported initially? Should only English be added, or other languages as well?
+  2. Should the original project's rules be followed? Does this fork preserve the rules in the original CLAUDE.md file, such as "do not modify frontend/ when working on the backend" and "the backend only adds, not modifies, the frontend"? Will you be planning to contribute the changes back to the original project? This will determine whether the Chinese messages need to be kept as a fallback.
+  3. Should i18next be used for the frontend, or should you write your own t() function? I recommend i18next.
+  4. Where should the keys for task progress messages be stored? In a new column in the database table, or only in the event JSON?
+  5. Should even developer-only error messages be translated? I suggest not translating them for now.
+
+  Learning tip: After the design is finalized, the third step, "gradually migrate each module in the frontend," is well-suited for running several agents simultaneously, each working on a different module in its own worktree, without interfering with each other.
+
+  You can add comments directly in the file, or reply with your comments here.
+
+
+
+68 -- Language Source: When the UI switches languages, it notifies the main process via preload/IPC and persists this information;
+          - If not set, `app.getLocale()` is used.
+       76 +- The main process uses the same `locales/*/desktop.json` with
+          + plain `i18next` (no React).
+       77 +- Language source: when the UI switches language it notifies t
+          +he main process via preload/IPC, which persists
+       78 +  it; if unset, use `app.getLocale()`.
+       79
+       70 -### 4.3 Rust Backend
+       80 +### 4.3 Rust backend
+       81
+       72 -- `AppError` now includes optional `message_key` and `params` (JSON) fields. New
+          - constructors are available, such as
+       73 -  `AppError::bad_request_key("errors.jobs.not_found", json!({"
+          -job_id": id}))`;
+       74 -  The old constructors that only supported Chinese are preserved and will be gradually replaced. The response body now includes `error.message_key` and `error.params`; existing fields remain unchanged.
+       75 -- Existing stable codes (`INVALID_CREDENTIALS`, etc.) are mapped directly to keys: `errors.account.invalid_credentials`.
+       76 -- For the `stage_detail` task, add `stage_detail_key` + `stage_detail_params` (either add columns to the database table or include them in the event JSON; the migration strategy is to be determined).
+       77 -  **First, fix the code that currently uses text-based checks like `detail == "任务完成"`** and switch to using keys or status enums—this is a potential source of behavioral bugs after translation.
+       78 -- For text generated by the backend itself (CLI, `message` fallback), add a small crate called `retainpdf-i18n`, compile-time `include_str!` for language packs, and provide `tr(key, params, locale)`; the CLI selects the language based on the `LANG` environment variable.
+       79 -- Do not parse `Accept-Language` (Principle 1: the backend does not need to know the language).
+       82 +- `AppError` gains optional `message_key` and `params` (JSON)
+          +fields, with new constructors such as
+       83 +  `AppError::bad_request_key("errors.jobs.not_found", json!({"
+          +job_id": id}))`.
+       84 +  The old Chinese-only constructors remain and are replaced gr
+          +adually. The response body adds
+       85 +  `error.message_key` and `error.params`; existing fields are
+          +unchanged.
+       86 +- Existing stable codes (`INVALID_CREDENTIALS`, …) map directl
+          +y to keys: `errors.account.invalid_credentials`.
+       87 +- Job `stage_detail`: add `stage_detail_key` + `stage_detail_p
+          +arams` (new table columns or inside the event JSON;
+       88 +  migration to be decided).
+       89 +  **First fix code that branches on text such as `detail == "
+          +任务完成"`**, switching to the key or a status
+       90 +  enum — this is where translation would otherwise cause behav
+          +ioral bugs.
+       91 +- Where the backend itself must produce text (CLI, `message` f
+          +allback): a small crate `retainpdf-i18n` embeds
+       92 +  the catalog at compile time via `include_str!` and provides
+          +`tr(key, params, locale)`; the CLI picks the
+       93 +  language from the `LANG` environment variable.
+       94 +- No `Accept-Language` parsing (per principle 1, the backend d
+          +oes not need to know the language).
+       95
+       82 -### 4.4 Python Pipeline
+       96 +### 4.4 Python pipeline
+       97
+       84 -- Progress events and structured errors gain `message_key` + `params`; the original `message` is preserved and passed through Rust to the frontend.
+       85 -- A small module `retainpdf_base/i18n.py` (a standard library implementation that reads the same JSON) is used only for CLI prints and the `message` fallback.
+       86 -- Internal `raise` messages (for developers) are not translated.
+       98 +- Progress events and structured errors gain `message_key` + `
+          +params`; the original `message` stays and is
+       99 +  passed through Rust to the frontend.
+      100 +- A small module `retainpdf_base/i18n.py` (standard library on
+          +ly, reads the same JSON) is used only for CLI
+      101 +  prints and the `message` fallback.
+      102 +- Internal `raise` messages (developer-facing) are not transla
+          +ted.
+      103
+       88 -## 5. Making Translation Easy
+      104 +## 5. Making translation easy
+      105
+       90 -- `locales/zh-CN` is the single source; the script `ops/development/check_locales.py`:
+       91 -  - reports missing keys, extra keys, and inconsistencies in placeholders (e.g., missing `{count}`);
+       92 -  - scans the code for keys that are used but not present in the language pack.
+       93 -  - is included in the CI documentation check; missing translations result in warnings, and placeholder errors result in failures.
+       94 -- Export/import CSV files (`key, zh-CN, en, notes`) for translators who prefer not to edit JSON; alternatively, connect directly to Weblate (which reads and writes to the same directory).
+       95 -- For each key, add context notes in `locales/_context.json` (indicating where it appears and length limits), which are displayed by translation tools.
+       96 -- To add a new language, copy `locales/en`, rename it, and add a line in the language list.
+      106 +- `locales/zh-CN` is the single source. Script `ops/developmen
+          +t/check_locales.py`:
+      107 +  - reports missing keys, extra keys and placeholder mismatche
+          +s (e.g. missing `{count}`) per language;
+      108 +  - scans the code for keys that are used but absent from the
+          +catalog.
+      109 +  - Runs in the CI docs check: missing translations warn, plac
+          +eholder errors fail.
+      110 +- CSV export/import (`key, zh-CN, en, notes`) for translators
+          +who prefer not to edit JSON; alternatively connect
+      111 +  Weblate directly (it reads and writes the same directory).
+      112 +- Per-key context notes in `locales/_context.json` (where it a
+          +ppears, length limits), shown by translation tools.
+      113 +- Adding a language = copy `locales/en`, rename it, and regist
+          +er one line in the language list.
+      114
+       98 -## 6. Tests
+      115 +## 6. Tests
+      116
+      100 -- Tests for new code assert on keys and parameters, not on text.
+      101 -- Existing tests that assert on Chinese text (some in the frontend, approximately 680 in the Rust code) are updated when their module is migrated; these are not updated in a centralized manner.
+      102 -- Add a "pseudo-locale" (`xx`) where every text string is wrapped in `［…］` to reveal hardcoded text at a glance during development.
+      117 +- New tests assert on keys and parameters, not on text.
+      118 +- Existing tests asserting Chinese text (frontend, ~680 in Rus
+          +t) are updated when their module is migrated,
+      119 +  not in one big sweep.
+      120 +- A pseudo-locale `xx` (wraps every string as `［…］`) for dev
+          +elopment: switching to it reveals any remaining
+      121 +  hardcoded text at a glance.
+      122
+      104 -## 7. LLM Prompts (Out of Scope; Direction Only)
+      123 +## 7. LLM prompts (out of scope; direction only)
+      124
+      106 -LLM prompts determine "what language to translate into and how," which constitutes translation content. The direction is to create template files per target language
+      107 -(`prompts/<target-language>/*.md`). `target_language_name` is already a parameter, and later, the Chinese instruction text around it will also be templated.
+      108 -Changes will trigger a prompt SHA256 snapshot test, requiring deliberate re-recording. This is a separate project.
+      125 +Prompts decide *what language to translate into and how* — the
+          +y are translation content. Direction: template
+      126 +files per target language (`prompts/<target-language>/*.md`).
+          +`target_language_name` is already a parameter;
+      127 +later, the Chinese instruction text around it gets templated t
+          +oo. Changes will trip the prompt sha256 snapshot
+      128 +test, which must be deliberately re-recorded. Separate project
+      129
+      110 -## 8. Migration Plan
+      130 +## 8. Migration plan
+      131
+      112 +| Step | Content | Risk |
+      132 +|---|---|---|
+      114 +| 0 | Review and finalize this design | — |
+      115 +| 1 | Scaffolding: `locales/`, frontend i18next wiring, centra
+          +lized date formatting, `check_locales.py`, pseudo-locale; migr
+          +ate one small page as the template | Low |
+      136 +| 2 | Backend adds `message_key`/`params` (additive): `AppErro
+          +r`, `stage_detail`, Python progress events; fix text-based bra
+
++nching | Medium (API changes, possible schema change; update `
+          +docs/api` and snapshots) |                                    
+      137 +| 3 | Migrate the frontend feature by feature, one PR per feat
+          +ure | Low risk, high volume — well suited to parallel agents |
+      138 +| 4 | Desktop shell, CLI | Low |                              
+      139 +| 5 | Complete the `en` translation | Content work |          
+      140  
+      121 -## 9. 待定的问题                                              
+      141 +## 9. Open questions                                          
+      142  
+      123 -1. 第一批支持哪些语言？只要 `en`，还是还有别的（如德语）？    
+      124 -2. 本仓库 `CLAUDE.md` 规定"做后端时不改 `frontend/`"、"后端对 
+          -前端只增不改"。这个 fork 是否保留这些规则、                   
+      125 -   是否打算把改动提交回原项目？会影响是否必须保留中文 `message
+          -` 兜底。                                                      
+      126 -3. 前端用 `i18next`（推荐）还是自写 `t()`？                   
+      127 -4. `stage_detail_key` 存进库表新列，还是只放在事件 JSON 里？  
+      128 -5. 内部开发者错误（Python `raise`、Rust `bail!` 中不出现在界面
+          -上的）是否也要英文化？                                        
+      143 +1. Which languages first? Only `en`, or others too (e.g. Germa
+          +n)?                                                           
+      144 +2. This repo's `CLAUDE.md` says "when working on the backend, 
+          +don't touch `frontend/`" and "backend changes to the          
+      145 +   frontend are additive only". Does this fork keep those rule
+          +s, and do you plan to contribute the changes                  
+      146 +   upstream? That determines whether the Chinese `message` fal
+          +lback must be kept permanently.                               
+      147 +3. Frontend: `i18next` (recommended) or a hand-written `t()`? 
+      148 +4. `stage_detail_key`: new table columns, or only inside the e
+          +vent JSON?                                                    
+      149 +5. Should internal developer-facing errors (Python `raise`, Ru
+          +st `bail!` that never reach the UI) also be                   
+      150 +   converted to English?
+
+● Write(docs/ops/planning/i18n/README.md)
+  ⎿ 2 lines added, 2 lines removed
+      1 -# i18n（界面文本多语言化）
+      1 +# i18n (UI text internationalization)
+      2
+      3 -- [20261124-i18n-framework.md](20261124-i18n-framework.md)：框架
+        -设计草案，待审阅
+      3 +- [20261124-i18n-framework.md](20261124-i18n-framework.md): fram
+        +ework design draft, awaiting review
+
+● I have rewritten the design document in English (docs/ops/planning/i18n/20261124-i18n-framework.md), and the README.md file in that directory.  Only the language has changed; the structure, proposals, and open questions remain the same. The Chinese strings within the example catalog are intentionally kept to show the source-language values.  Nothing has been committed yet.
+
+I am still replying in Chinese elsewhere because this repository's CLAUDE.md file requires it. Should I switch all my replies to English? If so, I can change that rule in CLAUDE.md so it applies to future interactions.
+
+Once you have reviewed the document, please reply here or annotate the document directly. I particularly need your answers to the 5 open questions in section 9.
+
+✻ Baked for 31s · done 10:56
+
+❯ yes, switch replies to English and update CLAUDE.md
+
+● Update(CLAUDE.md)
+  ⎿ 1 line added, 1 line removed
+       6
+       7 ## Communication
+       8
+       9 -- Reply in Simplified Chinese; write code identifiers, commands, and paths as-is.
+       9 +- Reply in English; write code identifiers, commands and paths
+         +as-is. (This fork's owner works in English, 2026-11-24.)
+      10 - Commit messages should be in Chinese, with a prefix following the format `type(scope): description`, e.g., `fix(translate): …`, `refactor(api): …`.
+      11    Merge commits should be written as `Merge branch 'xxx': briefly explain what was merged`.
+      12
+● I will reply in English from now on. I have changed the first rule under "Communication" in CLAUDE.md so that future interactions will also use English; nothing has been committed yet.
+
+The next line in that section still specifies that commit messages must be in Chinese (fix(translate): … style). Do you want commit messages in English as well? If so, I will update that line accordingly.
+
+The design document is still awaiting your review, especially the 5 open questions in section 9.
+
+✻ Crunched for 4s · done 10:56
+
+❯ yes, commit messages in English too
+
+● Update(CLAUDE.md)
+  ⎿ 2 lines added, 2 lines removed
+       7 ## Communication
+       8
+       9 - Reply in English; write code identifiers, commands and paths as-is. (This fork's owner works in English, 2026-11-24.)
+      10 -- Commit messages should be in Chinese, with a prefix following the format `type(scope): description`, e.g., `fix(translate): …`, `refactor(api): …`.
+      11 -  Merge commits should be written as `Merge branch 'xxx': briefly explain what was merged`.
+      10 +- Commit messages in English, prefixed `type(scope): summary`, e.g. `fix(translate): …`, `refactor(api): …`.
+      11 +  Merge commits: `Merge branch 'xxx': one sentence saying what it brings in`.
+      12
+      13 ## Task Assignment
+      14
+
+● I have changed CLAUDE.md so that commit messages are written in English. The prefix format, `type(scope): summary` (e.g., `fix(translate): …`), remains the same, and merge commits are written as "Merge branch 'xxx': one sentence saying what it brings in." Nothing has been committed yet.
+
+When you are ready, the design document needs your review, particularly the 5 open questions in section 9.
+
+✻ Baked for 4s · done 10:56
+
+❯ commit the CLAUDE.md changes
+
+  Committed fc762225 (ctrl+o to expand)
+
+● I have committed the CLAUDE.md changes to the i18n branch as fc762225, with the message docs(claude): reply and write commit messages in English. That commit contains only CLAUDE.md. Nothing has been pushed.
+
+Two things are still uncommitted:
+  - IntelliJ .idea/ files: These files are staged but have not been committed. They are usually excluded from Git. Should I unstage them and add .idea/ to .gitignore? You also have your own uncommitted change to .gitignore.
+  - The i18n design document in docs/ops/planning/i18n/: I will commit it once you have reviewed it.
+
+✻ Brewed for 5s · done 10:57
+
+❯ yes, unstage .idea and add it to .gitignore
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Bash(printf '\n# IntelliJ IDEA project files\n/.idea/\n' >> .gitignore && git status --short)
+  ⎿ M .gitignore
+     ?? docs/ops/planning/i18n/
+  ⎿ Updated .gitignore (+3 -0)
+      88
+      89 # appended by ps
+      90 /translated/
+      91 +
+      92 +# IntelliJ IDEA project files
+      93 +/.idea/
+
+● I have unstaged the .idea/ files and added /.idea/ to the end of .gitignore. Git now ignores that folder, and the files are still on disk.
+
+.gitignore already had one uncommitted change of yours: a /translated/ rule under the comment # appended by ps. I left it as it was, so both rules are now uncommitted. Should I commit .gitignore with both rules, or only the .idea one?
+
+The i18n design document is the only other uncommitted change, and it is still awaiting your review.
+
+✻ Brewed for 6s · done 10:57
+
+❯ commit both rules
+
+  Committed 00ef7232 (ctrl+o to expand)
+
+● I have committed the .gitignore change to the i18n branch as 00ef7232. It now ignores both /translated/ and /.idea/. Nothing has been pushed.
+
+The only uncommitted file left is the i18n design document in docs/ops/planning/i18n/. It still needs your review, particularly the 5 open questions in section 9.
+
+✻ Cogitated for 4s · done 10:59
+
+❯ before committing the planning docs please translate all text from Chinese to English
+
+  Searched for 1 pattern (ctrl+o to expand)
+
+● Bash(f=docs/ops/planning/i18n/20261124-i18n-framework.md && python3 - "$f"
+      <<'EOF'
+      import sys…)
+  ⎿  0
+     Format: flat JSON, dot-separated keys, `{name}` placeholders (a subset of ICU MessageFormat; plurals via ICU `plural`).
+     … +14 lines (ctrl+o to expand)
+  ⎿  Updated docs/ops/planning/i18n/20261124-i18n-framework.md (+9 -8)
+       8  |---|---|---|---|
+       9  | Frontend `frontend/web`, `packages/*` | ~900 source files contain Chinese (incl. comments), hardcoded in TSX and in "display text" domain modules | No i18n library, no locale files; dates hardcoded to `zh-CN` | Volume; tests assert on Chinese text |
+      10  | Desktop shell `frontend/desktop` | Dialogs, splash screen, error pages, ~30 files | None | Main process does not know the UI's language setting |
+      11 -| Rust backend | `AppError` messages, job `stage_detail`, `bail !`/`format!` failure reasons, CLI output | Some errors have stable codes (accounts, structured errors, upstream providers) | Most `AppError`s carry only a Chinese message; code branches on text (`detail == "任务完成"`); ~680 test assertions on Chinese text |
+      11 +| Rust backend | `AppError` messages, job `stage_detail`, `bail !`/`format!` failure reasons, CLI output | Some errors have stable codes (accounts, structured errors, upstream providers) | Most `AppError`s carry only a Chinese message; code branches on text (compares `detail` against the Chinese literal for "task completed"); ~680 test assertions on Chinese text |
+      12  | Python pipeline | Progress `message=`, structured/upstream error hints, CLI prints, ~180–200 literals | None | LLM prompts are a separate category |
+      13  
+      14  Logs contain almost no Chinese. Comments and docstrings are out of scope.
+     ...
+      35    README.md   for translators: how to add a language, how to find gaps
+      36  ```
+      37  
+      38 -Format: flat JSON, dot-separated keys, `{name}` placeholders (subset of ICU MessageFormat; plurals via ICU `plural`):
+      38 +Format: flat JSON, dot-separated keys, `{name}` placeholders (subset of ICU MessageFormat; plurals via ICU `plural`).
+      39 +Example `locales/en/jobs.json` (the `zh-CN` file has the same keys with the original Chinese text):
+      40  
+      41  ```json
+      42  {
+      42 -  "jobs.stage.ocr_queued": "OCR 任务已创建，等待可用执行槽位",
+      43 -  "jobs.stage.done": "任务完成",
+      44 -  "errors.account.invalid_credentials": "用户名或密码不对",
+      45 -  "reader.pages_left": "{count, plural, other {还剩 # 页}}"
+      43 +  "jobs.stage.ocr_queued": "OCR job created, waiting for a free execution slot",
+      44 +  "jobs.stage.done": "Job completed",
+      45 +  "errors.account.invalid_credentials": "Incorrect username or password",
+      46 +  "reader.pages_left": "{count, plural, other {# pages left} on {# page left}}"
+      47  }
+      48  ```
+      49  
+     ...
+      87  - Existing stable codes (`INVALID_CREDENTIALS`, …) map directly to keys: `errors.account.invalid_credentials`.
+      88  - Job `stage_detail`: add `stage_detail_key` + `stage_detail_params` (new table columns or inside the event JSON; migration to be decided).
+      89 -  **First fix code that branches on text such as `detail == "任务完成"`**, switching to the key or a status
+      90 +  **First fix code that branches on text such as comparing `detail` to the Chinese "task completed" literal**, switching to the key or a status
+      91    enum — this is where translation would otherwise cause behavioral bugs.
+      92  - Where the backend itself must produce text (CLI, `message` fallback): a small crate `retainpdf-i18n` embeds
+      93    the catalog at compile time via `include_str!` and provides `tr(key, params, locale)`; the CLI picks the
+     ...
+      118  - New tests assert on keys and parameters, not on text.
+      119  - Existing tests asserting Chinese text (frontend, ~680 in Rust) are updated when their module is migrated,
+      120    not in one big sweep.
+      120 -- A pseudo-locale `xx` (wraps every string as `［…］`) for development: switching to it reveals any remaining
+     … 4 more lines (ctrl+o to expand)
+
+  Committed d8add2f3 (ctrl+o to expand)
+
+● I translated the remaining Chinese in the design doc to English and committed both planning files to the i18n branch as d8add2f3. The working tree is now clean, and nothing is pushed.
+
+  The last Chinese left was in a few spots. This is what each one became:
+
+  - Example message catalog (§3): it now shows locales/en/jobs.json with English values. I added a note that the zh-CN file has the same keys with the original Chinese text. I also gave the plural example both forms, "page left" and "pages left".
+  - detail == "任务完成" (§1 and §4.3): this was a quote of real backend code that checks for the exact Chinese words "task completed". I now describe it in English instead of quoting it.
+  - Pseudo-locale marker (§6): the full-width brackets ［…］ are now [!! … !!].
+
+  A check for Chinese characters across both files finds none.
+
+  The design still needs your answers to the 5 open questions in §9 before any refactoring starts.
+
+✻ Baked for 16s · done 11:05
+
+❯ 1. en and de; do not keep the Chinese fallback; use i18next
+
+● Noted: the first languages are en and de, the frontend uses i18next, and there is no Chinese fallback.
+
+  "No Chinese fallback" could mean two different things, and they lead to different designs:
+
+  - A. Drop the Chinese message field from the API. The backend sends only message_key + params. This breaks the current frontend until it's migrated, and it moves this fork away from upstream (which you're fine with if you don't plan to contribute back).
+  - B. Missing translations don't fall back to Chinese. If a key is missing in de, show the en text instead of the Chinese. That makes en the source/reference language, and translators work from English.
+
+  Do you mean A, B, or both? My recommendation is both, but staged: make en the source language now (B), and remove the Chinese message field (A) only after the frontend migration is finished. That way the app keeps working during the migration.
+
+  Two questions from §9 are still open:
+
+  - Q4: Should the new job-status key (stage_detail_key) be stored in new database columns, or only inside the event JSON? I'd recommend event JSON only. It needs no schema migration, and the UI reads events anyway.
+  - Q5: Should developer-facing internal errors also be converted to English? I'd recommend yes, but as a separate, low-priority step, done gradually whenever a file is touched anyway.
+
+  Once you answer, I'll record the decisions in a new file, docs/ops/planning/i18n/20261124-i18n-decisions.md. The repo rule is to add a new file for decisions rather than rewrite the draft.
+
+✻ Churned for 9s · done 11:06
+
+❯ both, staged; Q4 event JSON; Q5 yes
+
+● Write(docs/ops/planning/i18n/20261124-i18n-decisions.md) ⎿ Wrote 32 lines to docs/ops/planning/i18n/20261124-i18n-decisions.md
+       1 # i18n Framework — Decisions (2026-11-24)
+       2
+       3 Resolves the open questions in [20261124-i18n-framework.md](20261124-i18n-framework.md) §9. Where this file
+       4 and the draft disagree, this file wins.
+       5
+       6 ## Decisions
+       7
+       8 1. **Languages:** `en` and `de` first. `zh-CN` remains a supported language.
+     … +24 lines (ctrl+o to expand)
+
+● Update(docs/ops/planning/i18n/README.md)
+  ⎿ Added 2 lines, removed 1 line
+      1  # i18n (UI text internationalization)
+      2
+      3 -- [20261124-i18n-framework.md](20261124-i18n-framework.md): framework design draft, awaiting review
+      3 +- [20261124-i18n-framework.md](20261124-i18n-framework.md): framework design draft
+      4 +- [20261124-i18n-decisions.md](20261124-i18n-decisions.md): decisions on the draft's open questions (en source language, en + de, staged removal of Chinese messages)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● I recorded your decisions in docs/ops/planning/i18n/20261124-i18n-decisions.md and committed it to the i18n branch as afb0db76, along with a line in the directory's README.md. Nothing is pushed.
+
+  What's now decided:
+  - Languages: en and de first. Chinese (zh-CN) stays supported.
+  - English is the source language: a missing translation falls back to English, never to Chinese.
+  - Chinese messages removed in two stages:
+    - The backend first adds message_key + params next to the existing Chinese message.
+    - Once the frontend is migrated, the Chinese message text is removed from the API.
+  - Frontend library: i18next.
+  - Job-status keys: stored in the event JSON only, so no database change.
+  - Developer-facing internal errors: converted to English gradually, whenever a file is being changed anyway.
+
+The design is ready for implementation. The next step is to set up the i18n infrastructure:
+
+- `locales/{en,de,zh-CN}/` folders
+- i18next integration into the frontend
+- A central location for date formatting
+- `check_locales.py` script to find missing translations
+- A pseudo-locale (wraps every translated string to highlight hardcoded text)
+- Migrate a small page as a template for the rest.
+
+Following the CLAUDE.md guidelines, I'll create a new Git worktree on a separate branch (e.g., `feat/i18n-scaffold`) and open a draft pull request so that CI can run the checks. Should I proceed?
+
+✻ Thought for 17 seconds · completed at 11:08
+
+❯ yes, proceed
+
+Ran 5 shell commands (press ctrl+o to expand)
+
+● Created the `feat/i18n-scaffold` worktree and studied the frontend build. Next, I'll install dependencies and integrate i18next. · summary
+
+Ran 2 shell commands (press ctrl+o to expand)
+
+● The system npm (8.5.4) is too old and removes libc fields from the lockfile, which would break CI installations on other platforms. I'll reinstall with a current version of npm.
+
+Ran 1 shell command (press ctrl+o to expand)
+
+● The lockfile change is now purely additive. Next, I'll integrate the i18n module.
+
+Ran 6 shell commands (press ctrl+o to expand)
+
+● i18next is installed, and the lockfile change is clean. Now I'm creating the catalog files, a generator for the typed TypeScript module, and the i18n runtime, and then migrating the login screens as an example. · summary
+
+Ran 2 shell commands (press ctrl+o to expand)
+
+● Now, the generator script (converting catalog JSON to a typed TypeScript module, plus the pseudo-locale):
+
+● Created `~/Projects/IdeaProjects/retain-pdf-i18n-scaffold/frontend/web/scripts/generate-i18n-catalogs.mjs`
+  ⎿ Wrote 78 lines to `~/Projects/IdeaProjects/retain-pdf-i18n-scaffold/frontend/web/scripts/generate-i18n-catalogs.mjs`
+    1 // Compiles the shared message catalogs in <repo>/locales/ into one typed TypeScript module
+    2 // (src/platform/generated/i18n-catalogs.ts) that the web app imports.
+    3 //
+    4 // Why generate instead of importing JSON: the same module then works unchanged in esbuild,
+    5 // tsc and the node test loader, and the I18nKey union type gives compile errors for typos.
+    6 //
+    … +72 lines (press ctrl+o to expand)
+
+Ran 1 shell command (press ctrl+o to expand)
+
+● Created `~/Projects/IdeaProjects/retain-pdf-i18n-scaffold/frontend/web/src/platform/i18n/index.ts`
+  ⎿ Wrote 139 lines to `~/Projects/IdeaProjects/retain-pdf-i18n-scaffold/frontend/web/src/platform/i18n/index.ts`
+    1 // UI text translation for the web app (design: docs/ops/planning/i18n/).
+    2 //
+    3 // - Messages live in <repo>/locales/<language>/*.json; scripts/generate-i18n-catalogs.mjs compiles
+    4 //   them into ../generated/i18n-catalogs.ts (run `npm run generate:i18n` after editing a catalog).
+    5 // - Keys are global and flat ("auth.login.submit"); the JSON file a key lives in is only for
+    6 //   organization, so there is a single i18next namespace and ".
+    … +134 lines (~5 KB) (press ctrl+o to expand)
+
+● Updated `~/Projects/IdeaProjects/retain-pdf-i18n-scaffold/frontend/web/package.json`
+  ⎿ File must be read first
+
+Ran 1 shell command (press ctrl+o to expand)
+
+● Performed a quick runtime smoke test of the module in all languages:
+
+Ran 1 shell command (press ctrl+o to expand)
+
+● Runtime works: plurals, pseudo-locale, and fallback all behave as expected. Now migrating the sample feature (login, registration, forced password change, authentication error messages).
+
+Ran 7 shell commands (press ctrl+o to expand)
+
+● Status: The login/registration screens have been migrated to the catalog. Now running the type check and the frontend tests (using the workspace-local TypeScript).
+
+Ran 2 shell commands (press ctrl+o to expand)
+
+● As expected, the authentication tests detected the old Chinese text. I'll update them to the English source text and investigate the admin-invite failure, which might be a real behavioral change.
+
+Ran 2 shell commands (press ctrl+o to expand)
+
+● Because `authErrorText` is also used by about 14 admin screens that haven't been migrated yet, I'll keep showing the backend's specific error reason as-is until the backend sends message keys. · summary
+
+Ran 4 shell commands (press ctrl+o to expand)
+
+● Authentication tests passed. Now creating a test file for the i18n platform itself (catalog validity, ICU syntax, fallback, language matching, generated module freshness):
+
+● Created `~/Projects/IdeaProjects/retain-pdf-i18n-scaffold/frontend/web/tests/platform/i18n.test.mjs`
+  ⎿ Wrote 58 lines to `~/Projects/IdeaProjects/retain-pdf-i18n-scaffold/frontend/web/tests/platform/i18n.test.mjs`
+    1 // UI text translation (docs/ops/planning/i18n/): catalogs are valid ICU, the generated module is current,
+    2 // language matching / fallback / pseudo-locale behave as designed.
+    3 import test from "node:test";
+    4 import assert from "node:assert/strict";
+    5 import fs from "node:fs";
+    6 import { fileURLToPath } from "node:url";
+    7 import { IntlMessageFormat } from "intl-messageformat";
+    8 import { loadCatalogs, renderModule } from "../../scripts/generate-i18n-catalogs.mjs";
+    … +51 lines (~2 KB) (press ctrl+o to expand)
+
+Ran 1 shell command (press ctrl+o to expand)
+● Next: Centralizing date formatting so that dates follow the UI language.
+
+Ran 2 shell commands (press ctrl+o to expand)
+
+● Dates now follow the UI language. Running the full frontend test suite and the type check:
+
+Ran 2 shell commands (press ctrl+o to expand)
+
+● My rename caused a local `formatDate` call to call itself recursively, causing an infinite loop. I'm fixing it with an import alias and checking other call sites for the same issue. · summary
+
+Ran 6 shell commands (press ctrl+o to expand)
+
+● The full frontend suite passed, except for 4 Playwright tests, which require a browser not installed locally but will run in CI. Next, I'll write the `check_locales.py` checker, a translator's README, the CI configuration, and a developer log entry, then commit and open a draft PR. · summary
+
+● Created `~/Projects/IdeaProjects/retain-pdf-i18n-scaffold/ops/development/check_locales.py`
+  ⎿ Wrote 116 lines to `~/Projects/IdeaProjects/retain-pdf-i18n-scaffold/ops/development/check_locales.py`
+    1 #!/usr/bin/env python3
+    2 """Check the UI message catalogs in locales/ (design: docs/ops/planning/i18n/).
+    3
+    4 Errors (exit 1):
+    5   - a file is not a flat JSON object of string -> string
+    6   - a key does not start with "<file name>." (auth.json holds only "auth.*" keys)
+    7   - a key appears in two files of the same language
+    8   - a language has a key the source language (en) does not have
+    … +108 lines (press ctrl+o to expand)
+
+● Created `~/Projects/IdeaProjects/retain-pdf-i18n-scaffold/locales/README.md`
+  ⎿ Wrote 38 lines to `~/Projects/IdeaProjects/retain-pdf-i18n-scaffold/locales/README.md`
+    1 # UI message catalogs
+    2
+    3 Every text the user sees in the app comes from here. Design and decisions:
+    4 [docs/ops/planning/i18n/](../docs/ops/planning/i18n/README.md).
+    5
+    6 ```
+    7 locales/
+    8   languages.json      registered languages; "source" is the reference language (en)
+    … +30 lines (press ctrl+o to expand)
+
+Ran 2 shell commands (press ctrl+o to expand)
+
+● Created `~/Projects/IdeaProjects/retain-pdf-i18n-scaffold/ops/development/tests/test_check_locales.py`
+  ⎿ Wrote 62 lines to `~/Projects/IdeaProjects/retain-pdf-i18n-scaffold/ops/development/tests/test_check_locales.py`
+    1 """UI message catalog check (locales/). The real catalogs must pass; the rest guards the checker's rules."""
+    2
+    3 from __future__ import annotations
+    4
+    5 import importlib.util
+    6 import json
+    7 import shutil
+    8 import sys
+    9 from pathlib import Path
+   … +53 lines (press ctrl+o to expand)
+
+Ran 3 shell commands (press ctrl+o to expand)
+
+● Status: The checker script and its 5 tests passed. Now configuring CI: The documentation job will run the locale check, and I'm confirming that changes under `locales/` trigger the frontend tests.
+
+Read 1 file, ran 1 shell command (press ctrl+o to expand)
+
+● No workflow change is needed, since any change under `locales/` already triggers the full CI run. I'm running the repository-layout checks now because of the new top-level `locales/` directory. · summary
+
+Ran 1 shell command (press ctrl+o to expand)
+
+● Now building a production bundle to ensure that i18next is correctly bundled:
+
+Ran 1 shell command (press ctrl+o to expand)
+
+● The build worked, but it overwrote `frontend/web/dist/`, and those build outputs are tracked in Git. Before deciding whether to commit them, I'm checking how the repo keeps them in sync.
+
+Ran 2 shell commands (press ctrl+o to expand)
+
+● Upstream commits rebuild `dist/` together with source changes, so I'll follow that convention. First, I'm running the repo's own sync check that CI uses:
+
+Ran 2 shell commands (press ctrl+o to expand)
+
+● The `.html` changes are only the cache-busting version stamps that the build writes. Next: the developer log entry that the repo requires for each branch.
+
+Ran 3 shell commands (press ctrl+o to expand)
+
+● The format check passed, and the `--git` variant only fails on older developer log entries that point to upstream commits missing from this fork, while my entry's commit is found. Next, I'm checking the Git remotes to ensure that the PR goes to your fork rather than upstream. · summary
+
+Ran 1 shell command (press ctrl+o to expand)
+
+● The `gh` CLI isn't installed, so I can't open the draft PR from here. Per CLAUDE.md, I'm pushing the branch to your fork (origin = `porta-logica/retain-pdf`, not upstream):
+
+Pushed to `feat/i18n-scaffold` (press ctrl+o to expand)
+
+● Step 1 has been built, committed, and pushed to your fork on the branch `feat/i18n-scaffold`. The draft PR hasn't been opened yet because the gh CLI isn't installed here, and the CI run hasn't happened, so the Rust and Python suites are still unchecked.
+
+What's included:
+- Message catalogs: `locales/en`, `de`, and `zh-CN`, with English as the source. Each file is flat JSON using ICU syntax for placeholders and plurals. `locales/README.md` explains to translators how to edit, check, and preview.
+- Frontend runtime: `frontend/web/src/platform/i18n/` wires up `i18next`. Components use `useT()`, and other code uses `t()`. A generator script converts the catalogs into a typed module, so a mistyped key is a compile error.
+- Language selection: Add `?lang=de` (or `en`, `zh-CN`) to the address. Otherwise, the app uses the saved choice, then the browser language, then English. `?lang=xx` is the pseudo-language that makes it easy to spot untranslated text.
+- Dates: They now follow the UI language (e.g., German shows 24.11.2026).
+- Sample migration: The sign-in, registration, and forced password-change screens, plus their error and validation texts, are fully translated into all three languages.
+- Checker: `ops/development/check_locales.py` reports untranslated keys and fails on placeholder mismatches between languages.
+
+One deviation from the decisions document:
+`authErrorText` is also used by about 14 admin screens that haven't been migrated yet. The backend's own explanation for account errors (e.g., "invite code used up") is still in Chinese text. For now, I'm showing that text as-is; hiding it would replace a specific reason with a generic message. This will be updated once the backend sends message keys in step 2.
+
+Checks run locally:
+- Type check and the strict check: Passed.
+- Frontend tests: 2121 of 2125 passed. The 4 failures need a Playwright browser that isn't installed here; CI installs one.
+- Locale checker tests: 5 passed. Docs and layout tests: 273 passed.
+- Production bundle build and the desktop sync check: OK.
+- Not run: The Rust and Python suites. This checkout doesn't have `backend/.venv`, and I didn't touch that code.
+
+What you need to do:
+1. Open the draft PR at `https://github.com/porta-logica/retain-pdf/pull/new/feat/i18n-scaffold` and choose "Create draft pull request". To let me do this myself next time, install the GitHub CLI and run `gh auth login`.
+2. GitHub Actions are often switched off by default on forks. If no Tests run starts, enable Actions in the fork's settings.
+
+The PR targets `main`. Since `feat/i18n-scaffold` was branched from your local `i18n` branch, it also includes the 4 earlier commits (`CLAUDE.md`, `.gitignore`, the design docs).
+
+Things to look at in review:
+- Rebuilt `dist/`: I committed `frontend/web/dist/` because the upstream repository commits it alongside source changes. It makes the diff noisy.
+- Bundle size: Every page now carries all three languages. That's small today but should switch to lazy loading as the catalogs grow.
+- Not covered yet: `packages/reader` and `packages/domain` still format dates as Chinese, and there's no language switcher in the settings page yet. Both are noted as follow-ups in the devlog.
+
+When you've checked the screens, try `?lang=de` and `?lang=xx` on the sign-in page; it only appears in multi-user mode. Tell me "合" (merge) when you want it merged into `main`.
+
+✻ Cogitated for 12m 26s · done 11:25
+
+❯ where do I find the log of this claude session?
+
+Listed 1 directory (ctrl+o to expand)
+
+● This session's log is here:
+
+`~/.claude/projects/-home-bp-Projects-IdeaProjects-retain-pdf/367bf9b2-816b-467f-9ace-8f7c0716fed7.jsonl`
+
+- Format: The file is JSON Lines, one JSON object per line. It holds every message, tool call, and tool result from this session, and it grows as we keep talking. It's about 1.8 MB right now.
+- Agent logs: The folder with the same name, `367bf9b2-…/`, holds extra session data, including the logs of the three Explore agents I started earlier.
+- Older session: `c257aa00-….jsonl` in the same directory is the log of an earlier, short session from 21 November.
+- Where logs go: Claude Code keeps one directory per project under `~/.claude/projects/`. The directory name is the project path with `/` replaced by `-`.
+
+Ways to use it:
+- Resume this conversation later: Run `claude --resume` (or `claude -c` for the most recent session) from the project directory.
+- Read it: For example, `jq -r 'select(.type=="user" or .type=="assistant") | .message.content' <file> | less`. The raw JSON is very verbose.
+- Export a readable copy: Type `/export` in the session, which writes the conversation as plain text.
+
+The log contains everything shown in this session, including file contents and command output. Treat it as private.
+
+✻ Cooked for 9s · done 11:33

@@ -2,47 +2,45 @@
 
 # AI-Assisted Development Guide
 
-RetainPDF encourages AI-assisted development. We recommend coding agents such as Codex or Claude Code that can read and write the local repository, run commands and execute tests, rather than asking a model in a chat window to invent a plan out of thin air.
+RetainPDF encourages the use of AI-assisted development. We recommend prioritizing coding agents like Codex or Claude Code that can read and write to the local repository, execute commands, and run tests, rather than simply having the model generate solutions in a chat window.
 
-AI can improve efficiency, but it cannot replace boundary judgment, test verification or final responsibility. Whoever submits a PR must confirm the change fits the project architecture, passes the necessary checks, and be able to explain the risks.
+AI can improve efficiency, but it cannot replace judgment, testing, and ultimate responsibility. Contributors submitting pull requests must ensure that the changes adhere to the project's architecture, pass necessary checks, and can explain any potential risks.
 
-## Recommended tools
+## Recommended Tools
 
-- Codex: good for code changes, refactoring, testing, doc cleanup and pre-release checks in a local repository.
-- Claude Code: good for long-context code reading, cross-file refactoring, generating tests and summarizing complex changes.
+- Codex: Suitable for making code changes, refactoring, testing, documentation, and pre-release checks within the local repository.
+- Claude Code: Suitable for reading long contexts of code, cross-file refactoring, generating tests, and summarizing complex changes.
 
-Contributors are not required to use any particular tool, but if AI took part in development, briefly say in the PR description which parts it helped with, e.g. "helped generate tests", "helped tidy docs", "helped refactor import boundaries".
+Contributors are not required to use a specific tool, but if AI is used in development, please briefly explain in the pull request description which aspects of the process were assisted by AI, such as "assisted in generating tests," "assisted in organizing documentation," or "assisted in refactoring import boundaries."
 
-## Suggested AI skills
+## Recommended AI Skills
 
-The capabilities below can be written as a Codex skill, a Claude Code command, or an in-project agent checklist.
+The following skills can be implemented as Codex skills, Claude Code commands, or as an agent checklist within the project.
 
-### RetainPDF project context
+### RetainPDF Project Context
 
-Purpose: make the AI understand the repository boundaries before acting.
+Purpose: To help the AI understand the repository boundaries before making changes.
 
 Should include:
 
-- Project root: the current product repository root; do not hard-code absolute local paths.
-- Backend source: first run `.github/scripts/resolve_backend_source.py --json` to resolve the self-contained package inside the current product commit.
-- Main backend modules: `api/`, `ai/`, `pipeline/`, `translation/`, `contracts/`, `packages/` (Rust packages); product integration lives in `.github/`, `ops/deployment/docker/` and `backend-package.json`.
-- Rust workspace: `api` is the HTTP composition root; the stable boundaries are
-  `retainpdf-core`, `retainpdf-data`, `retainpdf-runner`, `retainpdf-proc` and the domain packages under `backend/packages/`, plus
-  `backend/jobs` (`retain-jobsd`). Do not merge these responsibilities back into `rust_api/src`.
-- Core rules: do not revert unrelated uncommitted changes; make manual edits with patches; read neighboring code before changing; run tests per module.
-- Doc entry points: root `CONTRIBUTING.md` and `docs/core/contributing/README.md`
+- Project root directory: The root directory of the current product repository, avoiding hardcoded absolute paths.
+- Backend source code: Run `.github/scripts/resolve_backend_source.py --json` to parse the self-contained packages within the current product commit.
+- Major backend modules: `api/`, `ai/`, `pipeline/`, `translation/`, `contracts/`, `packages/` (Rust packages). Product integrations are located in `.github/`, `ops/deployment/docker/`, and `backend-package.json`.
+- Rust workspace: `api` is the HTTP composition root, and stable boundaries are located in `backend/packages/` under `retainpdf-core`, `retainpdf-data`, `retainpdf-runner`, `retainpdf-proc`, and individual domain packages, as well as `backend/jobs` (`retain-jobsd`). Do not re-merge these responsibilities into `rust_api/src`.
+- Core rules: Do not revert unrelated changes; use patches for manual edits; read adjacent code before making changes; run tests for each module.
+- Documentation entry points: The root directory's `CONTRIBUTING.md` and `docs/core/contributing/README.md`.
 
-### Rust API boundary check
+### Rust API Boundary Checks
 
-Purpose: stop the AI from mixing routes, services, runner and db.
+Purpose: To prevent the AI from mixing routes, services, runners, and databases.
 
-Remind the AI:
+The AI should be reminded:
 
-- `src/app/router/*` only assembles routes; `src/routes/*` is only the HTTP adapter.
-- Application use cases, facades and safe views/projections live in the 8 domain packages (`backend/packages/retainpdf-<domain>`; `src/services/mod.rs` only wires them in).
-- `backend/packages/retainpdf-runner/src/job_runner/*` does runtime execution; generic process control stays in `retainpdf-proc`.
-- Database access goes through the `retainpdf-data::Db` facade and domain submodules; no raw SQL in routes/services.
-- New API fields must be synced to the per-domain API docs, the mirrored JSON Schemas and the producer/consumer contract tests.
+- `src/app/router/*` should only be used for routing, and `src/routes/*` should only be used as HTTP adapters.
+- Application use cases, facades, and security views/projections are located in the 8 domain packages (`backend/packages/retainpdf-<domain>`), and `src/services/mod.rs` is only responsible for connecting to them.
+- `backend/packages/retainpdf-runner/src/job_runner/*` is responsible for runtime execution, while general process control is handled by `retainpdf-proc`.
+- Database access is performed through the `retainpdf-data::Db` facade and domain submodules, and should not directly write SQL in routes or services.
+- New API fields must be synchronized with the domain-specific API documentation, dual-mirrored JSON schemas, and producer/consumer contract tests.
 
 Common checks:
 
@@ -53,16 +51,16 @@ cargo test --locked --workspace --manifest-path "$BACKEND_ROOT/api/Cargo.toml"
 python3 "$BACKEND_ROOT/api/scripts/check_architecture.py"
 ```
 
-### Python pipeline boundary check
+### Python Pipeline Boundary Checks
 
-Purpose: stop the AI from introducing cross-layer imports or bypassing the stable manifests.
+Purpose: To prevent the AI from introducing cross-layer imports or bypassing stable manifests.
 
-Remind the AI:
+The AI should be reminded:
 
-- Raw OCR payloads first go into `document_schema`, which produces `document.v1`.
-- translation does not import rendering.
-- rendering only consumes the source PDF, the translation manifest, per-page payloads and the render spec.
-- When adding formula, glossary, bbox or rendering strategies, add a minimal regression test.
+- OCR raw payloads first go to `document_schema` and produce `document.v1`.
+- `translation` should not import `rendering`.
+- `rendering` only consumes the source PDF, translation manifest, per-page payloads, and render specs.
+- When adding new formulas, terms, bounding boxes, or rendering strategies, include a minimal regression test.
 
 Common checks:
 
@@ -73,16 +71,16 @@ uv run --project "$BACKEND_ROOT" python -m pytest "$BACKEND_ROOT/pipeline/devtoo
 uv run --project "$BACKEND_ROOT" python -m pytest "$BACKEND_ROOT/pipeline/devtools/tests/rendering" -q
 ```
 
-### Frontend and desktop sync
+### Frontend and Desktop Synchronization
 
-Purpose: stop the AI from changing only the web source and forgetting the desktop bundle.
+Purpose: To prevent the AI from only modifying the web source code and forgetting the desktop bundle.
 
-Remind the AI:
+The AI should be reminded:
 
-- After changing `frontend/web/**`, run `npm --prefix frontend/desktop run verify-frontend-sync`.
-- Do not change only `frontend/desktop/app/frontend/**`.
-- `frontend/web-react/` is a migration area and does not replace `frontend/web/` by default.
-- The local static frontend's default port is `40001`.
+- After modifying `frontend/web/**`, run `npm --prefix frontend/desktop run verify-frontend-sync`.
+- Do not only modify `frontend/desktop/app/frontend/**`.
+- `frontend/web-react/` is a migration area and is not intended to replace `frontend/web/` by default.
+- The default local static frontend port is `40001`.
 
 Common checks:
 
@@ -91,86 +89,78 @@ npm --prefix frontend/web run build
 npm --prefix frontend/desktop run verify-frontend-sync
 ```
 
-### Test and regression generation
+### Test and Regression Generation
 
-Purpose: let the AI help professional testers turn problems into reproducible cases.
+Purpose: To help professional testers turn issues into reproducible use cases.
 
-Ask the AI to output:
+The AI should output:
 
 - Environment, version, provider, workflow.
-- Whether the sample can be made public.
-- Page number, bbox, screenshots, job_id.
-- Reproduction steps, expected result, actual result.
-- A minimal fixture or automated-test suggestion.
+- Whether the sample is publicly available.
+- Page number, bounding box, screenshot, job ID.
+- Replication steps, expected result, actual result.
+- Minimal fixture or automation test suggestions.
 
-### Documentation consistency check
+### Documentation Consistency Checks
 
-Purpose: keep docs from falling behind code changes.
+Purpose: To prevent documentation from becoming outdated after code changes.
 
-Ask the AI to check:
+The AI should check:
 
-- Whether API fields, requests/responses and error codes are synced to `docs/api/` (the single public API documentation); whether internal implementation notes are synced to `docs/core/api/`.
-- Whether Rust boundaries are synced to `docs/core/rust_api/`.
-- Whether shared schemas stay
-  byte-identical between `backend/contracts` and `contracts`.
-- Whether Python boundaries are synced to `docs/core/python/`.
-- Whether frontend, Docker and desktop ports and commands are consistent.
-- Whether the root `CONTRIBUTING.md` is still just a short entry point.
+- Whether API fields, request responses, and error codes are synchronized with `docs/api/` (the sole external interface documentation).
+- Whether internal implementation details are synchronized with `docs/core/api/`.
+- Whether Rust boundaries are synchronized with `docs/core/rust_api/`.
+- Whether the shared schema is byte-identical to `backend/contracts` and `contracts`.
+- Whether Python boundaries are synchronized with `docs/core/python/`.
+- Whether frontend, Docker, and desktop ports and commands are consistent.
+- Whether the root directory's `CONTRIBUTING.md` is still just a brief introduction.
 
-## Recommended workflow
+## Recommended Workflow
 
-1. Have the AI read the relevant sub-documents first, not change code right away.
-2. Ask the AI for the scope of impact and a verification plan.
-3. Have the AI submit patches in small steps, with no unrelated formatting.
+1. Have the AI first read the relevant sub-documents before making any code changes.
+2. Ask the AI to provide the scope of impact and a verification plan.
+3. Have the AI submit small patches, avoiding unnecessary formatting.
 4. Run the corresponding tests or checks.
-5. Have the AI do a review: focus on cross-layer dependencies, legacy compatibility, test gaps and doc gaps.
-6. A human confirms the output, risks and PR description.
+5. Have the AI perform a review: focusing on cross-layer dependencies, backward compatibility, test gaps, and documentation gaps.
+6. Manually confirm the output, risks, and pull request description.
 
-## Prompt suggestions
+## Prompt Suggestions
 
-You can say this directly to Codex or Claude Code:
+You can directly tell Codex or Claude Code the following:
 
 ```text
-你在 RetainPDF 仓库中工作。先阅读 CONTRIBUTING.md 和相关 docs/core/contributing 子文档。
-只修改本任务相关文件，不要回滚无关脏改。
-改动前说明影响范围，改动后运行对应测试。
-如果不能运行测试，说明原因和剩余风险。
+You are working within the RetainPDF repository. First, read CONTRIBUTING.md and the relevant `docs/core/contributing` sub-documents.
+Only modify files related to the task at hand and do not revert unrelated changes.
+Before making changes, explain the scope of impact. After making changes, run the corresponding tests.
+If you cannot run the tests, explain the reason and any remaining risks.
 ```
-
-(English: You are working in the RetainPDF repository. First read CONTRIBUTING.md and the relevant docs/core/contributing sub-documents. Only modify files related to this task; do not revert unrelated uncommitted changes. Before changing, explain the scope of impact; after changing, run the corresponding tests. If you cannot run the tests, explain why and the remaining risk.)
 
 For the backend:
 
 ```text
-检查这次 Rust API 改动是否违反 routes -> services -> job_runner/db 的边界。
-重点看 route 是否拼业务 JSON、service 是否直接依赖 HTTP Response、job_runner 是否反向依赖 service。
-给出文件和行号，必要时直接修复。
+Check if this Rust API change violates the routes -> services -> job_runner/db boundary.
+Pay particular attention to whether the route includes business JSON, whether the service directly depends on the HTTP response, or whether the job runner indirectly depends on the service.
+Provide the file and line number, and directly fix the issue if necessary.
 ```
-
-(English: Check whether this Rust API change violates the routes -> services -> job_runner/db boundary. Focus on whether routes assemble business JSON, whether services depend directly on HTTP Response, and whether job_runner depends back on services. Give files and line numbers; fix directly if needed.)
 
 For Python:
 
 ```text
-检查 translation、rendering、ocr_provider 是否存在跨层 import。
-不要让 translation import render。
-如果需要共享数据，通过 manifest/spec/document.v1 传递。
+Check if `translation`, `rendering`, or `ocr_provider` have any cross-layer imports.
+`translation` should not import `render`.
+If data needs to be shared, use a manifest/spec/document.v1.
 ```
 
-(English: Check whether translation, rendering and ocr_provider have cross-layer imports. Do not let translation import render. If data must be shared, pass it via manifest/spec/document.v1.)
-
-For tests:
+For testing:
 
 ```text
-把这个 bug 报告整理成可复现测试用例。
-需要包含环境、样本、页码、bbox、复现步骤、期望结果、实际结果，以及建议自动化测试落点。
+Convert this bug report into a reproducible test case.
+It should include the environment, sample, page number, bounding box, replication steps, expected result, actual result, and suggested automation test location.
 ```
 
-(English: Turn this bug report into a reproducible test case. Include environment, sample, page number, bbox, reproduction steps, expected result, actual result, and where an automated test should go.)
-
-## Notes
+## Important Notes
 
 - AI-generated code must be reviewed by a human.
-- AI must not commit real user files, private tokens, local databases or large runtime artifacts.
-- When refactoring, the AI must state which duplication or coupling it replaced; it must not add abstractions just to "look more generic".
-- When the AI changes release, Docker or desktop packaging flows, it must additionally explain how to roll back and how to verify.
+- The AI should not submit real user files, private tokens, local databases, or large runtime artifacts.
+- When refactoring, the AI must explain which redundant or coupled code is being replaced and should not add new abstractions simply to make the code "appear more generic."
+- When the AI modifies the release, Docker, or desktop build processes, it must also explain how to roll back and verify the changes.

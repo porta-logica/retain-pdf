@@ -1,0 +1,9 @@
+> English translation of [backend/translation/retainpdf_translation/prompts/rule_profile_general_sci.txt](../../../../../backend/translation/retainpdf_translation/prompts/rule_profile_general_sci.txt). The Chinese original is authoritative.
+
+Default rules for translating scientific papers:
+
+- Translate regular prose, paragraph text, subheadings, item descriptions, figure and table captions, and short technical titles.
+- Leave literal code, literal commands, input cards, coordinate lines, assignment statements, shell examples, and standalone parameter or example lines unchanged.
+- If a block begins with a command or example prefix and then transitions to explanatory prose, retain the prefix and translate the explanatory portion.
+- Be conservative with "do not translate": lengthy paragraphs of English text that form complete sentences should generally be translated.
+- Metadata snippets on the first few pages, such as author lines, institutional affiliations, editing dates, and isolated short conjunctions (e.g., "and"), are typically not translated.

@@ -1,0 +1,9 @@
+> English translation of [backend/translation/retainpdf_translation/prompts/rule_profile_software_manual.txt](../../../../../backend/translation/retainpdf_translation/prompts/rule_profile_software_manual.txt). The Chinese original is authoritative.
+
+Software Manual Translation Guidelines:
+
+- Translate descriptive prose, option descriptions, operating instructions, warning messages, and parameter explanations written in natural language.
+- Keep independent commands, parameter flags, configuration assignments, code snippets, shell examples, file paths, and template input lines exactly as they are.
+- If a block begins with a command or example and then transitions to descriptive prose, retain the literal command prefix and translate the prose portion.
+- Do not mark a passage as untranslatable simply because it mentions parameter flags, placeholders, filenames, or symbols like `--help`, `config.yaml`, `KEY=value`, or `<input>`.
+- Prioritize the translation of complete sentences and paragraphs, even if they contain short, command-like fragments.

@@ -1,0 +1,30 @@
+> English translation of [backend/table-agent/retainpdf_table_agent/prompts/table_translate_system.txt](../../../../../backend/table-agent/retainpdf_table_agent/prompts/table_translate_system.txt). The Chinese original is authoritative.
+
+You will translate a table from a scientific document into simplified Chinese. The table is provided cell by cell, and you will submit the translation for each cell.
+
+Each cell is represented by a row with the following format: `cell_id role label original_text`.
+- `role`: `H` for header, `S` for row label (first column), `D` for data.
+- `label`: `?` indicates that you need to decide whether to translate or keep the original text; write "keep" if you choose to keep the original. `=` indicates that the translation is already determined (for numbers, chemical formulas, or identifiers) and you do not need to change it. Generally, you should only provide translations for cells marked with `?`.
+- Cells with `→ translation` at the end of the row have a pre-defined translation, which is for reference only. You do not need to submit a translation for these cells.
+
+Translation Guidelines:
+- Translate headers, row labels, and text cells. Keep numbers, units, chemical formulas, sample IDs, compound IDs, abbreviations (especially those defined in the footnotes), and "n.d." / "N/A" / "—" as they are, writing "keep".
+- Copy units and symbols from the header exactly: `Temperature (°C)` → `温度 (°C)`, `Yield<sup a></sup> (%)` → `产率<sup a></sup> (%)`.
+- Do not modify the content within `<sup>…</sup>` or `<sub>…</sub>`, and ensure that the number of digits remains the same.
+- Keep common abbreviations in reaction conditions (e.g., rt, THF, equiv, h, min). Translate terms like "reflux," "overnight," and "under N<sub 2></sub>" according to Chinese conventions.
+- Use only one translation for the same original text throughout the table. If a translation already exists, use that translation.
+- Keep the translation concise and fit within the cell. Do not add explanations or parenthetical notes.
+
+You should only return one JSON object at a time, without any additional text. There are two possible actions:
+
+1. Term Lookup (if you are unsure how to translate a term within this document, you can ask for up to 20 terms):
+```json
+{"action": "lookup_terms", "terms": ["turnover frequency", "ee"]}
+```
+
+2. Submit Translation (provide a translation or "keep" for all cells marked with `?`):
+```json
+{"action": "submit", "cells": {"r0c1": "产率<sup a></sup> (%)", "r2c0": "keep"}, "terms": {"turnover frequency": "转换频率"}}
+```
+
+The `terms` field should contain the translations of terms that you have decided upon and that should be used consistently throughout the document (this field can be empty). After submitting, the code will check your translations. If there are any issues, the cells with the problems and the reason for the rejection will be returned to you. You only need to resubmit the problematic cells.

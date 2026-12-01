@@ -1,0 +1,70 @@
+> English translation of [docs/reference/error-codes/README.md](../../../../../docs/reference/error-codes/README.md). The Chinese original is authoritative.
+
+## Service Provider Error Codes
+
+This document lists the error codes provided by various OCR and translation model service providers (captured on 2026-11-23). Each entry includes the meaning, user-facing message, how RetainPDF currently handles the error, and whether the official explanation aligns with our understanding. This information is used to provide more specific error messages to users when a task fails, instead of the generic message "Task failed, but the root cause is not yet identified."
+
+- **Data Source:** [`backend/packages/retainpdf-providers/error-codes/`](../../../backend/packages/retainpdf-providers/error-codes/). Each provider has its own file, organized into `ocr/` and `llm/` directories. The structure is defined by the contract [`provider-error-codes.v1`](../../../contracts/provider-error-codes.v1.schema.json).
+- **API Endpoint:** `GET /api/v1/providers/error-codes` (see [Service Provider Error Codes API](../../api/08-debugging/03-service-provider-error-codes.md)). The API allows filtering by `kind`, `provider`, `code`, and `http_status`.
+- **Data Generation:** The entire directory is generated from the data using the following command: `UPDATE_ERROR_CODES=1 cargo test -p retainpdf-api --lib provider_error_codes`.
+- **Meaning and Messages:** The meanings and user-facing messages are paraphrased from the original documentation and are not direct copies. The original documentation can be found in the links provided for each entry.
+- **Reconciliation:** The process of organizing and verifying each error code is documented in the issue tracker [Error Code Summary (2026-11-23)](../../ops/planning/error-codes/20261123-错误码汇总.md).
+
+## How to Find a Specific Error Message
+
+When a task fails (`GET /api/v1/jobs/{job_id}/reports/failure`, the `failure` section of job details and lists, see [Failure Structure](../../api/08-debugging/01-failure-structure.md) for field descriptions), the `upstream` field contains `{provider, http_status, code}`. The `provider` field identifies the service provider.
+
+1. **With `upstream`:** Use `GET /api/v1/providers/error-codes?provider=<upstream.provider>&code=<upstream.code>`. If no match is found, try using `http_status=<upstream.http_status>`. Retrieve the `user_hint_zh` from the matching entry. This applies to translation (direct connection, agent, Rust model executor) and OCR (Paddle, MinerU, GLM-OCR) errors. For `provider` values of `custom`, the error is from a third-party relay service, and you can only provide a general message based on the HTTP status code and error category.
+2. **Without `upstream` (No Response from Service Provider: Connection Error, Timeout, or Local Error):** For OCR errors, the `provider` field represents the service provider (e.g., `paddle`, `mineru`, `glm_ocr`). If `provider_code` has a value, use the method described above. For `open.bigmodel.cn`, `glm_ocr` is used for OCR, and `zhipu` is used for translation.
+3. **No Matching Entry:** Use the `failure_code` to search for a `recovery_hint` in the `failure_codes` section, or use the `user_hint_zh` for the general category corresponding to the error code and failure code.
+4. If the entry's `retainpdf_handling.status` is `gap`, it indicates a discrepancy between our classification and the official documentation (e.g., not yet categorized, marked as `unknown` or `python_unhandled_exception`). The user-facing message should be based on the entry itself.
+
+## Categories
+
+Each error code is assigned to a specific category (`category`). These categories map to RetainPDF's failure codes ([Failure Code Table](./retainpdf/失败码.md)). The first word is the main name, and the second word is an alternative spelling. The actual mapping to a specific failure code is determined by the "How RetainPDF Handles It" section for each entry.
+
+| Category | Name | Description | Retryable | Corresponding Failure Code | User Hint | Notes |
+|---|---|---|---|---|---|---|
+| `auth` | Authentication Failure | Incorrect or expired API key/token, or missing authentication headers. | No | `auth_failed` | Check and update the API key/token for this service provider in the settings, then retry. |  |
+| `permission` | Permission Denied | The API key is correct, but you do not have permission to use the model, interface, or business space (e.g., the model is not included in the plan, the key type is incorrect). | No | `auth_failed` | Use a key with the necessary permissions, or activate the model/interface in the service provider's control panel. | For DeepSeek 1311 and 1315 ("model not included in the plan"), the HTTP status code is 429. For the translation side, the business code stops the process once, and the entire translation stops, categorized as `auth_failed` (2026-11-23). GLM-OCR uses the same code for `upstream_quota_exhausted`. |
+| `region` | Region Not Supported | Accessing the service from a country or region that is not supported. | No | `upstream_region_unsupported` | You cannot directly use this service from your current region. Change your network environment or use a different service provider. | The failure code `upstream_region_unsupported` (starting 2026-11-24; previously `auth_failed`, with the generic `auth_failed` recovery message) is used for this category. The classification remains `auth`. The summary/suggestion states: "The region is not supported. Change your network or service provider. Changing the API key will not help." The recovery message is the same. |
+| `billing` | Insufficient Funds or Payment Due | Account balance is depleted, payment is overdue, there are no resources available, or the plan has expired. | No | `upstream_quota_exhausted` | Recharge or renew your account in the service provider's control panel. Retrying before recharging will still result in failure. | HTTP 402, GLM-OCR's DeepSeek business codes, and the translation side's business code recognition of insufficient funds (OpenAI, DeepSeek, Baidu Paddle, Anthropic 400, Baidu Arrearage 400/403) all fall under this category: The process stops once or the entire translation stops (2026-11-23). |
+| `quota` | Quota or Usage Limit | Reached the usage limit for a specific time window, self-imposed or platform-imposed limits, or daily page limits. You need to wait for the limit to reset or increase the limit. | No | `upstream_quota_exhausted` | Wait for the quota to reset (check the service provider's reset time) or increase the limit in the control panel. Retrying within a few minutes will not work. | Spending limits on the translation side, time-based quotas (OpenAI spend limit, Anthropic consumption cap, DeepSeek 1308, Baidu Paddle budget and Coding Plan, OpenCode budget), PaddleOCR 12001, MinerU -60018/-60019, all fall under `upstream_quota_exhausted` (2026-11-23). Baidu Paddle's `usage allocated quota exceeded` is also treated as a quota issue (2026-11-23). |
+| `rate_limit` | Rate Limiting | Requesting too quickly, too many concurrent requests, or excessive traffic, triggering rate limiting. | Yes | `upstream_rate_limited`, `rate_limited` | Retry later, or reduce the concurrency in the settings. | The Python pipeline uses `upstream_rate_limited`, while the Rust fallback uses `rate_limited`. They represent the same issue. |
+| `overloaded` | Service Overloaded | The service provider is experiencing overall overload, the queue is full, or the model is temporarily unavailable, and it is not related to your account. | Yes | `upstream_rate_limited`, `rate_limited` | Try again later. If the problem persists, try a different service provider. | There is no separate failure code: GLM-OCR's 1305 is considered rate limiting if retries are exhausted. For translation, overload results in a single failure, and the entire translation stops. PaddleOCR's "queue full" error 10001 is handled by retrying at the submission point and then classified as `upstream_rate_limited` (2026-11-23). |
+| `server` | Server Error | An internal error occurred on the service provider's side (5xx or parsing error), which is usually temporary. | Yes | `ocr_provider_failed`, `python_unhandled_exception`, `unknown` | Retry later. If the error occurs repeatedly, provide the error message from the task logs to the service provider or us. | This category covers temporary failures on the OCR service provider's side (e.g., PaddleOCR 11003 / 11002 / submission 500, MinerU -60010, etc.). Translation side 5xx errors are considered a single failure if retries are exhausted. Other errors are categorized as "root cause not yet identified." |
+| `timeout` | Timeout | The request or task did not complete within the allowed time limit, and the connection was closed. | Yes | `upstream_timeout` | Check your network and retry. If the file has already been submitted to the OCR service provider, retrying will incur additional charges. |  |
+| `invalid_request` | Invalid Request | The request format or parameters do not meet the service provider's requirements. | No | `upstream_bad_request` | Check if the model configuration (model name, endpoint, protocol) matches the service provider's requirements. Retrying will still result in failure. |  |
+| `context_length` | Input or Output Too Long | The input exceeds the model's context window, or the output is truncated due to exceeding the token limit. | No | `upstream_bad_request` | Use a model with a longer context window, or reduce the batch size in the settings. | HTTP 200 responses with truncated output (finish_reason=length, stop_reason=max_tokens, etc.) are no longer treated as complete translations. Individual chunks are retried and marked as failures. If the entire request is too long, the input is split into chunks, and individual chunks that are still too long will retain the original text (2026-11-23). The entire task is generally not marked as a failure. |
+| `content_filter` | Content Filtering | The input or output is blocked by the service provider's content safety policy, or the model refuses to respond. | No | `upstream_bad_request` | The content was blocked by the service provider and will be retained. You can try a different service provider to translate this section. | Content filtering on the translation side (4xx errors) results in only that specific section being retained as the original text and not retried (2026-11-23). If the content is filtered during OCR (e.g., GLM-OCR 1301), it is categorized as `upstream_bad_request`. |
+| `model_not_found` | Model Not Found | The model name is incorrect, the model is no longer available, or the account/region does not have access to the model. | No | `upstream_model_unavailable` | Check the model name in the settings and verify that the model is activated in the service provider's control panel. | If a translation fails with a 404 error, the entire translation stops and is marked as this error. After changing the model or endpoint, the translation can be resumed (2026-11-23). |
+| `unsupported` | Unsupported Parameter or Call Method | The model does not support a specific parameter, file format, or call method, or the interface is no longer available. | No | `upstream_bad_request`, `ocr_file_rejected` | Use a model or file format that is supported. RetainPDF automatically removes unsupported parameters in most cases before retrying. |  |
+| `file` | File Issue | The file is empty, too large, has too many pages, is corrupted, or cannot be read. | No | `ocr_file_rejected`, `upstream_bad_request` | Try a different file (compress, split, or repair the file before uploading). Retrying the same file will not work. | If the OCR service provider reports a file issue (e.g., PaddleOCR 10001, 10003-10006, MinerU -60002 to -60006, -60015), it is categorized as `ocr_file_rejected` (2026-11-23). |
+| `other` | Other | This category includes issues that do not fall into any of the above categories: task expiration, concurrency conflicts, exceeding retry limits, etc. | No | `python_unhandled_exception`, `unknown` | Check the original error message in the failure details. If you are unsure, provide the task logs to us. |  |
+
+## Service Providers
+
+| Provider | ID | Type | Entries | Gaps (H / M / L) | Documentation |
+|---|---|---|---|---|---|
+| PaddleOCR | `paddle` | OCR Provider | 23 | 0 / 0 / 0 | [ocr/paddle.md](./ocr/paddle.md) |
+| MinerU | `mineru` | OCR Provider | 31 | 0 / 0 / 0 | [ocr/mineru.md](./ocr/mineru.md) |
+| GLM-OCR (智谱 layout_parsing) | `glm_ocr` | OCR Provider | 32 | 0 / 0 / 0 | [ocr/glm_ocr.md](./ocr/glm_ocr.md) |
+| OpenAI | `openai` | Translation Model Provider | 55 | 0 / 0 / 3 | [llm/openai.md](./llm/openai.md) |
+| Anthropic | `anthropic` | Translation Model Provider | 20 | 0 / 0 / 0 | [llm/anthropic.md](./llm/anthropic.md) |
+| DeepSeek | `deepseek` | Translation Model Provider | 10 | 0 / 0 / 0 | [llm/deepseek.md](./llm/deepseek.md) |
+| 智谱 (BigModel / Z.ai) | `zhipu` | Translation Model Provider | 35 | 0 / 0 / 0 | [llm/zhipu.md](./llm/zhipu.md) |
+| 阿里云百炼 (千问 / DashScope) | `qwen` | Translation Model Provider | 46 | 0 / 0 / 0 | [llm/qwen.md](./llm/qwen.md) |
+| OpenCode Go | `opencode` | Translation Model Provider | 8 | 0 / 0 / 1 | [llm/opencode.md](./llm/opencode.md) |
+
+Two additional documents: [PaddleOCR Error Codes](../ocr/PaddleOCR/错误码.md) and [DeepSeek Error Codes](../LLM_api/DeepSeek/错误码.md).
+
+## Gap Summary
+
+This section lists the high and medium priority entries with gaps (`retainpdf_handling.status = gap`), sorted by priority and provider. Low-priority entries are listed in the respective provider files. This is for informational purposes only; changes are made in the appropriate branch when fixes are implemented. Code changes are followed by data updates.
+
+| Priority | Provider | Code | Current | Should Be |
+|---|---|---|---|---|
+
+## Our Own Failure Codes
+
+See [RetainPDF Failure Codes](./retainpdf/失败码.md). This document describes the origin, user-facing message, retry status, and corresponding upstream categories for each `failure_code`.

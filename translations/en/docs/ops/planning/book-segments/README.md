@@ -1,0 +1,11 @@
+> English translation of [docs/ops/planning/book-segments/README.md](../../../../../docs/ops/planning/book-segments/README.md). The Chinese original is authoritative.
+
+# Processing the Book in Sections, New Task Directory Structure
+
+For large books (over a thousand pages), the entire process, from OCR and translation to layout, is done in "sections," with each step only processing the newly arrived pages. The task directory has been restructured. This section documents the plan and decisions made, organized by date.
+
+File names follow the format `YYYYMMDD-topic.md`. New decisions are added in new files, while old files are preserved without being rewritten.
+
+| Date       | Document                                                                 | Content                                                                                                                                                                                                                                                                                                                                                        |
+|------------|--------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 2026-11-07 | [Processing the Book in Sections and New Task Directory Structure](./20261107-书按段走和任务目录新结构.md) | User: The OCR and translation processes must be synchronized by section. The task directory needs to be redesigned for persistence. Currently, processing each section requires re-doing the entire book (resulting in a complexity proportional to the square of the page count), and individual files can range from hundreds of MB to several GB. We have decided to use "sections" as the common unit for OCR, translation, and layout. A new structure for the task directory and a new naming scheme will be implemented. Existing tasks will not be migrated. The project will be divided into 8 branches.  A checklist for cross-page handling and breakpoints will be included. |

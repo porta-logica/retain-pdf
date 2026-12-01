@@ -1,0 +1,12 @@
+> English translation of [backend/openui-check/tests/fixtures/good-program.txt](../../../../../backend/openui-check/tests/fixtures/good-program.txt). The Chinese original is authoritative.
+
+```
+root = Column([title, formula, slider, chart, last], 3)
+$n = 4
+title = Title("After a few iterations, the energy stabilizes.", "md")
+formula = Math("E_k = E_\infty + (E_0 - E_\infty) * 2^{-k}")
+slider = Slider($n, 1, 10, 1, "Number of iterations")
+rows = [dict(k=k, E=round(-1.13 + 0.4 * (0.5)**k, 4)) for k in range(1, $n + 1)]
+chart = Chart("line", rows, "k", ["E"], None, None, 180)
+last = Caption("Iteration " + str($n) + ": E = " + str(rows[$n - 1].E) + " Hartree")
+```

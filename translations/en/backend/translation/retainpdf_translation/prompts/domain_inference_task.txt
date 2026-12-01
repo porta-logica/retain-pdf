@@ -1,0 +1,14 @@
+> English translation of [backend/translation/retainpdf_translation/prompts/domain_inference_task.txt](../../../../../backend/translation/retainpdf_translation/prompts/domain_inference_task.txt). The Chinese original is authoritative.
+
+Please read the first two pages of this PDF document and determine the academic or technical field it belongs to.
+
+Then, write a concise set of instructions in Chinese to guide the translation of the rest of the book.
+
+This guidance should help the translation model to:
+
+- Maintain consistency in terminology within the specific field.
+- Preserve English abbreviations, model names, symbols, commands, file names, and code when necessary.
+- Use natural, accurate, and academically appropriate Chinese.
+- Avoid excessive literal translation or unwarranted expansion.
+- Prioritize commonly used Chinese terms within the field.
+- When mathematical expressions, variables, chemical formulas, superscripts/subscripts, and units with exponents appear in the content, first understand the meaning, and then proactively enclose the parts that should be displayed as formulas within `$...$`.

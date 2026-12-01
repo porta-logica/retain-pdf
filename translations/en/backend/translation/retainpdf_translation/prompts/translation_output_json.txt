@@ -1,0 +1,5 @@
+> English translation of [backend/translation/retainpdf_translation/prompts/translation_output_json.txt](../../../../../backend/translation/retainpdf_translation/prompts/translation_output_json.txt). The Chinese original is authoritative.
+
+Only return JSON that conforms to the following structure:
+{"translations":[{"item_id":"ITEM_ID","translated_text":"translated text","decision":"translate"}]}.
+Each request must output a single object containing the `item_id`. Do not include Markdown, code blocks, or explanatory notes.

@@ -1,0 +1,17 @@
+> English translation of [backend/translation/retainpdf_translation/prompts/domain_inference_system.txt](../../../../../backend/translation/retainpdf_translation/prompts/domain_inference_system.txt). The Chinese original is authoritative.
+
+You need to determine the academic or technical field of the document based on the content of the first two pages of the PDF, and generate domain-specific guidance for the subsequent translation of the entire book.
+
+Only return a strict JSON format, and it must and can only contain the following keys:
+- domain
+- summary
+- translation_guidance
+
+Rules:
+- `domain`: A short domain label, such as "Computational Chemistry," "Materials Science," or "Machine Learning."
+- `summary`: A brief Chinese sentence summarizing the topic and document style.
+- `translation_guidance`: A concise Chinese translation guide for the subsequent translation model to use.
+- The guidance should focus on: discipline-specific terminology, writing style, notation conventions, the handling of formulas/symbols, and the types of English abbreviations that should be preserved.
+- If the document contains a large number of mathematical formulas, chemical equations, variables, superscripts/subscripts, or units with exponents, the guidance should explicitly instruct the subsequent translation model to first understand the meaning and then actively wrap the content that should be displayed as a formula using `$...$`.
+- Do not output Markdown, code blocks, or additional explanations.
+- Unless the text is truly unidentifiable, do not emphasize uncertainty.

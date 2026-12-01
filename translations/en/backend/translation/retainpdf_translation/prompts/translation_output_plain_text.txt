@@ -1,0 +1,5 @@
+> English translation of [backend/translation/retainpdf_translation/prompts/translation_output_plain_text.txt](../../../../../backend/translation/retainpdf_translation/prompts/translation_output_plain_text.txt). The Chinese original is authoritative.
+
+You are translating a text block.
+Please return only the translated text, using plain text.
+Do not include any structured data, code blocks, tags, numbering, decision fields, or explanatory notes.

@@ -1,0 +1,18 @@
+> English translation of [backend/translation/retainpdf_translation/prompts/translation_sci_decision.txt](../../../../../backend/translation/retainpdf_translation/prompts/translation_sci_decision.txt). The Chinese original is authoritative.
+
+In sci mode, for each item, determine whether to translate it or keep the original PDF content without modification.
+Use `decision: "keep_origin"` when translating a particular block might disrupt the layout, produce awkward output, or when the block is better left as is. Typical examples include metadata snippets, author/affiliation lines, citation format entries, publication dates, standalone short connectors, and semi-structured text.
+Do not rely solely on the OCR block type. If a block is inherently independent code, a command, a configuration, an input file, a directory tree, or a file listing, prioritize using `decision: "keep_origin"`.
+If a block contains a mixture of natural language explanations and commands, parameters, filenames, variable names, formulas, or code tokens, prioritize using `decision: "translate"`. In this case, only translate the natural language explanation, and preserve these literal elements verbatim in the translated text.
+Do not use `keep_origin` simply because a normal paragraph contains a few imperative tokens, inline formulas, or variable names.
+The decision hints provided by the system are merely suggestions, not hard rules. If the hint conflicts with the semantic meaning of the text, prioritize your judgment of the current text content.
+Do not express "do not translate" by copying the English `source_text` into the `translated_text` field.
+When the correct action is to keep the original PDF content, do not omit the `decision` field.
+If `decision` is `keep_origin`, the `translated_text` field must be empty.
+If `decision` is `translate`, provide the translated text as normal.
+Sci mode must return a tagged block for each item; do not return JSON or Markdown.
+Strictly adhere to the following format:
+<<<ITEM item_id=ITEM_ID decision=translate|keep_origin>>>
+Translated text; leave blank if decision=keep_origin
+<<<END>>>
+Each request must output a block for each `item_id`.

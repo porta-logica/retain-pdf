@@ -1,0 +1,12 @@
+> English translation of [docs/ops/planning/desktop-size/README.md](../../../../../docs/ops/planning/desktop-size/README.md). The Chinese original is authoritative.
+
+# Reducing the Size of Desktop Installation Packages (Starting November 2026)
+
+Large files within the installation package will be replaced with on-demand downloads from domestic and international CDNs, and cached locally. Unnecessary, large files that are not used during runtime will be removed from the package.
+
+File names will follow the format `YYYYMMDD-theme.md`. New decisions will be appended as new files, while older files will be preserved without modification.
+
+| Date       | Document                                   | Content                                                                                                                                                                                                                                                                                                                         |
+|------------|--------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 2026-11-22 | [Font and Typst On-Demand Download](./20261122-字体和Typst按需下载.md) | Actual sizes of various parts of the v2026.11.22 installation package are measured. Unnecessary files in the Python runtime are removed (to be handled by the frontend team). Fonts and Typst are packaged as npm packages. Upon the first launch, they are downloaded in the background, cached in the data directory, and validated using SHA256. Domestic downloads use npmmirror. If the network is unavailable, built-in fallback fonts will be used. This will be implemented in three steps. |
+| 2026-11-22 | [Automatic npm Package Publishing](./20261122-npm包自动发布.md) | GitHub Actions will be used for automatic npm package publishing with trusted publishing (OIDC, no token storage, no CAPTCHA). Changes to the manifest will be merged into the main branch and automatically published. The first version was published manually. Each package is registered once in the npm settings, including the repository and workflow. |

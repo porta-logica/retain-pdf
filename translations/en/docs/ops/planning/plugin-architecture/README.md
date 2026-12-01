@@ -1,0 +1,11 @@
+> English translation of [docs/ops/planning/plugin-architecture/README.md](../../../../../docs/ops/planning/plugin-architecture/README.md). The Chinese original is authoritative.
+
+# Backend Pluginization (Starting November 2026)
+
+Following a review of DeepSeek Harness, the decision was made to implement a plugin-based architecture for the backend, allowing all extensible points to be implemented as plugins. We will adopt their principle of "one definition, multiple implementations," focusing on the definition itself rather than the runtime loading/unloading mechanism. File names will follow the format `YYYYMMDD-topic.md`, with new decisions documented in new files, and existing files preserved without modification.
+
+| Date       | Document                                   | Content                                                                                                                                                                                             |
+|------------|--------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 2026-11-12 | [Overall Plan for Backend Pluginization](./20261112-后端插件化总方案.md) | Why pluginization, what to learn and what not to, the boundary between plugins and the core, conventions for checklists/interfaces/contract testing, the seven steps (P0-P7) and the five branches for P1 OCR. |
+| 2026-11-21 | [Installable Feature Plugins](./20261121-能装的功能插件.md)         | User-selectable installable feature plugins: three layers (internal capabilities, out-of-process programs, feature plugins), plugin list, permissions checked by the backend based on plugin tokens, six things the backend needs to provide, Q0-Q6; The "no runtime loading/unloading" principle applies only to the feature plugin layer. |
+| 2026-11-12 | [Extension Point Inventory](./20261112-扩展点盘点.md)             | Existing implementations for each extension point, criteria for selection, which files need to be modified when adding a new one (GLM-OCR tested with 64), cross-language redundancy, and previously encountered issues. |
