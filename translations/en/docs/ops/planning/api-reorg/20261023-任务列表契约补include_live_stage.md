@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/api-reorg/20261023-任务列表契约补include_live_stage.md](../../../../../docs/ops/planning/api-reorg/20261023-任务列表契约补include_live_stage.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/api-reorg/20261023-任务列表契约补include_live_stage.md](../../../../../../docs/ops/planning/api-reorg/20261023-任务列表契约补include_live_stage.md). The Chinese original is authoritative.
 
 # Task List Contract Supplement: `include_live_stage`
 

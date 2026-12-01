@@ -1,4 +1,4 @@
-> English translation of [backend/api/RUST_API_DIRECTORY_MAP.md](../../../../../backend/api/RUST_API_DIRECTORY_MAP.md). The Chinese original is authoritative.
+> English translation of [backend/api/RUST_API_DIRECTORY_MAP.md](../../../../backend/api/RUST_API_DIRECTORY_MAP.md). The Chinese original is authoritative.
 
 # Rust API Directory Map
 
@@ -9,20 +9,20 @@ This document answers one question:
 ## Most Common Entry Points
 
 - To modify HTTP interfaces:
-  [`src/routes`](src/routes)
+  [`src/routes`](../../../../backend/api/src/routes)
 - To modify job orchestration:
-  [`packages/retainpdf-jobs/src`](../packages/retainpdf-jobs/src)
+  [`packages/retainpdf-jobs/src`](../../../../backend/packages/retainpdf-jobs/src)
 - To modify the library domain (documents/collections/search/assets/sessions/bundles):
-  [`packages/retainpdf-library/src/api.rs`](../packages/retainpdf-library/src/api.rs) +
-  [`packages/retainpdf-library/src`](../packages/retainpdf-library/src)
+  [`packages/retainpdf-library/src/api.rs`](../../../../backend/packages/retainpdf-library/src/api.rs) +
+  [`packages/retainpdf-library/src`](../../../../backend/packages/retainpdf-library/src)
 - To modify the worker execution pipeline:
-  [`../packages/retainpdf-runner/src/job_runner`](../packages/retainpdf-runner/src/job_runner)
+  [`../packages/retainpdf-runner/src/job_runner`](../../../../backend/packages/retainpdf-runner/src/job_runner)
 - To modify OCR provider distribution and adaptation:
   [`../packages/retainpdf-data/src/ocr_provider`](../packages/retainpdf-data/src/ocr_provider)
 - To modify backend runtime parameters, provider timeouts/retries, paths, and authentication configuration:
-  [`../packages/retainpdf-core/src/config`](../packages/retainpdf-core/src/config)
+  [`../packages/retainpdf-core/src/config`](../../../../backend/packages/retainpdf-core/src/config)
 - To modify Python worker entry commands or stage specs:
-  [`../packages/retainpdf-data/src/worker_command`](../packages/retainpdf-data/src/worker_command)
+  [`../packages/retainpdf-data/src/worker_command`](../../../../backend/packages/retainpdf-data/src/worker_command)
 
 ## Directory Map
 
@@ -45,14 +45,14 @@ The stable facade is located at `services/jobs/facade.rs` (only contains structs
 - Entry conditions:
   Only enter this directory when modifying global resources, startup logic, or router mounting.
 - Key files:
-  - [`src/app/state.rs`](src/app/state.rs)
+  - [`src/app/state.rs`](../../../../backend/api/src/app/state.rs)
     `AppState` and global resource initialization.
-  - [`src/app/router.rs`](src/app/router.rs)
+  - [`src/app/router.rs`](../../../../backend/api/src/app/router.rs)
     The main mounting point for axum routes; each `src/app/router/<domain>.rs` and `router/jobs/<use_case>.rs` is a registration table for interfaces.
-  - [`src/app/endpoints.rs`](src/app/endpoints.rs)
+  - [`src/app/endpoints.rs`](../../../../backend/api/src/app/endpoints.rs)
     Definition of the interface registration table (`crate::endpoints!`); each interface definition includes the method, address, handling function, user permissions, and a one-sentence description.
     Route registration, interface manifest snapshots, and the interface directory (`docs/api/00-接口目录.md`) are all generated from this table.
-  - [`src/app/jobs.rs`](src/app/jobs.rs)
+  - [`src/app/jobs.rs`](../../../../backend/api/src/app/jobs.rs)
     Root for the jobs facade. This is responsible for assembling the `AppState` into a `JobsFacade`, and routes no longer directly interact with the `job_runner`.
 
 ### `../packages/retainpdf-core/src/config.rs` + `config/*`
@@ -136,7 +136,7 @@ This section was deleted along with the RetainPDF's own AI service on 2026-11-03
 
 #### `src/services/jobs`
 
-> The jobs have been split into a separate package `retainpdf-jobs`, the code is in [`../packages/retainpdf-jobs/src`](../packages/retainpdf-jobs/src),
+> The jobs have been split into a separate package `retainpdf-jobs`, the code is in [`../packages/retainpdf-jobs/src`](../../../../backend/packages/retainpdf-jobs/src),
 > `lib.rs` is the facade; the `src/services/jobs/...` below are logical paths, even though `crate::services::jobs::…` is still written in `rust_api`. The `src/api_tests/jobs_creation` and `src/api_tests/jobs_query_service` test the entire `AppState`.
 
 - Purpose:
@@ -153,7 +153,7 @@ This section was deleted along with the RetainPDF's own AI service on 2026-11-03
 
 #### `src/services/library/api.rs` + `src/services/library/*`
 
-> The library has been split into a separate package `retainpdf-library`, the code is in [`../packages/retainpdf-library/src`](../packages/retainpdf-library/src),
+> The library has been split into a separate package `retainpdf-library`, the code is in [`../packages/retainpdf-library/src`](../../../../backend/packages/retainpdf-library/src),
 > `lib.rs` is the facade; the `src/services/library/...` below are logical paths, even though `crate::services::library::…` is still written in `rust_api`.
 
 - Purpose:
@@ -192,21 +192,21 @@ This section was deleted along with the RetainPDF's own AI service on 2026-11-03
 
 #### Other service entry points
 
-- [`../packages/retainpdf-ingest/src/uploads/api.rs`](../packages/retainpdf-ingest/src/uploads/api.rs) (the entry point has been split into a separate package)
+- [`../packages/retainpdf-ingest/src/uploads/api.rs`](../../../../backend/packages/retainpdf-ingest/src/uploads/api.rs) (the entry point has been split into a separate package)
   Upload interface entry point.
-- [`../packages/retainpdf-glossaries/src/api.rs`](../packages/retainpdf-glossaries/src/api.rs) (the glossary has been split into a separate package)
+- [`../packages/retainpdf-glossaries/src/api.rs`](../../../../backend/packages/retainpdf-glossaries/src/api.rs) (the glossary has been split into a separate package)
   Glossary interface entry point.
-- [`../packages/retainpdf-platform/src/fonts/api.rs`](../packages/retainpdf-platform/src/fonts/api.rs) (the platform has been split into a separate package)
+- [`../packages/retainpdf-platform/src/fonts/api.rs`](../../../../backend/packages/retainpdf-platform/src/fonts/api.rs) (the platform has been split into a separate package)
   Font query entry point; the specific discovery logic is located in the private `service.rs`.
-- [`../packages/retainpdf-providers/src/credentials/api.rs`](../packages/retainpdf-providers/src/credentials/api.rs) (the provider has been split into a separate package)
+- [`../packages/retainpdf-providers/src/credentials/api.rs`](../../../../backend/packages/retainpdf-providers/src/credentials/api.rs) (the provider has been split into a separate package)
   HTTP credential entry point; job-required credentials use locking capabilities explicitly exported from the module root, and do not go through the HTTP entry point.
-- [`packages/retainpdf-library/src/api.rs`](../packages/retainpdf-library/src/api.rs)
+- [`packages/retainpdf-library/src/api.rs`](../../../../backend/packages/retainpdf-library/src/api.rs)
   Library interface entry point (see above).
-- [`packages/retainpdf-jobs/src/lifecycle/snapshot_factory.rs`](../packages/retainpdf-jobs/src/lifecycle/snapshot_factory.rs)
+- [`packages/retainpdf-jobs/src/lifecycle/snapshot_factory.rs`](../../../../backend/packages/retainpdf-jobs/src/lifecycle/snapshot_factory.rs)
   Job snapshot/command construction boundary.
-- [`packages/retainpdf-jobs/src/lifecycle/launcher.rs`](../packages/retainpdf-jobs/src/lifecycle/launcher.rs)
+- [`packages/retainpdf-jobs/src/lifecycle/launcher.rs`](../../../../backend/packages/retainpdf-jobs/src/lifecycle/launcher.rs)
   Job persistence and startup boundary.
-- [`packages/retainpdf-jobs/src/runtime_gateway.rs`](../packages/retainpdf-jobs/src/runtime_gateway.rs)
+- [`packages/retainpdf-jobs/src/runtime_gateway.rs`](../../../../backend/packages/retainpdf-jobs/src/runtime_gateway.rs)
   Entry layer for services to access runtime capabilities.
 
 ### `../packages/retainpdf-data/src/worker_command.rs` + `worker_command/*`
@@ -234,7 +234,7 @@ This section was deleted along with the RetainPDF's own AI service on 2026-11-03
 - **Quick Checks:**
   Use this section when modifying the execution order of stages, concurrency slots, process control, or runtime synchronization.
 - **Detailed Boundaries:**
-  [`../../docs/core/rust_api/12-job_runner Boundaries.md`](../../docs/core/rust_api/12-job_runner%20Boundaries.md)
+  [`../../docs/core/rust_api/12-job_runner Boundaries.md`](../../../../docs/core/rust_api/12-job_runner 边界.md)
 - **Current Directory Map:**
   - `mod.rs`
     Runner facade, common dependencies, external exports.  `ProcessRuntimeDeps` is used only by the orchestrator, and `JobPersistDeps` defines the persistence resource boundaries for leaf helpers.
@@ -326,15 +326,15 @@ Then, go to the corresponding directory instead of trying to modify multiple lay
 
 If you're new to this backend, the recommended reading order is:
 
-1. [`src/app/router.rs`](src/app/router.rs)
+1. [`src/app/router.rs`](../../../../backend/api/src/app/router.rs)
    First, understand the available HTTP entry points (interface registration table for each domain; a complete list of interfaces is available in `docs/api/00-接口目录.md`).
-2. [`src/app/jobs.rs`](src/app/jobs.rs)
+2. [`src/app/jobs.rs`](../../../../backend/api/src/app/jobs.rs)
    Next, see how the job-related dependencies are assembled.
-3. [`src/routes/jobs`](src/routes/jobs)
+3. [`src/routes/jobs`](../../../../backend/api/src/routes/jobs)
    See how the route simply forwards requests.
-4. [`packages/retainpdf-jobs/src`](../packages/retainpdf-jobs/src)
+4. [`packages/retainpdf-jobs/src`](../../../../backend/packages/retainpdf-jobs/src)
    See the entry points for the 8 use case categories (the classification table is in `mod.rs`).
-5. [`packages/retainpdf-jobs/src/lifecycle/creation`](../packages/retainpdf-jobs/src/lifecycle/creation)
+5. [`packages/retainpdf-jobs/src/lifecycle/creation`](../../../../backend/packages/retainpdf-jobs/src/lifecycle/creation)
    See the preparation, snapshotting, and submission process for creation.
-6. [`../packages/retainpdf-runner/src/job_runner`](../packages/retainpdf-runner/src/job_runner)
+6. [`../packages/retainpdf-runner/src/job_runner`](../../../../backend/packages/retainpdf-runner/src/job_runner)
    Finally, go to the runtime execution layer.

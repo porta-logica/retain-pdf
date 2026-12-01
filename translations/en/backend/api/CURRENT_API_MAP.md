@@ -1,4 +1,4 @@
-> English translation of [backend/api/CURRENT_API_MAP.md](../../../../../backend/api/CURRENT_API_MAP.md). The Chinese original is authoritative.
+> English translation of [backend/api/CURRENT_API_MAP.md](../../../../backend/api/CURRENT_API_MAP.md). The Chinese original is authoritative.
 
 ```
 # Current API Map
@@ -43,9 +43,9 @@ Responsibilities:
 
 Main code entry points:
 
-- [`src/routes/jobs/mod.rs`](src/routes/jobs/mod.rs)
-- [`packages/retainpdf-jobs/src/*`](../packages/retainpdf-jobs/src)
-- [`../packages/retainpdf-runner/src/job_runner/*`](../packages/retainpdf-runner/src/job_runner)
+- [`src/routes/jobs/mod.rs`](../../../../backend/api/src/routes/jobs/mod.rs)
+- [`packages/retainpdf-jobs/src/*`](../../../../backend/packages/retainpdf-jobs/src)
+- [`../packages/retainpdf-runner/src/job_runner/*`](../../../../backend/packages/retainpdf-runner/src/job_runner)
 
 ### Python Layer
 
@@ -108,9 +108,9 @@ In other words:
 Key code:
 
 - Rust: Spec definition
-  - [`../packages/retainpdf-data/src/worker_command.rs`](../packages/retainpdf-data/src/worker_command.rs)
+  - [`../packages/retainpdf-data/src/worker_command.rs`](../../../../backend/packages/retainpdf-data/src/worker_command.rs)
 - Python: Provider distribution
-  - [`backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/provider_pipeline.py`](../pipeline/retainpdf_pipeline/ocr/ocr_provider/provider_pipeline.py)
+  - [`backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/provider_pipeline.py`](../../../../backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/provider_pipeline.py)
 
 Note: The production main chain's `book` job no longer starts with the `retainpdf-pipeline provider-case` command. When a `book` job is created, only a placeholder command `book-workflow-rust-orchestrated` is saved. The actual execution is handled by the Rust `job_runner`, which chains together the OCR child, normalize, translate, and render stages.
 
@@ -137,7 +137,7 @@ Legacy/local helper stages:
 
 Corresponding Python loaders:
 
-- [`backend/pipeline/retainpdf_pipeline/foundation/shared/stage_specs.py`](../pipeline/retainpdf_pipeline/foundation/shared/stage_specs.py)
+- [`backend/pipeline/retainpdf_pipeline/foundation/shared/stage_specs.py`](../../../../backend/pipeline/retainpdf_pipeline/foundation/shared/stage_specs.py)
 
 ## 5. The Actual Execution Chain from Rust to Python
 
@@ -151,8 +151,8 @@ Typical entry point:
 
 Rust route:
 
-- [`src/routes/jobs/lifecycle.rs`](src/routes/jobs/lifecycle.rs)
-- [`packages/retainpdf-jobs/src/facade.rs`](../packages/retainpdf-jobs/src/facade.rs)
+- [`src/routes/jobs/lifecycle.rs`](../../../../backend/api/src/routes/jobs/lifecycle.rs)
+- [`packages/retainpdf-jobs/src/facade.rs`](../../../../backend/packages/retainpdf-jobs/src/facade.rs)
 
 ### Step 2: Rust Creates a Job
 
@@ -165,9 +165,9 @@ Responsibilities:
 
 Main code:
 
-- [`packages/retainpdf-jobs/src/lifecycle/creation`](../packages/retainpdf-jobs/src/lifecycle/creation)
-- [`packages/retainpdf-jobs/src/lifecycle/snapshot_factory.rs`](../packages/retainpdf-jobs/src/lifecycle/snapshot_factory.rs)
-- [`packages/retainpdf-jobs/src/lifecycle/launcher.rs`](../packages/retainpdf-jobs/src/lifecycle/launcher.rs)
+- [`packages/retainpdf-jobs/src/lifecycle/creation`](../../../../backend/packages/retainpdf-jobs/src/lifecycle/creation)
+- [`packages/retainpdf-jobs/src/lifecycle/snapshot_factory.rs`](../../../../backend/packages/retainpdf-jobs/src/lifecycle/snapshot_factory.rs)
+- [`packages/retainpdf-jobs/src/lifecycle/launcher.rs`](../../../../backend/packages/retainpdf-jobs/src/lifecycle/launcher.rs)
 
 Note:
 
@@ -186,10 +186,10 @@ Rust selects the execution plan based on the workflow:
 
 Main code:
 
-- [`../packages/retainpdf-runner/src/job_runner/lifecycle.rs`](../packages/retainpdf-runner/src/job_runner/lifecycle.rs)
-- [`../packages/retainpdf-runner/src/job_runner/translation_flow.rs`](../packages/retainpdf-runner/src/job_runner/translation_flow.rs)
-- [`../packages/retainpdf-runner/src/job_runner/ocr_flow/mod.rs`](../packages/retainpdf-runner/src/job_runner/ocr_flow/mod.rs)
-- [`../packages/retainpdf-runner/src/job_runner/render_flow.rs`](../packages/retainpdf-runner/src/job_runner/render_flow.rs)
+- [`../packages/retainpdf-runner/src/job_runner/lifecycle.rs`](../../../../backend/packages/retainpdf-runner/src/job_runner/lifecycle.rs)
+- [`../packages/retainpdf-runner/src/job_runner/translation_flow.rs`](../../../../backend/packages/retainpdf-runner/src/job_runner/translation_flow.rs)
+- [`../packages/retainpdf-runner/src/job_runner/ocr_flow/mod.rs`](../../../../backend/packages/retainpdf-runner/src/job_runner/ocr_flow/mod.rs)
+- [`../packages/retainpdf-runner/src/job_runner/render_flow.rs`](../../../../backend/packages/retainpdf-runner/src/job_runner/render_flow.rs)
 
 ### Step 4: Rust Writes Stage Specs and Starts Workers
 
@@ -215,9 +215,9 @@ The rendering strategy is also configured in the `render` stage. The default is:
 
 The current actual entry point is:
 
-- [`src/app/jobs.rs`](src/app/jobs.rs)
+- [`src/app/jobs.rs`](../../../../backend/api/src/app/jobs.rs)
   Compresses the `AppState` into `ProcessRuntimeDeps`.
-- [`../packages/retainpdf-runner/src/job_runner/lifecycle.rs`](../packages/retainpdf-runner/src/job_runner/lifecycle.rs)
+- [`../packages/retainpdf-runner/src/job_runner/lifecycle.rs`](../../../../backend/packages/retainpdf-runner/src/job_runner/lifecycle.rs)
   Responsible for queuing and execution slot management, and workflow distribution.
 
 ### Step 6: Rust Starts the Python Worker
@@ -230,10 +230,10 @@ Here, the necessary environment variables are injected:
 
 Main code:
 
-- [`../packages/retainpdf-runner/src/job_runner/process_runner.rs`](../packages/retainpdf-runner/src/job_runner/process_runner.rs)
-- [`../packages/retainpdf-runner/src/job_runner/process_runner/startup.rs`](../packages/retainpdf-runner/src/job_runner/process_runner/startup.rs)
-- [`../packages/retainpdf-runner/src/job_runner/process_runner/execution.rs`](../packages/retainpdf-runner/src/job_runner/process_runner/execution.rs)
-- [`../packages/retainpdf-runner/src/job_runner/worker_process.rs`](../packages/retainpdf-runner/src/job_runner/worker_process.rs)
+- [`../packages/retainpdf-runner/src/job_runner/process_runner.rs`](../../../../backend/packages/retainpdf-runner/src/job_runner/process_runner.rs)
+- [`../packages/retainpdf-runner/src/job_runner/process_runner/startup.rs`](../../../../backend/packages/retainpdf-runner/src/job_runner/process_runner/startup.rs)
+- [`../packages/retainpdf-runner/src/job_runner/process_runner/execution.rs`](../../../../backend/packages/retainpdf-runner/src/job_runner/process_runner/execution.rs)
+- [`../packages/retainpdf-runner/src/job_runner/worker_process.rs`](../../../../backend/packages/retainpdf-runner/src/job_runner/worker_process.rs)
 
 ### Step 7: The Python Stage Worker Executes
 
@@ -390,15 +390,15 @@ If you want to quickly locate the problem, check these files in order:
 
 ### See which Python script the Rust code actually runs
 
-- [`../packages/retainpdf-data/src/worker_command.rs`](../packages/retainpdf-data/src/worker_command.rs)
+- [`../packages/retainpdf-data/src/worker_command.rs`](../../../../backend/packages/retainpdf-data/src/worker_command.rs)
 
 ### See how the Python provider distributes tasks
 
-- [`backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/provider_pipeline.py`](../pipeline/retainpdf_pipeline/ocr/ocr_provider/provider_pipeline.py)
+- [`backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/provider_pipeline.py`](../../../../backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/provider_pipeline.py)
 
 ### See what a stage spec looks like
 
-- [`backend/pipeline/retainpdf_pipeline/foundation/shared/stage_specs.py`](../pipeline/retainpdf_pipeline/foundation/shared/stage_specs.py)
+- [`backend/pipeline/retainpdf_pipeline/foundation/shared/stage_specs.py`](../../../../backend/pipeline/retainpdf_pipeline/foundation/shared/stage_specs.py)
 
 ### See the final main chain result
 

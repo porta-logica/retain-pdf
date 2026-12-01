@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/api-reorg/20261019-书库接口审计明细/A-书与书库列表合集.md](../../../../../docs/ops/planning/api-reorg/20261019-书库接口审计明细/A-书与书库列表合集.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/api-reorg/20261019-书库接口审计明细/A-书与书库列表合集.md](../../../../../../../docs/ops/planning/api-reorg/20261019-书库接口审计明细/A-书与书库列表合集.md). The Chinese original is authoritative.
 
 # Books, Book List, Search, Collections
 

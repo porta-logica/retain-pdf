@@ -1,4 +1,4 @@
-> English translation of [docs/adr/0004-rendering-layer-boundaries.md](../../../../../docs/adr/0004-rendering-layer-boundaries.md). The Chinese original is authoritative.
+> English translation of [docs/adr/0004-rendering-layer-boundaries.md](../../../../docs/adr/0004-rendering-layer-boundaries.md). The Chinese original is authoritative.
 
 # 0004 Layering of the Rendering Layer based on workflow/analysis/source/layout/output
 

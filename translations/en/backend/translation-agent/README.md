@@ -1,4 +1,4 @@
-> English translation of [backend/translation-agent/README.md](../../../../../backend/translation-agent/README.md). The Chinese original is authoritative.
+> English translation of [backend/translation-agent/README.md](../../../../backend/translation-agent/README.md). The Chinese original is authoritative.
 
 # retainpdf-translation-agent
 

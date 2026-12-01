@@ -1,8 +1,8 @@
-> English translation of [backend/packages/retainpdf-data/src/ocr_provider/paddle/JSON_README/block_label_mapping_README.md](../../../../../backend/packages/retainpdf-data/src/ocr_provider/paddle/JSON_README/block_label_mapping_README.md). The Chinese original is authoritative.
+> English translation of [backend/packages/retainpdf-data/src/ocr_provider/paddle/JSON_README/block_label_mapping_README.md](../../../../../../../../../backend/packages/retainpdf-data/src/ocr_provider/paddle/JSON_README/block_label_mapping_README.md). The Chinese original is authoritative.
 
 # Paddle block_label Initial Mapping Table
 
-This document is based on the actual enumerated results from `layoutParsingResults[*].prunedResult.parsing_res_list[*].block_label` in the `json_full.json` file ([../json_full.json](../json_full.json)), with the goal of providing a stable initial mapping for the `Paddle -> document.v1` adapter.
+This document is based on the actual enumerated results from `layoutParsingResults[*].prunedResult.parsing_res_list[*].block_label` in the `json_full.json` file ([../json_full.json](../../../../../../../../../backend/packages/retainpdf-data/src/ocr_provider/paddle/json_full.json)), with the goal of providing a stable initial mapping for the `Paddle -> document.v1` adapter.
 
 > This is a record of observations based on a sample, and does not represent the complete set of Paddle labels. See the official 25-class baseline, current implementation coverage, and upgrade requirements in [`docs/core/paddle_ocr_api/layout-labels.md`](../../../../../../../../docs/core/paddle_ocr_api/layout-labels.md).
 

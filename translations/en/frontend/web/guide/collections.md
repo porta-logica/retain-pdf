@@ -2,17 +2,17 @@
 
 # Collections
 
-![Collections](images/collections/collections.jpg)
+![Collections](../../../../../frontend/web/guide/images/collections/collections.jpg)
 
 Group books into collections, such as "Chemistry" or "Textbooks for this semester." A single book can be added to multiple collections.
 
-1.  At the top, switch to the **Collections** view ( ![Collections](icons/collections.svg) ) and click **New Collection**.
+1.  At the top, switch to the **Collections** view ( ![Collections](../../../../../frontend/web/guide/icons/collections.svg) ) and click **New Collection**.
 2.  Enter a name and select the books you want to add.
 3.  Click **Save**.
 
 | What you want to do | Click here |
 |---|---|
-| Add books to a collection | **Manage** on the collection card; or, in the book's details under "Overview," click the collection name; or, from the bookshelf, click ![Batch](icons/batch.svg) → Add to Collection. |
+| Add books to a collection | **Manage** on the collection card; or, in the book's details under "Overview," click the collection name; or, from the bookshelf, click ![Batch](../../../../../frontend/web/guide/icons/batch.svg) → Add to Collection. |
 | Rename or delete a collection | **Manage** on the collection card (deleting a collection does not delete the books within it). |
 
 <details>

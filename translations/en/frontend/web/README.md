@@ -1,4 +1,4 @@
-> English translation of [frontend/web/README.md](../../../../../frontend/web/README.md). The Chinese original is authoritative.
+> English translation of [frontend/web/README.md](../../../../frontend/web/README.md). The Chinese original is authoritative.
 
 # RetainPDF Web Main Site
 

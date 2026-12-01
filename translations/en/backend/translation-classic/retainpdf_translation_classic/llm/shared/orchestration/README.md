@@ -1,4 +1,4 @@
-> English translation of [backend/translation-classic/retainpdf_translation_classic/llm/shared/orchestration/README.md](../../../../../backend/translation-classic/retainpdf_translation_classic/llm/shared/orchestration/README.md). The Chinese original is authoritative.
+> English translation of [backend/translation-classic/retainpdf_translation_classic/llm/shared/orchestration/README.md](../../../../../../../../backend/translation-classic/retainpdf_translation_classic/llm/shared/orchestration/README.md). The Chinese original is authoritative.
 
 # Translation LLM Orchestration
 

@@ -1,4 +1,4 @@
-> English translation of [database/README.md](../../../../../database/README.md). The Chinese original is authoritative.
+> English translation of [database/README.md](../../../database/README.md). The Chinese original is authoritative.
 
 # Data Layer
 

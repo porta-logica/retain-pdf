@@ -1,4 +1,4 @@
-> English translation of [docs/core/paddle_ocr_api/official/README.md](../../../../../docs/core/paddle_ocr_api/official/README.md). The Chinese original is authoritative.
+> English translation of [docs/core/paddle_ocr_api/official/README.md](../../../../../../docs/core/paddle_ocr_api/official/README.md). The Chinese original is authoritative.
 
 # PaddleOCR Official Documentation Archive
 

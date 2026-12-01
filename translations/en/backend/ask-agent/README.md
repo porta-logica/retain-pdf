@@ -1,4 +1,4 @@
-> English translation of [backend/ask-agent/README.md](../../../../../backend/ask-agent/README.md). The Chinese original is authoritative.
+> English translation of [backend/ask-agent/README.md](../../../../backend/ask-agent/README.md). The Chinese original is authoritative.
 
 # retainpdf-ask-agent
 

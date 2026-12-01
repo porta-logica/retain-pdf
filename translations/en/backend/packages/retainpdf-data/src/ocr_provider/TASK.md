@@ -1,4 +1,4 @@
-> English translation of [backend/packages/retainpdf-data/src/ocr_provider/TASK.md](../../../../../backend/packages/retainpdf-data/src/ocr_provider/TASK.md). The Chinese original is authoritative.
+> English translation of [backend/packages/retainpdf-data/src/ocr_provider/TASK.md](../../../../../../../backend/packages/retainpdf-data/src/ocr_provider/TASK.md). The Chinese original is authoritative.
 
 # MinerU Provider Refactoring Task
 

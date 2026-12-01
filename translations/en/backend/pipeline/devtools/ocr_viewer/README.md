@@ -1,4 +1,4 @@
-> English translation of [backend/pipeline/devtools/ocr_viewer/README.md](../../../../../backend/pipeline/devtools/ocr_viewer/README.md). The Chinese original is authoritative.
+> English translation of [backend/pipeline/devtools/ocr_viewer/README.md](../../../../../../backend/pipeline/devtools/ocr_viewer/README.md). The Chinese original is authoritative.
 
 # OCR Classification Viewer
 

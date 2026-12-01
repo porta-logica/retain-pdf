@@ -1,4 +1,4 @@
-> English translation of [backend/math/README.md](../../../../../backend/math/README.md). The Chinese original is authoritative.
+> English translation of [backend/math/README.md](../../../../backend/math/README.md). The Chinese original is authoritative.
 
 # retainpdf-math
 

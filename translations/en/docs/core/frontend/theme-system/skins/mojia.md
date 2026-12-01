@@ -1,4 +1,4 @@
-> English translation of [docs/core/frontend/theme-system/skins/mojia.md](../../../../../docs/core/frontend/theme-system/skins/mojia.md). The Chinese original is authoritative.
+> English translation of [docs/core/frontend/theme-system/skins/mojia.md](../../../../../../../docs/core/frontend/theme-system/skins/mojia.md). The Chinese original is authoritative.
 
 # Theme: Mo Jia
 

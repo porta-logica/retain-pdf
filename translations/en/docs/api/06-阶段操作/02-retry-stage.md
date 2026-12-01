@@ -2,9 +2,9 @@
 
 # retry-stage
 
-> The endpoint address has been reorganized into 8 categories (new address: `/jobs/{job_id}/actions/retry-stage`). The corresponding old addresses will be removed on 2026-10-18 (returning 404). See the old-to-new mapping in [Task Interface Classification](../01-Tasks/04-Task-Interface-Classification.md).
+> The endpoint address has been reorganized into 8 categories (new address: `/jobs/{job_id}/actions/retry-stage`). The corresponding old addresses will be removed on 2026-10-18 (returning 404). See the old-to-new mapping in [Task Interface Classification](../01-任务/04-任务接口分类.md).
 
-Contract: [`job-actions.v1`](../../../contracts/job-actions.v1.schema.json) (Request body: `RetryStageRequest`, Response: `RetryStageSubmissionView`, Frontend types imported from `@retainpdf/contracts/job-actions`).
+Contract: [`job-actions.v1`](../../../../../contracts/job-actions.v1.schema.json) (Request body: `RetryStageRequest`, Response: `RetryStageSubmissionView`, Frontend types imported from `@retainpdf/contracts/job-actions`).
 
 ## Endpoint
 
@@ -40,7 +40,7 @@ This endpoint allows users to trigger the subsequent workflow from a specific st
 - `stage`: `ocr`, `translation`, `render`, `refine`.
 - `mode`: Optional. Currently only supports `from_stage`.
 - `create_new_job`: Optional. If omitted, `refine` defaults to `false` (runs in place only), while all others default to `true`. `ocr` and `translation` cannot be `false`, and `refine` cannot be `true` (both return 400).
-- `ambiguous_request_policy`: `block` (default) or `accept_duplicate_risk`. When the translation request log contains requests with uncertain results, the translation retry must explicitly include `accept_duplicate_risk` to be allowed; otherwise, it returns 409 `ambiguous_translation_request`. The same applies to OCR retries for uncertain OCR dispatch results (`ambiguous_ocr_dispatch`). You can also first use [OCR Ambiguity Handling](03-Resume-and-OCR-Ambiguity.md#ocr-uncertain-request-results).
+- `ambiguous_request_policy`: `block` (default) or `accept_duplicate_risk`. When the translation request log contains requests with uncertain results, the translation retry must explicitly include `accept_duplicate_risk` to be allowed; otherwise, it returns 409 `ambiguous_translation_request`. The same applies to OCR retries for uncertain OCR dispatch results (`ambiguous_ocr_dispatch`). You can also first use [OCR Ambiguity Handling](03-续跑取消与OCR歧义.md#ocr-请求结果不确定).
 - `refine`: Can only be used with `stage=refine`, see the "Stage Semantics" section below.
 - `overrides`: Optional. Allows modification of specific fields for each stage, which are then merged into the original job's settings. Stage names can only be `ocr`, `translation`, `render`, or `runtime` (otherwise returns 400). The fields for each stage are the same as those defined when creating the job (unknown fields return 400, invalid enum values for `render.engine` return 400). The `runtime.job_id` will be cleared.
   - `overrides.ocr.credential_ref` can replace the original inline OCR token. The inline token can also temporarily replace the original credential reference. The backend removes the replaced token and does not store both.
@@ -56,7 +56,7 @@ This endpoint allows users to trigger the subsequent workflow from a specific st
 - `refine`: Reuses all artifacts and performs an in-place re-run (can only be used with `create_new_job=false`, defaults to `false` if omitted), first refining the already submitted translation and then rendering it again.
   It can include `{"refine": {"mode": "review_only" | "review_and_fix" | "editorial", "start_page": 3, "end_page": 5, "max_items": 0, "max_tokens": 0}}`. Page numbers are 1-based and inclusive; if omitted, they default to the entire book and `review_and_fix`. Returns 400 for unrecognized keys within the `refine` object.
   `max_items` / `max_tokens` specify the upper limit for this refinement session (0 = unlimited); if omitted, it's unlimited (review the entire book). **Does not use** the `refine_max_items` / `refine_max_tokens` values stored in the job. If the refinement was interrupted midway, the `review.next_page` in the report will indicate the first unreviewed page, which can be used as the starting point for the refinement.
-  The refinement parameters for this session are temporary and will not be written to the job's `translation.refine`. See the report in [Refinement Report](../08-Debugging-and-Diagnostics/06-Translation-Report.md#refinement-report).
+  The refinement parameters for this session are temporary and will not be written to the job's `translation.refine`. See the report in [Refinement Report](../08-调试诊断/06-翻译报告.md#精修报告).
   Refinement runs before the rendering stage (picks up errors, `review_and_fix` then makes targeted corrections), and then rendering is performed once. Accepted changes are added to the translation revision history (`source=refine`), and the original translation can be retrieved. After the process is complete (success, failure, or cancellation), the modified pages are recorded in the side-by-side viewing system. Refinement requires a model, so the task must still have `translation.credential_ref` / `reviewer_credential_ref` (inline keys are not accepted in the `overrides`). If these were cleared during a previous full re-render, they must be provided in `overrides.translation` along with `model`, `base_url`, and `credential_ref` (otherwise, returns 400). Jobs that are queued or running return 409.
 
 ## In-Place Re-run: Handling Old PDFs
@@ -70,12 +70,12 @@ For `render` with `create_new_job=false`, `refine`, and `resume` when selecting 
 
 ## Request Rules
 
-- You can include an `Idempotency-Key` header in the request: A network retry of the same click will reuse the same key, creating only one task, and the second will replay the result of the first (response header: `Idempotent-Replayed: true`), see [Duplicate Submission Prevention](../00-Conventions/06-Duplicate-Submission-Prevention.md).
+- You can include an `Idempotency-Key` header in the request: A network retry of the same click will reuse the same key, creating only one task, and the second will replay the result of the first (response header: `Idempotent-Replayed: true`), see [Duplicate Submission Prevention](../00-约定/06-防重复提交.md).
 
 - If the request body contains unrecognized fields, a `400` error is returned (e.g., misspelling `create_new_job` as `createNewJob`). Allowed fields: `stage`, `mode`, `create_new_job`, `overrides`, `ambiguous_request_policy`, `refine`.
 - A `400` error is returned if the request itself is incorrect: `mode` is not `from_stage`, `refine` object is used in a non-`refine` stage, `create_new_job=false` is used with `ocr` / `translation`, `create_new_job=true` is used with `refine`, or `overrides` is invalid. These errors are independent of the current state of the task.
 - If the request is valid but the task or artifacts are currently unavailable, a `409` error is returned. The `error.details.reason` field explains the reason: `job_active` (the task is running, or another in-place re-run is starting), `stale_resolution` (in-place re-run: the task has been read and then run again, retry after refreshing), `artifacts_missing` (required artifacts or sources are missing), `translations_not_owned` (refinement task is rendering a translation from another task), `ambiguous_translation_request` (translation request has uncertain results, must include `ambiguous_request_policy=accept_duplicate_risk`), `ambiguous_ocr_dispatch` (OCR dispatch results are uncertain, OCR retry requires `accept_duplicate_risk` or first use `resolve-ocr-ambiguity`), `glossary_missing` / `glossary_disabled` (the glossary of the original task has been deleted/disabled when creating a new task), `request_journal_corrupt` (translation request log is corrupted), `model_executor_unsupported` (using a bound Rust model executor), `derived_job_active` (when creating a new task: this task has already triggered a new task that is queued or running; wait for it to complete or cancel it first; starting 2026-11-24).
-  A complete table of error codes is available in [Error Conventions](../00-Conventions/02-Authentication-and-Errors.md#task-operation-409-reasons). Previously, these situations would return 400 (task is running or artifact is missing); now, they consistently return 409.
+  A complete table of error codes is available in [Error Conventions](../00-约定/02-认证与错误.md#任务操作的-409-原因). Previously, these situations would return 400 (task is running or artifact is missing); now, they consistently return 409.
 
 ## Response Example
 
@@ -98,5 +98,5 @@ The `links` and `actions` fields are the same as in the job details (omitted in 
 
 ## Difference from Resume
 
-- `resume` ( [Resume](03-Resume-and-OCR-Ambiguity.md#resume) ) is more for recovering from failures and the point from which to resume is determined by the backend.
+- `resume` ( [Resume](03-续跑取消与OCR歧义.md#续跑) ) is more for recovering from failures and the point from which to resume is determined by the backend.
 - `retry-stage` is used to explicitly re-run a workflow from a specific stage. It can be used for successful tasks, when you want to select a stage, modify parameters, or explicitly accept the risk of duplicated translation requests.

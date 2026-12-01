@@ -1,4 +1,4 @@
-> English translation of [experiments/problem/layout-fit-cross-page-fix.md](../../../../../experiments/problem/layout-fit-cross-page-fix.md). The Chinese original is authoritative.
+> English translation of [experiments/problem/layout-fit-cross-page-fix.md](../../../../experiments/problem/layout-fit-cross-page-fix.md). The Chinese original is authoritative.
 
 # Layout-Fit: Issues with Cross-Page/Cross-Column Layout
 

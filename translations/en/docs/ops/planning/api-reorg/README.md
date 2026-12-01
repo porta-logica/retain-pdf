@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/api-reorg/README.md](../../../../../docs/ops/planning/api-reorg/README.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/api-reorg/README.md](../../../../../../docs/ops/planning/api-reorg/README.md). The Chinese original is authoritative.
 
 # Rust API Documentation and Decision Records
 

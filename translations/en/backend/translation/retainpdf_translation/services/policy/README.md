@@ -1,4 +1,4 @@
-> English translation of [backend/translation/retainpdf_translation/services/policy/README.md](../../../../../backend/translation/retainpdf_translation/services/policy/README.md). The Chinese original is authoritative.
+> English translation of [backend/translation/retainpdf_translation/services/policy/README.md](../../../../../../../backend/translation/retainpdf_translation/services/policy/README.md). The Chinese original is authoritative.
 
 # Policy Documentation
 

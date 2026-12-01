@@ -1,4 +1,4 @@
-> English translation of [docs/core/paddle_ocr_api/official/async_parse_official_excerpt.md](../../../../../docs/core/paddle_ocr_api/official/async_parse_official_excerpt.md). The Chinese original is authoritative.
+> English translation of [docs/core/paddle_ocr_api/official/async_parse_official_excerpt.md](../../../../../../docs/core/paddle_ocr_api/official/async_parse_official_excerpt.md). The Chinese original is authoritative.
 
 # Excerpts from the Official PaddleOCR-VL Service Implementation Guide
 

@@ -6,7 +6,7 @@ This section contains check results, interim analyses, directory migration recor
 
 ## Current Contents
 
-- [Latest Frontend Status Smoke Test Report](./frontend-status-smoke-latest.json)
+- [Latest Frontend Status Smoke Test Report](../../../../../docs/ops/reports/frontend-status-smoke-latest.json)
 - [Backend Directory Migration Records](./backend-directory-restructure.md)
 - [Historical Frontend Optimization Notes](./frontend-optimization-notes.md)
 

@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/translation-package/README.md](../../../../../docs/ops/planning/translation-package/README.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/translation-package/README.md](../../../../../../docs/ops/planning/translation-package/README.md). The Chinese original is authoritative.
 
 # Translation Package Decomposition Log
 

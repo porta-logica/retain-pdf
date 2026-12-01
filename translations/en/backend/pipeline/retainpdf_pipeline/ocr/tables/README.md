@@ -1,4 +1,4 @@
-> English translation of [backend/pipeline/retainpdf_pipeline/ocr/tables/README.md](../../../../../backend/pipeline/retainpdf_pipeline/ocr/tables/README.md). The Chinese original is authoritative.
+> English translation of [backend/pipeline/retainpdf_pipeline/ocr/tables/README.md](../../../../../../../backend/pipeline/retainpdf_pipeline/ocr/tables/README.md). The Chinese original is authoritative.
 
 # ocr/tables
 

@@ -1,4 +1,4 @@
-> English translation of [frontend/web/src/styles/ARCHITECTURE.md](../../../../../frontend/web/src/styles/ARCHITECTURE.md). The Chinese original is authoritative.
+> English translation of [frontend/web/src/styles/ARCHITECTURE.md](../../../../../../frontend/web/src/styles/ARCHITECTURE.md). The Chinese original is authoritative.
 
 # Frontend CSS Architecture
 

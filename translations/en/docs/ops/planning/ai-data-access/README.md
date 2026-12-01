@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/ai-data-access/README.md](../../../../../docs/ops/planning/ai-data-access/README.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/ai-data-access/README.md](../../../../../../docs/ops/planning/ai-data-access/README.md). The Chinese original is authoritative.
 
 # AI Data Acquisition for Books (Starting November 2026)
 

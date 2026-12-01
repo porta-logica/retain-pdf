@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/frontend-migration/feature-migration-playbook.md](../../../../../docs/ops/planning/frontend-migration/feature-migration-playbook.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/frontend-migration/feature-migration-playbook.md](../../../../../../docs/ops/planning/frontend-migration/feature-migration-playbook.md). The Chinese original is authoritative.
 
 # Manual for Migrating Individual Features to `src/features`
 

@@ -1,4 +1,4 @@
-> English translation of [frontend/web/src/assets/BRAND-LOGOS.md](../../../../../frontend/web/src/assets/BRAND-LOGOS.md). The Chinese original is authoritative.
+> English translation of [frontend/web/src/assets/BRAND-LOGOS.md](../../../../../../frontend/web/src/assets/BRAND-LOGOS.md). The Chinese original is authoritative.
 
 # Vendor and Model Logos (providers/、models/)
 

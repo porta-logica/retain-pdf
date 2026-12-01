@@ -25,7 +25,7 @@ If you just want to find answers quickly, please follow this order:
   - Product list, download links, artifact boundaries, troubleshooting
 - [04-Collaboration and Boundaries](./04-协作与边界.md)
   - Collaboration agreements, layered boundaries, landing rules, large model permission boundaries
-- [12-job_runner Boundaries](./12-job_runner%20%E8%BE%B9%E7%95%8C.md)
+- [12-job_runner Boundaries](../../../../../docs/core/rust_api/12-job_runner 边界.md)
   - Module responsibilities of the backend runtime execution layer, landing rules, boundary separation
 
 ## Legacy Documents

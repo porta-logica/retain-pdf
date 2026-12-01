@@ -1,4 +1,4 @@
-> English translation of [docs/adr/0005-shell-and-backends.md](../../../../../docs/adr/0005-shell-and-backends.md). The Chinese original is authoritative.
+> English translation of [docs/adr/0005-shell-and-backends.md](../../../../docs/adr/0005-shell-and-backends.md). The Chinese original is authoritative.
 
 # ADR-002: Shell + Backend Process Group
 

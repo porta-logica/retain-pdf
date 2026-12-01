@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/body-typesetting/README.md](../../../../../docs/ops/planning/body-typesetting/README.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/body-typesetting/README.md](../../../../../../docs/ops/planning/body-typesetting/README.md). The Chinese original is authoritative.
 
 # Body Text Layout (Starting November 2026)
 

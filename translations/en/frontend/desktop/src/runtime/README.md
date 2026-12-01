@@ -1,4 +1,4 @@
-> English translation of [frontend/desktop/src/runtime/README.md](../../../../../frontend/desktop/src/runtime/README.md). The Chinese original is authoritative.
+> English translation of [frontend/desktop/src/runtime/README.md](../../../../../../frontend/desktop/src/runtime/README.md). The Chinese original is authoritative.
 
 This directory contains the runtime environments for the desktop platform.
 

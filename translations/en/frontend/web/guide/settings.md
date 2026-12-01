@@ -2,13 +2,13 @@
 
 # Appearance and Command Line
 
-![Appearance](images/settings/appearance.jpg)
+![Appearance](../../../../../frontend/web/guide/images/settings/appearance.jpg)
 
 | What you want | Click here |
 |---|---|
-| Change the color scheme (including dark mode) | ![Settings](icons/settings.svg) → ![Appearance](icons/appearance.svg) **Appearance** |
+| Change the color scheme (including dark mode) | ![Settings](../../../../../frontend/web/guide/icons/settings.svg) → ![Appearance](../../../../../frontend/web/guide/icons/appearance.svg) **Appearance** |
 | Change the font used for translated PDF documents | Settings → Appearance → **Rendering Font** (generally, don't change this) |
-| Use the `retainpdf` command in the terminal | Settings → Update → ![Command Line](icons/terminal.svg) **Install Command Line Tools** (desktop version only) |
+| Use the `retainpdf` command in the terminal | Settings → Update → ![Command Line](../../../../../frontend/web/guide/icons/terminal.svg) **Install Command Line Tools** (desktop version only) |
 
 <details>
 <summary>Detailed Explanation</summary>

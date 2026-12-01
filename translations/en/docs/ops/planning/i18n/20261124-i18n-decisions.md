@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/i18n/20261124-i18n-decisions.md](../../../../../docs/ops/planning/i18n/20261124-i18n-decisions.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/i18n/20261124-i18n-decisions.md](../../../../../../docs/ops/planning/i18n/20261124-i18n-decisions.md). The Chinese original is authoritative.
 
 # i18n Framework — Decisions (2026-11-24)
 

@@ -1,4 +1,4 @@
-> English translation of [backend/pipeline/retainpdf_pipeline/render/README.md](../../../../../backend/pipeline/retainpdf_pipeline/render/README.md). The Chinese original is authoritative.
+> English translation of [backend/pipeline/retainpdf_pipeline/render/README.md](../../../../../../backend/pipeline/retainpdf_pipeline/render/README.md). The Chinese original is authoritative.
 
 ## Rendering Explanation
 
@@ -261,12 +261,12 @@ The regression script checks:
 
 ## Recommended Entry Points
 
-- [render_stage.py](./render_stage.py)
+- [render_stage.py](../../../../../../backend/pipeline/retainpdf_pipeline/render/render_stage.py)
 - [render/workflow](workflow)
 
 ## Formula Regression
 
-If a new formula normalization rule is added, add failing examples to the parameterized regression test in [`devtools/tests/translation/test_formula_math_markers.py`](../../devtools/tests/translation/test_formula_math_markers.py).
+If a new formula normalization rule is added, add failing examples to the parameterized regression test in [`devtools/tests/translation/test_formula_math_markers.py`](../../../../../../backend/pipeline/devtools/tests/translation/test_formula_math_markers.py).
 
 ## Collaboration Rules
 

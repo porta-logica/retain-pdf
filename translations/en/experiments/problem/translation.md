@@ -1,4 +1,4 @@
-> English translation of [experiments/problem/translation.md](../../../../../experiments/problem/translation.md). The Chinese original is authoritative.
+> English translation of [experiments/problem/translation.md](../../../../experiments/problem/translation.md). The Chinese original is authoritative.
 
 # 1. Recommended Overall Architecture
 

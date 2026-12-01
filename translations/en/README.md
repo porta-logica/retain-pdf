@@ -1,4 +1,4 @@
-> English translation of [README.md](../../../../../README.md). The Chinese original is authoritative.
+> English translation of [README.md](../../README.md). The Chinese original is authoritative.
 
 # RetainPDF: A PDF Layout-Preserving Translation Tool
 
@@ -98,4 +98,4 @@ See the [Contributing Guide](CONTRIBUTING.md), [Project Documentation](docs/READ
 
 ## License
 
-This project is distributed under the MIT License. See [LICENSE](LICENSE) for the full text.
+This project is distributed under the MIT License. See [LICENSE](../../LICENSE) for the full text.

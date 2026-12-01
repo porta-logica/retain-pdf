@@ -1,4 +1,4 @@
-> English translation of [docs/core/frontend/theme-system/experimental-ornaments/README.md](../../../../../docs/core/frontend/theme-system/experimental-ornaments/README.md). The Chinese original is authoritative.
+> English translation of [docs/core/frontend/theme-system/experimental-ornaments/README.md](../../../../../../../docs/core/frontend/theme-system/experimental-ornaments/README.md). The Chinese original is authoritative.
 
 # Experimental Symbol Assets (Not Used by Default)
 

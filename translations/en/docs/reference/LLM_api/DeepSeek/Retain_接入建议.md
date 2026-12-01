@@ -1,4 +1,4 @@
-> English translation of [docs/reference/LLM_api/DeepSeek/Retain_接入建议.md](../../../../../docs/reference/LLM_api/DeepSeek/Retain_接入建议.md). The Chinese original is authoritative.
+> English translation of [docs/reference/LLM_api/DeepSeek/Retain_接入建议.md](../../../../../../docs/reference/LLM_api/DeepSeek/Retain_接入建议.md). The Chinese original is authoritative.
 
 # Recommendations for Integration
 
@@ -49,8 +49,8 @@ The files under `tests/fixtures/golden-jobs/**` are historical task snapshots, a
 
 ## 4. Related Documentation
 
-- [Models & Pricing](./模型%20%26%20价格.md)
+- [Models & Pricing](../../../../../../docs/reference/LLM_api/DeepSeek/模型 & 价格.md)
 - [JSON Output](./JSON_output.md)
-- [Tool Calls](./Tool%20Calls.md)
+- [Tool Calls](../../../../../../docs/reference/LLM_api/DeepSeek/Tool Calls.md)
 - [Error Codes](./错误码.md)
-- [Token Usage Calculation](./Token%20用量计算.md)
+- [Token Usage Calculation](../../../../../../docs/reference/LLM_api/DeepSeek/Token 用量计算.md)

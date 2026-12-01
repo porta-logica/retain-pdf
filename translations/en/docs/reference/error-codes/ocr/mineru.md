@@ -1,8 +1,8 @@
-> English translation of [docs/reference/error-codes/ocr/mineru.md](../../../../../docs/reference/error-codes/ocr/mineru.md). The Chinese original is authoritative.
+> English translation of [docs/reference/error-codes/ocr/mineru.md](../../../../../../docs/reference/error-codes/ocr/mineru.md). The Chinese original is authoritative.
 
 # MinerU Error Codes
 
-OCR Service Provider. Host URL: `mineru.net`. Data: [`backend/packages/retainpdf-providers/error-codes/ocr/mineru.json`](../../../../backend/packages/retainpdf-providers/error-codes/ocr/mineru.json); API endpoint: `GET /api/v1/providers/error-codes?provider=mineru`.  Go back to the [error code index](../README.md).
+OCR Service Provider. Host URL: `mineru.net`. Data: [`backend/packages/retainpdf-providers/error-codes/ocr/mineru.json`](../../../../../../backend/packages/retainpdf-providers/error-codes/ocr/mineru.json); API endpoint: `GET /api/v1/providers/error-codes?provider=mineru`.  Go back to the [error code index](../README.md).
 
 The meanings and suggestions are paraphrased; refer to the original source for the complete text.
 
@@ -64,14 +64,14 @@ The "Code" column shows the code returned by the service provider. If the servic
 
 (No code provided)
 
-- [`backend/packages/retainpdf-core/src/job_failure_fallback.rs`](../../../../backend/packages/retainpdf-core/src/job_failure_fallback.rs)
-- [`backend/packages/retainpdf-core/src/job_failure_ocr_provider.rs`](../../../../backend/packages/retainpdf-core/src/job_failure_ocr_provider.rs)
-- [`backend/packages/retainpdf-core/src/job_failure_structured.rs`](../../../../backend/packages/retainpdf-core/src/job_failure_structured.rs)
-- [`backend/packages/retainpdf-data/src/ocr_provider/mineru/errors.rs`](../../../../backend/packages/retainpdf-data/src/ocr_provider/mineru/errors.rs)
-- [`backend/packages/retainpdf-data/src/ocr_provider/mineru/response_error.rs`](../../../../backend/packages/retainpdf-data/src/ocr_provider/mineru/response_error.rs)
-- [`backend/packages/retainpdf-runner/src/job_runner/ocr_flow/mineru_retry.rs`](../../../../backend/packages/retainpdf-runner/src/job_runner/ocr_flow/mineru_retry.rs)
-- [`backend/pipeline/retainpdf_pipeline/ocr/mineru_provider/mineru_api.py`](../../../../backend/pipeline/retainpdf_pipeline/ocr/mineru_provider/mineru_api.py)
-- [`backend/pipeline/retainpdf_pipeline/ocr/provider_failures.py`](../../../../backend/pipeline/retainpdf_pipeline/ocr/provider_failures.py)
+- [`backend/packages/retainpdf-core/src/job_failure_fallback.rs`](../../../../../../backend/packages/retainpdf-core/src/job_failure_fallback.rs)
+- [`backend/packages/retainpdf-core/src/job_failure_ocr_provider.rs`](../../../../../../backend/packages/retainpdf-core/src/job_failure_ocr_provider.rs)
+- [`backend/packages/retainpdf-core/src/job_failure_structured.rs`](../../../../../../backend/packages/retainpdf-core/src/job_failure_structured.rs)
+- [`backend/packages/retainpdf-data/src/ocr_provider/mineru/errors.rs`](../../../../../../backend/packages/retainpdf-data/src/ocr_provider/mineru/errors.rs)
+- [`backend/packages/retainpdf-data/src/ocr_provider/mineru/response_error.rs`](../../../../../../backend/packages/retainpdf-data/src/ocr_provider/mineru/response_error.rs)
+- [`backend/packages/retainpdf-runner/src/job_runner/ocr_flow/mineru_retry.rs`](../../../../../../backend/packages/retainpdf-runner/src/job_runner/ocr_flow/mineru_retry.rs)
+- [`backend/pipeline/retainpdf_pipeline/ocr/mineru_provider/mineru_api.py`](../../../../../../backend/pipeline/retainpdf_pipeline/ocr/mineru_provider/mineru_api.py)
+- [`backend/pipeline/retainpdf_pipeline/ocr/provider_failures.py`](../../../../../../backend/pipeline/retainpdf_pipeline/ocr/provider_failures.py)
 
 ## Notes
 

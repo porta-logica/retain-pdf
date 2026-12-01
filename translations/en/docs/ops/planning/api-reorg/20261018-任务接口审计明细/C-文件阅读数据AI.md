@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/api-reorg/20261018-任务接口审计明细/C-文件阅读数据AI.md](../../../../../docs/ops/planning/api-reorg/20261018-任务接口审计明细/C-文件阅读数据AI.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/api-reorg/20261018-任务接口审计明细/C-文件阅读数据AI.md](../../../../../../../docs/ops/planning/api-reorg/20261018-任务接口审计明细/C-文件阅读数据AI.md). The Chinese original is authoritative.
 
 ```
 # Files, Reader, Data, AI Documentation (files + reader + data + ai)

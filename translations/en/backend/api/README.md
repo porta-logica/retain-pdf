@@ -1,4 +1,4 @@
-> English translation of [backend/api/README.md](../../../../../backend/api/README.md). The Chinese original is authoritative.
+> English translation of [backend/api/README.md](../../../../backend/api/README.md). The Chinese original is authoritative.
 
 # Rust API Documentation
 
@@ -19,13 +19,13 @@ This index answers one question:
 4.  Team collaboration boundaries and layering rules:
     [`RUST_API_ARCHITECTURE.md`](RUST_API_ARCHITECTURE.md)
 5.  The four boundaries of Rust-side artifacts:
-    [`10-Rust 侧 Artifact Boundary.md`](../../docs/core/rust_api/10-Rust%20%E4%BE%A7%20Artifact%20Boundary.md)
+    [`10-Rust 侧 Artifact Boundary.md`](../../../../docs/core/rust_api/10-Rust 侧 Artifact Boundary.md)
 6.  The contract between Rust and Python stages:
     [`STAGE_EXECUTION_CONTRACT.md`](STAGE_EXECUTION_CONTRACT.md)
 7.  Stage events and failure protocols:
     [`../docs/core/rust_api/11-阶段事件与失败协议.md`](../../docs/core/rust_api/11-%E9%98%B6%E6%AE%B5%E4%BA%8B%E4%BB%B6%E4%B8%8E%E5%A4%B1%E8%B4%A5%E5%8D%8F%E8%AE%AE.md)
 8.  The `job_runner` runtime boundary:
-    [`../docs/core/rust_api/12-job_runner 边界.md`](../../docs/core/rust_api/12-job_runner%20%E8%BE%B9%E7%95%8C.md)
+    [`../docs/core/rust_api/12-job_runner 边界.md`](../../../../docs/core/rust_api/12-job_runner 边界.md)
 9.  The OCR provider boundary:
     [`OCR_PROVIDER_CONTRACT.md`](OCR_PROVIDER_CONTRACT.md)
 10. Summary of Paddle OCR asynchronous API:
@@ -41,7 +41,7 @@ This index answers one question:
     Only covers the responsibilities of the current directories, and primarily answers the question: "Which directory should I modify the code in?"
 -   [`RUST_API_ARCHITECTURE.md`](RUST_API_ARCHITECTURE.md)
     Only covers the current team collaboration boundaries, and primarily answers the question: "Where should I make changes, and which layers should not be crossed?"
--   [`10-Rust 侧 Artifact Boundary.md`](../../docs/core/rust_api/10-Rust%20%E4%BE%A7%20Artifact%20Boundary.md)
+-   [`10-Rust 侧 Artifact Boundary.md`](../../../../docs/core/rust_api/10-Rust 侧 Artifact Boundary.md)
     Only covers the Rust-side artifact boundary, and primarily answers the question: "What is the responsibility of each of the four layers: provider raw / normalized / published artifact / download API?"
 -   [`docs/api/`](../../docs/api/README.md)
     Only covers external HTTP behavior, and primarily answers the question: "How to call the API, what is returned, and which fields are part of the official contract?"
@@ -51,7 +51,7 @@ This index answers one question:
     Only covers the specification contract for the stage worker, and primarily answers the question: "How does Rust pass execution input to Python?"
 -   [`../docs/core/rust_api/11-阶段事件与失败协议.md`](../../docs/core/rust_api/11-%E9%98%B6%E6%AE%B5%E4%BA%8B%E4%BB%B6%E4%B8%8E%E5%A4%B1%E8%B4%A5%E5%8D%8F%E8%AE%AE.md)
     Only covers the official protocols for status/events/failures, and primarily answers the question: "How does Python send events, how does Rust canonicalize them, and which fields should the frontend consume?"
--   [`../docs/core/rust_api/12-job_runner 边界.md`](../../docs/core/rust_api/12-job_runner%20%E8%BE%B9%E7%95%8C.md)
+-   [`../docs/core/rust_api/12-job_runner 边界.md`](../../../../docs/core/rust_api/12-job_runner 边界.md)
     Only covers the runtime execution layer boundary, and primarily answers the question: "When modifying the `job_runner`, which module should the logic be placed in?"
 -   [`OCR_PROVIDER_CONTRACT.md`](OCR_PROVIDER_CONTRACT.md)
     Only covers the provider adapter boundary, and primarily answers the question: "Where are MinerU and Paddle distributed and collected?"

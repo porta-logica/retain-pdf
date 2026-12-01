@@ -1,4 +1,4 @@
-> English translation of [backend/packages/retainpdf-data/src/ocr_provider/paddle/API_SUMMARY.md](../../../../../backend/packages/retainpdf-data/src/ocr_provider/paddle/API_SUMMARY.md). The Chinese original is authoritative.
+> English translation of [backend/packages/retainpdf-data/src/ocr_provider/paddle/API_SUMMARY.md](../../../../../../../../backend/packages/retainpdf-data/src/ocr_provider/paddle/API_SUMMARY.md). The Chinese original is authoritative.
 
 # Paddle OCR API Summary
 
@@ -13,7 +13,7 @@ Related resources:
 - Paddle official asynchronous API examples:
   [`AsyncParse.md`](AsyncParse.md)
 - Rust client:
-  [`client.rs`](client.rs)
+  [`client.rs`](../../../../../../../../backend/packages/retainpdf-data/src/ocr_provider/paddle/client.rs)
 - Python client:
   [`services/pipeline/retainpdf_pipeline/ocr/ocr_provider/paddle_api.py`](../../../../../../pipeline/retainpdf_pipeline/ocr/ocr_provider/paddle_api.py)
 - Provider boundary:
@@ -34,7 +34,7 @@ Default base URL:
 Current code entry points:
 
 - Rust:
-  [`client.rs`](client.rs)
+  [`client.rs`](../../../../../../../../backend/packages/retainpdf-data/src/ocr_provider/paddle/client.rs)
 - Python:
   [`paddle_api.py`](../../../../../../pipeline/retainpdf_pipeline/ocr/ocr_provider/paddle_api.py)
 
@@ -112,7 +112,7 @@ Current system-wide state mapping:
 
 Implementation:
 
-- [`status.rs`](status.rs)
+- [`status.rs`](../../../../../../../../backend/packages/retainpdf-data/src/ocr_provider/paddle/status.rs)
 
 ### 3.3 Downloading the result
 
@@ -132,7 +132,7 @@ Into a provider raw payload that the subsequent adapter can consume.
 Implementation:
 
 - Rust:
-  [`client.rs`](client.rs)
+  [`client.rs`](../../../../../../../../backend/packages/retainpdf-data/src/ocr_provider/paddle/client.rs)
 - Python:
   [`paddle_api.py`](../../../../../../pipeline/retainpdf_pipeline/ocr/ocr_provider/paddle_api.py)
 
@@ -182,7 +182,7 @@ The transport layer currently handles these types of errors:
 
 Rust error mapping:
 
-- [`errors.rs`](errors.rs)
+- [`errors.rs`](../../../../../../../../backend/packages/retainpdf-data/src/ocr_provider/paddle/errors.rs)
 
 ## 6. Boundary with `document.v1`
 

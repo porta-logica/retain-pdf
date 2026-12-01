@@ -1,4 +1,4 @@
-> English translation of [frontend/web/src/app/detail/README.md](../../../../../frontend/web/src/app/detail/README.md). The Chinese original is authoritative.
+> English translation of [frontend/web/src/app/detail/README.md](../../../../../../../frontend/web/src/app/detail/README.md). The Chinese original is authoritative.
 
 # `app/detail` – Task Details Page
 

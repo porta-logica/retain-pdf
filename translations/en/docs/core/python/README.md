@@ -10,9 +10,9 @@ Recommended reading order:
 2. [Translation Layer Explanation](./translation.md)
 3. [Python Dependency Source of Truth](./dependency_source_of_truth.md)
 4. [Pipeline Dependency Explanation](./pipeline_dependencies.md)
-5. [Pipeline Dependency Manifest (JSON)](./pipeline_dependencies.json)
-6. [Runtime Requirements Input](./pipeline_runtime_requirements.in)
-7. [Testing Requirements Input](./pipeline_test_requirements.in)
+5. [Pipeline Dependency Manifest (JSON)](../../../../../docs/core/python/pipeline_dependencies.json)
+6. [Runtime Requirements Input](../../../../../docs/core/python/pipeline_runtime_requirements.in)
+7. [Testing Requirements Input](../../../../../docs/core/python/pipeline_test_requirements.in)
 
 Maintenance Principles:
 

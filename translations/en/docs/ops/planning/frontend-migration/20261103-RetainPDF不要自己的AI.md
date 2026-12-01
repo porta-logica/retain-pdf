@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/frontend-migration/20261103-RetainPDF不要自己的AI.md](../../../../../docs/ops/planning/frontend-migration/20261103-RetainPDF不要自己的AI.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/frontend-migration/20261103-RetainPDF不要自己的AI.md](../../../../../../docs/ops/planning/frontend-migration/20261103-RetainPDF不要自己的AI.md). The Chinese original is authoritative.
 
 # RetainPDF: Removing Our Own AI
 

@@ -1,4 +1,4 @@
-> English translation of [backend/pipeline/PIPELINE_DIRECTORY_MAP.md](../../../../../backend/pipeline/PIPELINE_DIRECTORY_MAP.md). The Chinese original is authoritative.
+> English translation of [backend/pipeline/PIPELINE_DIRECTORY_MAP.md](../../../../backend/pipeline/PIPELINE_DIRECTORY_MAP.md). The Chinese original is authoritative.
 
 # Python Pipeline Directory Map
 
@@ -44,12 +44,12 @@ The following subcommands of `retainpdf-pipeline` are not called by Rust, but ar
 - `provider-case`: OCR to rendering, all-in-one.
 - `provider-ocr`, `normalize-ocr`, `translate-only`, `render-only`: Uses the same implementation as the production stages for easy individual testing.
 
-Subcommand dispatch is handled in [`retainpdf_pipeline/entrypoints/console.py`](./retainpdf_pipeline/entrypoints/console.py).
+Subcommand dispatch is handled in [`retainpdf_pipeline/entrypoints/console.py`](../../../../backend/pipeline/retainpdf_pipeline/entrypoints/console.py).
 
 ## Most common entry points
 
 - To modify the command-line entry point:
-  [`retainpdf_pipeline/entrypoints/`](./retainpdf_pipeline/entrypoints/), and the `__main__.py` file for each stage
+  [`retainpdf_pipeline/entrypoints/`](../../../../backend/pipeline/retainpdf_pipeline/entrypoints), and the `__main__.py` file for each stage
 - To modify OCR provider integration:
   [`retainpdf_pipeline/ocr/ocr_provider/`](./retainpdf_pipeline/ocr/ocr_provider)
 - To modify the unified OCR contract:
@@ -74,9 +74,9 @@ Subcommand dispatch is handled in [`retainpdf_pipeline/entrypoints/console.py`](
 ### `retainpdf_pipeline/runtime/pipeline/`
 
 - Purpose:
-  - [`render_only_pipeline.py`](./retainpdf_pipeline/runtime/pipeline/render_only_pipeline.py):
+  - [`render_only_pipeline.py`](../../../../backend/pipeline/retainpdf_pipeline/runtime/pipeline/render_only_pipeline.py):
     Entry point for the production rendering process. Runs refine before rendering and refreshes translation quality control after rendering.
-  - [`book_pipeline.py`](./retainpdf_pipeline/runtime/pipeline/book_pipeline.py):
+  - [`book_pipeline.py`](../../../../backend/pipeline/retainpdf_pipeline/runtime/pipeline/book_pipeline.py):
     The local `book` command chains translation and rendering in a single process; not used in production.
 - What not to do:
   Do not understand the original service provider JSON, do not absorb translation strategy details, and do not implement the low-level rendering of PDFs.
@@ -88,19 +88,19 @@ Subcommand dispatch is handled in [`retainpdf_pipeline/entrypoints/console.py`](
 - Entry condition:
   Enter when modifying the original OCR -> `document.v1.json` adaptation, default field values, and schema validation.
 - Key files:
-  - [`normalize_pipeline.py`](./retainpdf_pipeline/ocr/document_schema/normalize_pipeline.py)
+  - [`normalize_pipeline.py`](../../../../backend/pipeline/retainpdf_pipeline/ocr/document_schema/normalize_pipeline.py)
     Normalization worker (`python -m retainpdf_pipeline.ocr normalize-ocr`).
-  - [`adapters.py`](./retainpdf_pipeline/ocr/document_schema/adapters.py)
+  - [`adapters.py`](../../../../backend/pipeline/retainpdf_pipeline/ocr/document_schema/adapters.py)
     The main adapter from original results to normalized documents; each provider's adapter is in `provider_adapters/`.
-  - [`pdf_geometry.py`](./retainpdf_pipeline/ocr/document_schema/pdf_geometry.py)
+  - [`pdf_geometry.py`](../../../../backend/pipeline/retainpdf_pipeline/ocr/document_schema/pdf_geometry.py)
     Common geometry for all providers: scaling to the original PDF, filling in missing rows for blocks without real rows.
-  - [`estimated_lines.py`](./retainpdf_pipeline/ocr/document_schema/estimated_lines.py)
+  - [`estimated_lines.py`](../../../../backend/pipeline/retainpdf_pipeline/ocr/document_schema/estimated_lines.py)
     Estimating and splitting lines, including formula fragments within lines.
-  - [`finalize.py`](./retainpdf_pipeline/ocr/document_schema/finalize.py)
+  - [`finalize.py`](../../../../backend/pipeline/retainpdf_pipeline/ocr/document_schema/finalize.py)
     The final steps of normalization (scaling -> filling rows -> refreshing report), used by all normalization paths.
-  - [`page_bounds.py`](./retainpdf_pipeline/ocr/document_schema/page_bounds.py)
+  - [`page_bounds.py`](../../../../backend/pipeline/retainpdf_pipeline/ocr/document_schema/page_bounds.py)
     Blocks slightly exceeding the page boundaries are clipped back into the page.
-  - [`reporting.py`](./retainpdf_pipeline/ocr/document_schema/reporting.py)
+  - [`reporting.py`](../../../../backend/pipeline/retainpdf_pipeline/ocr/document_schema/reporting.py)
     Reading and summarizing the normalization report.
 
 ### `retainpdf_pipeline/ocr/ocr_provider/`
@@ -110,13 +110,13 @@ Subcommand dispatch is handled in [`retainpdf_pipeline/entrypoints/console.py`](
 - Entry condition:
   Enter when modifying provider dispatch, Paddle / GLM-OCR calls on the Python side, and when OCR is streamed.
 - Key files:
-  - [`provider_pipeline.py`](./retainpdf_pipeline/ocr/ocr_provider/provider_pipeline.py)
+  - [`provider_pipeline.py`](../../../../backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/provider_pipeline.py)
     Implementation of `python -m retainpdf_pipeline.ocr provider-ocr`.
-  - [`drivers.py`](./retainpdf_pipeline/ocr/ocr_provider/drivers.py)
+  - [`drivers.py`](../../../../backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/drivers.py)
     Provider dispatch based on the spec.
-  - [`paddle_api.py`](./retainpdf_pipeline/ocr/ocr_provider/paddle_api.py)
+  - [`paddle_api.py`](../../../../backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/paddle_api.py)
     Paddle asynchronous API integration.
-  - [`paddle_normalize.py`](./retainpdf_pipeline/ocr/ocr_provider/paddle_normalize.py)
+  - [`paddle_normalize.py`](../../../../backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/paddle_normalize.py)
     Normalization of Paddle documents, geometry is in `document_schema/pdf_geometry.py`.
 
 ### `retainpdf_pipeline/ocr/mineru_provider/`
@@ -133,15 +133,15 @@ Subcommand dispatch is handled in [`retainpdf_pipeline/entrypoints/console.py`](
 - Entry condition:
   Enter when modifying the worker spec reading, stdout protocol, and task directory; modify the translation strategy, LLM scheduling, continuation, payload storage, and failure diagnosis in the translation package.
 - Key files:
-  - [`__main__.py`](./retainpdf_pipeline/translate/__main__.py)
+  - [`__main__.py`](../../../../backend/pipeline/retainpdf_pipeline/translate/__main__.py)
     Process entry point for `python -m retainpdf_pipeline.translate`.
-  - [`translation_stage.py`](./retainpdf_pipeline/translate/translation_stage.py)
+  - [`translation_stage.py`](../../../../backend/pipeline/retainpdf_pipeline/translate/translation_stage.py)
     Translation stage facade.
-  - [`entrypoints/translate_only_pipeline.py`](./retainpdf_pipeline/translate/entrypoints/translate_only_pipeline.py)
+  - [`entrypoints/translate_only_pipeline.py`](../../../../backend/pipeline/retainpdf_pipeline/translate/entrypoints/translate_only_pipeline.py)
     Translation worker wrapper entry point.
-  - [`entrypoints/domain_prewarm.py`](./retainpdf_pipeline/translate/entrypoints/domain_prewarm.py)
+  - [`entrypoints/domain_prewarm.py`](../../../../backend/pipeline/retainpdf_pipeline/translate/entrypoints/domain_prewarm.py)
     Domain preheating process entry point.
-  - [`entrypoints/from_ocr_pipeline.py`](./retainpdf_pipeline/translate/entrypoints/from_ocr_pipeline.py)
+  - [`entrypoints/from_ocr_pipeline.py`](../../../../backend/pipeline/retainpdf_pipeline/translate/entrypoints/from_ocr_pipeline.py)
     Entry point for the local `book` / `translate-from-ocr` command.
 
 ### `retainpdf_pipeline/render/`
@@ -152,19 +152,19 @@ Subcommand dispatch is handled in [`retainpdf_pipeline/entrypoints/console.py`](
   Enter when modifying overlays, Typst, background repair, compression, and the render-only protocol. See
   [`render/README.md`](./retainpdf_pipeline/render/README.md) for directory details.
 - Key files:
-  - [`__main__.py`](./retainpdf_pipeline/render/__main__.py)
+  - [`__main__.py`](../../../../backend/pipeline/retainpdf_pipeline/render/__main__.py)
     Process entry point for `python -m retainpdf_pipeline.render` (redirects to `runtime/pipeline/render_only_pipeline.py`).
-  - [`render_stage.py`](./retainpdf_pipeline/render/render_stage.py)
+  - [`render_stage.py`](../../../../backend/pipeline/retainpdf_pipeline/render/render_stage.py)
     Rendering stage facade.
-  - [`translation_loader.py`](./retainpdf_pipeline/render/translation_loader.py)
+  - [`translation_loader.py`](../../../../backend/pipeline/retainpdf_pipeline/render/translation_loader.py)
     Reads `translation-manifest.json` and each page payload.
-  - [`render_inputs.py`](./retainpdf_pipeline/render/render_inputs.py)
+  - [`render_inputs.py`](../../../../backend/pipeline/retainpdf_pipeline/render/render_inputs.py)
     Render-only input protocol interface.
-  - [`workflow/render_only.py`](./retainpdf_pipeline/render/workflow/render_only.py)
+  - [`workflow/render_only.py`](../../../../backend/pipeline/retainpdf_pipeline/render/workflow/render_only.py)
     Rendering worker core.
-  - [`workflow/prepare_stage.py`](./retainpdf_pipeline/render/workflow/prepare_stage.py)
+  - [`workflow/prepare_stage.py`](../../../../backend/pipeline/retainpdf_pipeline/render/workflow/prepare_stage.py)
     Rendering preparation process entry point.
-  - [`output/typst/`](./retainpdf_pipeline/render/output/typst)
+  - [`output/typst/`](../../../../backend/pipeline/retainpdf_pipeline/render/output/typst)
     Typst output main chain.
 
 ### `retainpdf_pipeline/services/pipeline_shared/`

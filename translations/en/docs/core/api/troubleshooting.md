@@ -61,7 +61,7 @@ Task execution logs include `job{job_id=…}`.
   The older method can still be used: add `,retainpdf_api::access=debug` to the default `RUST_LOG` (see `backend/api/src/main.rs` for `DEFAULT_LOG_FILTER`). This logs `request finished` (status code and latency only).
 - To send logs to a log collector, set `RUST_LOG_FORMAT=json`: each log entry is a JSON object with `timestamp`, `level`, `target`, and `fields`. The current span is in `span`, and the outer spans are in `spans` (the request ID is in the `request_id` of the `request` span). By default, the logs are still in text format.
 - 5xx errors are logged as errors by `tower_http`.
-- Error rates and P95 latency can be viewed using `GET /metrics` (starting on 2026-11-24, requires authentication, in Prometheus text format, grouped by route template). See [Operational Metrics](../../api/08-debugging-and-troubleshooting/04-operational-metrics.md) for details on how to access them.
+- Error rates and P95 latency can be viewed using `GET /metrics` (starting on 2026-11-24, requires authentication, in Prometheus text format, grouped by route template). See [Operational Metrics](../../api/08-调试诊断/04-运维指标.md) for details on how to access them.
   To view offline, use the `ops/development/route_usage_report.py` script (which reads the same counters and lists interfaces with 5xx errors or latencies exceeding 1 second).
 - `GET /health` provides the status of the runtime, disk, and sub-services.
 

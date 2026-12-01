@@ -1,8 +1,8 @@
-> English translation of [backend/table-agent/README.md](../../../../../backend/table-agent/README.md). The Chinese original is authoritative.
+> English translation of [backend/table-agent/README.md](../../../../backend/table-agent/README.md). The Chinese original is authoritative.
 
 # retainpdf-table-agent
 
-This module provides a table agent for RetainPDF. The agent uses a looping process with a defined limit, checking each cell (numbers, superscripts, proper translation of text, consistent translation within the same table). If the defined limit is reached and not all cells have been processed, the entire table is preserved in its original form, without partial translation. For tables where the structure is deemed unreliable by the model, a screenshot of the original table is taken, and a structure tool is used to define the structure before translation. This process is documented in [Table Agent - Independent Package](docs/ops/planning/table-translation/20261123-Table-agent-independent-package.md).
+This module provides a table agent for RetainPDF. The agent uses a looping process with a defined limit, checking each cell (numbers, superscripts, proper translation of text, consistent translation within the same table). If the defined limit is reached and not all cells have been processed, the entire table is preserved in its original form, without partial translation. For tables where the structure is deemed unreliable by the model, a screenshot of the original table is taken, and a structure tool is used to define the structure before translation. This process is documented in [Table Agent - Independent Package](../../docs/ops/planning/table-translation/20261123-表格agent独立成包.md).
 
 The package contains two Python packages:
 
@@ -25,7 +25,7 @@ The `fix_structure(table_model, source=StructureSource(...), chat_fn=...)` funct
 
 ## Origin
 
-This module was created on 2026-11-25 (G1) by porting the table functionality from `retainpdf_translation_classic/services/tables` (T3). The prompts, prompt version (`table_translate.v1`), and cache keys remain unchanged, and existing table caches are still used. Because the core component cannot import the translation model directly, a copy of the JSON parsing function from the model's response was created (located in `json_text.py`). The `tests/test_engine_wiring.py` file compares the results of the table agent with the results from the translation model using the same input. On the same day (G4), the structure definition functionality was added (see [Record of G4 Structure Definition Implementation](docs/ops/planning/table-translation/20261125-G4-Structure-definition-implementation.md)).
+This module was created on 2026-11-25 (G1) by porting the table functionality from `retainpdf_translation_classic/services/tables` (T3). The prompts, prompt version (`table_translate.v1`), and cache keys remain unchanged, and existing table caches are still used. Because the core component cannot import the translation model directly, a copy of the JSON parsing function from the model's response was created (located in `json_text.py`). The `tests/test_engine_wiring.py` file compares the results of the table agent with the results from the translation model using the same input. On the same day (G4), the structure definition functionality was added (see [Record of G4 Structure Definition Implementation](../../docs/ops/planning/table-translation/20261125-G4定结构实现记录.md)).
 
 ## Testing
 

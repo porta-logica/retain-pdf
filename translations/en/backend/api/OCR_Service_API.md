@@ -1,4 +1,4 @@
-> English translation of [backend/api/OCR_Service_API.md](../../../../../backend/api/OCR_Service_API.md). The Chinese original is authoritative.
+> English translation of [backend/api/OCR_Service_API.md](../../../../backend/api/OCR_Service_API.md). The Chinese original is authoritative.
 
 # OCR-Only API Documentation
 
@@ -6,7 +6,7 @@ This document explains how to create, query, and retrieve results for OCR-only t
 
 Notes:
 
-- This is a dedicated documentation for OCR-only tasks. For the official API documentation, refer to [docs/api/](../../docs/api/README.md) (OCR-only tasks are described in [OCR-only Tasks](../../docs/api/02-OCR-only任务.md)), and the main chain is described in [CURRENT_API_MAP](CURRENT_API_MAP.md).
+- This is a dedicated documentation for OCR-only tasks. For the official API documentation, refer to [docs/api/](../../docs/api/README.md) (OCR-only tasks are described in [OCR-only Tasks](../../docs/api/03-OCR/02-OCR-only任务.md)), and the main chain is described in [CURRENT_API_MAP](CURRENT_API_MAP.md).
 - The currently selected provider is determined by the `provider` / `ocr.provider` in the request. The actual supported providers are subject to health checks and `OCR_PROVIDER_CONTRACT.md`.
 
 Its goals are clearly defined:
@@ -31,7 +31,7 @@ The original `/api/v1/ocr/jobs` endpoints have been **removed on 2026-10-18** (r
 | `GET /api/v1/ocr/jobs/{job_id}/normalization-report` | `GET /api/v1/jobs/{job_id}/files/internal/normalization-report.json` |
 | `POST /api/v1/ocr/jobs/{job_id}/cancel` | `POST /api/v1/jobs/{job_id}/actions/cancel` |
 
-The `/jobs/{job_id}` endpoints are categorized in [Task API Classification](../../docs/api/04-任务接口分类.md), and the complete list of endpoints is available in [API Directory](../../docs/api/00-接口目录.md).
+The `/jobs/{job_id}` endpoints are categorized in [Task API Classification](../../docs/api/01-任务/04-任务接口分类.md), and the complete list of endpoints is available in [API Directory](../../docs/api/00-接口目录.md).
 
 The following examples still use `mineru` as the default provider, but this is only an example and does not imply that MinerU is the default provider for OCR-only tasks.
 
@@ -295,7 +295,7 @@ curl -H "X-API-Key: your-rust-api-key" \
   "http://127.0.0.1:41000/api/v1/jobs?workflow=ocr&limit=20&offset=0&status=failed&provider=mineru"
 ```
 
-The list item structure is described in [Task List](../../docs/api/03-任务列表.md).
+The list item structure is described in [Task List](../../docs/api/01-任务/03-任务列表.md).
 
 ## 6. OCR Task Details
 
@@ -337,7 +337,7 @@ Boundary Conventions:
 
 This endpoint is one of the most important endpoints for OCR tasks, replacing the deprecated `/ocr/jobs/{job_id}/artifacts` and `/artifacts-manifest`.
 
-It lists the files for the task in three groups: `output`, `pages`, and `internal`, with each item including `name`, `url`, `content_type`, `ready`, `size_bytes`, `updated_at`, and `stage`. The complete structure is described in [Download Overview](../../docs/api/01-下载总览.md).
+It lists the files for the task in three groups: `output`, `pages`, and `internal`, with each item including `name`, `url`, `content_type`, `ready`, `size_bytes`, `updated_at`, and `stage`. The complete structure is described in [Download Overview](../../docs/api/07-产物下载/01-下载总览.md).
 
 For OCR-only tasks, the downstream system is primarily interested in the `internal` group (visible in single-machine mode but only available to administrators in multi-user mode):
 

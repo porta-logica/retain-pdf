@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/i18n/20261124-i18n-framework.md](../../../../../docs/ops/planning/i18n/20261124-i18n-framework.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/i18n/20261124-i18n-framework.md](../../../../../../docs/ops/planning/i18n/20261124-i18n-framework.md). The Chinese original is authoritative.
 
 # UI Text Internationalization (i18n) Framework — Draft for Review
 

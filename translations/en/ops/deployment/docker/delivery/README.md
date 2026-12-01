@@ -1,4 +1,4 @@
-> English translation of [ops/deployment/docker/delivery/README.md](../../../../../ops/deployment/docker/delivery/README.md). The Chinese original is authoritative.
+> English translation of [ops/deployment/docker/delivery/README.md](../../../../../../ops/deployment/docker/delivery/README.md). The Chinese original is authoritative.
 
 **Pain Points**
 
@@ -20,11 +20,11 @@ Upload a PDF and get a Chinese translation with the original formatting preserve
 
 Translation effect for a typical SCI paper:
 
-![Translation effect for a typical SCI paper](./g-1.png)
+![Translation effect for a typical SCI paper](../../../../../../ops/deployment/docker/delivery/g-1.png)
 
 Comparison of translation effects for image-based PDFs:
 
-![Comparison of translation effects for image-based PDFs](./g-2.png)
+![Comparison of translation effects for image-based PDFs](../../../../../../ops/deployment/docker/delivery/g-2.png)
 
 **Advantages Compared to Similar Solutions**
 

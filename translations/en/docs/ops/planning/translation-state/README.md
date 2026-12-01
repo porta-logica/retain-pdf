@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/translation-state/README.md](../../../../../docs/ops/planning/translation-state/README.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/translation-state/README.md](../../../../../../docs/ops/planning/translation-state/README.md). The Chinese original is authoritative.
 
 # Managing Translation Status
 

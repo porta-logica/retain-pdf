@@ -1,4 +1,4 @@
-> English translation of [tests/README.md](../../../../../tests/README.md). The Chinese original is authoritative.
+> English translation of [tests/README.md](../../../tests/README.md). The Chinese original is authoritative.
 
 # Project Testing Entry Point
 

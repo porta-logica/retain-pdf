@@ -1,4 +1,4 @@
-> English translation of [ops/fork/README.md](../../../../../ops/fork/README.md). The Chinese original is authoritative.
+> English translation of [ops/fork/README.md](../../../../ops/fork/README.md). The Chinese original is authoritative.
 
 # Fork Maintenance (Fork Only)
 

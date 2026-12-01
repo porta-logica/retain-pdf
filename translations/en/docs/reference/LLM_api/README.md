@@ -15,9 +15,9 @@ It is not the main protocol documentation for RetainPDF, but rather a reference 
 Recommended reading:
 
 1. [RetainPDF Integration Guidelines](./DeepSeek/Retain_接入建议.md)
-2. [Initial API Call](./DeepSeek/首次调用%20API.md)
-3. [Models and Pricing](./DeepSeek/模型%20&%20价格.md)
-4. [Token Usage Calculation](./DeepSeek/Token%20用量计算.md)
+2. [Initial API Call](../../../../../docs/reference/LLM_api/DeepSeek/首次调用 API.md)
+3. [Models and Pricing](../../../../../docs/reference/LLM_api/DeepSeek/模型 & 价格.md)
+4. [Token Usage Calculation](../../../../../docs/reference/LLM_api/DeepSeek/Token 用量计算.md)
 5. [JSON Output](./DeepSeek/JSON_output.md)
 6. [Error Codes](./DeepSeek/错误码.md)
 
@@ -25,8 +25,8 @@ Supplementary Materials:
 
 - [Multi-turn Conversations](./DeepSeek/多轮对话.md)
 - [Thinking Mode](./DeepSeek/思考模式.md)
-- [Tool Calls](./DeepSeek/Tool%20Calls.md)
-- [Integrating Coding Agents](./DeepSeek/接入%20Coding%20Agents.md)
+- [Tool Calls](../../../../../docs/reference/LLM_api/DeepSeek/Tool Calls.md)
+- [Integrating Coding Agents](../../../../../docs/reference/LLM_api/DeepSeek/接入 Coding Agents.md)
 - [Checking Balance](./DeepSeek/查询余额.md)
 
 ## Implementation Entry Points within the Project

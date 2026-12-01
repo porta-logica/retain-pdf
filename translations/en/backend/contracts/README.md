@@ -1,4 +1,4 @@
-> English translation of [backend/contracts/README.md](../../../../../backend/contracts/README.md). The Chinese original is authoritative.
+> English translation of [backend/contracts/README.md](../../../../backend/contracts/README.md). The Chinese original is authoritative.
 
 # RetainPDF backend contracts
 

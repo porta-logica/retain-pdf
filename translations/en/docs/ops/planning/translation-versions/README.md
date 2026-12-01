@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/translation-versions/README.md](../../../../../docs/ops/planning/translation-versions/README.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/translation-versions/README.md](../../../../../../docs/ops/planning/translation-versions/README.md). The Chinese original is authoritative.
 
 # Translation Versions (Starting November 2026)
 

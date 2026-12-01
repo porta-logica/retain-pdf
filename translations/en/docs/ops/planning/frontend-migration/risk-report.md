@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/frontend-migration/risk-report.md](../../../../../docs/ops/planning/frontend-migration/risk-report.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/frontend-migration/risk-report.md](../../../../../../docs/ops/planning/frontend-migration/risk-report.md). The Chinese original is authoritative.
 
 **React Big Rewrite: Risk Estimate & Migration Strategy**
 

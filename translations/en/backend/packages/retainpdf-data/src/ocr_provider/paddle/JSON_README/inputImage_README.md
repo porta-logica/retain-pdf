@@ -1,4 +1,4 @@
-> English translation of [backend/packages/retainpdf-data/src/ocr_provider/paddle/JSON_README/inputImage_README.md](../../../../../backend/packages/retainpdf-data/src/ocr_provider/paddle/JSON_README/inputImage_README.md). The Chinese original is authoritative.
+> English translation of [backend/packages/retainpdf-data/src/ocr_provider/paddle/JSON_README/inputImage_README.md](../../../../../../../../../backend/packages/retainpdf-data/src/ocr_provider/paddle/JSON_README/inputImage_README.md). The Chinese original is authoritative.
 
 # inputImage Description
 

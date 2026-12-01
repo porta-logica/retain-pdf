@@ -61,3 +61,13 @@ def test_end_to_end_in_a_real_conflicted_merge(tmp_path):
     result = subprocess.run([sys.executable, str(SCRIPT), "log.csv"], cwd=tmp_path, capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
     assert log.read_text(encoding="utf-8") == f'{HEADER}\n"1","base"\n"2","upstream"\n"2","fork"\n'
+
+
+def test_fork_rows_are_placed_in_date_order():
+    base = [HEADER, '"2026-11-20","up-a"']
+    ours = base + ['"2026-11-26","fork-x"', '"2026-11-28","fork-y"']
+    theirs = [HEADER, '"2026-11-20","up-a"', '"2026-11-27","up-b"', '"2026-11-29","up-c"']
+    assert mod.resolve(base, ours, theirs) == [
+        HEADER, '"2026-11-20","up-a"', '"2026-11-26","fork-x"', '"2026-11-27","up-b"',
+        '"2026-11-28","fork-y"', '"2026-11-29","up-c"',
+    ]

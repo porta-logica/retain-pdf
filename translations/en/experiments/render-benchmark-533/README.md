@@ -1,4 +1,4 @@
-> English translation of [experiments/render-benchmark-533/README.md](../../../../../experiments/render-benchmark-533/README.md). The Chinese original is authoritative.
+> English translation of [experiments/render-benchmark-533/README.md](../../../../experiments/render-benchmark-533/README.md). The Chinese original is authoritative.
 
 # RetainPDF 533-Page Rendering Benchmark
 

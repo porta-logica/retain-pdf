@@ -1,4 +1,4 @@
-> English translation of [backend/api/STAGE_EXECUTION_CONTRACT.md](../../../../../backend/api/STAGE_EXECUTION_CONTRACT.md). The Chinese original is authoritative.
+> English translation of [backend/api/STAGE_EXECUTION_CONTRACT.md](../../../../backend/api/STAGE_EXECUTION_CONTRACT.md). The Chinese original is authoritative.
 
 # Stage Execution Contract
 
@@ -60,7 +60,7 @@ to perform rendering preparations that are independent of the translation (cache
 and waits for it to complete within a time limit after the translation is successful before proceeding to rendering; if it fails to start, fails, or times out, only a log is recorded (`logs/render-prepare.log`), and rendering proceeds normally.
 In the `rpr_fit` route, it also assumes that each page is converted, first calculating and storing the background/font color for each page into a per-page cache (2026-11-02), and when rendering after translation, only re-sampling pages that do not match.
 The parameters are taken from the same fields as `render.stage.v1` and do not include credentials. The entry point code is:
-[render_prepare.rs](../packages/retainpdf-runner/src/job_runner/render_prepare.rs).
+[render_prepare.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/render_prepare.rs).
 
 `provider.stage.v1` is read using `python -m retainpdf_pipeline.ocr provider-ocr|provider-case`. In production, MinerU and Paddle HTTP
 provider transports are directly orchestrated by Rust's `ocr_flow`, and only the normalization is passed to the Python worker; only local command-line OCR, Paddle
@@ -85,7 +85,7 @@ The provider transport here is the Rust runtime logic, not `retainpdf-pipeline p
 
 Entry point code:
 
-- [translation_flow.rs](../packages/retainpdf-runner/src/job_runner/translation_flow.rs)
+- [translation_flow.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/translation_flow.rs)
 
 ### 3.2 `workflow=translate`
 
@@ -112,7 +112,7 @@ reuse source.artifact_job_id
 
 Entry point code:
 
-- [render_flow.rs](../packages/retainpdf-runner/src/job_runner/render_flow.rs)
+- [render_flow.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/render_flow.rs)
 
 ### 3.4 `workflow=ocr`
 
@@ -125,7 +125,7 @@ provider transport
 
 Entry point code:
 
-- [ocr_flow/mod.rs](../packages/retainpdf-runner/src/job_runner/ocr_flow/mod.rs)
+- [ocr_flow/mod.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/ocr_flow/mod.rs)
 
 Current additional constraints:
 
@@ -149,7 +149,7 @@ Current additional constraints:
 
 File:
 
-- [lifecycle.rs](../packages/retainpdf-runner/src/job_runner/lifecycle.rs)
+- [lifecycle.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/lifecycle.rs)
 
 Responsibilities:
 
@@ -180,9 +180,9 @@ Current conventions:
 
 File:
 
-- [worker_command.rs](../packages/retainpdf-data/src/worker_command.rs)
-- [worker_command/stage_specs.rs](../packages/retainpdf-data/src/worker_command/stage_specs.rs)
-- [worker_command/entrypoints.rs](../packages/retainpdf-data/src/worker_command/entrypoints.rs)
+- [worker_command.rs](../../../../backend/packages/retainpdf-data/src/worker_command.rs)
+- [worker_command/stage_specs.rs](../../../../backend/packages/retainpdf-data/src/worker_command/stage_specs.rs)
+- [worker_command/entrypoints.rs](../../../../backend/packages/retainpdf-data/src/worker_command/entrypoints.rs)
 
 Responsibilities:
 
@@ -194,7 +194,7 @@ Responsibilities:
 
 File:
 
-- [worker_process.rs](../packages/retainpdf-runner/src/job_runner/worker_process.rs)
+- [worker_process.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/worker_process.rs)
 
 Responsibilities:
 
@@ -206,13 +206,13 @@ Responsibilities:
 
 File:
 
-- [process_runner.rs](../packages/retainpdf-runner/src/job_runner/process_runner.rs)
-- [process_runner/startup.rs](../packages/retainpdf-runner/src/job_runner/process_runner/startup.rs)
-- [process_runner/execution.rs](../packages/retainpdf-runner/src/job_runner/process_runner/execution.rs)
-- [process_runner/result_support.rs](../packages/retainpdf-runner/src/job_runner/process_runner/result_support.rs)
-- [process_runner/timeout_support.rs](../packages/retainpdf-runner/src/job_runner/process_runner/timeout_support.rs)
-- [process_runner/failure_ai_diagnosis.rs](../packages/retainpdf-runner/src/job_runner/process_runner/failure_ai_diagnosis.rs)
-- [process_runner/io_support.rs](../packages/retainpdf-runner/src/job_runner/process_runner/io_support.rs)
+- [process_runner.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/process_runner.rs)
+- [process_runner/startup.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/process_runner/startup.rs)
+- [process_runner/execution.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/process_runner/execution.rs)
+- [process_runner/result_support.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/process_runner/result_support.rs)
+- [process_runner/timeout_support.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/process_runner/timeout_support.rs)
+- [process_runner/failure_ai_diagnosis.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/process_runner/failure_ai_diagnosis.rs)
+- [process_runner/io_support.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/process_runner/io_support.rs)
 
 Responsibilities:
 
@@ -235,7 +235,7 @@ Responsibilities:
 
 File:
 
-- [runtime_state.rs](../packages/retainpdf-runner/src/job_runner/runtime_state.rs)
+- [runtime_state.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/runtime_state.rs)
 
 Responsibilities:
 
@@ -278,7 +278,7 @@ The Python worker returns runtime hints through stdout.
 
 The current important labels are in:
 
-- [stdout_parser/mod.rs](../packages/retainpdf-runner/src/job_runner/stdout_parser/mod.rs)
+- [stdout_parser/mod.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/stdout_parser/mod.rs)
 
 Examples:
 
@@ -307,8 +307,8 @@ Currently, the cancel process has two levels:
 
 Modules:
 
-- [cancel_registry.rs](../packages/retainpdf-runner/src/job_runner/cancel_registry.rs)
-- [worker_process.rs](../packages/retainpdf-runner/src/job_runner/worker_process.rs)
+- [cancel_registry.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/cancel_registry.rs)
+- [worker_process.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/worker_process.rs)
 
 Semantics:
 
@@ -352,7 +352,7 @@ That is:
 
 This set of rules is concentrated in:
 
-- [process_runner.rs](../packages/retainpdf-runner/src/job_runner/process_runner.rs)
+- [process_runner.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/process_runner.rs)
 
 ## 9. Artifacts contract
 
@@ -375,8 +375,8 @@ Rules:
 - Try to pass the downstream input through artifacts when switching stages.
 - Do not let the downstream guess the path.
 - Readiness checks on the Rust side are concentrated in:
-  - [stage_contract.rs](../packages/retainpdf-runner/src/job_runner/stage_contract.rs)
-  - [process_contract.rs](../packages/retainpdf-runner/src/job_runner/process_contract.rs)
+  - [stage_contract.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/stage_contract.rs)
+  - [process_contract.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/process_contract.rs)
 - `stage_contract.rs` determines whether it is possible to continue across stages:
   - OCR -> translate requires `source_pdf`, `normalized_document_json`
   - translate -> render requires `source_pdf`, `translations_dir`, `translation-manifest.json`

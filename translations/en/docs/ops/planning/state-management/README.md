@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/state-management/README.md](../../../../../docs/ops/planning/state-management/README.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/state-management/README.md](../../../../../../docs/ops/planning/state-management/README.md). The Chinese original is authoritative.
 
 # Backend State Management
 

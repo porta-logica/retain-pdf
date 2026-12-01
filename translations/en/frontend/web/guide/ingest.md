@@ -2,21 +2,21 @@
 
 # Adding PDFs
 
-![Adding a PDF](images/ingest/add-pdf.webp)
+![Adding a PDF](../../../../../frontend/web/guide/images/ingest/add-pdf.webp)
 
-1. Click the [+](icons/plus.svg) button.
+1. Click the [+](../../../../../frontend/web/guide/icons/plus.svg) button.
 2. Drag and drop the PDF file(s) into the designated area (you can upload multiple files at once).
-3. Click the [Translate](icons/translate.svg) button for **direct translation**.
+3. Click the [Translate](../../../../../frontend/web/guide/icons/translate.svg) button for **direct translation**.
 
 Make sure to enter your API key in the [Settings](credentials.md) section first. You can still upload PDFs without an API key, but they won't be translated.
 
 | What you want | Click here |
 |---|---|
-| Only OCR (no translation) | Top: [OCR](icons/ocr.svg) **Only OCR** |
+| Only OCR (no translation) | Top: [OCR](../../../../../frontend/web/guide/icons/ocr.svg) **Only OCR** |
 | Save for later | **Save Only** (will be marked as "Archived" on your bookshelf) |
-| Better translation (slower, more expensive) | [Agent](icons/agent.svg) **Agent** |
+| Better translation (slower, more expensive) | [Agent](../../../../../frontend/web/guide/icons/agent.svg) **Agent** |
 | Try translating just a few pages | **All Pages** → Enter page numbers |
-| Glossary, layout engine, translating tables | Bottom left: [Options](icons/options.svg) |
+| Glossary, layout engine, translating tables | Bottom left: [Options](../../../../../frontend/web/guide/icons/options.svg) |
 
 <details>
 <summary>Meaning of each option</summary>
@@ -33,9 +33,9 @@ The buttons below the box only apply to this specific upload; otherwise, the def
 
 ## More Options
 
-Click the [Options](icons/options.svg) button in the bottom left corner to expand the **Translation Options**:
+Click the [Options](../../../../../frontend/web/guide/icons/options.svg) button in the bottom left corner to expand the **Translation Options**:
 
-![Translation Options](images/ingest/add-pdf-options.jpg)
+![Translation Options](../../../../../frontend/web/guide/images/ingest/add-pdf-options.jpg)
 
 - **Page Range:**  The starting and ending pages.  Leaving this blank means translating the entire book.
 - **Glossary:** Select a [Glossary](glossaries.md) to use, which will translate proper nouns according to your defined translations.
@@ -48,7 +48,7 @@ When uploading multiple files, each file is processed in its entirety, and these
 ## After Submitting
 
 - For a single file: It will automatically open the [Details](book-detail.md) page, stopping at the "Progress" page.
-- For multiple files: You can view the progress on your bookshelf or open the [Task Center](icons/task-center.svg) [Task Center](task-center.md).
+- For multiple files: You can view the progress on your bookshelf or open the [Task Center](../../../../../frontend/web/guide/icons/task-center.svg) [Task Center](task-center.md).
 
 You can close the window; the process will continue in the background, and you will be [notified](notify.md) when it's complete.
 

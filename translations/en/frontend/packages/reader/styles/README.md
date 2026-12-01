@@ -1,4 +1,4 @@
-> English translation of [frontend/packages/reader/styles/README.md](../../../../../frontend/packages/reader/styles/README.md). The Chinese original is authoritative.
+> English translation of [frontend/packages/reader/styles/README.md](../../../../../../frontend/packages/reader/styles/README.md). The Chinese original is authoritative.
 
 # `@retainpdf/reader` Style Truths
 

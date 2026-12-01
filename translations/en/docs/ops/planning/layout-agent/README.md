@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/layout-agent/README.md](../../../../../docs/ops/planning/layout-agent/README.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/layout-agent/README.md](../../../../../../docs/ops/planning/layout-agent/README.md). The Chinese original is authoritative.
 
 # Layout Agent (Temporarily Suspended)
 

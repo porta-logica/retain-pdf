@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/plugin-architecture/README.md](../../../../../docs/ops/planning/plugin-architecture/README.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/plugin-architecture/README.md](../../../../../../docs/ops/planning/plugin-architecture/README.md). The Chinese original is authoritative.
 
 # Backend Pluginization (Starting November 2026)
 

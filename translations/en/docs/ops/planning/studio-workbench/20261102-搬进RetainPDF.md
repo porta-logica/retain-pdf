@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/studio-workbench/20261102-搬进RetainPDF.md](../../../../../docs/ops/planning/studio-workbench/20261102-搬进RetainPDF.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/studio-workbench/20261102-搬进RetainPDF.md](../../../../../../docs/ops/planning/studio-workbench/20261102-搬进RetainPDF.md). The Chinese original is authoritative.
 
 # Moving the Studio to RetainPDF
 

@@ -2,18 +2,18 @@
 
 # Library
 
-![Library](images/library/library.jpg)
+![Library](../../../../../frontend/web/guide/images/library/library.jpg)
 
 When you open the software, you'll see the library. Tap on a book to open its [details](book-detail.md).
 
 | What you want to do | Tap here |
 |---|---|
-| Process multiple books at once | Top right ![Batch](icons/batch.svg) **Batch** operation. Check the boxes and then choose "Add to Collection" or "Delete". |
-| View only books that have been translated / failed | ![Filter](icons/filter.svg) **Filter** |
+| Process multiple books at once | Top right ![Batch](../../../../../frontend/web/guide/icons/batch.svg) **Batch** operation. Check the boxes and then choose "Add to Collection" or "Delete". |
+| View only books that have been translated / failed | ![Filter](../../../../../frontend/web/guide/icons/filter.svg) **Filter** |
 | Change the sorting order | **Sort by** dropdown menu |
-| Switch between grid view and list view | Top right ![Grid](icons/grid.svg) |
-| Search for a book or a phrase within a book | Bottom ![Search](icons/search.svg) Search bar |
-| Group books | Top ![Collections](icons/collections.svg) [Collections](collections.md) |
+| Switch between grid view and list view | Top right ![Grid](../../../../../frontend/web/guide/icons/grid.svg) |
+| Search for a book or a phrase within a book | Bottom ![Search](../../../../../frontend/web/guide/icons/search.svg) Search bar |
+| Group books | Top ![Collections](../../../../../frontend/web/guide/icons/collections.svg) [Collections](collections.md) |
 
 Books with "Archived" written in the top right corner of the cover are books that have been added but not yet translated.
 

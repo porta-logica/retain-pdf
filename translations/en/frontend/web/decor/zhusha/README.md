@@ -1,4 +1,4 @@
-> English translation of [frontend/web/decor/zhusha/README.md](../../../../../frontend/web/decor/zhusha/README.md). The Chinese original is authoritative.
+> English translation of [frontend/web/decor/zhusha/README.md](../../../../../../frontend/web/decor/zhusha/README.md). The Chinese original is authoritative.
 
 # "Zhu Sha" Hand-Painted Decorative Package - Material Specifications
 

@@ -1,4 +1,4 @@
-> English translation of [docs/reference/LLM_api/DeepSeek/JSON_output.md](../../../../../docs/reference/LLM_api/DeepSeek/JSON_output.md). The Chinese original is authoritative.
+> English translation of [docs/reference/LLM_api/DeepSeek/JSON_output.md](../../../../../../docs/reference/LLM_api/DeepSeek/JSON_output.md). The Chinese original is authoritative.
 
 In many scenarios, users need to ensure that the model outputs strictly in JSON format to structure the output, making it easier for subsequent logic to parse.
 

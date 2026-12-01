@@ -1,4 +1,4 @@
-> English translation of [docs/core/frontend/theme-system/THEME_SYSTEM.md](../../../../../docs/core/frontend/theme-system/THEME_SYSTEM.md). The Chinese original is authoritative.
+> English translation of [docs/core/frontend/theme-system/THEME_SYSTEM.md](../../../../../../docs/core/frontend/theme-system/THEME_SYSTEM.md). The Chinese original is authoritative.
 
 # RetainPDF Theme System (Design Document)
 

@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/api-reorg/20261022-设置与平台接口审计明细/A-服务商密钥与用量.md](../../../../../docs/ops/planning/api-reorg/20261022-设置与平台接口审计明细/A-服务商密钥与用量.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/api-reorg/20261022-设置与平台接口审计明细/A-服务商密钥与用量.md](../../../../../../../docs/ops/planning/api-reorg/20261022-设置与平台接口审计明细/A-服务商密钥与用量.md). The Chinese original is authoritative.
 
 ```
 # Service Providers, Keys, and Usage

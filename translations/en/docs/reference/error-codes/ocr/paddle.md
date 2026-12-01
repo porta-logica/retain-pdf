@@ -1,17 +1,17 @@
-> English translation of [docs/reference/error-codes/ocr/paddle.md](../../../../../docs/reference/error-codes/ocr/paddle.md). The Chinese original is authoritative.
+> English translation of [docs/reference/error-codes/ocr/paddle.md](../../../../../../docs/reference/error-codes/ocr/paddle.md). The Chinese original is authoritative.
 
 
 
-- [`backend/packages/retainpdf-core/src/job_failure_fallback.rs`](../../../../backend/packages/retainpdf-core/src/job_failure_fallback.rs)
-- [`backend/packages/retainpdf-core/src/job_failure_ocr_provider.rs`](../../../../backend/packages/retainpdf-core/src/job_failure_ocr_provider.rs)
-- [`backend/packages/retainpdf-core/src/job_failure_structured.rs`](../../../../backend/packages/retainpdf-core/src/job_failure_structured.rs)
-- [`backend/packages/retainpdf-data/src/ocr_provider/paddle/client.rs`](../../../../backend/packages/retainpdf-data/src/ocr_provider/paddle/client.rs)
-- [`backend/packages/retainpdf-data/src/ocr_provider/paddle/errors.rs`](../../../../backend/packages/retainpdf-data/src/ocr_provider/paddle/errors.rs)
-- [`backend/packages/retainpdf-runner/src/job_runner/ocr_flow/dispatch_journal.rs`](../../../../backend/packages/retainpdf-runner/src/job_runner/ocr_flow/dispatch_journal.rs)
-- [`backend/pipeline/retainpdf_pipeline/foundation/shared/structured_errors.py`](../../../../backend/pipeline/retainpdf_pipeline/foundation/shared/structured_errors.py)
-- [`backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/paddle_api.py`](../../../../backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/paddle_api.py)
-- [`backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/paddle_chunked.py`](../../../../backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/paddle_chunked.py)
-- [`backend/pipeline/retainpdf_pipeline/ocr/provider_failures.py`](../../../../backend/pipeline/retainpdf_pipeline/ocr/provider_failures.py)
+- [`backend/packages/retainpdf-core/src/job_failure_fallback.rs`](../../../../../../backend/packages/retainpdf-core/src/job_failure_fallback.rs)
+- [`backend/packages/retainpdf-core/src/job_failure_ocr_provider.rs`](../../../../../../backend/packages/retainpdf-core/src/job_failure_ocr_provider.rs)
+- [`backend/packages/retainpdf-core/src/job_failure_structured.rs`](../../../../../../backend/packages/retainpdf-core/src/job_failure_structured.rs)
+- [`backend/packages/retainpdf-data/src/ocr_provider/paddle/client.rs`](../../../../../../backend/packages/retainpdf-data/src/ocr_provider/paddle/client.rs)
+- [`backend/packages/retainpdf-data/src/ocr_provider/paddle/errors.rs`](../../../../../../backend/packages/retainpdf-data/src/ocr_provider/paddle/errors.rs)
+- [`backend/packages/retainpdf-runner/src/job_runner/ocr_flow/dispatch_journal.rs`](../../../../../../backend/packages/retainpdf-runner/src/job_runner/ocr_flow/dispatch_journal.rs)
+- [`backend/pipeline/retainpdf_pipeline/foundation/shared/structured_errors.py`](../../../../../../backend/pipeline/retainpdf_pipeline/foundation/shared/structured_errors.py)
+- [`backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/paddle_api.py`](../../../../../../backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/paddle_api.py)
+- [`backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/paddle_chunked.py`](../../../../../../backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/paddle_chunked.py)
+- [`backend/pipeline/retainpdf_pipeline/ocr/provider_failures.py`](../../../../../../backend/pipeline/retainpdf_pipeline/ocr/provider_failures.py)
 
 ## Notes
 

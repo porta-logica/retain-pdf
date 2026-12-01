@@ -1,4 +1,4 @@
-> English translation of [frontend/web/decor/mojia/ASSETS.md](../../../../../frontend/web/decor/mojia/ASSETS.md). The Chinese original is authoritative.
+> English translation of [frontend/web/decor/mojia/ASSETS.md](../../../../../../frontend/web/decor/mojia/ASSETS.md). The Chinese original is authoritative.
 
 # "Mojiya" Decor Package - Asset Description
 

@@ -2,18 +2,18 @@
 
 # Reading and Editing Translations
 
-Click on the book details to open the reading view. ![Compare Reading](icons/read-compare.svg) **Open in Compare Mode.**
+Click on the book details to open the reading view. ![Compare Reading](../../../../../frontend/web/guide/icons/read-compare.svg) **Open in Compare Mode.**
 
 | What You Want To Do | How To Do It |
 | --- | --- |
 | View only the original text, the translation, or both | Use the three switches at the top, or press `1`, `2`, or `3`. |
-| Search for a word in the book | Click the ![Search](icons/search.svg) icon at the bottom, or press `⌘F` / `Ctrl+F`. |
-| Bookmark a page | Click the ![Bookmark](icons/bookmark.svg) icon at the bottom. |
-| Copy a section | Hover over the section and click the ![Copy](icons/copy.svg) icon. |
-| Edit a section of the translation | Hover over the translated section and click the ![Edit](icons/edit.svg) icon (or press `E`). After editing, click "Save", then click "Reflow" in the bottom right corner. |
-| View the text version (Markdown) | Click the ![Tools](icons/grid.svg) icon in the bottom right corner and select "Markdown". |
-| Add annotations | Click the ![Tools](icons/grid.svg) icon in the bottom right corner and select "Pen" (or press `P`). |
-| Download the PDF | Click the ![Download](icons/download.svg) icon in the top right corner. |
+| Search for a word in the book | Click the ![Search](../../../../../frontend/web/guide/icons/search.svg) icon at the bottom, or press `⌘F` / `Ctrl+F`. |
+| Bookmark a page | Click the ![Bookmark](../../../../../frontend/web/guide/icons/bookmark.svg) icon at the bottom. |
+| Copy a section | Hover over the section and click the ![Copy](../../../../../frontend/web/guide/icons/copy.svg) icon. |
+| Edit a section of the translation | Hover over the translated section and click the ![Edit](../../../../../frontend/web/guide/icons/edit.svg) icon (or press `E`). After editing, click "Save", then click "Reflow" in the bottom right corner. |
+| View the text version (Markdown) | Click the ![Tools](../../../../../frontend/web/guide/icons/grid.svg) icon in the bottom right corner and select "Markdown". |
+| Add annotations | Click the ![Tools](../../../../../frontend/web/guide/icons/grid.svg) icon in the bottom right corner and select "Pen" (or press `P`). |
+| Download the PDF | Click the ![Download](../../../../../frontend/web/guide/icons/download.svg) icon in the top right corner. |
 | View all keyboard shortcuts | Press `H`. |
 
 <details>

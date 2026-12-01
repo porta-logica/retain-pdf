@@ -1,4 +1,4 @@
-> English translation of [docs/core/local-from-source.md](../../../../../docs/core/local-from-source.md). The Chinese original is authoritative.
+> English translation of [docs/core/local-from-source.md](../../../../docs/core/local-from-source.md). The Chinese original is authoritative.
 
 # Running Locally from Source (No Docker / WSL2)
 

@@ -1,58 +1,3166 @@
 {
   "CLAUDE.md": {
     "source_blob": "6d21f63f83cc4abaf183c439357c273a0e6b7758",
-    "translated": "2026-11-26"
+    "translated": "2026-12-01"
   },
   "CONTRIBUTING.md": {
     "source_blob": "95b2e419e184f7d36190b8d14a213bdc593843b6",
-    "translated": "2026-11-26"
+    "translated": "2026-12-01"
+  },
+  "README.md": {
+    "source_blob": "416aa918225a8f982a4a6e48ed86971eced27501",
+    "translated": "2026-12-01"
+  },
+  "backend/README.md": {
+    "source_blob": "415a595208109d91c26a13a533776d3c49fefedd",
+    "translated": "2026-12-01"
+  },
+  "backend/api/API_SPEC.md": {
+    "source_blob": "62a1d33cd198f0069a781a60538c67fb5d7aa82f",
+    "translated": "2026-12-01"
+  },
+  "backend/api/BOUNDARIES.md": {
+    "source_blob": "3e6da9ea393598841d324b83eabd5adaddcd04cc",
+    "translated": "2026-12-01"
+  },
+  "backend/api/CURRENT_API_MAP.md": {
+    "source_blob": "e7b16c1d94a2bd3d3b3ac7ba652e3a04f752afec",
+    "translated": "2026-12-01"
+  },
+  "backend/api/OCR_PROVIDER_CONTRACT.md": {
+    "source_blob": "d0fcb2cac12b90e8e49b838e4908445395c11985",
+    "translated": "2026-12-01"
+  },
+  "backend/api/OCR_Service_API.md": {
+    "source_blob": "dc3f74a8f6b6cefe3e3e8ae2881caf6e475f737c",
+    "translated": "2026-12-01"
+  },
+  "backend/api/README.md": {
+    "source_blob": "9d6749deb8dfdf0cd0e00f399ff4ae01c532268b",
+    "translated": "2026-12-01"
+  },
+  "backend/api/RENDER_OPTIONS_CONTRACT.md": {
+    "source_blob": "0afbe406578f4cf893c10be4898f2ff55de554c5",
+    "translated": "2026-12-01"
+  },
+  "backend/api/RUST_API_ARCHITECTURE.md": {
+    "source_blob": "3e11b7d57608766de7b1ee07ae8ba120b1b976a4",
+    "translated": "2026-12-01"
+  },
+  "backend/api/RUST_API_DIRECTORY_MAP.md": {
+    "source_blob": "bf5d84fe92103c7d0852e322a9651881916ac254",
+    "translated": "2026-12-01"
+  },
+  "backend/api/STAGE_EXECUTION_CONTRACT.md": {
+    "source_blob": "bf6f6e85053f30917ca3a2595a81fe8a5c871a9a",
+    "translated": "2026-12-01"
+  },
+  "backend/api/docs/LIBRARY_API.md": {
+    "source_blob": "a404cf01cc2552f7876422d7219025a77ed0faf5",
+    "translated": "2026-12-01"
+  },
+  "backend/api/docs/README.md": {
+    "source_blob": "5a5d09c69d3614ee17eb678979777dead70f45c4",
+    "translated": "2026-12-01"
+  },
+  "backend/api/docs/api-spec/README.md": {
+    "source_blob": "c09543f2462ed3b197c0707eeced5e2d95af0f56",
+    "translated": "2026-12-01"
+  },
+  "backend/api/docs/file-responses.txt": {
+    "source_blob": "cbdd74cc6f26ca319be642c320850d6407dabb6e",
+    "translated": "2026-12-01"
+  },
+  "backend/api/docs/routes.txt": {
+    "source_blob": "8b457621275bcef89e56870047e62ac2249a37ad",
+    "translated": "2026-12-01"
+  },
+  "backend/api/docs/submissions.txt": {
+    "source_blob": "051b6126a86e869b4c5ecdde927b6b02cbc342c9",
+    "translated": "2026-12-01"
+  },
+  "backend/api/frontend_request_example.md": {
+    "source_blob": "497793a561f6943e4d75bfb92faac6b13b5c1958",
+    "translated": "2026-12-01"
+  },
+  "backend/ask-agent/README.md": {
+    "source_blob": "6413f67f8c7ceec8c51e0905c419c1c6b3cb3f79",
+    "translated": "2026-12-01"
+  },
+  "backend/ask-agent/retainpdf_ask_agent/prompts/ask_system.txt": {
+    "source_blob": "ae21ee2507627e087080760de6323d2310dbdf3c",
+    "translated": "2026-12-01"
+  },
+  "backend/ask-agent/retainpdf_ask_agent/prompts/ask_tools.txt": {
+    "source_blob": "89a3f06aa3cf49729ee346d86a493329b81bee50",
+    "translated": "2026-12-01"
+  },
+  "backend/base/README.md": {
+    "source_blob": "fae668be569f152f423a8e961bbbd3efa46ead3e",
+    "translated": "2026-12-01"
+  },
+  "backend/contracts/README.md": {
+    "source_blob": "aa93cda409eb7a9f13def563974e687fe4821a23",
+    "translated": "2026-12-01"
+  },
+  "backend/math/README.md": {
+    "source_blob": "a85806e40397b87edf8951b54b95742fcb8f7766",
+    "translated": "2026-12-01"
+  },
+  "backend/openui-check/tests/fixtures/good-program.txt": {
+    "source_blob": "23a4a3b19c8784af5437cb72b6871f86e2bd80b3",
+    "translated": "2026-12-01"
+  },
+  "backend/packages/retainpdf-data/src/ocr_provider/TASK.md": {
+    "source_blob": "8ca860bada61ff2faf0b248b82e7e93d54081225",
+    "translated": "2026-12-01"
+  },
+  "backend/packages/retainpdf-data/src/ocr_provider/paddle/API_SUMMARY.md": {
+    "source_blob": "dfae3becbcd111470a511cb928236937dd3c32de",
+    "translated": "2026-12-01"
+  },
+  "backend/packages/retainpdf-data/src/ocr_provider/paddle/AsyncParse.md": {
+    "source_blob": "f434a45730ffea5b0fe9b1c9c593412d2c7436f2",
+    "translated": "2026-12-01"
+  },
+  "backend/packages/retainpdf-data/src/ocr_provider/paddle/JSON_README/block_label_mapping_README.md": {
+    "source_blob": "d918d9f7eecd6ad37e409019210fbabb394d5292",
+    "translated": "2026-12-01"
+  },
+  "backend/packages/retainpdf-data/src/ocr_provider/paddle/JSON_README/inputImage_README.md": {
+    "source_blob": "760490ee0f305ac8cf04e694f515f75583f81444",
+    "translated": "2026-12-01"
+  },
+  "backend/packages/retainpdf-data/src/ocr_provider/paddle/JSON_README/markdown_README.md": {
+    "source_blob": "01617b6472b3ddbf74b5b28ddedd207fe309c71b",
+    "translated": "2026-12-01"
+  },
+  "backend/packages/retainpdf-data/src/ocr_provider/paddle/JSON_README/outputImages_README.md": {
+    "source_blob": "5c3ae99893d9758f6dfe39a5c57eb1c4c9028636",
+    "translated": "2026-12-01"
+  },
+  "backend/packages/retainpdf-data/src/ocr_provider/paddle/JSON_README/prunedResult_README.md": {
+    "source_blob": "fe8b3f82f50c4f037b3fd5a7c5989b80e74142a9",
+    "translated": "2026-12-01"
+  },
+  "backend/packages/retainpdf-data/src/ocr_provider/paddle/PROVIDER_BOUNDARY.md": {
+    "source_blob": "691353d793b5ab1937d7b369daf5bc949775807a",
+    "translated": "2026-12-01"
+  },
+  "backend/packages/retainpdf2doc/NOTICE.md": {
+    "source_blob": "2426a5e29e05dd08430e4071762ab3a3f1c97f99",
+    "translated": "2026-12-01"
+  },
+  "backend/packages/retainpdf2doc/README.md": {
+    "source_blob": "122fb1cd4c43ef7da2c32f5a367b087d832955c1",
+    "translated": "2026-12-01"
+  },
+  "backend/packages/retainpdf2doc/assets/fonts/GUST-FONT-LICENSE.txt": {
+    "source_blob": "60b55002ee60701a43c2523112770b400a2f0c55",
+    "translated": "2026-12-01"
+  },
+  "backend/packages/retainpdf2doc/assets/fonts/MANIFEST-Latin-Modern-Math.txt": {
+    "source_blob": "c84e1e5a55f3b3d08dc16fc30bfa785bc438315e",
+    "translated": "2026-12-01"
+  },
+  "backend/packages/retainpdf2doc/assets/fonts/README-Latin-Modern-Math.txt": {
+    "source_blob": "30c8e602ee8087ce617fa43e0a540aad3913f053",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/.env/README.md": {
+    "source_blob": "10fcf93871acb84b9c2864f490f137f7a8ce8824",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/PIPELINE_DIRECTORY_MAP.md": {
+    "source_blob": "351231f9d86709f750f208fe7ceb11cc87ea3a8a",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/README.md": {
+    "source_blob": "a2b9ba88a4ae3a4adacf31756f6f000ea35bde60",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/devtools/README.md": {
+    "source_blob": "e9d729d984d37f9ea6497f1a2603a00b61169474",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/devtools/agent_lab/README.md": {
+    "source_blob": "780d18e079926fd6bfcb7c5b67dc36babd3f919c",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/devtools/experiments/mineru_content_v2/README.md": {
+    "source_blob": "9dbc7da4b1861d6aed91043690572e35fbab5eeb",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/devtools/ocr_viewer/README.md": {
+    "source_blob": "bd4029c0b7b1000226fb33f71b84d533965932e6",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/devtools/promptfoo/README.md": {
+    "source_blob": "1cc059b1e9dd71f0b0b22a768261aeb75a9a1614",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/devtools/tests/document_schema/fixtures/README.md": {
+    "source_blob": "2fe4a63a9770e93ad3e93c5756be61a069c0cd5e",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/devtools/tests/document_schema/fixtures/synthetic/README.md": {
+    "source_blob": "82a7165c89b72855be881f54110dc0453507bf88",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/devtools/tests/translation/golden_replay/README.md": {
+    "source_blob": "f5d86c3cde86acca11a2a90fd9c914e757669db6",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/retainpdf_pipeline/foundation/config/README.md": {
+    "source_blob": "bbfcf02affa3c3c790e4a278334093d37abe4df5",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/retainpdf_pipeline/foundation/shared/README.md": {
+    "source_blob": "8f1f0693d87f7a660863fd0297a7d6ccf54c30e7",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/retainpdf_pipeline/ocr/document_schema/README.md": {
+    "source_blob": "6189d68369c822fc6f6994b84de2d1adf74c2e55",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/retainpdf_pipeline/ocr/document_schema/provider_adapters/mineru/NORMALIZATION.md": {
+    "source_blob": "99765823dfb130c1df65a8ceb38c03a3fc3642a1",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/retainpdf_pipeline/ocr/mineru_provider/README.md": {
+    "source_blob": "d9e36c4a3f37a9a8be399fa0bb30d6d2bf79a6eb",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/README.md": {
+    "source_blob": "4b0f871d8d27f7ecc54aa01888dc0b5a02fc1c5a",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/retainpdf_pipeline/ocr/tables/README.md": {
+    "source_blob": "9fb323aabc81ff55c8a26a08210e2a3b84232881",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/retainpdf_pipeline/render/README.md": {
+    "source_blob": "55c4312923bcdba947fe4308901d89ff2a0915c3",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/retainpdf_pipeline/render/analysis/README.md": {
+    "source_blob": "88523341a5db7384a6fc15908c1f0c0601b526a9",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/retainpdf_pipeline/render/analysis/profile/README.md": {
+    "source_blob": "43473f8dd4c1cb24e751d5c95a6f79ffa4d55d37",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/retainpdf_pipeline/render/analysis/route/README.md": {
+    "source_blob": "013586bd73687d29f23fd3ca08ac96d0c736fdf2",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/retainpdf_pipeline/render/document/README.md": {
+    "source_blob": "1bed6950bd7985620a817b4f7c7bdb06795a66fb",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/retainpdf_pipeline/render/layout/README.md": {
+    "source_blob": "53f8fc69fbe720e1024bc227505b21e45d9f53fd",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/retainpdf_pipeline/render/layout/inline_content/README.md": {
+    "source_blob": "a4402e3eaa5ba5f6ec10d4a5e946afc206a8b7ff",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/retainpdf_pipeline/render/layout/model/README.md": {
+    "source_blob": "3aca4632c4a7703ccde865a10377f5560e840e8e",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/retainpdf_pipeline/render/layout/payload/README.md": {
+    "source_blob": "3e129636a28101e0d43d4488fe03fa1c6bbaf5b6",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/retainpdf_pipeline/render/pdf_structure_profile/README.md": {
+    "source_blob": "16f3a087276fa830d6d9447a1952cea7511584e7",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/retainpdf_pipeline/render/policy/README.md": {
+    "source_blob": "b1d8073020c33626351ba5171fe363f66e0b1ffe",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/retainpdf_pipeline/render/source/README.md": {
+    "source_blob": "ea38796c2d1e20410aacd0ce01d8fb7ffaf26224",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/retainpdf_pipeline/render/source/background/README.md": {
+    "source_blob": "6d3e0db0e7f889a48d94def80f42cd1d58aab683",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/retainpdf_pipeline/render/source/cleanup/README.md": {
+    "source_blob": "8f045ea418c326b47cb7facd818d7c2a23dee3fb",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/retainpdf_pipeline/render/source/compression/README.md": {
+    "source_blob": "b28a0f24e9519e2fe81997f48bd7b54772780d02",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/retainpdf_pipeline/render/source/preparation/README.md": {
+    "source_blob": "de73994f445b8a0e91425f2c6c2e66d0c383c4f0",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/retainpdf_pipeline/render/source_cleanup/README.md": {
+    "source_blob": "5e2b5da13fc6217d37b1873d68b5c00b3cbf4e0d",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/retainpdf_pipeline/render/visual_profile/README.md": {
+    "source_blob": "7b90b1c3e2d545869c2940fd6f1d837bbd1ac605",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/retainpdf_pipeline/render/workflow/README.md": {
+    "source_blob": "e4142f28f578e9188377ed59861beddde4d55e91",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/retainpdf_pipeline/runtime/pipeline/README.md": {
+    "source_blob": "6cefddf5599957b00406ea265187478de98055bd",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/retainpdf_pipeline/services/README.md": {
+    "source_blob": "c7ac0f87233ca6d7313b1fd294c512e59d564bac",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/retainpdf_pipeline/services/pipeline_shared/README.md": {
+    "source_blob": "e6df6da177b3f4223a7f88a37e944ac39a288320",
+    "translated": "2026-12-01"
+  },
+  "backend/pipeline/retainpdf_pipeline/translate/README.md": {
+    "source_blob": "ce0ebba01bb792cb787fa0fda59b20f45fa5782c",
+    "translated": "2026-12-01"
+  },
+  "backend/rendering-engine/README.md": {
+    "source_blob": "d03155bb70ada5dc74757fb5f7ccaf87c9d98cae",
+    "translated": "2026-12-01"
+  },
+  "backend/rendering-engine/engine/src/fit-model/README.md": {
+    "source_blob": "2c1523d7f4a6b0bc68ce6e83d309905ff76ad0f0",
+    "translated": "2026-12-01"
+  },
+  "backend/table-agent/README.md": {
+    "source_blob": "b1972dcccfe8a162cbac7f4a771b7ee82d453e80",
+    "translated": "2026-12-01"
+  },
+  "backend/table-agent/retainpdf_table_agent/prompts/table_structure_system.txt": {
+    "source_blob": "bed9358922122130eacac2f1b3e4dda46c6d2937",
+    "translated": "2026-12-01"
+  },
+  "backend/table-agent/retainpdf_table_agent/prompts/table_translate_system.txt": {
+    "source_blob": "a6e36088a82454cc93c939d86bf29760f52d2e9a",
+    "translated": "2026-12-01"
+  },
+  "backend/toc-agent/README.md": {
+    "source_blob": "b2cedd2467cfa19526060c897e61229069914635",
+    "translated": "2026-12-01"
+  },
+  "backend/toc-agent/retainpdf_toc_agent/prompts/toc_translate_system.txt": {
+    "source_blob": "fd7cab3750097708f3080fb1bf73309349b38164",
+    "translated": "2026-12-01"
+  },
+  "backend/translation-agent/README.md": {
+    "source_blob": "2969571f9b3bbf3d35ae13b831f3147a1f05984c",
+    "translated": "2026-12-01"
+  },
+  "backend/translation-classic/README.md": {
+    "source_blob": "6184506572d1d32a66536990179a5a128be9117b",
+    "translated": "2026-12-01"
+  },
+  "backend/translation-classic/retainpdf_translation_classic/llm/shared/orchestration/README.md": {
+    "source_blob": "6271620d16613705dc67138eb78b6078e047cfe4",
+    "translated": "2026-12-01"
+  },
+  "backend/translation-classic/retainpdf_translation_classic/workflow/scheduling/README.md": {
+    "source_blob": "801cd7947bebd133a1e22b8ee100327468f1faec",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/README.md": {
+    "source_blob": "2f3df64f603e1a1fddf7a2b1989ff203cdd4ab18",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/core/orchestration/README.md": {
+    "source_blob": "8db4879b69af882758dc00ed40f04a5258800a91",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/llm/README.md": {
+    "source_blob": "69da4f96269a75590fac627fa93e926b4d7cfc3b",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/prompts/classification_system.txt": {
+    "source_blob": "6b20cd6ddfce07087748a93e8e4c5498f510271c",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/prompts/continuation_review_system.txt": {
+    "source_blob": "a831e652fd8d1a657e7ff644d994e0d1094b6719",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/prompts/continuation_review_task.txt": {
+    "source_blob": "99b2b84c8c744972a52f7d6d664ea162c5161e24",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/prompts/domain_inference_system.txt": {
+    "source_blob": "bacc533485d09661cbd51f1bc5649a0c2b249f78",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/prompts/domain_inference_task.txt": {
+    "source_blob": "df4e3676f17df11014c28cf50cfb2604e45e207b",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/prompts/editorial_chief_system.txt": {
+    "source_blob": "6079db89475fcf450be974e910a139fd27318b70",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/prompts/editorial_rewrite_system.txt": {
+    "source_blob": "370d39e7ba13b23e48f97d4ff8598ce4eaad56fa",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/prompts/editorial_term_patrol_system.txt": {
+    "source_blob": "6acd74c119a0d6112f5aba1a5bc78fac46a30d81",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/prompts/editorial_term_request_system.txt": {
+    "source_blob": "b8eaba3ee7277a602cd0c5f2c75035b949dc4244",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/prompts/mixed_literal_split_system.txt": {
+    "source_blob": "6a8b8622f874a3242b1bb95554e56b271db4744f",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/prompts/mixed_literal_split_task.txt": {
+    "source_blob": "612c031375adcb0b29a2405e270eb56a8d81601d",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/prompts/refine_fix_system.txt": {
+    "source_blob": "b3fe1b85729fd04ac16edb23633c4f22e976fc4f",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/prompts/refine_review_system.txt": {
+    "source_blob": "26a7a6e36c2f4577ec409d8936965e59fefe4a6a",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/prompts/rule_profile_computational_chemistry.txt": {
+    "source_blob": "f41f73439dbf724bb28dab4a8dab39b40c69e856",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/prompts/rule_profile_general_sci.txt": {
+    "source_blob": "dff8ad40a046a538955b845aba5c8f827edb281d",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/prompts/rule_profile_software_manual.txt": {
+    "source_blob": "bdf46c8aacf5037cfe532bf73b05a5bff9d6acf4",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/prompts/style_guide_system.txt": {
+    "source_blob": "18e57f2b9019cc0a5b80cfbf57da682e1adadf7f",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/prompts/style_guide_task.txt": {
+    "source_blob": "1c9884ba2635e6e024127f6d0f6e3dee277e442a",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/prompts/term_prescan_system.txt": {
+    "source_blob": "e150c2d7893fe9252a200b8c0f3bcad45534bc97",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/prompts/term_prescan_task.txt": {
+    "source_blob": "667055967fe86ae721f874ab4adb4b9fc06b15f6",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/prompts/term_review_system.txt": {
+    "source_blob": "973d6925e5e3e0d708d563a488c08ccc8f2a1e54",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/prompts/translation_direct_typst_guidance.txt": {
+    "source_blob": "6bdce2d99cef5a537b1b2df4ae57fb3c808048f1",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/prompts/translation_output_json.txt": {
+    "source_blob": "206a6a975ed351540ad0d3c3f4907274c59d2dc4",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/prompts/translation_output_plain_text.txt": {
+    "source_blob": "36831c4ec5aaf07257596fe7ab7fe5c0c1b98956",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/prompts/translation_output_single_json.txt": {
+    "source_blob": "0f752a99eeca5d5a956e31db2da04d44dd526301",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/prompts/translation_output_tagged.txt": {
+    "source_blob": "53817c6336c858984148b148825551e9dc658e04",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/prompts/translation_sci_decision.txt": {
+    "source_blob": "648bf763e3f4de3449087a20fe20df26a94fe959",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/prompts/translation_system.txt": {
+    "source_blob": "14505eec4e9689069cf0a80ce3e26d7c91610182",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/prompts/translation_task.txt": {
+    "source_blob": "821a2d330f3b2676d73573dc61dc3c438d3795f7",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/prompts/translation_task_plain_text.txt": {
+    "source_blob": "99e5541b742395e18956c9eacf1db13bcb32b2e8",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/prompts/translation_typst_repair.txt": {
+    "source_blob": "6b106d33a12dc48c50814d4cecdc3762a96556a8",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/prompts/translation_zh_conventions.txt": {
+    "source_blob": "db09a01ad53c9d01e04286df86cbb3f3dea4a7a7",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/services/continuation/README.md": {
+    "source_blob": "1ea8b6fb670cfd95d00055332e017b7d8366c0e5",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/services/policy/README.md": {
+    "source_blob": "aafcc15ec6ea1acb30502187b51f02c37a74239e",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/workflow/README.md": {
+    "source_blob": "8438165c2905ee8e986fa7bf5cdf257a531cd471",
+    "translated": "2026-12-01"
+  },
+  "backend/translation/retainpdf_translation/workflow/phases/README.md": {
+    "source_blob": "01f431c8e92d7445b2a63144dfe3cf1aa583f8cc",
+    "translated": "2026-12-01"
+  },
+  "contracts/README.md": {
+    "source_blob": "6ee45a0e0dc0d7796457972f2d597c42c9a68a4e",
+    "translated": "2026-12-01"
+  },
+  "database/README.md": {
+    "source_blob": "3b58528860d7996fe45b91525699b6bf7af3c785",
+    "translated": "2026-12-01"
+  },
+  "database/retainpdf-db/README.md": {
+    "source_blob": "03a5e5350207b0b061d950f0984228146cb66d0c",
+    "translated": "2026-12-01"
   },
   "docs/README.md": {
     "source_blob": "72b8a1ef44c01f4ab8226ef6e07b100ea7b60ca9",
-    "translated": "2026-11-26"
+    "translated": "2026-12-01"
+  },
+  "docs/adr/0001-use-document-v1-as-ir.md": {
+    "source_blob": "639859d721e65b3ced51695da4dce90111f27287",
+    "translated": "2026-12-01"
+  },
+  "docs/adr/0002-use-typst-for-overlay-rendering.md": {
+    "source_blob": "940567a4d234a90e0125c032e4f60db567f3c1eb",
+    "translated": "2026-12-01"
+  },
+  "docs/adr/0003-guard-python-boundaries-with-architecture-checks.md": {
+    "source_blob": "621f7cb5e3eabd29f45978934f380f8adcfa37fe",
+    "translated": "2026-12-01"
+  },
+  "docs/adr/0004-rendering-layer-boundaries.md": {
+    "source_blob": "86441e36e1d1862abe293e973f7111c927ab15d1",
+    "translated": "2026-12-01"
+  },
+  "docs/adr/0005-shell-and-backends.md": {
+    "source_blob": "5bc97b9a9ffb9ea1e5ae169f398e57a3f488789d",
+    "translated": "2026-12-01"
+  },
+  "docs/adr/README.md": {
+    "source_blob": "976a8f38fa58bedb8754a98987be90483c127e9f",
+    "translated": "2026-12-01"
+  },
+  "docs/api/00-接口目录.md": {
+    "source_blob": "cd80d4db4179a81f88a79c5f026d0d3d610952cd",
+    "translated": "2026-12-01"
+  },
+  "docs/api/00-接口目录/01-登录和健康检查.md": {
+    "source_blob": "96f77acde468ade20454c2526752402ef5df6050",
+    "translated": "2026-12-01"
+  },
+  "docs/api/00-接口目录/02-账号和管理后台.md": {
+    "source_blob": "e161974fc9c618767767a52a3adb8861587acd1d",
+    "translated": "2026-12-01"
+  },
+  "docs/api/00-接口目录/03-凭据.md": {
+    "source_blob": "49f9bed5376494e31f65f0946193b1883956f200",
+    "translated": "2026-12-01"
+  },
+  "docs/api/00-接口目录/04-服务商.md": {
+    "source_blob": "dc1fe2bc6f666c2f595a11ffb17b5c1add135e5d",
+    "translated": "2026-12-01"
+  },
+  "docs/api/00-接口目录/05-上传.md": {
+    "source_blob": "2d67ed8621ccc5b6ac68fde4adaa635fd5f385c0",
+    "translated": "2026-12-01"
+  },
+  "docs/api/00-接口目录/06-任务.md": {
+    "source_blob": "d288478ef592dd762d672054c3904bd54df3d051",
+    "translated": "2026-12-01"
+  },
+  "docs/api/00-接口目录/07-任务-操作.md": {
+    "source_blob": "58ece05dbd9a458aff17f5088b348e2d2aa91912",
+    "translated": "2026-12-01"
+  },
+  "docs/api/00-接口目录/08-任务-进度.md": {
+    "source_blob": "f521d0dbe549e014c3a01277aa197024db86b421",
+    "translated": "2026-12-01"
+  },
+  "docs/api/00-接口目录/09-任务-文件.md": {
+    "source_blob": "adee817e9e75132fd7b4d06dcc780fa8867b0a5a",
+    "translated": "2026-12-01"
+  },
+  "docs/api/00-接口目录/10-任务-报告.md": {
+    "source_blob": "6dbf076cb4d52a67adc4112c1ba27d96df506630",
+    "translated": "2026-12-01"
+  },
+  "docs/api/00-接口目录/11-任务-阅读.md": {
+    "source_blob": "c7346c28b514f96fca738f7f5b1533c08232b7eb",
+    "translated": "2026-12-01"
+  },
+  "docs/api/00-接口目录/12-任务-译文.md": {
+    "source_blob": "b01594cbda1ff768d58ad79caf798284153f0de8",
+    "translated": "2026-12-01"
+  },
+  "docs/api/00-接口目录/13-任务-数据.md": {
+    "source_blob": "3daf2bd204a424e3283c1517357650fd8c2069b6",
+    "translated": "2026-12-01"
+  },
+  "docs/api/00-接口目录/14-书.md": {
+    "source_blob": "1456d9f349113456e3fc44c2e60d38a31ffb91b1",
+    "translated": "2026-12-01"
+  },
+  "docs/api/00-接口目录/15-合集.md": {
+    "source_blob": "3c30ba11a220997b8d5a1e8759dc57fa761b6b33",
+    "translated": "2026-12-01"
+  },
+  "docs/api/00-接口目录/16-标签.md": {
+    "source_blob": "3e9c4026ca5f5b92b5bcd618bcb8f0e1da0e7c11",
+    "translated": "2026-12-01"
+  },
+  "docs/api/00-接口目录/17-术语表.md": {
+    "source_blob": "098bb2930a676f75b82c76e973b23c2324faa2b0",
+    "translated": "2026-12-01"
+  },
+  "docs/api/00-接口目录/18-字体.md": {
+    "source_blob": "e9a0b052baf02a7349515917da777ebf336890d8",
+    "translated": "2026-12-01"
+  },
+  "docs/api/00-接口目录/19-运行资源.md": {
+    "source_blob": "1b63bc508658bec6d444a4edf55da35097c255e4",
+    "translated": "2026-12-01"
+  },
+  "docs/api/00-接口目录/20-多设备同步.md": {
+    "source_blob": "db501a858cf979b08f24c9fa695c37116d90a189",
+    "translated": "2026-12-01"
+  },
+  "docs/api/00-接口目录/21-备份和用量.md": {
+    "source_blob": "dbf8b5f10f1ab10123553da412e55dd7dc0dd158",
+    "translated": "2026-12-01"
+  },
+  "docs/api/00-接口目录/22-内部-模型调用.md": {
+    "source_blob": "ffa7fd302d0e07d3bc2b93760042f3e322585aad",
+    "translated": "2026-12-01"
+  },
+  "docs/api/00-接口目录/23-运维指标.md": {
+    "source_blob": "569854b6a96c79170a1a7006308fce4fced4e48b",
+    "translated": "2026-12-01"
+  },
+  "docs/api/00-接口目录/24-AI.md": {
+    "source_blob": "1da56cadccc2f90392510f9c2085035a149d7e98",
+    "translated": "2026-12-01"
+  },
+  "docs/api/00-约定/01-响应格式.md": {
+    "source_blob": "89b8a7eaa46a9fccbfda7cb3df7c7ce9d0726ed0",
+    "translated": "2026-12-01"
+  },
+  "docs/api/00-约定/02-认证与错误.md": {
+    "source_blob": "09cf7359a8e0cb35c2c7dc6673f12fb709ba318a",
+    "translated": "2026-12-01"
+  },
+  "docs/api/00-约定/03-分页.md": {
+    "source_blob": "cacab653c80e14b1b037af9ac7939e823f069d04",
+    "translated": "2026-12-01"
+  },
+  "docs/api/00-约定/04-限制.md": {
+    "source_blob": "03f414fcea44aaac1eb176969c2f1325e4b80a27",
+    "translated": "2026-12-01"
+  },
+  "docs/api/00-约定/05-健康检查与跨域.md": {
+    "source_blob": "e7113f470d1db73e869e32df1ae7a268b24defe8",
+    "translated": "2026-12-01"
+  },
+  "docs/api/00-约定/06-防重复提交.md": {
+    "source_blob": "14e21b3013fa879f2b332e056993dae0ca84b3cb",
+    "translated": "2026-12-01"
+  },
+  "docs/api/01-任务/01-创建任务.md": {
+    "source_blob": "2a6543fa84c0d1eb915edb6fc802df94135ed2e2",
+    "translated": "2026-12-01"
+  },
+  "docs/api/01-任务/02-查询任务详情.md": {
+    "source_blob": "338d0451d1b5d2fea4d695220ceb9612684781bd",
+    "translated": "2026-12-01"
+  },
+  "docs/api/01-任务/03-任务列表.md": {
+    "source_blob": "8082a7b5683173419e8ffcea0690f473a4df0229",
+    "translated": "2026-12-01"
+  },
+  "docs/api/01-任务/04-任务接口分类.md": {
+    "source_blob": "3d86a6c50a0431b36abb5697d6567c09b2d73b24",
+    "translated": "2026-12-01"
+  },
+  "docs/api/01-任务/05-删除任务.md": {
+    "source_blob": "0147bcb613a04d849e8b177a1882312cafa51721",
+    "translated": "2026-12-01"
+  },
+  "docs/api/01-任务/06-通用取数.md": {
+    "source_blob": "7a77ff1143cc205811b5bda7dea3de5868d0109d",
+    "translated": "2026-12-01"
+  },
+  "docs/api/02-进度事件/01-事件总览.md": {
+    "source_blob": "eb83cef8b3ef3a3d3268e3881db6cc4789001000",
+    "translated": "2026-12-01"
+  },
+  "docs/api/02-进度事件/02-display-stage与lane.md": {
+    "source_blob": "490ad42b1778d75ad1f44cf5ece4346e815b1731",
+    "translated": "2026-12-01"
+  },
+  "docs/api/02-进度事件/03-编辑部事件.md": {
+    "source_blob": "e4716ea100314984ceb2662b6d1e1b9ca867f371",
+    "translated": "2026-12-01"
+  },
+  "docs/api/02-进度事件/04-实时译文.md": {
+    "source_blob": "53ea2380f16c64ee5ac5dcecb1548beb5d18753a",
+    "translated": "2026-12-01"
+  },
+  "docs/api/03-OCR/01-provider列表.md": {
+    "source_blob": "d020478824028e08f3c26fcaf26e225df15deb25",
+    "translated": "2026-12-01"
+  },
+  "docs/api/03-OCR/02-OCR-only任务.md": {
+    "source_blob": "eaa2587785830a20db941f22c1ddfcc4b5eaa332",
+    "translated": "2026-12-01"
+  },
+  "docs/api/03-OCR/04-local-command插件.md": {
+    "source_blob": "2b6939df336438a25854443890b88cc1896874eb",
+    "translated": "2026-12-01"
+  },
+  "docs/api/03-OCR/05-remote-command插件.md": {
+    "source_blob": "61d93004714ab0713fd7e62bc89fa874157f251d",
+    "translated": "2026-12-01"
+  },
+  "docs/api/03-OCR/06-GLM-OCR.md": {
+    "source_blob": "92f6173f89a8138a299c107b5c478618a939fbf2",
+    "translated": "2026-12-01"
+  },
+  "docs/api/04-翻译/01-翻译参数.md": {
+    "source_blob": "8558b4168e3b642a7db13621fc787c5d5edf70d0",
+    "translated": "2026-12-01"
+  },
+  "docs/api/04-翻译/02-并发与批次.md": {
+    "source_blob": "2cebacfb068039ab8a6d98bb597c84843cb80c26",
+    "translated": "2026-12-01"
+  },
+  "docs/api/04-翻译/03-术语表.md": {
+    "source_blob": "62fb1eea74c27187eba6948bab4ca508f1361901",
+    "translated": "2026-12-01"
+  },
+  "docs/api/04-翻译/04-上下文术语记忆模式.md": {
+    "source_blob": "dd7c143a20aab4cdaee0ed7da29109ad01000d91",
+    "translated": "2026-12-01"
+  },
+  "docs/api/04-翻译/05-translate-stage-spec.md": {
+    "source_blob": "e3749e665fff671c2645fe14143db713cb5fee3a",
+    "translated": "2026-12-01"
+  },
+  "docs/api/04-翻译/06-翻译工作流.md": {
+    "source_blob": "1b6d3722e0309798a71d384a9ea7493f883c1af2",
+    "translated": "2026-12-01"
+  },
+  "docs/api/04-翻译/07-翻译事件.md": {
+    "source_blob": "b0282fccc012a18c89fdb857454703b1c7c501dc",
+    "translated": "2026-12-01"
+  },
+  "docs/api/05-渲染/01-渲染参数.md": {
+    "source_blob": "83e332456160d9f8b91dc9cf0ef3b77731e61679",
+    "translated": "2026-12-01"
+  },
+  "docs/api/05-渲染/02-source-cleanup策略.md": {
+    "source_blob": "92c9b0719a4e4262d02af49536f65a90f639b417",
+    "translated": "2026-12-01"
+  },
+  "docs/api/06-阶段操作/01-stage-actions.md": {
+    "source_blob": "838cb4a6d5c4390fd9a2f6a564e357ff9db3f028",
+    "translated": "2026-12-01"
+  },
+  "docs/api/06-阶段操作/02-retry-stage.md": {
+    "source_blob": "7a4ffaace94f7243c9e47a2d0bc3e78ab355a066",
+    "translated": "2026-12-01"
+  },
+  "docs/api/06-阶段操作/03-续跑取消与OCR歧义.md": {
+    "source_blob": "1ab8a441997419cac5779372bd7c7b5ada9b52d1",
+    "translated": "2026-12-01"
+  },
+  "docs/api/07-产物下载/01-下载总览.md": {
+    "source_blob": "3e626a614a55b399b67cdaa9bd160dd2d808a600",
+    "translated": "2026-12-01"
+  },
+  "docs/api/08-调试诊断/01-失败结构.md": {
+    "source_blob": "f5b236855cfedac146c945fc72ebc57a5cee0456",
+    "translated": "2026-12-01"
+  },
+  "docs/api/08-调试诊断/02-translation-debug.md": {
+    "source_blob": "521d671d7714235ffec3c943b838ffe2c4591b56",
+    "translated": "2026-12-01"
+  },
+  "docs/api/08-调试诊断/03-服务商错误码.md": {
+    "source_blob": "4240878ab19bd5e528328ebeb18243170804dffc",
+    "translated": "2026-12-01"
+  },
+  "docs/api/08-调试诊断/04-运维指标.md": {
+    "source_blob": "e9ac2ac3222fd01a4478b9112fd82ed8c0a5c71e",
+    "translated": "2026-12-01"
+  },
+  "docs/api/08-调试诊断/05-服务商校验.md": {
+    "source_blob": "4d07178b1395612077c9804490de8b246a6264f1",
+    "translated": "2026-12-01"
+  },
+  "docs/api/08-调试诊断/06-翻译报告.md": {
+    "source_blob": "384391e1da46d85decdf7930027661f7cf1cceaf",
+    "translated": "2026-12-01"
+  },
+  "docs/api/09-同步/01-多设备同步.md": {
+    "source_blob": "26d8b0d220b9c3cb25d514ae768bb1579270752f",
+    "translated": "2026-12-01"
+  },
+  "docs/api/10-备份/01-数据库备份.md": {
+    "source_blob": "ecc0031264683221010eab652b0c7073e85e4739",
+    "translated": "2026-12-01"
+  },
+  "docs/api/11-用量/01-模型用量.md": {
+    "source_blob": "b093fd590d6f7a2880ba3b84e7770aeaec3908fe",
+    "translated": "2026-12-01"
+  },
+  "docs/api/12-阅读/01-阅读接口.md": {
+    "source_blob": "b9acd8b61489d8b6fafec8381d1add206e990122",
+    "translated": "2026-12-01"
+  },
+  "docs/api/13-书库/01-书与文档.md": {
+    "source_blob": "6a183bea26d969984085e99612e0842f53013c6f",
+    "translated": "2026-12-01"
+  },
+  "docs/api/13-书库/02-合集标签与检索.md": {
+    "source_blob": "fd115db3f5b00952e3a84002f2903ab3332e89e6",
+    "translated": "2026-12-01"
+  },
+  "docs/api/13-书库/03-元数据建议.md": {
+    "source_blob": "0d013f63cbbb369fa413f03d80fc36e015df2f4a",
+    "translated": "2026-12-01"
+  },
+  "docs/api/13-书库/04-字体与运行资源.md": {
+    "source_blob": "20360422a87b606e2c57da0302ff86298df5dae0",
+    "translated": "2026-12-01"
+  },
+  "docs/api/13-书库/05-书文件夹.md": {
+    "source_blob": "e073415fa3f95b97bc82e932c39507c5dae5bb4f",
+    "translated": "2026-12-01"
+  },
+  "docs/api/14-凭据/01-凭据.md": {
+    "source_blob": "0b7907724c23f30bd7c0342ae46b009a7e5368d4",
+    "translated": "2026-12-01"
+  },
+  "docs/api/15-多用户/01-多用户.md": {
+    "source_blob": "34b44ebc940d18612ba9fe01b332f2197ef3f03c",
+    "translated": "2026-12-01"
+  },
+  "docs/api/16-AI/01-阅读页提问.md": {
+    "source_blob": "6f9fdeff2d0e554508069c6c406ede9a403a6c51",
+    "translated": "2026-12-01"
+  },
+  "docs/api/README.md": {
+    "source_blob": "489fb713659c5e4a228cdc0c45d11d6cc368a17f",
+    "translated": "2026-12-01"
   },
   "docs/core/README.md": {
     "source_blob": "ee990a8d052aa8e4059731975af242c3ef5269bf",
-    "translated": "2026-11-26"
+    "translated": "2026-12-01"
+  },
+  "docs/core/api/README.md": {
+    "source_blob": "3bce049b9bf0eb0cbab6f424e415b2d0332ff9ce",
+    "translated": "2026-12-01"
+  },
+  "docs/core/api/event-feed-v2.md": {
+    "source_blob": "2e92b46e9baba2d4bf22e74ee95bf8a982919043",
+    "translated": "2026-12-01"
+  },
+  "docs/core/api/index.md": {
+    "source_blob": "ee6dd9fc93f7382d6d4c2425200e157a78650b2b",
+    "translated": "2026-12-01"
+  },
+  "docs/core/api/jobs-internals.md": {
+    "source_blob": "a052c8d2900b70231cd10d5f15dd6a632084551c",
+    "translated": "2026-12-01"
+  },
+  "docs/core/api/library-internals.md": {
+    "source_blob": "030225f6d43e70a6cba0c42755a34d0bf9eb8014",
+    "translated": "2026-12-01"
+  },
+  "docs/core/api/local-dev.md": {
+    "source_blob": "4bbc80cb9066fe14091dc4598ea90e65ee5a6c22",
+    "translated": "2026-12-01"
+  },
+  "docs/core/api/overview.md": {
+    "source_blob": "e79c95461669c461754fefc73a85698bcb99ea73",
+    "translated": "2026-12-01"
+  },
+  "docs/core/api/query-acceptance.md": {
+    "source_blob": "00e161ad333f9115a0e438bde3b1fb6592e2590b",
+    "translated": "2026-12-01"
+  },
+  "docs/core/api/runtime.md": {
+    "source_blob": "ad2355b1c49682623d33b9fe7a8a6fd2359a65f6",
+    "translated": "2026-12-01"
+  },
+  "docs/core/api/storage.md": {
+    "source_blob": "f356d71db22aa06da425e8a18115789c1191774a",
+    "translated": "2026-12-01"
+  },
+  "docs/core/api/troubleshooting.md": {
+    "source_blob": "ba19c91cd8967d33bd6d3db1f3648c4cf6fe96ac",
+    "translated": "2026-12-01"
+  },
+  "docs/core/backend/ARCHITECTURE.md": {
+    "source_blob": "3cc0c44f7a1dd34035c1fa21717938729fbdfcca",
+    "translated": "2026-12-01"
+  },
+  "docs/core/backend/README.md": {
+    "source_blob": "d810492c83a25f1a7588763da710ac7c9e0b14a5",
+    "translated": "2026-12-01"
+  },
+  "docs/core/cli/README.md": {
+    "source_blob": "251d1ab5143e5adcb0bce2f583ee32b918de4bf9",
+    "translated": "2026-12-01"
   },
   "docs/core/contributing/README.md": {
     "source_blob": "7012d82af658a5a64fdaded289a9eb73179926c3",
-    "translated": "2026-11-26"
+    "translated": "2026-12-01"
   },
   "docs/core/contributing/ai-development.md": {
     "source_blob": "31b82e95fe1ab034089b49a84f1534fde8aec42b",
-    "translated": "2026-11-26"
+    "translated": "2026-12-01"
   },
   "docs/core/contributing/backend-package.md": {
     "source_blob": "160bbbb07c96e10202027edfbe00cd8331497825",
-    "translated": "2026-11-26"
+    "translated": "2026-12-01"
   },
   "docs/core/contributing/backend.md": {
     "source_blob": "a612991e5556d31ffa85323fd90a15279eb2d7e6",
-    "translated": "2026-11-26"
+    "translated": "2026-12-01"
   },
   "docs/core/contributing/database.md": {
-    "source_blob": "255dea1183b6a344c5f31861acb89d2654f5e2be",
-    "translated": "2026-11-26"
+    "source_blob": "bf531f1fcc034e08cd1b8c97174e9fd6d9ec1a4d",
+    "translated": "2026-12-01"
   },
   "docs/core/contributing/frontend.md": {
     "source_blob": "b60ad74cb264018bb32ebee6bb88ff17a217ca3a",
-    "translated": "2026-11-26"
+    "translated": "2026-12-01"
   },
   "docs/core/contributing/process-and-style.md": {
     "source_blob": "17dd0bcee8063a8d747fe9136a6404f845d796ea",
-    "translated": "2026-11-26"
+    "translated": "2026-12-01"
   },
   "docs/core/contributing/python-pipeline.md": {
     "source_blob": "8131d248a93ca5bb82793c6b3be4df4b94223337",
-    "translated": "2026-11-26"
+    "translated": "2026-12-01"
   },
   "docs/core/contributing/testing.md": {
     "source_blob": "a24f1289375ade263212a1ed22c744d1958982be",
-    "translated": "2026-11-26"
+    "translated": "2026-12-01"
+  },
+  "docs/core/frontend/README.md": {
+    "source_blob": "06bc16de3e43de35d6d2a642394e3a93d00901b3",
+    "translated": "2026-12-01"
+  },
+  "docs/core/frontend/backend-changes-handoff.md": {
+    "source_blob": "264659e1c3df5193b2082dd8740cbdf5ba3361a4",
+    "translated": "2026-12-01"
+  },
+  "docs/core/frontend/editorial-room.md": {
+    "source_blob": "1a028711dbc8bbb3df1511be8e56cc668f0ebb83",
+    "translated": "2026-12-01"
+  },
+  "docs/core/frontend/library-api.md": {
+    "source_blob": "c766e7bedede976a3305b12e6612d96010684466",
+    "translated": "2026-12-01"
+  },
+  "docs/core/frontend/reader-ask.md": {
+    "source_blob": "6b1f1ab69b4108a0ebd1985f73f09e524460d06f",
+    "translated": "2026-12-01"
+  },
+  "docs/core/frontend/reader-block-edit.md": {
+    "source_blob": "da30aa852c78a7902119fe0dc0cff8be4c93141f",
+    "translated": "2026-12-01"
+  },
+  "docs/core/frontend/reader-home-navigation/soft-reader-no-refresh.md": {
+    "source_blob": "c9cdefe322222143f672c53fdaf7e7be9d2e9f32",
+    "translated": "2026-12-01"
+  },
+  "docs/core/frontend/reader-hover-tools.md": {
+    "source_blob": "ad5e9265d3113dbc2985febd56703f6448ac0b92",
+    "translated": "2026-12-01"
+  },
+  "docs/core/frontend/reader-ink.md": {
+    "source_blob": "7a530b0afeba79355d878ad2f0fc5c1847316451",
+    "translated": "2026-12-01"
+  },
+  "docs/core/frontend/reader-region-zoom.md": {
+    "source_blob": "daa2a695d60bc5bab55b988de717d2a2cf849887",
+    "translated": "2026-12-01"
+  },
+  "docs/core/frontend/reader-side-pane.md": {
+    "source_blob": "3a272322e63b917e66a3569e063615ec72cbda10",
+    "translated": "2026-12-01"
+  },
+  "docs/core/frontend/reader-version-compare-issues.md": {
+    "source_blob": "ade95785295c83d2e611a78a7c5f2fe046e6bc37",
+    "translated": "2026-12-01"
+  },
+  "docs/core/frontend/reader-xrefs.md": {
+    "source_blob": "e1adfd786a43bbaf82bb4c32ebdefadc9ebcd66f",
+    "translated": "2026-12-01"
+  },
+  "docs/core/frontend/reader-zoom-dark.md": {
+    "source_blob": "2a624562c23efbd47a944c5e559b92fd9a83af75",
+    "translated": "2026-12-01"
+  },
+  "docs/core/frontend/spa-architecture.md": {
+    "source_blob": "eebe2764b22b7ec4b1ee82303c0a77d634604e46",
+    "translated": "2026-12-01"
+  },
+  "docs/core/frontend/status_smoke.md": {
+    "source_blob": "831e10727f8faae1d21306595a7de171e4f0d6c1",
+    "translated": "2026-12-01"
+  },
+  "docs/core/frontend/theme-system/ADDING_A_THEME.md": {
+    "source_blob": "913f6b760654cf77c0ec4b06f7f61f06dddc2bdd",
+    "translated": "2026-12-01"
+  },
+  "docs/core/frontend/theme-system/DECOR_PACKS.md": {
+    "source_blob": "a0d68d0ec13e437e05e5c1185c2733584626993c",
+    "translated": "2026-12-01"
+  },
+  "docs/core/frontend/theme-system/THEME_SYSTEM.md": {
+    "source_blob": "7ebcb44f9cbb80f8d187308b632cf57c307e8738",
+    "translated": "2026-12-01"
+  },
+  "docs/core/frontend/theme-system/experimental-ornaments/README.md": {
+    "source_blob": "3e5a0f3337598c25559773a117c767f87e964d9d",
+    "translated": "2026-12-01"
+  },
+  "docs/core/frontend/theme-system/skins/jiangnan.md": {
+    "source_blob": "bc151d3944ac9430b04553fd8f0a15155b590244",
+    "translated": "2026-12-01"
+  },
+  "docs/core/frontend/theme-system/skins/mojia.md": {
+    "source_blob": "36b398b2ba8c99e6b05e800640f129057a3184cf",
+    "translated": "2026-12-01"
+  },
+  "docs/core/frontend/upload-dialog.md": {
+    "source_blob": "c855941101075d2f2d0832cd7262e3667b61c1c2",
+    "translated": "2026-12-01"
+  },
+  "docs/core/local-from-source.md": {
+    "source_blob": "65d4d6b88ae80136918fbc37b75c478816ae7a00",
+    "translated": "2026-12-01"
+  },
+  "docs/core/paddle_ocr_api/00_overview.md": {
+    "source_blob": "477bffd9d766e28f2cfa95d436d46fc695f5ccf0",
+    "translated": "2026-12-01"
+  },
+  "docs/core/paddle_ocr_api/01_response_shape.md": {
+    "source_blob": "b87db2f22f553d6888efa94b8cc9ca6f19b28370",
+    "translated": "2026-12-01"
+  },
+  "docs/core/paddle_ocr_api/02_field_mapping.md": {
+    "source_blob": "8d1c32753a968126d49fb55f0f9662a31897001b",
+    "translated": "2026-12-01"
+  },
+  "docs/core/paddle_ocr_api/03_semantics_rules.md": {
+    "source_blob": "aab8676c07e92b7d52c0fe5a555acce938560df8",
+    "translated": "2026-12-01"
+  },
+  "docs/core/paddle_ocr_api/04_continuation_hint.md": {
+    "source_blob": "1eb1c364563e11085b165807cec31539c0c80900",
+    "translated": "2026-12-01"
+  },
+  "docs/core/paddle_ocr_api/05_adapter_checklist.md": {
+    "source_blob": "58ae8445729db0489317770c25ee162aab7b83ea",
+    "translated": "2026-12-01"
+  },
+  "docs/core/paddle_ocr_api/06_job_artifact_boundary.md": {
+    "source_blob": "0a1b8867f01bb0be1376475f243bcbe3ac0e843e",
+    "translated": "2026-12-01"
+  },
+  "docs/core/paddle_ocr_api/API.md": {
+    "source_blob": "5f7ce17000f70fd13b5c3356562b43e59fa9f779",
+    "translated": "2026-12-01"
+  },
+  "docs/core/paddle_ocr_api/README.md": {
+    "source_blob": "a9667bf8701e7797c929b95230c87dd8e47f7bb7",
+    "translated": "2026-12-01"
+  },
+  "docs/core/paddle_ocr_api/layout-labels.md": {
+    "source_blob": "fe7c769c142f28f723f313f8ea3f4d094a7bb2fd",
+    "translated": "2026-12-01"
+  },
+  "docs/core/paddle_ocr_api/official/README.md": {
+    "source_blob": "8ac6dc49a87b977703b39facc4a4afdd74362a72",
+    "translated": "2026-12-01"
+  },
+  "docs/core/paddle_ocr_api/official/async_parse_official_excerpt.md": {
+    "source_blob": "3fcc363f47a6d3ed16e15435463a57d0071f744a",
+    "translated": "2026-12-01"
+  },
+  "docs/core/python/README.md": {
+    "source_blob": "e91bd16d1706bb78bd37d7ca003f44f9c7cee48b",
+    "translated": "2026-12-01"
+  },
+  "docs/core/python/architecture.md": {
+    "source_blob": "9cbeefc453ec5538360d3442af4504e23a97fffa",
+    "translated": "2026-12-01"
+  },
+  "docs/core/python/dependency_source_of_truth.md": {
+    "source_blob": "ab87e2ddf0871d5303c249ab5ffc71f9fafd5586",
+    "translated": "2026-12-01"
+  },
+  "docs/core/python/issue140-pdf-validation.md": {
+    "source_blob": "c08006a1cca003cf6544bdb7005934a79cdeef22",
+    "translated": "2026-12-01"
+  },
+  "docs/core/python/pipeline_dependencies.md": {
+    "source_blob": "0ab624fef385a44dfb67f1ffc12cc758298d67e4",
+    "translated": "2026-12-01"
+  },
+  "docs/core/python/translation.md": {
+    "source_blob": "aea6d14b344d47a2cc4d7213e672c9e21d50ec2a",
+    "translated": "2026-12-01"
   },
   "docs/core/repository-layout.md": {
     "source_blob": "8f2d585a33672e61ab6850bb5ac6f1b6010e3088",
-    "translated": "2026-11-26"
+    "translated": "2026-12-01"
+  },
+  "docs/core/rust_api/01-响应包装.md": {
+    "source_blob": "ce6722a71793395c4ba6fcc31cb0890f8b7a2222",
+    "translated": "2026-12-01"
+  },
+  "docs/core/rust_api/01-基础契约.md": {
+    "source_blob": "05acd451f3d0f2e9a5ef9818a29815e2b2a05c19",
+    "translated": "2026-12-01"
+  },
+  "docs/core/rust_api/02-任务详情与事件.md": {
+    "source_blob": "469115e59099210d61669245cdb74972db80b51e",
+    "translated": "2026-12-01"
+  },
+  "docs/core/rust_api/02-任务详情与时间线.md": {
+    "source_blob": "c7b728dde7eda2c10eaf3f9e9e17c93e27821a30",
+    "translated": "2026-12-01"
+  },
+  "docs/core/rust_api/03-事件流接口.md": {
+    "source_blob": "f60c97de6431ec27b81cdf5551e83c517f88695c",
+    "translated": "2026-12-01"
+  },
+  "docs/core/rust_api/03-产物与下载.md": {
+    "source_blob": "911fab88f811935f18de37e24528a8f881b50299",
+    "translated": "2026-12-01"
+  },
+  "docs/core/rust_api/04-任务生命周期.md": {
+    "source_blob": "c5d1858e93d5f4770d5d128665f01d079836553b",
+    "translated": "2026-12-01"
+  },
+  "docs/core/rust_api/04-协作与边界.md": {
+    "source_blob": "53c879b104a637e707e0f043fb55e16c6905162a",
+    "translated": "2026-12-01"
+  },
+  "docs/core/rust_api/05-联调与排错.md": {
+    "source_blob": "56ebb04aca9b255064cca53115a43804c70edb52",
+    "translated": "2026-12-01"
+  },
+  "docs/core/rust_api/06-产物清单与下载.md": {
+    "source_blob": "70c356c442d08e1a5494075856f26451386b1bbe",
+    "translated": "2026-12-01"
+  },
+  "docs/core/rust_api/07-任务列表接口.md": {
+    "source_blob": "ce0aad3f14683c8e7d53360b82c3f3c987f1ad2f",
+    "translated": "2026-12-01"
+  },
+  "docs/core/rust_api/09-协同开发约定.md": {
+    "source_blob": "1bacd96d0dc3b3123ed715c7e637df53e3f77527",
+    "translated": "2026-12-01"
+  },
+  "docs/core/rust_api/11-阶段事件与失败协议.md": {
+    "source_blob": "10493b47d8d0d9eae05034a02f771687956d582e",
+    "translated": "2026-12-01"
+  },
+  "docs/core/rust_api/README.md": {
+    "source_blob": "490bf9902a9225fd0657e295d0d711b66410f188",
+    "translated": "2026-12-01"
+  },
+  "docs/core/translation/editorial-agents.md": {
+    "source_blob": "bf1213a53153549f02cb4a919323acd6ca1a2250",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/README.md": {
+    "source_blob": "19f3b7ad1fb5eee01727441bd531a6424691d803",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/devlog/README.md": {
+    "source_blob": "a7cc4b5c1b7056ece39dd9238b8d9b488437b0b1",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/README.md": {
+    "source_blob": "c97ef661bcc33f0f1e8795cc0113a48558680cfe",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/ai-data-access/20261124-AI怎么拿到书的数据.md": {
+    "source_blob": "9a88a740a66ec413c4309a8280f46c13e32003e7",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/ai-data-access/20261125-AI专用密钥.md": {
+    "source_blob": "7495f5730fdae48730b035a119c972d762c2b50b",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/ai-data-access/20261125-retainpdf-mcp.md": {
+    "source_blob": "edc81c5af7213ed48638df5c67cce7caf7d3be7a",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/ai-data-access/20261125-改译文按旧译文比对.md": {
+    "source_blob": "b7d55256478a22adb02b9075f80058cb643622c0",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/ai-data-access/README.md": {
+    "source_blob": "5729f83d0324e61e5e7d66af395e1694e2ebc591",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-boundary-migration.md": {
+    "source_blob": "ca6891440203d87c25eba043b0cac3bb08e408b2",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-client-codegen/20261022-从契约生成前端请求函数.md": {
+    "source_blob": "29a24b3a3f5259c9646b287b98f150d7c605d3ce",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-client-codegen/20261022-第1期接口清单.md": {
+    "source_blob": "6ee50cd79b48158cd8a68ba1db62e0fe142b6ac2",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-client-codegen/20261028-第2期前端收拾.md": {
+    "source_blob": "075bd06a0216109d5bef2e83a803ea2db4506db9",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-client-codegen/20261029-设置类第2批-术语表契约.md": {
+    "source_blob": "c989cb2ae2d0faaa46aa9567cd378f6907e2a24b",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-client-codegen/20261124-设置类第2批补完和在用接口冻结.md": {
+    "source_blob": "23d5b7492dc0b7041f654108ce8032c967cfc9e5",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-client-codegen/README.md": {
+    "source_blob": "774ff2f166a426df91f7cbef5558949af3cdc1a9",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261015-任务与文件接口整理.md": {
+    "source_blob": "cfc7b4a6f7aedf775931a18b18616e71d951dbdc",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261015-入口实现记录.md": {
+    "source_blob": "9a65fd326ea3f023a9f3109f088f43eb17e47093",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261015-文件出口实现记录.md": {
+    "source_blob": "0d81e6306f6f015ab9a6e68c7b39f326ad68e2e7",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261015-模块化单体拆包规划.md": {
+    "source_blob": "88ef9d3c0a186c714403f6e9312b0281bcacad6c",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261016-AI拆包实现记录.md": {
+    "source_blob": "ebe9c58f3f1acd1a2f8def2ee6165f5db948b560",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261016-任务接口分类实现记录.md": {
+    "source_blob": "238cc19d5bc722309d5d52b18747015e44d54375",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261016-任务问答方法实现记录.md": {
+    "source_blob": "c418ad2250dc8192b9c0153355324ff00f6d85c5",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261016-入口拆包实现记录.md": {
+    "source_blob": "ec25af779fcea9f57596e4e8f61677fee4532801",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261016-包改名实现记录.md": {
+    "source_blob": "2a704291fc0d4c9d10ef3de36c1339fc3c6f0cf8",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261016-平台拆包实现记录.md": {
+    "source_blob": "0d8d96879e760663e60df63e686fb58cb80f0c44",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261016-底座包实现记录.md": {
+    "source_blob": "097a0e254282be62293921a3593e2814744d5021",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261016-建任务归任务包的决定.md": {
+    "source_blob": "87108e27e240c1a64db1ca93e03c9508a0115dcd",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261016-拆任务准备实现记录.md": {
+    "source_blob": "3f6ae489a743ba03476b4ed0156126b10cbd376c",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261016-拆依赖环实现记录.md": {
+    "source_blob": "1e9a090a810df7a7be12fc7451968989d593db39",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261016-文件拆包实现记录.md": {
+    "source_blob": "ddd7ab9f250986a8e0550ab53f192a5e6136b857",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261016-服务商拆包实现记录.md": {
+    "source_blob": "e43cd808aa5ee3ac47aa9cbdfb66e5cae92ac6d1",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261016-术语表拆包实现记录.md": {
+    "source_blob": "f13c85fce796a434635b1952c28a9ce08fd31616",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261016-账号拆包实现记录.md": {
+    "source_blob": "4615a7164c78212dfd7cbbc1280cc0d6cc3947c9",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261016-领域门面实现记录.md": {
+    "source_blob": "6e6e6857dc517b2db5444320efc703ac07ee59ff",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261017-书库拆包实现记录.md": {
+    "source_blob": "702551dea03d2bf2f8c7fda339bcc2f794e41259",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261017-产物清单链接换成文件清单.md": {
+    "source_blob": "5af46f27c236d0bd32021f84db37b0532c03b14f",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261017-任务原文登记成书.md": {
+    "source_blob": "f82a07626e6ec076dafd8a27775678525e74bb27",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261017-任务拆包实现记录.md": {
+    "source_blob": "c7ee657d7f7dd5d0b027c30de8e5cb735374c858",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261017-内部读产物出口实现记录.md": {
+    "source_blob": "8c24c8e2e89e04d388692cbbc3b7cce19c47e40a",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261017-包名统一为retainpdf.md": {
+    "source_blob": "7a4a4127fdbe472e587db39ea67cc5bdcf7e765c",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261017-接口登记表.md": {
+    "source_blob": "46f55517791d616d9c4f7c0962ea418c45325193",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261017-旧地址用量报表.md": {
+    "source_blob": "87d73da5c749fe8702f9b3a6a335e0cb860114b5",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261017-访问控制查登记表实现记录.md": {
+    "source_blob": "f484e51ccf9f7477ba15b900caf9093bfd9d6c7a",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261017-返回链接换新地址清单.md": {
+    "source_blob": "730065d527648a0435008b575cb78f826bb6a196",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261018-任务接口审计.md": {
+    "source_blob": "77d6ab33f188feba71be1aa2e8a97d0b86268011",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261018-任务接口审计明细/A-任务本身与建任务.md": {
+    "source_blob": "bb65415849bca2fcb4ccb7915d88d66c277b8d8e",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261018-任务接口审计明细/B-操作与进度.md": {
+    "source_blob": "7fd1b67ea3faaf0505e7c46abd110531cf1db996",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261018-任务接口审计明细/C-文件阅读数据AI.md": {
+    "source_blob": "2db01500bcf629fcc82cbc686aafa89ebaad9f49",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261018-任务接口审计明细/D-报告与译文.md": {
+    "source_blob": "1d3ee42e55daae3ee14e1bcda8c583216a23bfde",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261018-删掉旧地址.md": {
+    "source_blob": "86d1bea99a85908b096b58bb331aa389e1280df4",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261018-去掉只认OCR任务参数.md": {
+    "source_blob": "c585bfff9a762f02617624e3b524f668b9c07fb1",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261018-返回类型按领域拆开.md": {
+    "source_blob": "48025e040d2587b82b5fb437d140822198494f87",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261019-worker进程身份与运行时独占.md": {
+    "source_blob": "6f1c9fdfb7a7789c3e70034947de4cc7d4e4e074",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261019-书库媒体新鲜度与合并阅读.md": {
+    "source_blob": "4fa839943a243308df7d3f10d051d92c8495d65d",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261019-书库接口删留.md": {
+    "source_blob": "4118282cf6998d659cf4443025f9d7b1063984cc",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261019-书库接口审计.md": {
+    "source_blob": "119307e8df2d3a28cd568270a719cdc64d7d153f",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261019-书库接口审计明细/A-书与书库列表合集.md": {
+    "source_blob": "4789312b688fcf293831088bc6907f45e0605a2d",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261019-书库接口审计明细/B-书的文件阅读.md": {
+    "source_blob": "8e05d52c77b2397cd04da645af66c0da117413ae",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261019-书库接口审计明细/C-书的动作与元数据.md": {
+    "source_blob": "8a54f89a9061ce6834839714d4b30e4e3d0216ff",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261019-书库读错和阻塞线程.md": {
+    "source_blob": "b57500923c1c2127b98a088ac49d594971073dfd",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261019-书架冻结与删任务新地址.md": {
+    "source_blob": "9642612e875012e2175565b08ab837356f264f95",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261019-书的元数据与建任务入口.md": {
+    "source_blob": "003d0d846d83e4174654faed1a877ebc7e26d971",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261019-任务接口规矩和删留.md": {
+    "source_blob": "f509a612fb54658993fbed06567925fe2f639706",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261019-删标签残留和资产接口.md": {
+    "source_blob": "aaa77384813feffbbec8c2e0e4cbcba912dc6b8e",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261019-原地重跑保留旧PDF.md": {
+    "source_blob": "7e7faf959e038d72efe5f8a0df4e488b1e51d157",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261019-合集工作区编号校验与POST.md": {
+    "source_blob": "8af2e175ea823367def49bb00d0630fe42fb8e07",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261019-恢复后对账与自动续跑上限.md": {
+    "source_blob": "c943b3239d01bc079103732853f5b2dcb7728cfe",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261019-正确性与状态一致性审计.md": {
+    "source_blob": "e94827b2a080cdf31662978b77e437b038fab752",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261019-正确性与状态一致性审计明细/1-任务状态机.md": {
+    "source_blob": "bd37ed79d44447af5972479455b98ab9330dfec3",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261019-正确性与状态一致性审计明细/2-书库与归属.md": {
+    "source_blob": "7945f5c943c1afbe27efdbe0f872cca72cbb56e2",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261019-正确性与状态一致性审计明细/3-磁盘产物与缓存.md": {
+    "source_blob": "057ad0a245bee2169432b4b7489f6f22e9c1da30",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261019-正确性与状态一致性审计明细/4-事件与进度.md": {
+    "source_blob": "8705f4b0fa333fe49b59f0ddd8099a151e8d1ec3",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261019-正确性与状态一致性审计明细/5-上游调用凭据额度.md": {
+    "source_blob": "3af1746a0bef194b1950e46808cf09effc48b4e1",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261019-正确性与状态一致性审计明细/6-流水线约定.md": {
+    "source_blob": "ca9a69b6041aca6ef9ab0ab0398ee652fa90e407",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261019-派生产物超时与新鲜度.md": {
+    "source_blob": "ca1da15472ba7367c73e40905d6fb43158431087",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261019-运行代次与无主任务巡检.md": {
+    "source_blob": "222997bd86e4a754b8563f26a8a32a94aea70ff1",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261019-还没产出返回404实现记录.md": {
+    "source_blob": "16eb99c8083f09ba03b9c9c23235aaa8543457bd",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261022-OCR提供方选项分客户端和服务器.md": {
+    "source_blob": "a57265a6bf3971f21c908f6588f7a41adbe00012",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261022-书库列表分页与未知字段.md": {
+    "source_blob": "2df2adcac805ef6784118c3b9880646af90c6404",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261022-书库契约.md": {
+    "source_blob": "756b66c9dccc75454ac87f33c2fbd31bff779842",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261022-凭据不回明文与内部接口.md": {
+    "source_blob": "7d26333bbb5a09ac202b059793553683a5ddbd82",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261022-删书架旧地址.md": {
+    "source_blob": "2d2bf7bee9c288d5a5ba05dd92d52a2cec5de9aa",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261022-单机来源和主机校验.md": {
+    "source_blob": "7c6b515b5cc3c68efdfa8d21d1cd84e50e88937d",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261022-备份恢复和同步脱离请求.md": {
+    "source_blob": "450ffbedda27e44cece97a77cb4b27b3c060c92d",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261022-契约端点加函数名和传输方式.md": {
+    "source_blob": "6bdab0b7b582bc303e4f48b33ae1251045f799d4",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261022-契约第1a期补函数名.md": {
+    "source_blob": "6b2b163a20ac6b320243422115bb75446ee93d50",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261022-契约第1b期任务操作与报告.md": {
+    "source_blob": "3be1e71975d2b645962eea86e60153b40b58b037",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261022-契约第1b期译文条目和书的任务.md": {
+    "source_blob": "a4a49918b5c3a487abc58d2bf22830d6d835640b",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261022-服务商探测与用量.md": {
+    "source_blob": "178dd7c44e06088b011f92a3ff87830bc850ffc4",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261022-术语表重跑与整份替换.md": {
+    "source_blob": "f6593c6a41dd41fd2f5ef7ee57d65d1e1a9b307a",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261022-设置与平台接口删留.md": {
+    "source_blob": "075e3b3bae2fff7f571c32db5ccc0cb1603c69ca",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261022-设置与平台接口审计.md": {
+    "source_blob": "3226795fccfcdc634711b1fefd40e0f446d03231",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261022-设置与平台接口审计明细/A-服务商密钥与用量.md": {
+    "source_blob": "e8f84f0ba560d62e2a1f7f66869f68af101d34cf",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261022-设置与平台接口审计明细/B-术语表.md": {
+    "source_blob": "e949d01bab20f602f4935c52cc3854a2f6a26edd",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261022-设置与平台接口审计明细/C-备份同步上传与内部.md": {
+    "source_blob": "2255f2c67e5bcf119779de065a1e286558a6c2d1",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261023-任务列表契约补include_live_stage.md": {
+    "source_blob": "1a452e8a0bb489927965f03acd04fb46dd27828b",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261023-删library-books重复的任务列表.md": {
+    "source_blob": "8a1a52dadb29e442cd6af456719f855337f4bd06",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261114-第二批删接口.md": {
+    "source_blob": "81f8c4535079af0fd127ffa906dd1145a22646a6",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261120-加回单个任务的用量.md": {
+    "source_blob": "bfe7813ee22b429c8da4a64d7ca14a234a284922",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261122-接口写明负责和调用方.md": {
+    "source_blob": "0c0dad9d1fcb4341f0d4fecf74685ec9825b93c2",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261124-接口文档以docs-api为准.md": {
+    "source_blob": "a413b284cad6c540ad9c0adf4a11774b4fba8e91",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261124-规矩漏网补齐.md": {
+    "source_blob": "fd431680ccde7e5a7f7a654976770e38e1a45d69",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261124-请求体错误统一回400.md": {
+    "source_blob": "ca311eaf437997734385a8c93640bbc4ba7eb5f1",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261124-防重复提交.md": {
+    "source_blob": "6f70a91700991f6f5dcf7dccfba373c26edb72b2",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261125-删续跑旧名rerun.md": {
+    "source_blob": "bbcbb00d804884c522be38ee13baa53f37c287ec",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261125-第三批删接口.md": {
+    "source_blob": "2b7ae77442c2a1c2946deb65c30fe89b156bf171",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/20261125-规矩尾巴补完.md": {
+    "source_blob": "4ffd428d7c4a8edaf9a703314a1b5ea3b9452c91",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/api-reorg/README.md": {
+    "source_blob": "394ccca0f297f30e6b353093ae882025c168c08f",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261024-key比较和请求日志.md": {
+    "source_blob": "157d56ab0045b88cfc707265a3da19df7e683dbd",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261024-上传边收边写到磁盘.md": {
+    "source_blob": "a93c2b09f2f78af1110ec5ebe9a5b7b8f9bd54af",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261024-停机等连接的上限和退出时停worker.md": {
+    "source_blob": "f640d15ebf3e09a933ae3e93033c14f1c650281c",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261024-几处小的代码清理.md": {
+    "source_blob": "8bbfb7237cd70a56737845839756a36d6b0c1400",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261024-删掉没用上的依赖.md": {
+    "source_blob": "522722feb84940889c6f4829da1dd2d73c47b209",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261024-同步收进来的路径只能在数据目录里.md": {
+    "source_blob": "26c7b582a6bf0f24fcd095f3dc09b9bdcfef9b84",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261024-启动时的旧数据修正改成迁移.md": {
+    "source_blob": "fd1e275a329f2ac91373480059f32b7a00795fb0",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261024-处理函数的同步活进阻塞线程.md": {
+    "source_blob": "e47e1367426e0155fb411a2a2a831b252a02b811",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261024-局域网暴露与占位key.md": {
+    "source_blob": "b12c380aaef7742dba7bb6e5b1de4b9438da6294",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261024-建任务的数字参数加上限.md": {
+    "source_blob": "f53c33ecce5582b33c1a7246ca80bd27ef4e9f1a",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261024-排队先来先跑和排队上限.md": {
+    "source_blob": "0f1060f6fcd3d883c9035a523e1ee7eaa38aa92a",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261024-服务端工程审查.md": {
+    "source_blob": "a2977d289a3aadaa982fa804cb43858a03b05d9d",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261024-派生产物的生成进程用进程包来杀.md": {
+    "source_blob": "4b93f2c1362e01bc584667eff62903f671d2f86b",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261024-派生缓存的定期回收.md": {
+    "source_blob": "af67a9d0135dbefc165a37758fc5d03f2cae8600",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261024-环境变量填错就不启动.md": {
+    "source_blob": "54a1e220a31782f4372e70d86cd4fe18f75a35cd",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261024-磁盘剩余空间下限.md": {
+    "source_blob": "4cbea9d553b2cb068860f2ff4291eb204fa6f819",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261024-老表补列收拢和升级前备份可强制.md": {
+    "source_blob": "a9ead8f55c2bd14ee513817449f8a5e491e840c2",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261024-请求编号和访问日志.md": {
+    "source_blob": "58792d9dac212a443d1cfb4a7323b82d08256396",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261024-读进度输出出错与逐行落库.md": {
+    "source_blob": "9340146d0e934fe60e44fce800341d9633f0f9bc",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261024-边翻边看的流不占读请求的槽.md": {
+    "source_blob": "6ee1eb080b5f3aa38d84edb8158cf87a2c6de02e",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261024-连本机服务的客户端不走代理有超时.md": {
+    "source_blob": "44844af34cc11df86911300288ef9ec4752e2cf9",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261028-Windows上用JobObject让子进程跟着走.md": {
+    "source_blob": "0ba649b065af0b2861412071d347f2aa613a56dd",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261028-恢复备份期间不建任务不收上传.md": {
+    "source_blob": "7d49a8b5968fdd4ac554b6016b804726d6149885",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261028-成功任务目录里的重复文件.md": {
+    "source_blob": "3ef23cc2f115108d449d473ac6f78cf73f979652",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261028-数页数时不留流的内容.md": {
+    "source_blob": "c77d159ffb261a034c66543a06b1869336a0ecdb",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261028-重复上传用硬链接共用一份.md": {
+    "source_blob": "b64c9e9439ee787ad3de3bded48c05e79ad0874f",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261029-MinerU跨页段落连成接续组.md": {
+    "source_blob": "ad7e091576bd6e2ce182d4a964e4072a1a3a1601",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261029-OCR归一化原生行被覆盖和选页错位.md": {
+    "source_blob": "4fd80e76c238492e6866b6c4d8861692b96e66ef",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261029-OCR归一化快照守卫.md": {
+    "source_blob": "14a9f8a8825e0a4557c81aa30d29e6a6e240cfe1",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261029-OCR归一化拆分第1步几何搬出Paddle模块.md": {
+    "source_blob": "ae1b41cbd0001952c01383aa1818c7d8f5ec10dc",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261029-OCR框略微超出页边时夹回页内.md": {
+    "source_blob": "aa9c8ea4419b98b3e6e50e5d0b65c14d5020a4e9",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261029-Paddle图表附注归属和只对MinerU生效的选项.md": {
+    "source_blob": "9a1a4e28a968cc6a72093c37b137d1d82b7471d0",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261029-归一化的最后几步在每条路径上都做.md": {
+    "source_blob": "ff8d72309079d79c8da8189df1876a04ff61c30c",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261031-阶段超时按进展计时.md": {
+    "source_blob": "c8d1e2a9e069ab5549fd99152d35ee2e2b01d0dd",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261102-派生缓存默认保留14天.md": {
+    "source_blob": "aba51f17933a15ce07f6564ce82dbbdef6bb37bc",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261103-删掉RetainPDF自己的AI.md": {
+    "source_blob": "f7a0e0bc5726f00fd4811db6f0f03e4e9d81b033",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/20261124-Docker防DNS-rebinding.md": {
+    "source_blob": "7f64f7e7b1a3cee11ff8173fdcb7bd7fc524e37e",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/backend-review/README.md": {
+    "source_blob": "f4bd0960feec9a60f78dbaffc0f3e6f8254c1803",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/body-typesetting/20261122-排版细节清单.md": {
+    "source_blob": "1301ec713dae287045ae39245cdbbda777209dbf",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/body-typesetting/20261122-断行规则和文字规范化.md": {
+    "source_blob": "b6b16d88e94604d4faad48bcddcf76d1e8655fa7",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/body-typesetting/20261122-标题跟着正文放大.md": {
+    "source_blob": "87bd034ae246f2b321d4bdb0f0ef7ad3115c85de",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/body-typesetting/20261122-正文填充策略和加宽策略.md": {
+    "source_blob": "12f315280ef33accbbe597e93506e0d7d812abc7",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/body-typesetting/20261122-跨栏跨页按容量顺流.md": {
+    "source_blob": "73db2b6af24c8ae46eb369f0e8c1341842a6e9d5",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/body-typesetting/20261123-列表和同一框里的几段合成一块排.md": {
+    "source_blob": "4eaf26032ee7401d1f7937ce1e0e2af601085ba2",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/body-typesetting/20261123-列表悬挂缩进.md": {
+    "source_blob": "7211e07e9752c0334511f57f7039353a7f7fa624",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/body-typesetting/20261123-图注和单独排的文字按原书字号排.md": {
+    "source_blob": "834090018502421cf309a99c3537aeb0ddcd6f13",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/body-typesetting/20261123-按原书字号另排先关掉.md": {
+    "source_blob": "74d62b37167bdd866b692def9bfc3f8cf2e7839a",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/body-typesetting/20261123-段首缩进两个字.md": {
+    "source_blob": "0b0e29e9a76058d5c70166f072d997c61721100d",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/body-typesetting/20261123-编号标题编号后空一个字.md": {
+    "source_blob": "3edfe042777d3bab3936460614d9d3598db051a0",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/body-typesetting/20261123-行内粗体暂缓.md": {
+    "source_blob": "cc1dd525f8b12793b5581986a52844c794b4cda3",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/body-typesetting/README.md": {
+    "source_blob": "34e007f673599c91e00b34e0c897519940966460",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/book-segments/20261107-书按段走和任务目录新结构.md": {
+    "source_blob": "2b71c4fd468486943d015ad3fb9711b7ae0f1f46",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/book-segments/README.md": {
+    "source_blob": "4e602976375cd46e446696d87ff459f14ade01fb",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/database-cleanup/20261120-数据库整理.md": {
+    "source_blob": "855c997de42808a078875c11d86b2c129820d041",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/database-cleanup/README.md": {
+    "source_blob": "4212e73de3bbf9fcc09e01631c26a625939c0d6c",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/database-redesign/20261120-数据库重做总体设计.md": {
+    "source_blob": "2b84bf1730e0e50f67d7196d907ee4872513ffe6",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/database-redesign/20261121-书库条目模型.md": {
+    "source_blob": "51c85db8ff27d6d5ca629c11056f2fcae7222f00",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/database-redesign/20261121-书库条目第5a步.md": {
+    "source_blob": "1408a67e5cefc6b4adad039d1ceece69f75f54ca",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/database-redesign/20261121-书库条目第5b步.md": {
+    "source_blob": "eda496f7e361b11dfbf7bd08c7d81ec2f0a4ef26",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/database-redesign/20261121-实施进度与调整.md": {
+    "source_blob": "8cca8bbe3e0b48a9bf1652066398b4e478c46f15",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/database-redesign/README.md": {
+    "source_blob": "c62d5cba197064640fac880d70a69c6fe89801ee",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/desktop-auto-update/20261122-自动更新和Mac签名.md": {
+    "source_blob": "74c404350140b56f5c2fed8c7645dcddebd28871",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/desktop-auto-update/20261123-Release说明放下载表.md": {
+    "source_blob": "f33a8d965ec2ad3ba06fc689cb1759ef2efd45bd",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/desktop-auto-update/README.md": {
+    "source_blob": "b7fae872f815ab6bbbd38b87d40f08163c45c58c",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/desktop-cordis-pilot/20261022-桌面壳主进程用Cordis试点.md": {
+    "source_blob": "e79f1078b5dc29267389289c8747b4cb3bd18755",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/desktop-lan-share/20261122-局域网共享.md": {
+    "source_blob": "86e0c23e81290a9b46da3ed91813fd5fa23c6a0d",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/desktop-lan-share/README.md": {
+    "source_blob": "fe3ca2cefa106c5731bf80ebc5b0d56519110e13",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/desktop-size/20261122-npm包自动发布.md": {
+    "source_blob": "f3311f05cbfe99d1c46dd68d679dc13a0f87ca1b",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/desktop-size/20261122-字体和Typst按需下载.md": {
+    "source_blob": "6c13493717b7902f631f865e7e572e34f4972ffb",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/desktop-size/README.md": {
+    "source_blob": "12b70969f299a32d6c141ee2073483a741c1103a",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/error-codes/20261123-前端报错线索与分工.md": {
+    "source_blob": "f07906215195363ac249b0cf64b16cd7ad735178",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/error-codes/20261123-错误码汇总.md": {
+    "source_blob": "ba46dfab4a83d0b06ba52e89662cacb947d2ad37",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/error-codes/20261124-失败简报带失败码.md": {
+    "source_blob": "86279b684c25d356eec2c3367651852a15ee497d",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/error-codes/README.md": {
+    "source_blob": "409ea928ed3ce4c390f70873e885dbf2169772e6",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/export-watermark/20261120-导出水印.md": {
+    "source_blob": "a167a367e4ab3ba779ae57ab660ba573d7414d0c",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/export-watermark/README.md": {
+    "source_blob": "8824567894de03287606b4de011390891467e24d",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/frontend-migration/20261031-基础组件与刻度.md": {
+    "source_blob": "2d2ab5375641219f3195c6cd819436fc2735809c",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/frontend-migration/20261031-用量并进进度页.md": {
+    "source_blob": "702fc7b6ec455f3e341528e38383112db7677a68",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/frontend-migration/20261031-进度页HUD.md": {
+    "source_blob": "81d730eb1522dfab8e95ae8d7b9edc7e8deba26f",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/frontend-migration/20261031-进度页HUD收紧.md": {
+    "source_blob": "8f30ee20ffe7e498726b757c26f6400512c0737b",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/frontend-migration/20261031-进度页改版.md": {
+    "source_blob": "10b658a15308b9b2b30e168b1ae2513ff007dfc5",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/frontend-migration/20261101-Agent只留OpenAI兼容.md": {
+    "source_blob": "9af270f3ff2077267c1e47c53a20de0bbc2b1001",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/frontend-migration/20261101-接口设置图标化.md": {
+    "source_blob": "d271d2c1e30ba3b64edb71be91e030383e8a9865",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/frontend-migration/20261101-放在笔记里.md": {
+    "source_blob": "4a88a7ebc7f5ebba9f74155649173d510134356f",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/frontend-migration/20261101-翻译去掉chat接口.md": {
+    "source_blob": "c19620bae2c88d0876d6897cf4cff8ba2b603e8d",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/frontend-migration/20261101-进度页去掉翻译覆盖.md": {
+    "source_blob": "089ae5459da3dbc392b86b5e47a368637d18fb72",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/frontend-migration/20261101-进度页并行OCR.md": {
+    "source_blob": "0d744531cf543d211b237b4c324a629db65fa053",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/frontend-migration/20261102-同一本书原地翻页.md": {
+    "source_blob": "be1d6c4a4dcc529f2fa2a1b84df805a0127e4a11",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/frontend-migration/20261102-告诉Studio读到哪.md": {
+    "source_blob": "4344a8ddf94216ab1b850d8ffb2e549a2ffe9e39",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/frontend-migration/20261102-阅读页AI交给Studio.md": {
+    "source_blob": "bfb9f812c9745dd9e9a3162a6bd3945e1ffb97be",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/frontend-migration/20261102-阅读页笔记按钮.md": {
+    "source_blob": "e9d5175d8fb2fc390127d1a3e6f71b127c20c8fc",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/frontend-migration/20261103-GLM不限页数.md": {
+    "source_blob": "6a195a4dcd1d107c59f486776d71c3ab35958a45",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/frontend-migration/20261103-RetainPDF不要自己的AI.md": {
+    "source_blob": "e7ec198b74358d18e8e42835ad4fdd9a09cef8e2",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/frontend-migration/20261103-大书打开要快.md": {
+    "source_blob": "b6126052c3d93469cc7f61696da0f4309918dbe8",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/frontend-migration/20261103-阅读页先修最烦的几处.md": {
+    "source_blob": "e69f75953662df53d5630ca23804e1cb346bf42e",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/frontend-migration/20261112-功能登记表.md": {
+    "source_blob": "f193da21018a0ae4a843519f3d5abc0294bfa7af",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/frontend-migration/20261112-阅读页改进.md": {
+    "source_blob": "ea996f2085e1697eb5c66d3d49467b26ca2a3167",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/frontend-migration/20261126-MinerU行间公式悬停与渲染.md": {
+    "source_blob": "5881d57d0fe898c5ecb0a47521d042f9aa5afc11",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/frontend-migration/README.md": {
+    "source_blob": "9a48c912146fbdf100f906215c73a06534b431ca",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/frontend-migration/batch5/api-canonical-diff.md": {
+    "source_blob": "8520d205fea0610a4f88ac6c03751f12a4ae4180",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/frontend-migration/batch5/external-dissolution-map.md": {
+    "source_blob": "e5a17c1175c270d025eb2f96cb36a525a3d42691",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/frontend-migration/dialogs-blueprint.md": {
+    "source_blob": "268713dab8df9e9074448847c60340353aefff68",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/frontend-migration/feature-layout-blueprint.md": {
+    "source_blob": "f623991a1e559a0c102c7af4057da0aaafe81efd",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/frontend-migration/feature-migration-playbook.md": {
+    "source_blob": "5a9576b63a46bccbb27e34d4219b61db4f3af4cb",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/frontend-migration/legacy-audit.md": {
+    "source_blob": "17a07abda24e19b60bde3758a76a5435fa3ab75b",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/frontend-migration/recent-jobs-blueprint.md": {
+    "source_blob": "38f53c62cc98323afd6261caccd7663fc99a485b",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/frontend-migration/risk-report.md": {
+    "source_blob": "9ec650114efc7680c4e065bcca06a3a037154ec3",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/i18n/20261124-i18n-decisions.md": {
+    "source_blob": "f889342ae5aa21ae8245fec96a91230b0c0d9841",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/i18n/20261124-i18n-framework.md": {
+    "source_blob": "35f7ad0b76fd545642e7b61707cdf2798de69c94",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/i18n/20261126-fork-maintenance.md": {
+    "source_blob": "c2c7887b7253fa3dbd1cba02b8b1aea3417a6d08",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/i18n/README.md": {
+    "source_blob": "8f2df5a149d76dcacae3f4bc51cf91b72625c1b3",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/layout-agent/20261112-排版agent方案（暂缓）.md": {
+    "source_blob": "b63b6a06b7e5c6efbb17d51045231901f775cb53",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/layout-agent/20261122-模型请求带图.md": {
+    "source_blob": "0914f2607bd75cfa2efba417d1b013ba486eca47",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/layout-agent/20261122-表格排版agent方案.md": {
+    "source_blob": "ac98237c4a65367fa1f87b8f159dd5944ca281c6",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/layout-agent/README.md": {
+    "source_blob": "8efc7cee7677d505d1f6ac3594f3859caa9e9874",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/learning-system/20261125-以PDF为主体的提问白板笔记.md": {
+    "source_blob": "cbc6afab9b41868e97af10daf36eefafe828ec66",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/learning-system/20261125-学习区界面.md": {
+    "source_blob": "91af1cee37d8a2595188b67a7d22d13be617f90c",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/learning-system/20261125-学习页签接进阅读器.md": {
+    "source_blob": "b8977166f82f5e98efe695f13ae5a27b0e3223dd",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/learning-system/20261125-白板讲解板.md": {
+    "source_blob": "0ec741ffeb297f5d6abcb1a5f323c7f6492171d9",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/learning-system/README.md": {
+    "source_blob": "f524d718a990e6c34dfaa47b7b6551ae7f291ea3",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/model-executor-rollout.md": {
+    "source_blob": "3c4f7f918e20773f404fecc971cb62fc24729670",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/model-usage/20261119-GLM-OCR计费.md": {
+    "source_blob": "9aa81af8bce90c497e42f75e8c7c98ff8184cec4",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/model-usage/20261119-换模型估价.md": {
+    "source_blob": "b149bd86b028b6f04115d8291038d3a2d173285f",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/model-usage/20261119-用量估算花费.md": {
+    "source_blob": "4887c70da1311e25cad38c5494bb8c788dcac887",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/model-usage/README.md": {
+    "source_blob": "006a881dcb67e29cc41890ba3abf52a27d2437a1",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/ocr-normalization/20261029-块分类草案和查看器.md": {
+    "source_blob": "94bab2dbb3cd0410c3462364e73cae2cc4461e6e",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/ocr-normalization/20261029-归一化拆分方案.md": {
+    "source_blob": "29dcc0f924166d0851a7ba925a4efc10d4d7aba0",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/ocr-normalization/20261031-GLM-OCR接进任务.md": {
+    "source_blob": "16eacbc6eebe7182e93e502b800b74bc9631c62b",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/ocr-normalization/20261031-GLM-OCR调用层.md": {
+    "source_blob": "a94c6e0d2d5f07243a4c26e3997c18c15417eb13",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/ocr-normalization/20261031-GLM-OCR适配器.md": {
+    "source_blob": "a9988db67dc7d0dd432966eeb12e4e225982489d",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/ocr-normalization/20261101-GLM两栏被框成一块.md": {
+    "source_blob": "b6f96e952d6ef3db6961359ce65a5a2c9c238d1a",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/ocr-normalization/20261126-扫描件公式编号小模型.md": {
+    "source_blob": "73c175e38de9bd59a48c16a47d515e194a147f24",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/ocr-normalization/20261126-行间公式编号.md": {
+    "source_blob": "b3ff78865f97b72705da0e21cf6ba5b8970c2443",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/ocr-normalization/README.md": {
+    "source_blob": "d364a9f5e7c5606a10ffff9003241afe93a6187e",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/plugin-architecture/20261112-后端插件化总方案.md": {
+    "source_blob": "e56e6346b4e77e53d8297dcd8ee8d128dec522a2",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/plugin-architecture/20261112-扩展点盘点.md": {
+    "source_blob": "871a940a3825cc349c945be222fff094798d8e83",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/plugin-architecture/20261121-能装的功能插件.md": {
+    "source_blob": "65b4f475618518751136376045c8d828d9a7f268",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/plugin-architecture/README.md": {
+    "source_blob": "1d8889c05ea8d8fdfa6bcd2b994652c783f35f07",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/reader-ask/20261125-后端ACP桥和自带agent.md": {
+    "source_blob": "d1b7f12194d18d756e09defcedf07db42f428e28",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/reader-ask/20261125-第2步：自带agent.md": {
+    "source_blob": "5d7d9f85d0021ff4ae57450e31249c76328e41d9",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/reader-ask/20261125-第3步：问答记录.md": {
+    "source_blob": "323513e0e2b5372126fd4fce0e3dfb3cb4e2fb39",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/reader-ask/20261125-自带agent读书.md": {
+    "source_blob": "b81c7127e231868cbec493929c5465918c70ead9",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/reader-ask/20261125-阅读页提问.md": {
+    "source_blob": "80de7b1a988bc65645562ec835cf84ed4ce21767",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/reader-ask/20261126-ACP官方登记表.md": {
+    "source_blob": "da33deae8fbb785d1b576e13ed542956c763e9ee",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/reader-ask/20261126-RetainPDF加pi.md": {
+    "source_blob": "5f9056282b93893ec84e76f0f29e6567748a204f",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/reader-ask/20261126-互动块分层提示词.md": {
+    "source_blob": "26374a8cc8159789ad914d68eafd8e37da3425d4",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/reader-ask/20261126-互动块后端实现.md": {
+    "source_blob": "02b0f1f2f5cb65c38a7fae04e38af6afb2652c2b",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/reader-ask/20261126-本机agent默认安装.md": {
+    "source_blob": "60305c0f52414e04faf31c5515721429c62ed8c7",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/reader-ask/README.md": {
+    "source_blob": "daa957d18a14ad0bb6841cf010b8b78e300e36a4",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/state-management/20261126-后端状态管理设计.md": {
+    "source_blob": "fc478b9ed6fc762908dc60ebb24e0175884e607a",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/state-management/20261126-状态梳理-OCR和产物.md": {
+    "source_blob": "3c97ead49d8363f02db584aa46b58e4d7d69a469",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/state-management/20261126-状态梳理-书库和用户数据.md": {
+    "source_blob": "a3f4ba6fab673afdee8ab7977994707c39d7643a",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/state-management/20261126-状态梳理-任务和数据库.md": {
+    "source_blob": "379e465d439028e821c1ac072dce2c02ee19c534",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/state-management/20261126-状态梳理-翻译流水线.md": {
+    "source_blob": "4c8f036044f9214d022cf25f7d2de71eeb5e02b7",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/state-management/20261126-状态梳理-进程边界和协议.md": {
+    "source_blob": "6116f14631cded354f024f778cd98e51ab5d9233",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/state-management/20261126-状态管理拍板.md": {
+    "source_blob": "6795bda060ae833c6ec5dd8451a3ef619c1aa568",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/state-management/README.md": {
+    "source_blob": "3d1c2ec7f4c6dd91c406d85107eb6b6096d35813",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/studio-workbench/20261027-笔记知识库翻译一体化设想.md": {
+    "source_blob": "ca682e424d533b948e235e6b9866342f85ff9fc7",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/studio-workbench/20261101-书和笔记接在一起.md": {
+    "source_blob": "c484401bbf911676e2e13aa0295560b5efe6c98a",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/studio-workbench/20261101-阅读页唤出笔记.md": {
+    "source_blob": "111d3fca983b1999700bb39d195cfded1b094217",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/studio-workbench/20261102-不用填接口地址和密钥.md": {
+    "source_blob": "221b24437caa43bb70c9169cb0224a291130cd90",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/studio-workbench/20261102-以笔记为根.md": {
+    "source_blob": "402bf3b2f6486b02b75141c2fe02c2c5e03b3522",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/studio-workbench/20261102-搬进RetainPDF.md": {
+    "source_blob": "32911ccddd6bd3902537ffaabd7660c566c30a16",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/studio-workbench/20261102-界面整理.md": {
+    "source_blob": "097fc0fb13aa8dfe7c76ad5b56bf24e3a87058b7",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/studio-workbench/20261103-书库点书在笔记旁边打开.md": {
+    "source_blob": "83a2d32ebc5a8c9353ce2a48eb013b2a1c4c7535",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/studio-workbench/20261103-按书跳转.md": {
+    "source_blob": "f79671876dd52be08ff85fda9fa32e909695affd",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/studio-workbench/20261103-摘录进正在写的笔记.md": {
+    "source_blob": "234db70ee52ebddc4b20715fcf5c60501e386f0b",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/studio-workbench/20261103-页面和AI收一收.md": {
+    "source_blob": "0dec63105888d020e67bfe22eea98492f81dcd6d",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/studio-workbench/20261104-书只放一个窗口.md": {
+    "source_blob": "41822a455dfeee5161cce8cfe0626ea8e58dac6c",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/studio-workbench/20261104-读书走查.md": {
+    "source_blob": "588d558befdc29abc5ff444872fec0ea24171a5f",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/studio-workbench/20261105-书库恢复和摘录栏.md": {
+    "source_blob": "1e5faff8ad57f50c9906479c052fecf26ccce6df",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/studio-workbench/20261105-书这一侧精简.md": {
+    "source_blob": "12f507e8dd099197e50460f214c07ffd52da9bd0",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/studio-workbench/20261105-学SiYuan的页面.md": {
+    "source_blob": "23d48c22a54c4cc356d52c97d6cf158ed8058b83",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/studio-workbench/20261106-Studio拿出去.md": {
+    "source_blob": "2d7a0ac36d6d2c6d8274e7c334529ddcf91ad53c",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/studio-workbench/20261106-不再管Studio.md": {
+    "source_blob": "d39ef92050b1ce11570492f5af9a4d008a9bc06e",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/studio-workbench/README.md": {
+    "source_blob": "69d6ae2ced61345cc893ee43408ed845bb8b5b33",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/table-translation/20261112-T0摸底.md": {
+    "source_blob": "1db73cac763bb82390fc60f3b98316609b5b93f5",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/table-translation/20261112-T0摸底更正.md": {
+    "source_blob": "593d6f226155f708014234eb34d9dc3ab9ce5e72",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/table-translation/20261112-T1表格模型实现记录.md": {
+    "source_blob": "b1da11ab6247e1f42de4fbab1a61c776e7d9a526",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/table-translation/20261112-表格翻译方案.md": {
+    "source_blob": "b36fb6fff603e4582dfc5036a27892320d8eabe9",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/table-translation/20261114-T3表格agent实现记录.md": {
+    "source_blob": "05bd149b4fdd4a1c8833e56af632a59ffc9e02df",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/table-translation/20261122-T4阅读页用上表格译文.md": {
+    "source_blob": "3c15cafae47e918d176e0c64b6d91ffb446d7311",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/table-translation/20261122-T5译文PDF放回表格.md": {
+    "source_blob": "21c5621cb7479bcca45935ca2bfbde976321f766",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/table-translation/20261122-折行说明表不再当漏行.md": {
+    "source_blob": "222bbed6a9e0375446fa50c9038e8303c2c1624d",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/table-translation/20261122-表格字号和行距.md": {
+    "source_blob": "4269f51f036c1be807da3e47db9d3726fda64376",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/table-translation/20261123-表格agent独立成包.md": {
+    "source_blob": "71e9ef77a15d56bb7b422db33668bde0ca94593c",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/table-translation/20261125-G1表格agent建包实现记录.md": {
+    "source_blob": "a6c7a387641b055d88c440446367ac5b4b881da9",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/table-translation/20261125-G4定结构实现记录.md": {
+    "source_blob": "8a9a85f97014237a6445ca72f776cc5a1c838c9c",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/table-translation/README.md": {
+    "source_blob": "aa85932cc88e0f35812bc93987f54e7f5fcfaf8e",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/test-speed/20261030-测试提速.md": {
+    "source_blob": "8946059280ecd6ced5e8c0544d9535f128fda6cf",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/test-speed/README.md": {
+    "source_blob": "21e695afc3d0e6d0ab9f38f1a77276f1b6247572",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/theme-customization/20261124-主题完全可自定义.md": {
+    "source_blob": "38762c89e648d7deefbdaf4014895c3ba786d4a3",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/theme-customization/20261124-主题第二轮-还能换什么.md": {
+    "source_blob": "b36f3a19e76d4061777bbe8660f2f836f8ae6690",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/theme-customization/README.md": {
+    "source_blob": "c780beacedd10c8bf44bd829e0fc7fb69dd9ddd7",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/toc-agent/20261125-D0摸底.md": {
+    "source_blob": "6dabecd7eaafbe1a8b22088aba77b65ff7dab439",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/toc-agent/20261125-拆条目规则修正.md": {
+    "source_blob": "4df595871083d47eb84fe40d3f7eb37e0a0023d6",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/toc-agent/20261125-用户定：先做目录页的排版.md": {
+    "source_blob": "2039347b0b029849a867fad2fc8c8f1efaee5e1d",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/toc-agent/20261125-用户定：模型加简单规则建harness.md": {
+    "source_blob": "b1a06b5b5c19eaee74328e683f9406d242f1c3d8",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/toc-agent/20261125-用户定：目录默认用agent.md": {
+    "source_blob": "f30ff3505481e08fa22c2892281ba7a3b765baf9",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/toc-agent/20261125-用户定：表格和目录的agent翻译与排版.md": {
+    "source_blob": "7073825bc9867d5b69785e882550a43f69915141",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/toc-agent/20261125-目录agent方案.md": {
+    "source_blob": "0593bc29c758b652db084d21ca249d65cf91eaf3",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/toc-agent/20261125-目录页拆条目第一步.md": {
+    "source_blob": "80270427dfbcd382412e841583d78262af0ad765",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/toc-agent/20261125-目录页码补画.md": {
+    "source_blob": "570b980428de10a52c4a65655e4a61eb4b14f155",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/toc-agent/20261125-第0步：执行器收图片.md": {
+    "source_blob": "a6717632cec30736968234200eead0b78bb8c8d7",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/toc-agent/20261125-线1：目录agent翻译.md": {
+    "source_blob": "347804a48348e608be611e7f1b7f0597d2159403",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/toc-agent/README.md": {
+    "source_blob": "5a82ef907c029539ea0faba9b20afc06ea8f4033",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261029-多角色多轮翻译与记忆系统.md": {
+    "source_blob": "972bec0218e017c22e0f9723c383003dd0561e9a",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261029-翻译agent方案.md": {
+    "source_blob": "7b9c8a82b7fc40885dc6ecb2e052b3f62f5138c5",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261029-翻译agent测试系统.md": {
+    "source_blob": "cd98c3c4914faf594ca7f2bb59913eae254d3a4d",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261029-翻译agent独立成包.md": {
+    "source_blob": "55674b5f4bf3ea05dd18a08fa217b03cda00844e",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261030-剩余错误怎么解决.md": {
+    "source_blob": "4c1350fa6292bb833bd4a7ca81cb629956ba8e74",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261030-接入正式产品.md": {
+    "source_blob": "f70141efa0bc78e2e0cd70820d9a916dccf7da2e",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261030-接续组切开落在公式里.md": {
+    "source_blob": "2a9c1e4b2d5ce03d5fadffb220fc6de43d3bcdc4",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261030-接续组断点和共用缓存.md": {
+    "source_blob": "b0b88cfa0639b88e7bee1af705a00b29a10efd3f",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261030-真实文档实测.md": {
+    "source_blob": "1e6ae28d6fca0087d4b29c80821eb295c5403ce7",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261030-第1版记忆和长样例.md": {
+    "source_blob": "076976b41da2645300fb3ce2c8568c33461208b2",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261030-编辑部事件接口.md": {
+    "source_blob": "332ec6842238fee92f743e1f2fa96b362f637c31",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261030-编辑部可视化和事件格式.md": {
+    "source_blob": "5dda6cb19ce8834edc612d16df9339b8b53376e3",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261030-论文实跑三处错误.md": {
+    "source_blob": "e4e9d0b9e18c271361d63f86a1a867072e8952f3",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261030-译文质量问题和修法.md": {
+    "source_blob": "72c0509d67f1ec1b71191d9e4991ab01d0bb3390",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261031-agent缓存与思考档位.md": {
+    "source_blob": "e9844e9eedf29ddb9ff3366e9a6b574c2d988e75",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261031-公式不再判对错.md": {
+    "source_blob": "67a88d694510779f6c3b03abe4532c8d88f650fe",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261031-初译交回纯文本.md": {
+    "source_blob": "dec3ffc6bc84c7f584395a6560e2ac94b141a41b",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261031-单位指数被当成引用.md": {
+    "source_blob": "55aaf59d95a86cd7f83978db532429d7d685ccff",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261031-接续组当一块翻.md": {
+    "source_blob": "5bee2df510990579908103c14229bec43b74d5a2",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261031-接续组跨独立公式.md": {
+    "source_blob": "e7e56493ec6702e00d276f403ca79a53b8072c67",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261031-跨页一段话被拆成几截.md": {
+    "source_blob": "ca7856781c4ae9a0c7c33a2f47af468f9a555d87",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261118-agent接OpenAI协议.md": {
+    "source_blob": "76d5ea802207d2c840d61b94e53fa75868927b3e",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261118-审校改法重复前后文.md": {
+    "source_blob": "9a146a52d3845a7b7028273e5921aad77a38689b",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261118-编辑重写和翻译腔.md": {
+    "source_blob": "75bccfc293a03616d84715b86faa3affa683ffd7",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261119-人文书初译写法.md": {
+    "source_blob": "2b1f61bc5564848e35dc5d1854ac9885d1d0b9df",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261119-人文书审校分两轮.md": {
+    "source_blob": "f3f989f1c07be2133839ef2c19f72abf9a02c08b",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261119-初译工具.md": {
+    "source_blob": "b6b601b8be8cfd8a1c8bf9961d952e0909dda2d0",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261119-按节翻译.md": {
+    "source_blob": "452771f72c78b7bd0c564527f5106c86cd1860a0",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261119-按节翻译后的审校.md": {
+    "source_blob": "7450e2c1d79cf1aa21a0854d20b8133d0b99a681",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261119-按节翻译改成默认.md": {
+    "source_blob": "54b6ae52228c63f0d8444bd352f6df3792edece8",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261120-书名统一和同文同译.md": {
+    "source_blob": "eafe72fd64785c306016f37151e0a4d250b9d20f",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261120-书里的边界情况.md": {
+    "source_blob": "813911c93efcf4a1f027855cfe36406bbd27ad1f",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261120-学科术语别按字面译.md": {
+    "source_blob": "2ed25afd26a37ff72b210507a2b1d1f5f198a8ac",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261120-思考档位.md": {
+    "source_blob": "628ef9cd2854474e82c8d8953c6f4f15578e5cf2",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261120-意思闸门.md": {
+    "source_blob": "fbae2cc0095c27627f51ab590c38db555577894f",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261120-按节翻的跨节记忆.md": {
+    "source_blob": "b95cd7ff26b071142f6a35481b011facfe632c97",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261120-没东西可翻的块算保留原文.md": {
+    "source_blob": "49667e61e041adb927d103b6e9b6c343d21b6943",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261120-规则整理.md": {
+    "source_blob": "1c9a4f92b62067fcff5ed93c5f55ec20a4f708a4",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261120-角色之间的信息传递第一批.md": {
+    "source_blob": "419a0405d68126cfcfd01c5dbb93a543622aea0c",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-agent/20261120-通读样张.md": {
+    "source_blob": "c5c777e6f91cdf8b85b8091de1ee17afc056bd15",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-package/20261017-底座包与断依赖实现记录.md": {
+    "source_blob": "608b85ef3cd792c9732a27df7bde66da8e841ee7",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-package/20261017-翻译包搬家实现记录.md": {
+    "source_blob": "cea28864b88ac1680132057d83215c6c74ff9832",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-package/20261017-翻译拆包规划.md": {
+    "source_blob": "5ada657f9844f3f12ae1e42794cc23ec9ea6ed50",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-package/20261031-OCR和翻译并行.md": {
+    "source_blob": "28b25aca77ed7a7fad6de6240bfed4cc847b31a9",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-package/20261031-OCR等待期间提速.md": {
+    "source_blob": "965092703240cb82aa2fe3add0f7ed2e9ea6c193",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-package/20261031-原样交回与句首英文.md": {
+    "source_blob": "d9113cafcae09ccefb1a280673e1fc5fbdb98264",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-package/20261031-提示词缓存与思考档位.md": {
+    "source_blob": "47154955d3832ed3f3c6e50aeb8d96bd4225477d",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-package/20261031-普通翻译提速.md": {
+    "source_blob": "886a46f59da3116774fc86d388be275a5b52e21a",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-package/20261101-OCR做完哪页翻哪页.md": {
+    "source_blob": "b157e29c382295b138b213e5b4c95ce6092347a0",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-package/20261101-Paddle按片并行.md": {
+    "source_blob": "6fd576eb7e99f8361b6cd89b84db93e1acc4b508",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-package/20261120-翻译包拆成底座和两个引擎.md": {
+    "source_blob": "fec56dacc7d99798340dd49e7128046ac0a80597",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-package/20261123-译文里漏进模型的说明.md": {
+    "source_blob": "efc0dae88290cc4ca9176696c19c4071a5e481e1",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-package/README.md": {
+    "source_blob": "6f4057b40fcb40f187541a9211e0fad7262a0762",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-state/20261126-翻译状态审查.md": {
+    "source_blob": "d1d4dba2d40bb927eb2214ebd26222dfdfb0ec40",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-state/README.md": {
+    "source_blob": "32a724ebd36120def4c5dc7fd89db78b8e8ff962",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-versions/20261118-译文版本第一期.md": {
+    "source_blob": "8f2d5b9763fefb529303cb45f72c6aa6db746b60",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/translation-versions/README.md": {
+    "source_blob": "aa264614f7e6cadc38886dcced8f23e44820a04d",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/user-guide/20261123-使用说明书.md": {
+    "source_blob": "b7f385945804327dfce9d90c1989307f47460d67",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/user-guide/20261123-动画加图标.md": {
+    "source_blob": "101d056e1ca5ba767c4b1be197a081cae2b51a5c",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/user-guide/20261123-按模块分页.md": {
+    "source_blob": "72922d2b2a6cbe8ea1eb989e61e4968c270a9d5a",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/user-guide/20261123-说明书放进软件里.md": {
+    "source_blob": "d5306ff4b0bca4d76f861029f478352dc979fecc",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/user-guide/README.md": {
+    "source_blob": "2a64d27101ec8ac305a8ace52749989c6e4714a6",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/planning/工程评价与后续执行计划.md": {
+    "source_blob": "d98bcaa2343c96baa4e6cdd1769e5d51055b1d8a",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/problems/20260606_渲染提速.md": {
+    "source_blob": "41e337399468dc1147191d1090410e2430866a4f",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/problems/20260615_rust_api_边界调研.md": {
+    "source_blob": "09c6fc8e52470f24826f091f987cd5888bf70567",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/problems/README.md": {
+    "source_blob": "1efb0715e797301acabdfdac8c362007990c7a98",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/reports/README.md": {
+    "source_blob": "537f3cdda26978b41ed4764e1778e7ad0d2c7253",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/reports/backend-directory-restructure.md": {
+    "source_blob": "a8cd3c602ed4986fa97c62c3d9a447f6957fff88",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/reports/frontend-optimization-notes.md": {
+    "source_blob": "946f8ccda6bdbcfd2ad006b5ed49f0f31bc400c5",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/reports/local-auth-migration.md": {
+    "source_blob": "c0ab79b17749134481c5727860f4388ef022a0ef",
+    "translated": "2026-12-01"
+  },
+  "docs/ops/reports/repository-layout-migration.md": {
+    "source_blob": "9fa885968471a32a6fe85df4dc7d0164f2a0e587",
+    "translated": "2026-12-01"
+  },
+  "docs/reference/LLM_api/DeepSeek/JSON_output.md": {
+    "source_blob": "9d2c69d36d7ab7dc8241b17ad0db1c78835d1dd2",
+    "translated": "2026-12-01"
+  },
+  "docs/reference/LLM_api/DeepSeek/Retain_接入建议.md": {
+    "source_blob": "9d3f217d247a31c91afe02bd1ba6de83e231c5fa",
+    "translated": "2026-12-01"
+  },
+  "docs/reference/LLM_api/DeepSeek/多轮对话.md": {
+    "source_blob": "a222771c8d8618fb4e1e6275524db7d7550c4267",
+    "translated": "2026-12-01"
+  },
+  "docs/reference/LLM_api/DeepSeek/思考模式.md": {
+    "source_blob": "55b2feea29e8d89ab90b539d7b3231a01afd91b1",
+    "translated": "2026-12-01"
+  },
+  "docs/reference/LLM_api/DeepSeek/查询余额.md": {
+    "source_blob": "b912447562b51ce76b49fb040c149ce7ba2b5857",
+    "translated": "2026-12-01"
+  },
+  "docs/reference/LLM_api/DeepSeek/错误码.md": {
+    "source_blob": "8c7dd647b7f497b038bdcaac0b7f71efeb51a4a0",
+    "translated": "2026-12-01"
+  },
+  "docs/reference/LLM_api/README.md": {
+    "source_blob": "569b763e9c742295fb54a6a216a5e89655b28f3b",
+    "translated": "2026-12-01"
+  },
+  "docs/reference/README.md": {
+    "source_blob": "4a48bc946c9064f353a1e46a6e62d3dcca8fb000",
+    "translated": "2026-12-01"
+  },
+  "docs/reference/error-codes/README.md": {
+    "source_blob": "e8c19c630562799d91747284e7175c9685b1ca9a",
+    "translated": "2026-12-01"
+  },
+  "docs/reference/error-codes/llm/anthropic.md": {
+    "source_blob": "8a0a614ea320ea97bc9c66c95ca56afbd299fb99",
+    "translated": "2026-12-01"
+  },
+  "docs/reference/error-codes/llm/deepseek.md": {
+    "source_blob": "0b8bf430c9886f177cadcfbf1b4319f927b723ec",
+    "translated": "2026-12-01"
+  },
+  "docs/reference/error-codes/llm/openai.md": {
+    "source_blob": "8f0a97bb3d58cf78e073f95c662d01638096e845",
+    "translated": "2026-12-01"
+  },
+  "docs/reference/error-codes/llm/opencode.md": {
+    "source_blob": "33afb2fbe8ab9d4e88c8f1a4d8d4b201df84978c",
+    "translated": "2026-12-01"
+  },
+  "docs/reference/error-codes/llm/qwen.md": {
+    "source_blob": "e3f91e3e00bbdc19ed7269207ee61d43968ff87c",
+    "translated": "2026-12-01"
+  },
+  "docs/reference/error-codes/llm/zhipu.md": {
+    "source_blob": "805d2dd1dff23367ae7bf47a9a30dcdeee67672c",
+    "translated": "2026-12-01"
+  },
+  "docs/reference/error-codes/ocr/glm_ocr.md": {
+    "source_blob": "9dd6321dd4ef1daf932ef822d2e4e6992cdeb844",
+    "translated": "2026-12-01"
+  },
+  "docs/reference/error-codes/ocr/mineru.md": {
+    "source_blob": "63d4594c1bf31792ee59aebf63dd29ec0b649bf8",
+    "translated": "2026-12-01"
+  },
+  "docs/reference/error-codes/ocr/paddle.md": {
+    "source_blob": "062901a555f0a8e3f354907a121778cffca28f96",
+    "translated": "2026-12-01"
+  },
+  "docs/reference/error-codes/retainpdf/失败码.md": {
+    "source_blob": "058a98d080a32cd7460627005c580c13f821a9c9",
+    "translated": "2026-12-01"
+  },
+  "docs/reference/font-scaling/README.md": {
+    "source_blob": "30b2292c9a478f16d0ca1781d6fe4334c5a765c5",
+    "translated": "2026-12-01"
+  },
+  "docs/reference/font-scaling/字体随页面变化的算法.md": {
+    "source_blob": "f5abdf53205d9136604fd47f950348e61ca2b4d0",
+    "translated": "2026-12-01"
+  },
+  "docs/reference/font-scaling/密度.md": {
+    "source_blob": "bf69cc67f79d11ce6abd7c2a3fae02bb1b27ca6a",
+    "translated": "2026-12-01"
+  },
+  "docs/reference/icon-design/ICON_BRIEF.md": {
+    "source_blob": "ca18c480c5e0e36ceaa49a22a0eceee6c9c09e00",
+    "translated": "2026-12-01"
+  },
+  "docs/reference/icon-design/deliverables/README.md": {
+    "source_blob": "6ba04266694e7e6bad7f0f2b3b7145e748e89489",
+    "translated": "2026-12-01"
+  },
+  "docs/reference/icon-design/deliverables/svg/instruments/README.md": {
+    "source_blob": "3598fd89c1cbdb79988baa1a8740573df3664036",
+    "translated": "2026-12-01"
+  },
+  "docs/reference/icon-design/notes.md": {
+    "source_blob": "7d5d8d87c3bdeeb6a19314e2cb43b6e8809d9c98",
+    "translated": "2026-12-01"
+  },
+  "docs/reference/mineru_api/README.md": {
+    "source_blob": "42dc60d83b0cda2a20e73b823f0e7f669c50dd18",
+    "translated": "2026-12-01"
+  },
+  "docs/reference/mineru_api/formula_safe_rules.md": {
+    "source_blob": "15fd9994384b44273e2ddac493348c616bd46518",
+    "translated": "2026-12-01"
+  },
+  "docs/reference/mineru_api/output-types.md": {
+    "source_blob": "b45d8734fbc1c72b003cfccd899e97231a6814e4",
+    "translated": "2026-12-01"
+  },
+  "docs/reference/ocr/PaddleOCR/错误码.md": {
+    "source_blob": "180d65327f2f9ec3fdc3e2acf88ae852901b0d23",
+    "translated": "2026-12-01"
+  },
+  "experiments/doc2x-gs/README.md": {
+    "source_blob": "004d68f91ceef0c8a68b366c46d5d03cce04f151",
+    "translated": "2026-12-01"
+  },
+  "experiments/layout-fit/README.md": {
+    "source_blob": "ccbcd96006fd3a9ea6ce7e1450afdfb157dd6b6a",
+    "translated": "2026-12-01"
+  },
+  "experiments/layout-fit/notes/pretext-first-pass.md": {
+    "source_blob": "11253080ea8ea9b36ecac78cf57a0f74cafcdf06",
+    "translated": "2026-12-01"
+  },
+  "experiments/layout-fit/notes/pretext-poc-results.md": {
+    "source_blob": "e291d37095ed9547b3894bb1ed7b31bc168eae22",
+    "translated": "2026-12-01"
+  },
+  "experiments/problem/layout-fit-cross-page-fix.md": {
+    "source_blob": "ac83eb37494fee70da340bee54e1d2ebceb433bf",
+    "translated": "2026-12-01"
+  },
+  "experiments/problem/translation.md": {
+    "source_blob": "663a8d673b60ec49402cb3864d5f7bb1d358ed5e",
+    "translated": "2026-12-01"
+  },
+  "experiments/render-benchmark-533/README.md": {
+    "source_blob": "9316f784e5fa9e5ff4438bc2e2bb8a6048b9f025",
+    "translated": "2026-12-01"
+  },
+  "frontend/README.md": {
+    "source_blob": "5bff1a0bebaff114388583f5a6f46d6af7c5f144",
+    "translated": "2026-12-01"
+  },
+  "frontend/desktop/assets/tray/README.md": {
+    "source_blob": "650f14bf287077ff42e3d2b7cce98207ff2d7ae0",
+    "translated": "2026-12-01"
+  },
+  "frontend/desktop/requirements-desktop-macos.txt": {
+    "source_blob": "989e1369b4dfaf1c31af61a5bf7a7f8ea5872d8b",
+    "translated": "2026-12-01"
+  },
+  "frontend/desktop/requirements-desktop-posix.txt": {
+    "source_blob": "fc9f972c4eb219a541fb42da57745e8aa7fd0050",
+    "translated": "2026-12-01"
+  },
+  "frontend/desktop/requirements-desktop-windows.txt": {
+    "source_blob": "fc9f972c4eb219a541fb42da57745e8aa7fd0050",
+    "translated": "2026-12-01"
+  },
+  "frontend/desktop/src/main/vendor/cordis/README.md": {
+    "source_blob": "308c9cbb851c4825394da6c0338865f70a130410",
+    "translated": "2026-12-01"
+  },
+  "frontend/desktop/src/runtime/README.md": {
+    "source_blob": "1401e6c4c37dd29da9e542cdb7c60c4c2eb650c3",
+    "translated": "2026-12-01"
+  },
+  "frontend/packages/api/README.md": {
+    "source_blob": "43f31d9268542f9d58f80e743d134e5cb3dc4f97",
+    "translated": "2026-12-01"
+  },
+  "frontend/packages/ask/README.md": {
+    "source_blob": "56d714c8cd4376bc5fc61ab2b69f20abcaebeb4f",
+    "translated": "2026-12-01"
+  },
+  "frontend/packages/domain/README.md": {
+    "source_blob": "0a33fc82696945040e883a74f8bf30933a43edff",
+    "translated": "2026-12-01"
+  },
+  "frontend/packages/reader/README.md": {
+    "source_blob": "ff160d1a19c315e16551336af3092998acab97e2",
+    "translated": "2026-12-01"
+  },
+  "frontend/packages/reader/src/LEGACY.md": {
+    "source_blob": "6ce2d56aa712e47ea5ed01644c98cd12530bca5a",
+    "translated": "2026-12-01"
+  },
+  "frontend/packages/reader/styles/README.md": {
+    "source_blob": "ab8f03cf25c8ea403fcfe6a0f151b889f4c7a83f",
+    "translated": "2026-12-01"
+  },
+  "frontend/packages/ui/README.md": {
+    "source_blob": "c7ef828c750a42c443e92b239a8cffaa608a8113",
+    "translated": "2026-12-01"
+  },
+  "frontend/packages/whiteboard/README.md": {
+    "source_blob": "08e9eb82c7485b90f2e51cec7d4ac2871959dc4f",
+    "translated": "2026-12-01"
+  },
+  "frontend/web/README.md": {
+    "source_blob": "359c58a7a760a8a4ca14ba4dc81a30d5945ea8a6",
+    "translated": "2026-12-01"
+  },
+  "frontend/web/decor/jiangnan/ASSETS.md": {
+    "source_blob": "d04a745f910df96a2e1b4a206c1d0a886b0217b9",
+    "translated": "2026-12-01"
+  },
+  "frontend/web/decor/mojia/ASSETS.md": {
+    "source_blob": "7f5e72abc1b565adf5c5d556a93ee46283a539e2",
+    "translated": "2026-12-01"
+  },
+  "frontend/web/decor/zhusha/README.md": {
+    "source_blob": "d6bbddda35724091a37897ece12ca758d961cbe6",
+    "translated": "2026-12-01"
+  },
+  "frontend/web/decor/zhusha/fonts/OFL-LXGW-WenKai.txt": {
+    "source_blob": "bb1634cb03ee7202d5c66bf2754705493bd73e1e",
+    "translated": "2026-12-01"
+  },
+  "frontend/web/guide/README.md": {
+    "source_blob": "99b5852c561a91dc76eb548e073115715c3adc71",
+    "translated": "2026-12-01"
+  },
+  "frontend/web/guide/app-update.md": {
+    "source_blob": "d6bd83f8e0d96b75eb396a9c0375a9bb6e93e936",
+    "translated": "2026-12-01"
+  },
+  "frontend/web/guide/backup.md": {
+    "source_blob": "c1a0e1c059fe875ca8ac16802d49ab38caadf795",
+    "translated": "2026-12-01"
+  },
+  "frontend/web/guide/book-detail.md": {
+    "source_blob": "119576cf14a701dad11b04d4b022beae6ed5c1e1",
+    "translated": "2026-12-01"
+  },
+  "frontend/web/guide/collections.md": {
+    "source_blob": "ede61ee0e7c31a40641915f88d555ff91497da2a",
+    "translated": "2026-12-01"
+  },
+  "frontend/web/guide/credentials.md": {
+    "source_blob": "8f8adc6a927d82aecab9159b614764ac824a0a42",
+    "translated": "2026-12-01"
+  },
+  "frontend/web/guide/glossaries.md": {
+    "source_blob": "ac3d40e599542738c0bfd8bbed6f260386ac1ba7",
+    "translated": "2026-12-01"
+  },
+  "frontend/web/guide/ingest.md": {
+    "source_blob": "618b336a122766e2631300fb8e71607f0287564e",
+    "translated": "2026-12-01"
+  },
+  "frontend/web/guide/install.md": {
+    "source_blob": "8f26005ea04fecbd4d6e3cf42d9c98f8d276e08c",
+    "translated": "2026-12-01"
+  },
+  "frontend/web/guide/lan-share.md": {
+    "source_blob": "9c3ffec29e0a7978b658e8ceabbca1b6908e1654",
+    "translated": "2026-12-01"
+  },
+  "frontend/web/guide/library.md": {
+    "source_blob": "1ebaf3057245a5dab6a7500b952752b3f830c694",
+    "translated": "2026-12-01"
+  },
+  "frontend/web/guide/notify.md": {
+    "source_blob": "0297613c440de4cee75d2fc60b03e13de149096f",
+    "translated": "2026-12-01"
+  },
+  "frontend/web/guide/reader.md": {
+    "source_blob": "69381788b80eccf187ac89bce500ae0391072ba0",
+    "translated": "2026-12-01"
+  },
+  "frontend/web/guide/settings.md": {
+    "source_blob": "4ad78c2f647e9220d5128988d06172e8ac7ddaa4",
+    "translated": "2026-12-01"
+  },
+  "frontend/web/guide/sync.md": {
+    "source_blob": "39bb251e267af9fd2f1799c83637cffb735e8a37",
+    "translated": "2026-12-01"
+  },
+  "frontend/web/guide/task-center.md": {
+    "source_blob": "8d1cf4f5e9ecc041f2832e384fe5214e7c57ab3b",
+    "translated": "2026-12-01"
+  },
+  "frontend/web/guide/usage.md": {
+    "source_blob": "9ab4516164f946263e66ec4d99d8bd52e31a8813",
+    "translated": "2026-12-01"
+  },
+  "frontend/web/src/FEATURES.md": {
+    "source_blob": "8963b80f342abff1baa4ba2f3d2bab3c546192f6",
+    "translated": "2026-12-01"
+  },
+  "frontend/web/src/README.md": {
+    "source_blob": "f98d184be21a6bec5c625ba8c2bbc31998d13ba9",
+    "translated": "2026-12-01"
+  },
+  "frontend/web/src/app/detail/README.md": {
+    "source_blob": "1d021b5c7793389ca33601d856187f497fb43e7b",
+    "translated": "2026-12-01"
+  },
+  "frontend/web/src/app/home/composition/README.md": {
+    "source_blob": "4c103935dbd37619a5e7332f5f8a74598c83f411",
+    "translated": "2026-12-01"
+  },
+  "frontend/web/src/app/reader/README.md": {
+    "source_blob": "fa3919f65c366ea401ffe3d3c9d73bf3f994f045",
+    "translated": "2026-12-01"
+  },
+  "frontend/web/src/assets/BRAND-LOGOS.md": {
+    "source_blob": "4655514ef772c4a4065f0ceeb6f8f917b8e4e533",
+    "translated": "2026-12-01"
+  },
+  "frontend/web/src/assets/LOBE-ICONS-LICENSE.txt": {
+    "source_blob": "1dd53d2a9d99e5f91113831a850276ef530cb9d2",
+    "translated": "2026-12-01"
+  },
+  "frontend/web/src/features/book-detail/ui/ARCHITECTURE.md": {
+    "source_blob": "93412ccae07fb2d9665238f80f240cd250a7ea79",
+    "translated": "2026-12-01"
+  },
+  "frontend/web/src/styles/ARCHITECTURE.md": {
+    "source_blob": "9a8f4f070d98e661d0118751504cb8643c8d2d84",
+    "translated": "2026-12-01"
+  },
+  "frontend/web/src/styles/README.md": {
+    "source_blob": "b7a2a9e4237418e95e89d95ea15e37f1318798c5",
+    "translated": "2026-12-01"
+  },
+  "frontend/web/tests/README.md": {
+    "source_blob": "2bfc566425f9fce91bc4632a1677dcb9d55493cc",
+    "translated": "2026-12-01"
+  },
+  "locales/README.md": {
+    "source_blob": "ad8c6b0201d458df5184cb8a9a09a1cf3a266e6d",
+    "translated": "2026-12-01"
+  },
+  "ops/README.md": {
+    "source_blob": "7bac48cd0f3098f44b6a1fbe77dbfdb0a4fcd648",
+    "translated": "2026-12-01"
+  },
+  "ops/deployment/docker/backend/README.md": {
+    "source_blob": "58524613a3736580071523b95377f38c86a57c00",
+    "translated": "2026-12-01"
+  },
+  "ops/deployment/docker/delivery/README.md": {
+    "source_blob": "f548433693e4d233a48eaad5ebd7259a19724600",
+    "translated": "2026-12-01"
+  },
+  "ops/deployment/docker/requirements-app.txt": {
+    "source_blob": "4f795e8a1683935ec013ae9dc815808e026068f2",
+    "translated": "2026-12-01"
+  },
+  "ops/deployment/docker/requirements-test.txt": {
+    "source_blob": "96e60415bfa6983441cc99b613b81f47099133ac",
+    "translated": "2026-12-01"
+  },
+  "ops/fork/README.md": {
+    "source_blob": "e7365fe7c7185220e2908a90fe00920676d6383d",
+    "translated": "2026-12-01"
+  },
+  "ops/reports/api-endpoint-audit.md": {
+    "source_blob": "02c90c7016844d33cd775fe85aaa03ced52f152f",
+    "translated": "2026-12-01"
+  },
+  "resources/README.md": {
+    "source_blob": "4ad7f767a8135e7ef37f9ba54570d08280a37c1c",
+    "translated": "2026-12-01"
+  },
+  "resources/fonts/LICENSE-OFL-1.1.txt": {
+    "source_blob": "07235a78b936958799812313565ba0d03e7cd7dd",
+    "translated": "2026-12-01"
+  },
+  "resources/fonts/README.md": {
+    "source_blob": "eae4efbb7ae969e9b9649166521593fd9579d4ea",
+    "translated": "2026-12-01"
+  },
+  "security/README.md": {
+    "source_blob": "4b6dd5a5fdc6be840b0a2c0faaf76aa316cf3061",
+    "translated": "2026-12-01"
+  },
+  "tests/README.md": {
+    "source_blob": "9bf85ec899ca5f44800dd778d84c78951866e2ff",
+    "translated": "2026-12-01"
+  },
+  "tests/fixtures/golden-jobs/chem-6ada81-10p/README.md": {
+    "source_blob": "9b0763fc8c0b83790802108cd5165842b843240e",
+    "translated": "2026-12-01"
+  },
+  "tests/fixtures/pdfs/README.md": {
+    "source_blob": "68bb078279732db18911c25d7b94ef4caad3e208",
+    "translated": "2026-12-01"
+  },
+  "tests/fixtures/tables/README.md": {
+    "source_blob": "16bf17509f5976fc75884caddc395d2defe0a00b",
+    "translated": "2026-12-01"
+  },
+  "tests/fixtures/tables/labels/README.md": {
+    "source_blob": "b73ad7608e36d2b222864f6ffdc31a17809c239b",
+    "translated": "2026-12-01"
+  },
+  "tests/performance/pipeline/README.md": {
+    "source_blob": "aca526508bbcea30f5f197d61c4ad0ba59b31da1",
+    "translated": "2026-12-01"
   }
 }

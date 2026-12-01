@@ -1,4 +1,4 @@
-> English translation of [backend/pipeline/retainpdf_pipeline/render/layout/inline_content/README.md](../../../../../backend/pipeline/retainpdf_pipeline/render/layout/inline_content/README.md). The Chinese original is authoritative.
+> English translation of [backend/pipeline/retainpdf_pipeline/render/layout/inline_content/README.md](../../../../../../../../backend/pipeline/retainpdf_pipeline/render/layout/inline_content/README.md). The Chinese original is authoritative.
 
 # Inline Content Rendering Documentation
 
@@ -195,17 +195,17 @@ If you need to modify this area, follow this order:
    Put it in `mode_router.py`.
 4. Is this for testing edge cases?
    Move it to:
-   [`devtools/tests/translation/test_formula_math_markers.py`](../../../../devtools/tests/translation/test_formula_math_markers.py)
+   [`devtools/tests/translation/test_formula_math_markers.py`](../../../../../../../../backend/pipeline/devtools/tests/translation/test_formula_math_markers.py)
 
 ## The File You Should Read First
 
 If you want to quickly understand this area, read the files in this order:
 
-1. [`mode_router.py`](mode_router.py)
-2. [`core/markdown.py`](core/markdown.py)
-3. [`core/inline_math.py`](core/inline_math.py)
-4. [`fallback/placeholder_markdown.py`](fallback/placeholder_markdown.py)
-5. [`fallback/png_renderer.py`](fallback/png_renderer.py)
+1. [`mode_router.py`](../../../../../../../../backend/pipeline/retainpdf_pipeline/render/layout/inline_content/mode_router.py)
+2. [`core/markdown.py`](../../../../../../../../backend/pipeline/retainpdf_pipeline/render/layout/inline_content/core/markdown.py)
+3. [`core/inline_math.py`](../../../../../../../../backend/pipeline/retainpdf_pipeline/render/layout/inline_content/core/inline_math.py)
+4. [`fallback/placeholder_markdown.py`](../../../../../../../../backend/pipeline/retainpdf_pipeline/render/layout/inline_content/fallback/placeholder_markdown.py)
+5. [`fallback/png_renderer.py`](../../../../../../../../backend/pipeline/retainpdf_pipeline/render/layout/inline_content/fallback/png_renderer.py)
 6. Formula Normalization: `backend/math/retainpdf_math/{normalize,render_prep}.py`
 
 ## Current Status

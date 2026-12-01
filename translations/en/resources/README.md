@@ -1,4 +1,4 @@
-> English translation of [resources/README.md](../../../../../resources/README.md). The Chinese original is authoritative.
+> English translation of [resources/README.md](../../../resources/README.md). The Chinese original is authoritative.
 
 # Resources
 

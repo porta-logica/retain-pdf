@@ -1,9 +1,9 @@
-> English translation of [docs/reference/error-codes/ocr/glm_ocr.md](../../../../../docs/reference/error-codes/ocr/glm_ocr.md). The Chinese original is authoritative.
+> English translation of [docs/reference/error-codes/ocr/glm_ocr.md](../../../../../../docs/reference/error-codes/ocr/glm_ocr.md). The Chinese original is authoritative.
 
 ```
 # GLM-OCR (Zhipu Layout Parsing) Error Codes
 
-OCR service provider. API host: `open.bigmodel.cn`, `api.z.ai`. Data: [`backend/packages/retainpdf-providers/error-codes/ocr/glm_ocr.json`](../../../../backend/packages/retainpdf-providers/error-codes/ocr/glm_ocr.json); API endpoint: `GET /api/v1/providers/error-codes?provider=glm_ocr`. Return to the [error code index](../README.md).
+OCR service provider. API host: `open.bigmodel.cn`, `api.z.ai`. Data: [`backend/packages/retainpdf-providers/error-codes/ocr/glm_ocr.json`](../../../../../../backend/packages/retainpdf-providers/error-codes/ocr/glm_ocr.json); API endpoint: `GET /api/v1/providers/error-codes?provider=glm_ocr`. Return to the [error code index](../README.md).
 
 The meanings and descriptions are paraphrased; refer to the original source for each code.
 
@@ -62,11 +62,11 @@ The "Code" column shows the error code returned by the service provider. If the 
 | `1320` | 429 | Quota Exceeded (`quota`) | No | The 5-hour usage limit has been reached, and the enterprise's monthly usage has also reached its limit, preventing exceeding the limit. | The Zhipu 5-hour quota has been used up, and the enterprise's monthly usage has also reached its limit. Please contact the administrator to adjust or wait until the reset time. | Do not retry, task fails → `upstream_quota_exhausted`: maps to `upstream_quota_exhausted`: includes the Chinese reason, HTTP status code, and business code, indicating "upstream account balance or quota insufficient," and retrying is not allowed (#164). ([#164](https://github.com/wxyhgk/retain-pdf/issues/164)) | Matches | [Documentation](https://docs.bigmodel.cn/cn/api/api-code) |
 | `1321` | 429 | Quota Exceeded (`quota`) | No | The
 
-- [`backend/pipeline/retainpdf_pipeline/foundation/shared/structured_errors.py`](../../../../backend/pipeline/retainpdf_pipeline/foundation/shared/structured_errors.py)
-- [`backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/glm_ocr_api.py`](../../../../backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/glm_ocr_api.py)
-- [`backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/glm_ocr_driver.py`](../../../../backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/glm_ocr_driver.py)
-- [`backend/pipeline/retainpdf_pipeline/ocr/provider_failures.py`](../../../../backend/pipeline/retainpdf_pipeline/ocr/provider_failures.py)
-- [`backend/pipeline/retainpdf_pipeline/ocr/retry.py`](../../../../backend/pipeline/retainpdf_pipeline/ocr/retry.py)
+- [`backend/pipeline/retainpdf_pipeline/foundation/shared/structured_errors.py`](../../../../../../backend/pipeline/retainpdf_pipeline/foundation/shared/structured_errors.py)
+- [`backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/glm_ocr_api.py`](../../../../../../backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/glm_ocr_api.py)
+- [`backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/glm_ocr_driver.py`](../../../../../../backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/glm_ocr_driver.py)
+- [`backend/pipeline/retainpdf_pipeline/ocr/provider_failures.py`](../../../../../../backend/pipeline/retainpdf_pipeline/ocr/provider_failures.py)
+- [`backend/pipeline/retainpdf_pipeline/ocr/retry.py`](../../../../../../backend/pipeline/retainpdf_pipeline/ocr/retry.py)
 
 ## Notes
 

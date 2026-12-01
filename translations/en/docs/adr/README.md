@@ -1,4 +1,4 @@
-> English translation of [docs/adr/README.md](../../../../../docs/adr/README.md). The Chinese original is authoritative.
+> English translation of [docs/adr/README.md](../../../../docs/adr/README.md). The Chinese original is authoritative.
 
 # ADR Explanation
 

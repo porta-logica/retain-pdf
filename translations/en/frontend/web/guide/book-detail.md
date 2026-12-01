@@ -2,17 +2,17 @@
 
 # Book Details
 
-![Translate a book, check progress](images/book-detail/translate-progress.webp)
+![Translate a book, check progress](../../../../../frontend/web/guide/images/book-detail/translate-progress.webp)
 
 Click on a book on the bookshelf to open its details. Newly submitted books will automatically open to the "Progress" page.
 
 | What you want to do | Click here |
 |---|---|
-| Read the original text alongside the translation | Click the icon on the left ![Compare reading](icons/read-compare.svg) **Compare Reading** |
-| Download the translation as a PDF, Word document, or Markdown file | Click the icon in the bottom left ![Download](icons/download.svg) **Download Files** |
+| Read the original text alongside the translation | Click the icon on the left ![Compare reading](../../../../../frontend/web/guide/icons/read-compare.svg) **Compare Reading** |
+| Download the translation as a PDF, Word document, or Markdown file | Click the icon in the bottom left ![Download](../../../../../frontend/web/guide/icons/download.svg) **Download Files** |
 | See how far the translation has progressed | The "Progress" page |
 | Encounter an error | The error card on the "Progress" page. Click "Resume" as instructed. |
-| Try a different model to translate the book | "Progress" -> Click the "Retranslate" icon ( ![Retranslate](icons/redo.svg) ) next to the "Text Translation" step -> **Retranslate** |
+| Try a different model to translate the book | "Progress" -> Click the "Retranslate" icon ( ![Retranslate](../../../../../frontend/web/guide/icons/redo.svg) ) next to the "Text Translation" step -> **Retranslate** |
 | Translate only a specific chapter | "Progress" -> **Translate the Whole Book** |
 | See how much you've spent | **Cost** in the "Overview" section |
 | Delete the book | At the bottom of the "Overview" section |
@@ -20,13 +20,13 @@ Click on a book on the bookshelf to open its details. Newly submitted books will
 <details>
 <summary>What's on each page?</summary>
 
-![Book details](images/book-detail/book-detail.jpg)
+![Book details](../../../../../frontend/web/guide/images/book-detail/book-detail.jpg)
 
 ## Left Side
 
-- ![Compare reading](icons/read-compare.svg) **Compare Reading**: View the original text and translation side-by-side (see [Reading](reader.md)). Books that have only had OCR performed are labeled "View OCR." Books that have not been processed are labeled "Read Original."
-- ![View original](icons/read-original.svg) **View Original**: View only the original PDF.
-- ![Download](icons/download.svg) **Download Files**:
+- ![Compare reading](../../../../../frontend/web/guide/icons/read-compare.svg) **Compare Reading**: View the original text and translation side-by-side (see [Reading](reader.md)). Books that have only had OCR performed are labeled "View OCR." Books that have not been processed are labeled "Read Original."
+- ![View original](../../../../../frontend/web/guide/icons/read-original.svg) **View Original**: View only the original PDF.
+- ![Download](../../../../../frontend/web/guide/icons/download.svg) **Download Files**:
 
   | Button | Downloads |
   |---|---|
@@ -132,7 +132,7 @@ If the OCR service provides unclear results, you will be asked to choose how to 
 
 If you are not satisfied with the translation, you can try a different model or method to translate the book again:
 
-1. Go to the "Progress" page and click the "Retranslate" icon ( ![Retranslate](icons/redo.svg) ) next to the "Text Translation" step.
+1. Go to the "Progress" page and click the "Retranslate" icon ( ![Retranslate](../../../../../frontend/web/guide/icons/redo.svg) ) next to the "Text Translation" step.
 2. Choose a translation method (use the original method / standard / unified terminology / proofread) and a model. If you have multiple models saved in the [Credentials](credentials.md#Model) section, the estimated cost will be displayed next to each model (e.g., "Approximately ¥2–3"), and it will also indicate the "original model" and the "most cost-effective" option.
 3. Click "Start."
 

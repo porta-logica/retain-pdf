@@ -1,4 +1,4 @@
-> English translation of [frontend/web/src/app/home/composition/README.md](../../../../../frontend/web/src/app/home/composition/README.md). The Chinese original is authoritative.
+> English translation of [frontend/web/src/app/home/composition/README.md](../../../../../../../../frontend/web/src/app/home/composition/README.md). The Chinese original is authoritative.
 
 # home/composition
 

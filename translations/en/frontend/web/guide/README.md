@@ -8,15 +8,15 @@ This manual is intended for users of the software. For first-time users, follow 
 
 ## Quick Start
 
-![Add a PDF](images/ingest/add-pdf.webp)
+![Add a PDF](../../../../../frontend/web/guide/images/ingest/add-pdf.webp)
 
 1. [Install](install.md) the desktop version and open it.
 2. The first time you open it, a configuration window will appear. [Enter your API Key](credentials.md) and click "Save and Start."
-3. Click ![＋](icons/plus.svg), drag and drop the PDF file into the window, and click ![Translate](icons/translate.svg) to **translate directly**.
+3. Click ![＋](../../../../../frontend/web/guide/icons/plus.svg), drag and drop the PDF file into the window, and click ![Translate](../../../../../frontend/web/guide/icons/translate.svg) to **translate directly**.
 4. View the progress in the [book details](book-detail.md). You will be [notified](notify.md) when the process is complete.
-5. Click ![Compare Reading](icons/read-compare.svg) to **read side-by-side**, displaying the original and translated text next to each other [in the reader](reader.md).
+5. Click ![Compare Reading](../../../../../frontend/web/guide/icons/read-compare.svg) to **read side-by-side**, displaying the original and translated text next to each other [in the reader](reader.md).
 
-The buttons at the bottom are: ![＋](icons/plus.svg) Add PDF · ![Task Center](icons/task-center.svg) Task Center · ![User Manual](icons/help.svg) User Manual · ![Settings](icons/settings.svg) Settings.
+The buttons at the bottom are: ![＋](../../../../../frontend/web/guide/icons/plus.svg) Add PDF · ![Task Center](../../../../../frontend/web/guide/icons/task-center.svg) Task Center · ![User Manual](../../../../../frontend/web/guide/icons/help.svg) User Manual · ![Settings](../../../../../frontend/web/guide/icons/settings.svg) Settings.
 
 ## Feature Reference
 

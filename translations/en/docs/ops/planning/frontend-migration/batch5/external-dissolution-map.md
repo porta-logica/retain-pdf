@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/frontend-migration/batch5/external-dissolution-map.md](../../../../../docs/ops/planning/frontend-migration/batch5/external-dissolution-map.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/frontend-migration/batch5/external-dissolution-map.md](../../../../../../../docs/ops/planning/frontend-migration/batch5/external-dissolution-map.md). The Chinese original is authoritative.
 
 # `composition/external` Dissolution Mapping
 

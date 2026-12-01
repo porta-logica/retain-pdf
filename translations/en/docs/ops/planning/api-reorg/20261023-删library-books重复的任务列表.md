@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/api-reorg/20261023-删library-books重复的任务列表.md](../../../../../docs/ops/planning/api-reorg/20261023-删library-books重复的任务列表.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/api-reorg/20261023-删library-books重复的任务列表.md](../../../../../../docs/ops/planning/api-reorg/20261023-删library-books重复的任务列表.md). The Chinese original is authoritative.
 
 # Task List: Removing Duplicate Registrations in `library-books.v1`
 

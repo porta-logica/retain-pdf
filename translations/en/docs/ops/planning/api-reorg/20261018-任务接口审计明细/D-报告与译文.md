@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/api-reorg/20261018-任务接口审计明细/D-报告与译文.md](../../../../../docs/ops/planning/api-reorg/20261018-任务接口审计明细/D-报告与译文.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/api-reorg/20261018-任务接口审计明细/D-报告与译文.md](../../../../../../../docs/ops/planning/api-reorg/20261018-任务接口审计明细/D-报告与译文.md). The Chinese original is authoritative.
 
 # Reports and Translations
 

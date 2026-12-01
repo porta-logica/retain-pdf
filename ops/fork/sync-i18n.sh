@@ -17,6 +17,7 @@
 #   RETAIN_SYNC_NO_AI=1    do not call Claude; stop and report if non-devlog conflicts remain
 #   RETAIN_SYNC_NO_PUSH=1  do everything except pushing (for trying it out)
 #   RETAIN_SYNC_BASE / RETAIN_SYNC_UPSTREAM   refs to merge into / from (default origin/i18n / origin/main; for tests)
+#   RETAIN_SYNC_RESOLVER   devlog resolver to use (default: the one in the branch being merged; for tests)
 set -euo pipefail
 
 REPO=${RETAIN_SYNC_REPO:-$HOME/Projects/IdeaProjects/retain-pdf}
@@ -74,15 +75,29 @@ else
   [ "${#conflicts[@]}" -gt 0 ] || fail "merge failed without conflicts"
   echo "Conflicts: ${conflicts[*]}"
 
-  devlogs=() others=()
+  devlogs=() generated=() others=()
   for path in "${conflicts[@]}"; do
     case "$path" in
       docs/ops/devlog/*.csv) devlogs+=("$path") ;;
+      frontend/web/dist/*|frontend/web/*.html|frontend/web/src/platform/generated/app-version.ts|package-lock.json)
+        generated+=("$path") ;;
       *) others+=("$path") ;;
     esac
   done
+  if [ "${#generated[@]}" -gt 0 ]; then
+    # Build output and lockfile: take upstream's version (or its deletion); rebuilt from the merged sources below.
+    for path in "${generated[@]}"; do
+      if git cat-file -e ":3:$path" 2>/dev/null; then
+        git checkout -q --theirs -- "$path" && git add -- "$path"
+      else
+        git rm -q --cached -- "$path" >/dev/null 2>&1 || true
+        rm -f -- "$path"
+      fi
+    done
+    resolutions+="- generated files (${#generated[@]}): took upstream's version, then rebuilt from the merged sources"$'\n'
+  fi
   if [ "${#devlogs[@]}" -gt 0 ]; then
-    python3 ops/fork/resolve_devlog_conflict.py "${devlogs[@]}"
+    python3 "${RETAIN_SYNC_RESOLVER:-ops/fork/resolve_devlog_conflict.py}" "${devlogs[@]}"
     git add -- "${devlogs[@]}"
     resolutions+="- devlog: kept upstream's rows plus the fork's new rows (${devlogs[*]})"$'\n'
   fi
@@ -91,16 +106,22 @@ else
     [ "${RETAIN_SYNC_NO_AI:-}" != "1" ] || fail "conflicts need a human or Claude: ${others[*]}"
     command -v claude >/dev/null 2>&1 || fail "claude CLI not found; conflicts: ${others[*]}"
     echo "Asking Claude to resolve: ${others[*]}"
-    prompt="You are resolving a git merge in progress in $WORKTREE: upstream's main (origin/main, 'theirs') is being merged into this fork's i18n branch ('ours').
-Conflicted files: ${others[*]}
+    # Quoted heredoc: nothing in the template is expanded or executed by the shell.
+    template=$(cat <<'PROMPT'
+You are resolving a git merge in progress in WORKTREE_PATH: upstream's main (origin/main, "theirs") is being merged into this fork's i18n branch ("ours").
+Conflicted files: CONFLICTED_FILES
 
 Rules:
 - Upstream owns its code and docs: keep upstream's version of upstream content, then re-apply the fork's intent on top of it.
-- Fork-only content (translations/, ops/fork/, locales/, .github/workflows/fork-*, docs/ops/planning/i18n/, CLAUDE.fork.md and the single line `@CLAUDE.fork.md` near the top of CLAUDE.md) must be kept.
+- Fork-only content must be kept: translations/, ops/fork/, locales/, .github/workflows/fork-*, docs/ops/planning/i18n/, CLAUDE.fork.md, and the single import line @CLAUDE.fork.md near the top of CLAUDE.md.
 - Use git show :1:<path> (base), :2:<path> (ours/fork), :3:<path> (theirs/upstream) and git log to understand both sides.
 - Edit only the conflicted files; remove every conflict marker. Do not run git add, git commit or any other command that changes state.
 - If a conflict cannot be resolved safely, leave its markers in place and say why.
-Finally print, for each file, one or two lines: what each side changed and how you resolved it."
+Finally print, for each file, one or two lines: what each side changed and how you resolved it.
+PROMPT
+)
+    prompt=${template//WORKTREE_PATH/$WORKTREE}
+    prompt=${prompt//CONFLICTED_FILES/${others[*]}}
     if ! claude -p "$prompt" \
         --allowedTools "Read" "Edit" "Grep" "Glob" "Bash(git show:*)" "Bash(git diff:*)" "Bash(git log:*)" "Bash(git status:*)" \
         > "$STATE_DIR/claude-$DATE.txt"; then
@@ -115,6 +136,24 @@ Finally print, for each file, one or two lines: what each side changed and how y
     git add -- "${others[@]}"
     resolutions+="- resolved by Claude: ${others[*]}"$'\n'"$(sed 's/^/  /' "$STATE_DIR/claude-$DATE.txt")"$'\n'
   fi
+fi
+
+# Rebuild committed build output when the merge touched the frontend: upstream's dist/ lacks the fork's
+# frontend changes (e.g. i18n), and the lockfile must keep the fork's extra packages. npm 11 (not the system
+# npm 8, which drops libc fields from the lockfile).
+if git diff --cached --name-only HEAD | grep -qE '^(frontend/|contracts/|package-lock.json)'; then
+  echo "== rebuilding frontend build output"
+  npm11() { npx -y npm@11 "$@" --ignore-scripts --no-audit --no-fund; }
+  npm11 install >/dev/null 2>&1 || fail "npm install failed"
+  for dir in contracts frontend/packages/*; do
+    if [ -f "$dir/package.json" ] && grep -q '"build"' "$dir/package.json"; then
+      (cd "$dir" && npx -y npm@11 run build >/dev/null 2>&1) || fail "build failed in $dir"
+    fi
+  done
+  (cd frontend/web && node scripts/generate-i18n-catalogs.mjs >/dev/null && node scripts/build-js-bundle.mjs >/dev/null 2>&1 \
+    && node scripts/stamp-cache-version.mjs >/dev/null) || fail "frontend bundle build failed"
+  git add -A -- frontend/web/dist frontend/web/*.html frontend/web/src/platform/generated package-lock.json
+  resolutions+="- rebuilt frontend/web/dist and cache stamps from the merged sources"$'\n'
 fi
 
 echo "== quick checks"

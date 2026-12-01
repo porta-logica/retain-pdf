@@ -1,4 +1,4 @@
-> English translation of [backend/pipeline/retainpdf_pipeline/render/visual_profile/README.md](../../../../../backend/pipeline/retainpdf_pipeline/render/visual_profile/README.md). The Chinese original is authoritative.
+> English translation of [backend/pipeline/retainpdf_pipeline/render/visual_profile/README.md](../../../../../../../backend/pipeline/retainpdf_pipeline/render/visual_profile/README.md). The Chinese original is authoritative.
 
 # Rendering Visual Profiles
 

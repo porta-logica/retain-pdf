@@ -1,4 +1,4 @@
-> English translation of [docs/ops/README.md](../../../../../docs/ops/README.md). The Chinese original is authoritative.
+> English translation of [docs/ops/README.md](../../../../docs/ops/README.md). The Chinese original is authoritative.
 
 # Operations and Process Records
 

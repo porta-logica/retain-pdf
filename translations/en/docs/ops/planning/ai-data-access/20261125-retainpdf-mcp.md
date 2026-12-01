@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/ai-data-access/20261125-retainpdf-mcp.md](../../../../../docs/ops/planning/ai-data-access/20261125-retainpdf-mcp.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/ai-data-access/20261125-retainpdf-mcp.md](../../../../../../docs/ops/planning/ai-data-access/20261125-retainpdf-mcp.md). The Chinese original is authoritative.
 
 # `retainpdf mcp` (Step 3, Part 3)
 

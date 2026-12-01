@@ -1,4 +1,4 @@
-> English translation of [ops/reports/api-endpoint-audit.md](../../../../../ops/reports/api-endpoint-audit.md). The Chinese original is authoritative.
+> English translation of [ops/reports/api-endpoint-audit.md](../../../../ops/reports/api-endpoint-audit.md). The Chinese original is authoritative.
 
 # Backend API Inventory Report
 

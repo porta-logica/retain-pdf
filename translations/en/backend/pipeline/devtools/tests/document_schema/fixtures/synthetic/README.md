@@ -1,4 +1,4 @@
-> English translation of [backend/pipeline/devtools/tests/document_schema/fixtures/synthetic/README.md](../../../../../backend/pipeline/devtools/tests/document_schema/fixtures/synthetic/README.md). The Chinese original is authoritative.
+> English translation of [backend/pipeline/devtools/tests/document_schema/fixtures/synthetic/README.md](../../../../../../../../../backend/pipeline/devtools/tests/document_schema/fixtures/synthetic/README.md). The Chinese original is authoritative.
 
 # Synthetic OCR Raw Output Examples (Snapshot Guard)
 

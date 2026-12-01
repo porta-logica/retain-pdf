@@ -1,4 +1,4 @@
-> English translation of [backend/pipeline/devtools/promptfoo/README.md](../../../../../backend/pipeline/devtools/promptfoo/README.md). The Chinese original is authoritative.
+> English translation of [backend/pipeline/devtools/promptfoo/README.md](../../../../../../backend/pipeline/devtools/promptfoo/README.md). The Chinese original is authoritative.
 
 # Promptfoo Debugging
 

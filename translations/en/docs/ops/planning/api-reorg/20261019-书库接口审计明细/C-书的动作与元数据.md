@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/api-reorg/20261019-书库接口审计明细/C-书的动作与元数据.md](../../../../../docs/ops/planning/api-reorg/20261019-书库接口审计明细/C-书的动作与元数据.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/api-reorg/20261019-书库接口审计明细/C-书的动作与元数据.md](../../../../../../../docs/ops/planning/api-reorg/20261019-书库接口审计明细/C-书的动作与元数据.md). The Chinese original is authoritative.
 
 ```
 # Documents Actions and Metadata (translation/OCR/metadata suggestions/agent versions of documents, and relationship with uploads)

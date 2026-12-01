@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/api-reorg/20261019-书库接口审计明细/B-书的文件阅读.md](../../../../../docs/ops/planning/api-reorg/20261019-书库接口审计明细/B-书的文件阅读.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/api-reorg/20261019-书库接口审计明细/B-书的文件阅读.md](../../../../../../../docs/ops/planning/api-reorg/20261019-书库接口审计明细/B-书的文件阅读.md). The Chinese original is authoritative.
 
 ```
 # Document Files, Reading, Coverage, and Usage

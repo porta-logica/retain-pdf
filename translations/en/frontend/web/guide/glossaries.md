@@ -2,14 +2,14 @@
 
 # Glossary
 
-![Glossary](images/glossaries/glossaries.jpg)
+![Glossary](../../../../../frontend/web/guide/images/glossaries/glossaries.jpg)
 
 Translate proper nouns according to your preferred translations.
 
-1. ![Settings](icons/settings.svg) → ![Glossary](icons/glossary.svg) **Glossary** → **Open Glossary**
+1. ![Settings](../../../../../frontend/web/guide/icons/settings.svg) → ![Glossary](../../../../../frontend/web/guide/icons/glossary.svg) **Glossary** → **Open Glossary**
 2. **New**, enter a name, **Add** rows to fill in the original term and its translation (or **Import File**)
 3. Click **Save**
-4. When [adding a PDF](ingest.md), select this glossary from the options in the lower left corner ![Options](icons/options.svg).
+4. When [adding a PDF](ingest.md), select this glossary from the options in the lower left corner ![Options](../../../../../frontend/web/guide/icons/options.svg).
 
 | What you want | How to do it |
 |---|---|

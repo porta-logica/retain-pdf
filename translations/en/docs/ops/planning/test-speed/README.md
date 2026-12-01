@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/test-speed/README.md](../../../../../docs/ops/planning/test-speed/README.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/test-speed/README.md](../../../../../../docs/ops/planning/test-speed/README.md). The Chinese original is authoritative.
 
 # Speed Optimization Tests
 

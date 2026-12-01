@@ -2,11 +2,11 @@
 
 # Sync
 
-![Sync](images/sync/sync.jpg)
+![Sync](../../../../../frontend/web/guide/images/sync/sync.jpg)
 
 Synchronize your book collections, translations, and reading progress across multiple computers.
 
-1. ![Settings](icons/settings.svg) → ![Sync](icons/sync.svg) **Sync**
+1. ![Settings](../../../../../frontend/web/guide/icons/settings.svg) → ![Sync](../../../../../frontend/web/guide/icons/sync.svg) **Sync**
 2. Choose either a **cloud storage folder** (iCloud, 坚果云, Dropbox) or **WebDAV** (Synology, Nextcloud, 坚果云).
 3. Select the **same** location on all computers and click **Enable Sync**.
 

@@ -1,4 +1,4 @@
-> English translation of [backend/pipeline/devtools/experiments/mineru_content_v2/README.md](../../../../../backend/pipeline/devtools/experiments/mineru_content_v2/README.md). The Chinese original is authoritative.
+> English translation of [backend/pipeline/devtools/experiments/mineru_content_v2/README.md](../../../../../../../backend/pipeline/devtools/experiments/mineru_content_v2/README.md). The Chinese original is authoritative.
 
 # MinerU `content_list_v2` Adaptation Experiment
 

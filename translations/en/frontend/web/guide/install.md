@@ -4,7 +4,7 @@
 
 1.  Download from [GitHub Releases](https://github.com/wxyhgk/retain-pdf/releases): `.dmg` for macOS, `Setup.exe` for Windows, and `.deb` for Linux.
 2.  Install and open the application. Wait a few seconds.
-3.  When the "API Key Settings" window appears ( ![Key](icons/key.svg) ), enter the API key as instructed in the [API Key Settings](credentials.md) documentation, and click "Save and Start".
+3.  When the "API Key Settings" window appears ( ![Key](../../../../../frontend/web/guide/icons/key.svg) ), enter the API key as instructed in the [API Key Settings](credentials.md) documentation, and click "Save and Start".
 
 | Problem | Solution |
 |---|---|
@@ -63,7 +63,7 @@ After installation, find RetainPDF in the application menu.
 
 After entering the keys, you will see the library:
 
-![Library](images/library/library.jpg)
+![Library](../../../../../frontend/web/guide/images/library/library.jpg)
 
 -   The top section allows you to switch between the "Library" and "Collections" views [Library](library.md) and [Collections](collections.md).
 -   The bottom row, from left to right, is: **+** [Add PDF](ingest.md), a search box, the [Task Center](task-center.md), **Help** (this documentation), and **Settings**.

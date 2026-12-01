@@ -1,4 +1,4 @@
-> English translation of [docs/adr/0002-use-typst-for-overlay-rendering.md](../../../../../docs/adr/0002-use-typst-for-overlay-rendering.md). The Chinese original is authoritative.
+> English translation of [docs/adr/0002-use-typst-for-overlay-rendering.md](../../../../docs/adr/0002-use-typst-for-overlay-rendering.md). The Chinese original is authoritative.
 
 # 0002 Using Typst as the Overlay Rendering Engine for Translated Text
 

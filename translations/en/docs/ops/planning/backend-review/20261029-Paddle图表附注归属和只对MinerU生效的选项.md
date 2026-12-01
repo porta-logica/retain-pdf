@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/backend-review/20261029-Paddle图表附注归属和只对MinerU生效的选项.md](../../../../../docs/ops/planning/backend-review/20261029-Paddle图表附注归属和只对MinerU生效的选项.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/backend-review/20261029-Paddle图表附注归属和只对MinerU生效的选项.md](../../../../../../docs/ops/planning/backend-review/20261029-Paddle图表附注归属和只对MinerU生效的选项.md). The Chinese original is authoritative.
 
 # Attribution of Paddle Chart Annotations and Options Applicable Only to MinerU (2026-10-29)
 

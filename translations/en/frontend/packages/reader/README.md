@@ -25,7 +25,7 @@ This package does not directly depend on `frontend/web/src/js/*`. The host injec
 - Markdown resource parsing.
 - Download filenames and execution.
 - Model credential status.
-- Translation capabilities (`sessionData.translationEdit` - see [Reading Page Translation](../../../docs/core/frontend/reader-block-edit.md]): The "Translate" button will not be available if this is not provided.
+- Translation capabilities (`sessionData.translationEdit` - see [Reading Page Translation](../../../docs/core/frontend/reader-block-edit.md): The "Translate" button will not be available if this is not provided.
 
 The implementation of RetainPDF Web is located at:
 

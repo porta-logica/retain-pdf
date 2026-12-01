@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/toc-agent/README.md](../../../../../docs/ops/planning/toc-agent/README.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/toc-agent/README.md](../../../../../../docs/ops/planning/toc-agent/README.md). The Chinese original is authoritative.
 
 # Table of Contents Agent (Starting November 2026)
 

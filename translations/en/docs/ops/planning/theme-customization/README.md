@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/theme-customization/README.md](../../../../../docs/ops/planning/theme-customization/README.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/theme-customization/README.md](../../../../../../docs/ops/planning/theme-customization/README.md). The Chinese original is authoritative.
 
 # Fully Customizable Themes (Starting November 2026)
 

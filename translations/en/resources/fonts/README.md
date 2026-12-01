@@ -1,4 +1,4 @@
-> English translation of [resources/fonts/README.md](../../../../../resources/fonts/README.md). The Chinese original is authoritative.
+> English translation of [resources/fonts/README.md](../../../../resources/fonts/README.md). The Chinese original is authoritative.
 
 # Bundled Source Han Serif fonts
 

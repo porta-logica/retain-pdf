@@ -1,4 +1,4 @@
-> English translation of [docs/core/repository-layout.md](../../../../../docs/core/repository-layout.md). The Chinese original is authoritative.
+> English translation of [docs/core/repository-layout.md](../../../../docs/core/repository-layout.md). The Chinese original is authoritative.
 
 # Repository Directory Responsibilities
 
