@@ -1,95 +1,162 @@
-> English translation of [CLAUDE.md](../../../../../CLAUDE.md). The Chinese original is authoritative.
+> English translation of [CLAUDE.md](../../CLAUDE.md). The Chinese original is authoritative.
 
 # CLAUDE.md
 
 @CLAUDE.fork.md
 
-These are the guidelines for Claude Code developers working in this repository.  First, review [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/README.md](docs/README.md) to understand how the project is structured and how to contribute. General AI development guidelines can be found in [AI 辅助开发指南](docs/core/contributing/ai-development.md).  This document outlines rules that are not covered in those documents but are essential to follow.
+Conventions for Claude Code working in this repository. For how to run the project and how directories are split, first read
+[CONTRIBUTING.md](CONTRIBUTING.md) and [docs/README.md](docs/README.md); general AI development advice is in the
+[AI-assisted development guide](docs/core/contributing/ai-development.md). This file only covers rules that those documents don't, but that must be kept every time.
 
 ## Communication
 
-- All replies should be in simplified Chinese; code identifiers, commands, and paths should be written as is.
-- Commit messages should be in Chinese, with a prefix following the format `类型(范围): 说明`, for example, `fix(translate): ...`, `refactor(api): ...`.
-- Merge commit messages should explain what is being merged in a single sentence, e.g., `Merge branch 'xxx': This merges the changes from branch 'xxx'`.
+- Always reply in Simplified Chinese; write code identifiers, commands and paths as-is.
+- Commit messages in Chinese, prefixed `类型(范围): 说明` (type(scope): summary), e.g. `fix(translate): …`, `refactor(api): …`.
+  Merge commits: `Merge branch 'xxx'：一句话说清合进来什么` (one sentence saying what it brings in).
 
-## Task Allocation
+## Division of work
 
-- The frontend (`frontend/`) and backend are developed separately. When working on the backend, **do not modify any files under the `frontend/` directory**.  Ensure that you understand how the frontend uses the backend.
-- Backend changes should only add new features to the frontend; existing fields and endpoints should be preserved.  Any necessary frontend changes should be documented in the corresponding backend documentation or a separate record (e.g., `docs/ops/planning/api-reorg/`), specifying the file, old implementation, and new implementation.
+- Frontend (`frontend/`) and backend are done separately. When working on the backend, **do not change any file under `frontend/`**; reading frontend code to confirm callers is fine.
+- Backend changes are additive-only towards the frontend: old fields and old addresses stay, new ones go next to them. Where the frontend needs to follow,
+  write it into the relevant backend doc or cleanup notes (e.g. `docs/ops/planning/api-reorg/`), stating the file, the old usage and the new usage.
 
-## Branching, Merging, and Pushing
+## Branches, merging, pushing
 
-- Do not develop directly on the `main` branch. Create a new branch for each task.  For small changes to documentation (e.g., README files), create a branch directly from the main branch.
-- Backend code should be developed in a dedicated backend worktree (`../retain-pdf-backend`).  After completing a task, push the changes to the remote repository and switch to a new branch for the next task within the same worktree.  The compilation cache (its own `target/`) should remain intact.  Avoid creating a new worktree for each task (user decision: 2026-11-24).  The main branch is reserved for merging, pushing, and small documentation updates.  Frontend changes should also be merged into the main branch and should not be developed directly on the main branch.  If working on two backend tasks simultaneously, a new worktree should be created with a separate `CARGO_TARGET_DIR`.
-- Once a branch is complete, **push it to GitHub and create a draft pull request (PR)** (`gh pr create --draft`). This triggers the CI system to run pre-merge checks (see the next section).  Do not wait for a user to say "push" before pushing branches and creating PRs.  Unmerged branches are visible in the public repository, so there is no need to be concerned about that (user decision: 2026-11-23).
-- Only merge changes into the `main` branch when a user says **"merge"**. Only push changes to the `main` branch and create a tag when a user says **"push"**.  Confirm that you are only acting on the most recent instruction, and do not assume the instruction applies to subsequent actions.
-- After pushing to the `main` branch, any merged PRs will automatically be marked as merged, and their remote branches will be deleted (`git push origin --delete <branch>`).  Close PRs and delete their remote branches if they are not merged.
-- After pushing, run `gh run list --limit 8` and report any errors.  Do not consider the push complete until all tests pass.
-- When changes affect the interface, events, database structure, or product structure, the documentation should be updated in the **same branch** as the code changes.  Use `docs/api/` as the definitive source for external interface usage (the only external interface documentation).  Internal design (architecture, implementation details) should be documented in `docs/core/api/`.  The files `backend/api/docs/api-spec/` and `backend/api/API_SPEC.md` are no longer used (user decision: 2026-11-24).
+- Do not develop directly on `main`. Open a branch for each piece of work; small docs-only changes (README and the like) can branch on the main checkout.
+- All backend code branches are done in **one fixed backend worktree** (`../retain-pdf-backend`): finish one, push it, then switch to the next one's branch in the same directory,
+  keeping the build cache (its own `target/`) around; no longer create a new worktree per task (decided by the user 2026-11-24). The main checkout is for merging, pushing and small docs;
+  frontend sessions also merge in the main checkout; do not sit on a code branch in the main checkout. Only create another worktree when two backend tasks run at once, and give it its own `CARGO_TARGET_DIR`.
+- When a branch is done, **push it to GitHub and open a draft PR** (`gh pr create --draft`) so CI runs the pre-merge checks (see next section). Pushing branches and opening PRs doesn't need the user to say "push";
+  unmerged branches being visible in the public repo is fine (decided by the user 2026-11-23).
+- Only when the user says **"合" ("merge")** do you merge into `main` locally; only on **"推送" ("push")** do you push `main` and tag. Each confirmation covers that one time only and does not carry over to the next.
+- After pushing `main`, PRs that were merged automatically become merged; then delete their remote branch (`git push origin --delete <branch>`);
+  for branches that won't be merged, close the PR and delete the remote branch.
+- After pushing, run `gh run list --limit 8`; any red runs must be reported and cannot be treated as done.
+- If you change endpoint behavior, events, database schema or artifact structure, update the docs **in the same branch**: external API usage is defined by `docs/api/` (the single external API reference),
+  internal design (architecture, implementation approach) goes in `docs/core/api/`; `backend/api/docs/api-spec/` and `backend/api/API_SPEC.md` no longer get content (2026-11-24).
 
-## Mandatory Pre-Merge Checks
+## Checks required before merging
 
-A complete check is run on GitHub (starting 2026-11-23; previously required to be run locally):
+The full checks run on GitHub (since 2026-11-23; previously the full set had to be run locally):
 
-- Draft PRs trigger Tests, and the type of test (documentation check, frontend check, or full test) is selected based on the changes.  A full test includes the following command, frontend tests, contract tests, and a single-threaded run of `model_executor`. **The PR must pass all Tests before it can be merged.** The merge description and development notes should include the run number.
-- For changes related to translation (see the first rule above), manually trigger and run the tests in reverse order: `gh workflow run translation-offline.yml --ref <branch>`.  These tests must also pass.
-- Only run the fast tests locally: run the relevant tests when modifying code; run two architecture checks (a few seconds) before committing.
-- **Tests that use real API keys and incur costs (e.g., real models, real OCR) should only be run locally, not in the CI system.** Ask the user for permission before running these tests.
-- If the CI system fails or if you need to reproduce a CI failure locally, use the following command (see "Local Environment Pitfalls" for the worktree environment):
+- The branch's draft PR triggers Tests, which picks docs checks, frontend checks or the full test suite depending on the change; the full suite includes the command list below, frontend tests, contracts,
+  and another single-threaded run of `model_executor`. **The PR counts as passing only when its Tests are all green**; the merge message and the devlog's validation record the run number.
+- If you changed translation-related code (see the first bullet below): also manually trigger a reverse-order run, `gh workflow run translation-offline.yml --ref <branch>`, which must also be green.
+- Locally, only run the fast stuff: when changing code, run the few relevant tests; before committing, run the two architecture checks (a few seconds).
+- **Tests using real keys that cost money (real models, real OCR) run only locally**, never in CI; ask the user first, as before.
+- When CI can't run, or to reproduce a CI failure locally, use the commands below (for the worktree environment see "Local environment pitfalls").
 
-The main branch push also runs full tests, and the independent backend source package is validated when changes are made at the packaging boundary.  Web automatic deployment and formal releases can reuse the successful results of the main branch Tests.  Release candidates can be pre-built from the main branch manually.  A complete local check includes:
+Pushes to main also run the full tests; the standalone backend source package is verified when its packaging boundary changes. Web auto-publishing and official releases can reuse
+the successful main-branch Tests result for the same commit. Release candidates can be pre-built manually from main. Full local check:
 
 ```bash
 python3 backend/api/scripts/check_architecture.py
-backend/.venv/bin/python -m pytest -q backend/api/scripts   # Architecture checks and scripts' own unit tests
+backend/.venv/bin/python -m pytest -q backend/api/scripts   # unit tests for the architecture check and other scripts themselves
 python3 backend/pipeline/devtools/check_pipeline_architecture.py
 backend/.venv/bin/python backend/pipeline/devtools/extract_pipeline_requirements.py --services-root backend --check
 python3 .github/scripts/sync_backend_python_requirements.py --repo-root . --services-root backend --check
-backend/.venv/bin/python -m pytest -q .github/scripts/tests   # Documentation links, delivery, and CI conventions; run these tests when documentation changes
-cargo test --workspace   # Run all Rust packages, similar to the CI system; the previously listed 16 packages missed retainpdf-proc, retainpdf-runnerd, and retainpdf-cli
+backend/.venv/bin/python -m pytest -q .github/scripts/tests   # doc relative links, delivery and CI conventions; run this when docs change too
+cargo test --workspace   # runs all Rust packages like CI; the 16 packages listed previously missed retainpdf-proc, retainpdf-runnerd, retainpdf-cli
 ```
 
-- For changes to the `backend/translation/` translation package, the `backend/translation-classic/` classic translation engine package (or its worker shell `backend/pipeline/retainpdf_pipeline/translate/`), run the following in the CI system: `translation-offline.yml`.  When reproducing locally, run `backend/.venv/bin/python backend/pipeline/devtools/run_translation_tests.py`, and then run the translation unit tests in reverse order using `--suite translation --reverse` to check for mutual pollution between modules.  The integration tests in `tests/performance` run each use case in a new process and are not affected by the order, so they do not need to be run in reverse (user decision: 2026-10-30; previously, the entire suite was run in reverse).  The translation tests are in `backend/pipeline/devtools/tests/translation`, and the translation package's smoke tests are in `backend/translation/tests`.  This will also run `tests/performance/pipeline/tests`.  The prompt snapshots have sha256 guards, so only re-record the affected use cases when the prompt changes.
-- For changes to the `backend/translation-agent/` translation agent package, run `python -m pytest backend/translation-agent/tests` and the test system `backend/pipeline/devtools/tests/agent_lab` (which calls this package). The core `retainpdf_translation_agent` only allows standard libraries, and these are pinned in the tests.  The wiring `retainpdf_translation_agent_engine` depends on the translation package, and its tests are in the translation tests (`test_agent_flow.py`, `test_agent_openai.py`). Run the translation tests.
-- For changes to the `backend/table-agent/` table agent package, run `python -m pytest backend/table-agent/tests` (the core only allows standard libraries, and the prompts are pinned).  Also run the translation tests (the table translation stage's tests are in `tables_stage.py`).
-- For changes to the `backend/ask-agent/` agent package for reading page questions, run `python -m pytest backend/ask-agent/tests` (the core only allows standard libraries and pinned system prompts). The streaming parsing for the three protocols uses a fake HTTP server, and the entry point uses a fake local model service with a real child process.  The backend ACP bridge (`retainpdf-providers`'s `acp`) is tested separately with `cargo test -p retainpdf-providers acp`.
-- For changes to the "RetainPDF + pi" package (`backend/pi-agent/`) (pi extensions, wrapper scripts), run `node --test backend/pi-agent/tests/` (the reading tool and the Python version `tools.py` have the same assertions; `pi-acp.test.ts` uses a fake pi-acp + wrapper script + model and a fake backend, and the test is skipped if pi is not installed locally; use `RETAIN_PI_TEST_PI=<pi>` to use a different pi version), and then run `cargo test -p retainpdf-providers acp` (the bridge's section is in `acp/pi.rs`). If the `backend/ask-agent/tools.py` or the prompts change, the corresponding version in the pi extension also needs to be changed and tested.
-- For changes to the OpenUI (interactive blocks) of the reading page question functionality, run `npm ci --ignore-scripts --prefix backend/openui-check` (the `--ignore-scripts` flag cannot be omitted, as lang-core's postinstall installs statistics) followed by `npm test --prefix backend/openui-check` for the checker package (`backend/openui-check`). For the three tools (Python `backend/ask-agent/retainpdf_ask_agent/openui.py`, pi `backend/pi-agent/extension/openui.ts`, and `retainpdf mcp`'s `backend/cli/src/cmd/mcp_openui.rs`), the output to the model must be identical, so if one is changed, all three must be changed. Run the tests for ask-agent and pi-agent and `cargo test -p retainpdf-cli mcp` and `cargo test -p retainpdf-providers acp`. The tests will skip the real checker if the dependencies are not installed. The files in `contracts/openui/` are generated by the frontend and should not be modified by the backend.
-- For changes to the table of contents agent package (`backend/toc-agent/`), run `python -m pytest backend/toc-agent/tests` (the core only allows standard libraries and pinned prompts), and then run the translation tests (the fixed translations in `test_fixed_translations.py` and the switches in `test_translation_toc_entries.py` are in there).
-- If any of the checks cannot be run, explain why in the commit message and the merge description.
+- If you changed the translation package `backend/translation/`, the classic translation engine package `backend/translation-classic/` (or their worker shell `backend/pipeline/retainpdf_pipeline/translate/`):
+  in CI this is the `translation-offline.yml` above; to reproduce locally run
+  `backend/.venv/bin/python backend/pipeline/devtools/run_translation_tests.py`, then run the translation unit tests again in reverse order with `--suite translation --reverse`
+  (to catch modules polluting each other). The integration tests in `tests/performance` run each case in a fresh process, so order can't affect them and
+  they don't need a reverse run (decided 2026-10-30; previously the whole suite was rerun in reverse).
+  Translation tests are in `backend/pipeline/devtools/tests/translation`; the translation package's own smoke tests are in `backend/translation/tests`.
+  It also runs `tests/performance/pipeline/tests`; prompt snapshots have a sha256 guard, so when you change prompts, re-record only the affected cases.
+- If you changed the translation agent package `backend/translation-agent/`: run `python -m pytest backend/translation-agent/tests`, plus the test system's
+  `backend/pipeline/devtools/tests/agent_lab` (it calls this package). The core `retainpdf_translation_agent` may only use the standard library, pinned by tests;
+  the wiring `retainpdf_translation_agent_engine` depends on the translation package and its tests live in the translation tests (`test_agent_flow.py`, `test_agent_openai.py`), so run the translation tests.
+- If you changed the table agent package `backend/table-agent/`: run `python -m pytest backend/table-agent/tests` (core uses only the standard library, and prompts unchanged to the character, both pinned;
+  wiring and base JSON-extraction results matching are also in there), then run the translation tests (tests for the table translation stage `tables_stage.py` are there).
+- If you changed the reader-page Q&A built-in agent package `backend/ask-agent/`: run `python -m pytest backend/ask-agent/tests` (core uses only the standard library, system prompt pinned;
+  streaming parsing for the three protocols uses fake HTTP, and the entry point really spawns a subprocess against a local fake model service). The backend ACP bridge (`acp` in `retainpdf-providers`) is run separately with `cargo test -p retainpdf-providers acp`.
+- If you changed "RetainPDF + pi" `backend/pi-agent/` (pi extension, wrapper script): run `node --test backend/pi-agent/tests/` (the book-reading tools share one set of assertions with the Python `tools.py`;
+  `pi-acp.test.ts` really starts pi-acp + wrapper script + pi with fake model and backend, is skipped if pi isn't installed locally, and to switch pi versions use `RETAIN_PI_TEST_PI=<pi>`),
+  then run `cargo test -p retainpdf-providers acp` (the part where the bridge starts it is in `acp/pi.rs`). If you change `tools.py` or prompts in `backend/ask-agent`, update the copy the pi extension mirrors as well, and run its tests.
+- If you changed the interactive blocks (OpenUI) of reader ask: in the checker package `backend/openui-check/`, first run `npm ci --ignore-scripts --prefix backend/openui-check`
+  (`--ignore-scripts` is required: lang-core's postinstall is install telemetry), then `npm test --prefix backend/openui-check`. The three tools (Python
+  `backend/ask-agent/retainpdf_ask_agent/openui.py`, pi `backend/pi-agent/extension/openui.ts`, and `backend/cli/src/cmd/mcp_openui.rs` of `retainpdf mcp`)
+  must return word-for-word identical text to the model: change one, change all three, and run the ask-agent and pi-agent tests plus `cargo test -p retainpdf-cli mcp` and `cargo test -p retainpdf-providers acp`.
+  Without the checker's dependencies installed, the tests that really start the checker are skipped. The two files in `contracts/openui/` are generated by the frontend; the backend does not change them.
+- If you changed the TOC agent package `backend/toc-agent/`: run `python -m pytest backend/toc-agent/tests` (core uses only the standard library; prompts and version number pinned),
+  then run the translation tests (fixed translations wired into translation in `test_fixed_translations.py`, and the switch in `test_translation_toc_entries.py`, are there).
+- For checks you couldn't run, say in your reply and the merge message that they weren't run and why.
 
-## Local Environment Pitfalls
+## Local environment pitfalls
 
-- The consistent naming for Rust packages is `retainpdf-*` (`cargo -p` uses this, and the code uses `retainpdf_*`). This is the same as the Python packages `retainpdf-math` and `retainpdf-pipeline`. The directory names under `backend/packages/` and `database/` are the package names. The application directories `backend/api`, `backend/cli`, and `backend/jobs`, and the executable filenames (`rust_api`, `retain-jobsd`, and `retainpdf`), have not changed. A reference table is in `docs/core/contributing/backend.md`.
-- When working in a worktree, the `backend/.venv` directory may not exist. Before running Python and `rust_api` tests, set the environment variables to point to the main branch environment: `UV_PROJECT_ENVIRONMENT=<main branch>/backend/.venv` and `PATH=<main branch>/backend/.venv/bin:$PATH` (the `PATH` is needed for some `rust_api` tests that use the `retainpdf-pipeline` package).
-- The tests for `model_executor` sometimes fail sporadically when run in parallel (the timeout is too tight for the tests, but this was relaxed on 2026-10-16). Before merging, run these tests with `--test-threads=1` (this step is included in the CI Tests, so reproduce it locally). The executor's tests are in the `retainpdf-providers` package, and the application's tests are in `retainpdf-api`'s `api_tests::model_executor`.
-- Do not run `rustfmt` on entire existing files (the repository has not been formatted as a whole). Always feed the changes to `rustfmt --check` from stdin; it will always return 0, which cannot be used as a check.
-- If you have a multi-user development stack running locally, the pipeline tests may report "test polluted the repository's data/ directory," which is written by the development stack and does not occur in the CI system.
+- Rust package names are uniformly `retainpdf-*` (use that with `cargo -p`; in code write `retainpdf_*`), consistent with the Python `retainpdf-math` and `retainpdf-pipeline`;
+  directory names under `backend/packages/` and `database/` are the package names. The app directories `backend/api`, `backend/cli`, `backend/jobs` and executable names
+  (`rust_api`, `retain-jobsd`, `retainpdf`) were not renamed; the mapping table is in `docs/core/contributing/backend.md`.
+- Worktrees have no `backend/.venv`; before running Python and rust_api tests, point at the main checkout's environment:
+  `UV_PROJECT_ENVIRONMENT=<main checkout>/backend/.venv`, `PATH=<main checkout>/backend/.venv/bin:$PATH`
+  (some rust_api tests need `retainpdf-pipeline` on PATH).
+- `model_executor` tests used to fail intermittently when run in parallel (test timeouts were too tight; relaxed 2026-10-16); before merging, still run them again with `--test-threads=1` (CI's Tests includes this step; when reproducing locally, run it yourself): the executor's own tests are in the `retainpdf-providers` package,
+  and the few that need the whole app are in `retainpdf-api`'s `api_tests::model_executor`.
+- Don't run rustfmt on whole existing files (the repo has never been formatted as a whole); feeding `rustfmt --check` from stdin always returns 0 and can't be used as a check.
+- When the local multi-user dev stack is running, pipeline tests report at teardown "测试污染了仓库的 data/ 目录" ("tests polluted the repo's data/ directory"); that is written by the dev stack and won't happen in CI.
 
-## Interface Snapshots and Architecture Checks
+## Endpoint snapshots and architecture checks
 
-- Three snapshots define external behavior: the API endpoint list (`backend/api/docs/routes.txt`), file export responses (`backend/api/docs/file-responses.txt`), and the results of job creation entry points (`backend/api/docs/submissions.txt`).  A separate file defines the database schema (`database/retainpdf-db/schema.sql`) (use `UPDATE_SCHEMA=1 cargo test -p retainpdf-db schema_snapshot` after applying migrations). Before each database recreation merge, use `retainpdf db-snapshot dump|diff` on a copy of the real database to compare the data before and after the migration (see `docs/core/contributing/database.md` for usage).  Regeneration only occurs when changes are made: `UPDATE_ROUTES=1 cargo test -p retainpdf-api --lib route_manifest`, `UPDATE_FILE_RESPONSES=1 cargo test -p retainpdf-api --lib file_responses`, `UPDATE_SUBMISSIONS=1 cargo test -p retainpdf-api --lib submissions`. After regeneration, review the diff to ensure only the intended changes are present.
-- Routes are registered only in the API registration table: each route file is a `crate::endpoints!` table (`backend/api/src/app/endpoints.rs`), with one entry per endpoint, specifying the method, URL, handler function, and user access levels (`public`/`signed`/`admin`/`closed`).  A brief description is provided using `///`, and old URLs are marked with `old "<new URL>"`.  Directly writing `.route()` in route files will cause test failures.  The API directory (the main directory is `docs/api/00-接口目录.md`, with subgroups in `docs/api/00-接口目录/`) and `docs/routes.txt` are generated from the table (`UPDATE_ROUTES=1`).
-- For each API endpoint, specify the owner and who is using it (as of 2026-11-22): The header `owner: <领域>;` (one of eight domains, with individual entries also marked with `owner(...)` at the end of the line) is mandatory for each line.  `by(…)`: `web` (frontend pages), `desktop` (desktop application main process), `worker` (Python pipeline), `cli` (command-line interface), `ops` (operations and debugging), `multiuser` (only the deprecated multi-user version), `agent` (AI agent (**runtime effect**: AI-specific keys can only be used for endpoints it calls)), and `none` (no calling component yet). Compilation will fail if this is not specified. If the calling component is unknown, do not add the endpoint; for backend services, write `none` for the calling component and specify who will take over in the handover record.  Verify that the registered and actual usage match using `python3 ops/development/route_usage_report.py` (usage counts are in `data/**/diagnostics/route-usage.json`).
-- Before adding routes or services, read the rules in `check_architecture.py`: Handler files (`src/routes/`) must use `crate::services::…`, and this file and the allowed path prefixes must be registered in `ROUTE_SERVICE_IMPORT_ALLOWLIST`. New path parameters must be classified in `backend/packages/retainpdf-accounts/src/access.rs` in the `classify_param` function; otherwise, you will get a "not cleared" 403 error in multi-user mode.
-- Modify `check_architecture.py`: Rules for tasks and libraries are written using logical paths (`src/services/<domain>/...`); use `abs_src` to get the absolute path of a file, `scan_logical` to scan a directory, and avoid directly writing `SRC_ROOT / ...`.  Actual directories are only registered in `DOMAIN_MOUNTS`. Paths specified in the rules must exist (`check_rule_paths` will verify this), and paths that are required to *not* exist are registered in `RULE_PATHS_MUST_NOT_EXIST`.
-- `/jobs` is divided into 8 categories: route (`app/router/jobs/<category>.rs`), handler (`routes/jobs/<category>.rs`), and business logic (`services/jobs/<category>/`), all with the same name.  New endpoints should be placed in the corresponding category, and avoid using top-level URLs like `/jobs/:job_id/<name>`.  Old URLs should be placed directly below the new URL and marked with `old "<new URL>"`.  The root directory `services/jobs/` should only contain common code (facades, dependencies, return views).  Tasks and libraries have been split into separate packages; `services/jobs/...` and `services/library/...` are logical paths (and will cause architecture checks to fail if written this way); the actual locations are in `backend/packages/retainpdf-jobs/src/...` and `backend/packages/retainpdf-library/src/...`.
-- Creating new tasks only uses `services/jobs/lifecycle/creation/submit.rs`'s `submit_job` function; relaunching existing tasks uses `relaunch_in_place`. Directly writing to the database or sending a task from elsewhere will cause an error from `check_job_entry_ownership`.
-- Business logic is only within the 8 domains (`accounts`, `providers`, `ingest`, `files`, `jobs`, `library`, `glossaries`, `platform`). New modules should be placed within one of these. The 8 domains have all been split into packages (completed on 2026-10-17), so there are no more directories under `services/`; only `mod.rs` files connect to them. The `lib.rs` file for each domain package is the sole public interface: submodules are private, and items needed by code outside the domain are made public using `pub use` in the `// 门面` section.
-- Domains that have been split into independent packages (`EXTRACTED_DOMAINS`, currently: `accounts` (`retainpdf-accounts`), `files` (`retainpdf-files`), `glossaries` (`retainpdf-glossaries`), `ingest` (`retainpdf-ingest`), `jobs` (`retainpdf-jobs`), `library` (`retainpdf-library`), `platform` (`retainpdf-platform`), `providers` (`retainpdf-providers`)): The code is in `backend/packages/<package>`, `lib.rs` is the public interface, and `services/mod.rs` uses `pub(crate) use <package> as <domain>;` to connect to it, removing the directory for the domain from `services/`.  Exports for use only by rust_api are placed under the `test-fixtures` feature ( `#[cfg(any(test, feature = "test-fixtures"))]`) in the package, and are enabled in the `[dev-dependencies]` of rust_api; they are not visible across packages with `#[cfg(test)]`.
-- Dependencies between domains are only allowed in one direction, as specified in `ALLOWED_DOMAIN_DEPENDENCIES`, and circular dependencies are not allowed.  Code that is used by both domains should be placed in the domain that is lower in the dependency chain.  Task loading (`job_loading`) and error types (`AppError`) are in a separate package `retainpdf-api-base`, located one level below `services/`; in rust_api, use `crate::error` ( `job_loading` is only used by domain packages, so write `retainpdf_api_base::job_loading`).  Small utility tools for testing (e.g., the project's Python environment path `project_venv_bin`, the minimal PDF `minimal_pdf_bytes`) are also in the base package and placed under `test-fixtures`.
-- Request and response types for APIs are placed in the domain package they belong to (task requests are in `retainpdf-jobs`'s `views/`, library, glossaries, file links, uploads, and backups are in their respective packages), and are included in `models::api` in `backend/api/src/models.rs` in the rust_api; routes still use `crate::models::api::…`. The core package only contains records stored in the database (tasks, uploads, documents, glossaries, events) and small utilities used by all domains, and does not include response types.
-- Use the methods in `retainpdf-core models/job/questions.rs` to read values from task requests (e.g., `job.source_job_id()`, `job.uses_model_executor()`), not `job.request_payload.<field>`. Only modules that generate or modify the request payload can do this, and the list is restricted to those in `KNOWN_REQUEST_PAYLOAD_WRITERS` and cannot be extended.
-- File paths for artifacts are only allowed to be constructed by combining modules (`services/jobs/files/downloads`, `services/jobs/reader/markdown.rs`, `services/library/media.rs`, and file packages `retainpdf-files`'s `src/artifacts` and `src/derived_artifacts`).  If you need to read already-saved artifacts (e.g., normalized documents, translation lists, translated PDFs), use the task package's `stored_path(task, data_root, StoredFile::...)` function, not `storage_paths::resolve_*`. The list of allowed functions is frozen and cannot be extended (`KNOWN_ARTIFACT_PATH_READERS` is already cleared).
+- Three snapshots pin external behavior: the endpoint list `backend/api/docs/routes.txt`, file-output responses `backend/api/docs/file-responses.txt`,
+  and the results of each job-creation entry point `backend/api/docs/submissions.txt`. The database schema has its own `database/retainpdf-db/schema.sql`
+  (when adding a migration, run `UPDATE_SCHEMA=1 cargo test -p retainpdf-db schema_snapshot`); before merging each step of the database rework, you must also, on a copy of a real database, use
+`retainpdf db-snapshot dump|diff` to compare what is read before and after the migration (usage in `docs/core/contributing/database.md`). Regenerate only for intentional changes:
+  `UPDATE_ROUTES=1 cargo test -p retainpdf-api --lib route_manifest`,
+  `UPDATE_FILE_RESPONSES=1 cargo test -p retainpdf-api --lib file_responses`,
+  `UPDATE_SUBMISSIONS=1 cargo test -p retainpdf-api --lib submissions`. After regenerating, check the diff: only the expected changes should appear.
+- Routes are only registered in the endpoint registry: each route file is one `crate::endpoints!` table (`backend/api/src/app/endpoints.rs`), one entry per endpoint,
+  stating method, address, handler and who may use it in multi-user mode (`public`/`signed`/`admin`/`closed`), with a one-sentence `///` description; old addresses get `old "<new address>"` at the end of the line.
+  Writing `.route(` directly in a route file turns the tests red. The endpoint index (overall index `docs/api/00-接口目录.md` (endpoint index), groups under `docs/api/00-接口目录/`) and `docs/routes.txt` are both generated from the tables (`UPDATE_ROUTES=1`).
+- Each endpoint states who owns it and who uses it (2026-11-22): table header `owner: <domain>;` (one of the 8 domains; individual entries can override with `owner(…)` at end of line), and each entry must have
+  `by(…)`: `web` frontend pages, `desktop` desktop shell main process, `worker` Python pipeline, `cli` command line, `ops` ops/debugging, `multiuser` only the discontinued multi-user edition, `agent` AI agent (**has runtime effect**: AI-only keys can only call endpoints tagged with it),
+  `none` no caller yet. Omitting it fails compilation. If you can't name a caller, don't add the endpoint; if the backend adds it first and the caller follows later, write `none` and state in the handoff notes who is to wire it up.
+  To see whether the registered and actual calls match, use `python3 ops/development/route_usage_report.py` (per-endpoint counts are in `data/**/diagnostics/route-usage.json`).
+- Before adding a route or service, read the rules in `check_architecture.py`: handler files (under `src/routes/`) that `use crate::services::…`
+  must register the file and allowed path prefixes in `ROUTE_SERVICE_IMPORT_ALLOWLIST`;
+  new path parameters must be classified in `classify_param` in the accounts package's `backend/packages/retainpdf-accounts/src/access.rs`, otherwise multi-user mode returns 403 "not cleared".
+- When changing `check_architecture.py`: rules for jobs and library use logical paths `src/services/<domain>/...`, fetch files with `abs_src`, scan directories with `scan_logical`;
+  don't write `SRC_ROOT / ...` directly; actual directories are registered only in `DOMAIN_MOUNTS`. Paths written in rules must exist (`check_rule_paths` checks this);
+  paths a rule requires to "not exist" are registered in `RULE_PATHS_MUST_NOT_EXIST`.
+- `/jobs` is split into 8 categories: routes `app/router/jobs/<category>.rs`, handlers `routes/jobs/<category>.rs`, business logic
+  `services/jobs/<category>/`, all three with the same name. New endpoints go into the matching category; don't add more top-level addresses like `/jobs/:job_id/<name>`;
+  old addresses go directly below the new one with `old "<new address>"` at the end of the line. The root of `services/jobs/` only holds what all categories share (facade, dependencies, response views).
+  Jobs and library have been split into packages; `services/jobs/...` and `services/library/...` are logical paths (architecture check errors also use them), actually located in
+  `backend/packages/retainpdf-jobs/src/...` and `backend/packages/retainpdf-library/src/...`.
+- New jobs are created only through `submit_job` in `services/jobs/lifecycle/creation/submit.rs`; rerunning an existing job in place goes through `relaunch_in_place`;
+  writing to the database or launching jobs directly elsewhere makes `check_job_entry_ownership` report an error.
+- Business logic lives only in the 8 domains (`accounts`, `providers`, `ingest`, `files`, `jobs`, `library`, `glossaries`,
+  `platform`); new modules go into one of them. All 8 have been split into packages (finished 2026-10-17); `services/` has no more directories, only the `mod.rs` that wires them in.
+  Each domain package's `lib.rs` is its single facade: submodules are private, and whatever is needed outside the domain is `pub use`d in the `// 门面` (facade) block.
+- Domains split into standalone packages (`EXTRACTED_DOMAINS`, currently accounts `retainpdf-accounts`, files `retainpdf-files`, glossaries `retainpdf-glossaries`, ingest `retainpdf-ingest`, jobs `retainpdf-jobs`, library `retainpdf-library`, platform `retainpdf-platform`, providers `retainpdf-providers`): code is in `backend/packages/<package>`, `lib.rs` is the facade;
+  `services/mod.rs` wires it in with `pub(crate) use <package> as <domain>;`, and no directory for it remains under `services/`.
+  Exports used only by rust_api tests sit behind the `test-fixtures` feature in the package (`#[cfg(any(test, feature = "test-fixtures"))]`),
+  enabled by rust_api's `[dev-dependencies]`; `#[cfg(test)]` is not visible across packages.
+- Domains may only depend downwards; allowed directions are registered in `ALLOWED_DOMAIN_DEPENDENCIES`, and cycles are not allowed; things both sides need are moved down.
+  Loading a job by ID (`job_loading`) and the error type (`AppError`) are in a separate package `retainpdf-api-base`, one layer below services;
+  in rust_api keep writing `crate::error` (`job_loading` is only used by domain packages; write `retainpdf_api_base::job_loading`).
+  Small test-only helpers (`project_venv_bin` to find the project Python environment, `minimal_pdf_bytes` for a minimal PDF) are also in the base package, behind `test-fixtures`.
+- Endpoint request and response types go in the domain package they belong to (jobs' in `views/` of `retainpdf-jobs`; library, glossaries, file links, uploads and backups each in their own package),
+  merged into `models::api` in rust_api's `backend/api/src/models.rs`; routes keep writing `crate::models::api::…`. The core package only holds records stored in the database
+  (jobs, uploads, documents, glossaries, events) and small utilities every domain needs; no more response types are added there.
+- To read things from a job request, use the methods in retainpdf-core `models/job/questions.rs` (`job.source_job_id()`, `job.uses_model_executor()`……);
+  don't dot your way into `job.request_payload.<field>`; only the modules in `KNOWN_REQUEST_PAYLOAD_WRITERS` that generate or rewrite requests may do so, and the list may only shrink, never grow.
+- Artifact file paths may only be built by the output modules (`services/jobs/files/downloads`, `services/jobs/reader/markdown.rs`, `services/library/media.rs`, plus the files package
+  `retainpdf-files`'s `src/artifacts` and `src/derived_artifacts`). Elsewhere, to read artifacts already on disk (normalized document, translation manifest, translated PDF……),
+  call the jobs package's `stored_path(job, data_root, StoredFile::…)`; don't call `storage_paths::resolve_*` directly; the frozen list `KNOWN_ARTIFACT_PATH_READERS` has been emptied and must not be added to.
 
-## Documentation
+## Records
 
-- **Development Log**: `docs/ops/devlog/YYYY-MM.csv`: One line per task, add a line before merging each branch, and update the status after pushing.  See `docs/ops/devlog/README.md` for the columns and possible values. Use `python3 ops/development/check_devlog.py` to check the format.
-- **Plans and Decisions**: Store them under the appropriate theme in `docs/ops/planning/<theme>/`, with filenames like `YYYYMMDD-主题.md`. Create new files for new decisions and do not modify existing files; the README file in the directory lists all files.
-- Existing CSV tables (`docs/ops/planning/*.csv`) should only be appended to, not overwritten.
+- **Devlog**: `docs/ops/devlog/YYYY-MM.csv`, one row per item; add a row before merging each branch, and update the status after pushing.
+  Columns and values are in [docs/ops/devlog/README.md](../../docs/ops/devlog/README.md); check the format with `python3 ops/development/check_devlog.py`.
+- **Plans and decisions**: by topic in `docs/ops/planning/<topic>/`, file name `YYYYMMDD-<topic>.md`.
+  New decisions go in new files; don't rewrite old files; the directory's README lists all files.
+- Existing CSV ledgers (`docs/ops/planning/*.csv`) are append-only; never overwrite old rows.
 
 ## Security
 
-- Do not commit or print secrets or tokens. User-provided secrets should not be written to files or platform settings; remind users to invalidate and reissue them.
-- Do not commit real user files, the database and task directories under `data/`, `tmp/`, or large experimental outputs.
-- User email addresses and other personal information should not be sent to external services.
+- Do not commit or print keys and tokens; keys pasted in by the user must not be written to files or platform settings; remind the user to revoke and reissue them.
+- Do not commit real user files, databases and job directories under `data/`, `tmp/`, or large experimental output.
+- Do not send the user's email or other personal information to external services.

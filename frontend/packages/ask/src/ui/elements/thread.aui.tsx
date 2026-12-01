@@ -1,7 +1,10 @@
 // 照搬 assistant-ui 官方组件（MIT，https://r.assistant-ui.com；shadcn/ 下是 shadcn/ui，MIT）。只改了引用路径（@/ 别名换成相对路径）。
 // 别的不改，方便对着上游更新；我们的改动写在外面（../window/）。
 // RetainPDF 的改动（groupPartByType 显式写泛型（本机 TS 只从第一组推断）；ThreadComponents 加 MessageFooter 插槽（回答底下复制、重新回答那一排的用量图标）；界面文字换中文；
-// 思考用时不取整；「回到最下面」挪到右边、变小（原来居中压在正文上）；边距收紧、输入框提示缩短（提问窗窄）。
+// 思考用时不取整；「回到最下面」挪到右边、变小（原来居中压在正文上）；边距收紧、输入框提示缩短（提问窗窄）；
+// 2026-11-26 加四个插槽：HistoryTop（消息上面：「更早的」）、ComposerTop（输入框上面：这一问的出处）、UserMessageTop（问题上面：问的是哪儿）、
+// MessageAfter（回答正文下面：「已记住」、压缩点）。
+// 2026-11-27 加 prepareSend（发问之前改一下输入框的字：带上回答里引用的那段，回车和发送键都走）、UserText（问题气泡里的字怎么画）。
 
 import {
   ComposerAddAttachment,
@@ -45,6 +48,7 @@ import {
   type ImageMessagePartComponent,
   type TextMessagePartComponent,
   type ToolCallMessagePartComponent,
+  useAui,
   useAuiState,
 } from "@assistant-ui/react";
 import {
@@ -136,7 +140,31 @@ export type ThreadComponents = {
   ComposerExtra?: ComponentType | undefined;
   /** RetainPDF：回答底下操作条下面再放一样东西（用量那一行）。 */
   MessageFooter?: ComponentType | undefined;
+  /** RetainPDF：消息列表最上面（「看更早的」）。 */
+  HistoryTop?: ComponentType | undefined;
+  /** RetainPDF：输入框上面（这一问带的出处）。 */
+  ComposerTop?: ComponentType | undefined;
+  /** RetainPDF：问题上面（这一问问的是哪儿）。 */
+  UserMessageTop?: ComponentType | undefined;
+  /** RetainPDF：回答正文下面、操作条上面（「已记住」、压缩点）。 */
+  MessageAfter?: ComponentType | undefined;
+  /** RetainPDF：发问之前改输入框的字（带上回答里引用的那段）；返回原样就不改。 */
+  prepareSend?: ((text: string) => string) | undefined;
+  /** RetainPDF：问题气泡里的字（开头的引用画成引用框）。 */
+  UserText?: TextMessagePartComponent | undefined;
 };
+
+/** RetainPDF：回车（表单提交）和发送键发出去之前，先让 prepareSend 改一下输入框的字。 */
+function useBeforeSend(): () => void {
+  const { prepareSend } = useContext(ThreadComponentsContext);
+  const aui = useAui();
+  return () => {
+    if (!prepareSend) return;
+    const text = aui.composer.getState().text;
+    const next = prepareSend(text);
+    if (next !== text) aui.composer.setText(next);
+  };
+}
 
 const messageGroupBy = groupPartByType<ThreadGroupKey>({
   reasoning: ["group-chainOfThought", "group-reasoning"],
@@ -229,7 +257,7 @@ const ThreadRoot: FC<{ isEmpty: boolean; autoFocus: boolean }> = ({
   isEmpty,
   autoFocus,
 }) => {
-  const { Welcome = ThreadWelcome } = useContext(ThreadComponentsContext);
+  const { Welcome = ThreadWelcome, HistoryTop, ComposerTop } = useContext(ThreadComponentsContext);
 
   return (
     <ThreadPrimitive.Root
@@ -261,6 +289,7 @@ const ThreadRoot: FC<{ isEmpty: boolean; autoFocus: boolean }> = ({
           </AuiIf>
 
           <ThreadLoadEarlier />
+          {HistoryTop ? <HistoryTop /> : null}
 
           <div
             data-slot="aui_message-group"
@@ -280,6 +309,7 @@ const ThreadRoot: FC<{ isEmpty: boolean; autoFocus: boolean }> = ({
           >
             <ThreadScrollToBottom />
             <ThreadFollowupSuggestions />
+            {ComposerTop ? <ComposerTop /> : null}
             <Composer autoFocus={autoFocus} />
             <AuiIf condition={(s) => isNewChatView(s) && s.composer.isEmpty}>
               <ThreadSuggestions />
@@ -532,8 +562,9 @@ const ThreadSuggestionItem: FC = () => {
 };
 
 const Composer: FC<{ autoFocus: boolean }> = ({ autoFocus }) => {
+  const beforeSend = useBeforeSend();
   return (
-    <ComposerPrimitive.Root className="aui-composer-root relative flex w-full flex-col">
+    <ComposerPrimitive.Root className="aui-composer-root relative flex w-full flex-col" onSubmit={beforeSend}>
       <ComposerPrimitive.AttachmentDropzone asChild>
         <div
           data-slot="aui_composer-shell"
@@ -558,6 +589,7 @@ const Composer: FC<{ autoFocus: boolean }> = ({ autoFocus }) => {
 
 const ComposerAction: FC = () => {
   const { ComposerExtra } = useContext(ThreadComponentsContext);
+  const beforeSend = useBeforeSend();
   // The stop control only cancels the send while no run it could stop is going.
   const isSending = useAuiState(
     (s) =>
@@ -616,7 +648,7 @@ const ComposerAction: FC = () => {
             !shouldShowComposerResume(s)
           }
         >
-          <ComposerPrimitive.Send asChild>
+          <ComposerPrimitive.Send asChild onClick={beforeSend}>
             <TooltipIconButton
               tooltip="发送"
               side="bottom"
@@ -709,6 +741,7 @@ const AssistantMessage: FC = () => {
     ReasoningGroup,
     TaskGroup: TaskGroupComponent,
     MessageFooter,
+    MessageAfter,
   } = useContext(ThreadComponentsContext);
   const groupBy = TaskGroupComponent ? taskAwareGroupBy : messageGroupBy;
 
@@ -801,6 +834,7 @@ const AssistantMessage: FC = () => {
         <MessageError />
       </div>
 
+      {MessageAfter ? <MessageAfter /> : null}
       <div
         data-slot="aui_assistant-message-footer"
         className={cn("ms-2 flex items-center", ACTION_BAR_HEIGHT)}
@@ -911,18 +945,20 @@ const UserImagePart: ImageMessagePartComponent = (part) => (
 );
 
 const UserMessage: FC = () => {
+  const { UserMessageTop, UserText } = useContext(ThreadComponentsContext);
   return (
     <MessagePrimitive.Root
       data-slot="aui_user-message-root"
       className="fade-in slide-in-from-bottom-1 animate-in grid auto-rows-auto grid-cols-[minmax(72px,1fr)_auto] content-start gap-y-2 px-2 duration-150 [contain-intrinsic-size:auto_200px] [content-visibility:auto] [&:where(>*)]:col-start-2"
       data-role="user"
     >
+      {UserMessageTop ? <UserMessageTop /> : null}
       <UserMessageAttachments />
 
       <div className="aui-user-message-content-wrapper relative col-start-2 min-w-0">
         <div className="aui-user-message-content peer bg-muted text-foreground rounded-(--composer-radius) px-4 py-2 wrap-break-word empty:hidden">
           <MessagePrimitive.Parts
-            components={{ File: UserFilePart, Image: UserImagePart }}
+            components={{ File: UserFilePart, Image: UserImagePart, ...(UserText ? { Text: UserText } : {}) }}
           />
         </div>
         <div className="aui-user-action-bar-wrapper absolute start-0 top-1/2 -translate-x-full -translate-y-1/2 pe-2 peer-empty:hidden rtl:translate-x-full">

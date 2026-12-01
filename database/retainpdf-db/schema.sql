@@ -1,7 +1,7 @@
 -- 现在每张表的完整样子：新建空库跑完 schema/base.sql、LEGACY_COLUMNS 和全部编号迁移以后的结果。
 -- 测试生成，不要手改：UPDATE_SCHEMA=1 cargo test -p retainpdf-db schema_snapshot
 -- 主键写成 PRIMARY KEY#n（复合主键里的第几列）；FTS5 自己的影子表不单列。
--- user_version 39
+-- user_version 45
 
 TABLE artifacts
   job_id TEXT PRIMARY KEY#1
@@ -13,6 +13,100 @@ TABLE artifacts
   TRIGGER sync_dirty_artifacts_insert: CREATE TRIGGER sync_dirty_artifacts_insert AFTER INSERT ON artifacts WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('job', NEW.job_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
   TRIGGER sync_dirty_artifacts_update: CREATE TRIGGER sync_dirty_artifacts_update AFTER UPDATE ON artifacts WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('job', NEW.job_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
 
+TABLE ask_compactions
+  compaction_id TEXT PRIMARY KEY#1
+  conversation_id TEXT NOT NULL
+  covers_to_seq INTEGER NOT NULL
+  summary TEXT NOT NULL
+  sources_json TEXT
+  model TEXT NOT NULL DEFAULT ''
+  created_at TEXT NOT NULL
+  superseded_at TEXT
+  FOREIGN KEY (conversation_id) REFERENCES ask_conversations(conversation_id) ON UPDATE NO ACTION ON DELETE CASCADE
+  INDEX idx_ask_compactions_conversation: CREATE INDEX idx_ask_compactions_conversation ON ask_compactions(conversation_id, covers_to_seq)
+  PRIMARY KEY (compaction_id)
+
+TABLE ask_conversation_messages
+  message_id TEXT PRIMARY KEY#1
+  conversation_id TEXT NOT NULL
+  seq INTEGER NOT NULL
+  role TEXT NOT NULL
+  text TEXT NOT NULL
+  thought TEXT
+  usage_json TEXT
+  agent_id TEXT
+  side_conversation_id TEXT
+  document_id TEXT
+  job_id TEXT
+  version_id TEXT
+  pane TEXT
+  page INTEGER
+  selection_json TEXT
+  client_message_id TEXT
+  created_at TEXT NOT NULL
+  superseded_at TEXT
+  edited_from TEXT
+  session_id TEXT
+  FOREIGN KEY (conversation_id) REFERENCES ask_conversations(conversation_id) ON UPDATE NO ACTION ON DELETE CASCADE
+  FOREIGN KEY (document_id) REFERENCES item_files(file_id) ON UPDATE NO ACTION ON DELETE SET NULL
+  FOREIGN KEY (side_conversation_id) REFERENCES ask_conversations(conversation_id) ON UPDATE NO ACTION ON DELETE SET NULL
+  INDEX idx_ask_conversation_messages_document: CREATE INDEX idx_ask_conversation_messages_document ON ask_conversation_messages(document_id, page) WHERE document_id IS NOT NULL
+  INDEX idx_ask_conversation_messages_session: CREATE INDEX idx_ask_conversation_messages_session ON ask_conversation_messages(session_id) WHERE session_id IS NOT NULL
+  PRIMARY KEY (message_id)
+  UNIQUE (conversation_id, client_message_id)
+  UNIQUE (conversation_id, seq)
+
+TABLE ask_conversations
+  conversation_id TEXT PRIMARY KEY#1
+  kind TEXT NOT NULL
+  parent_id TEXT
+  forked_from_message_id TEXT
+  status TEXT NOT NULL
+  title TEXT NOT NULL DEFAULT ''
+  summary TEXT
+  document_id TEXT
+  created_at TEXT NOT NULL
+  updated_at TEXT NOT NULL
+  closed_at TEXT
+  FOREIGN KEY (document_id) REFERENCES item_files(file_id) ON UPDATE NO ACTION ON DELETE SET NULL
+  FOREIGN KEY (forked_from_message_id) REFERENCES ask_conversation_messages(message_id) ON UPDATE NO ACTION ON DELETE SET NULL
+  FOREIGN KEY (parent_id) REFERENCES ask_conversations(conversation_id) ON UPDATE NO ACTION ON DELETE CASCADE
+  INDEX idx_ask_conversations_main_document: CREATE INDEX idx_ask_conversations_main_document ON ask_conversations(document_id, status) WHERE kind = 'main'
+  INDEX idx_ask_conversations_one_open_main: CREATE UNIQUE INDEX idx_ask_conversations_one_open_main ON ask_conversations(COALESCE(document_id, '')) WHERE kind = 'main' AND status = 'open'
+  INDEX idx_ask_conversations_parent: CREATE INDEX idx_ask_conversations_parent ON ask_conversations(parent_id, created_at)
+  PRIMARY KEY (conversation_id)
+
+TABLE ask_memories
+  memory_id TEXT PRIMARY KEY#1
+  scope TEXT NOT NULL
+  document_id TEXT
+  category TEXT NOT NULL
+  text TEXT NOT NULL
+  status TEXT NOT NULL
+  superseded_by TEXT
+  origin TEXT NOT NULL
+  agent_id TEXT
+  source_conversation_id TEXT
+  source_message_id TEXT
+  source_job_id TEXT
+  source_page INTEGER
+  created_at TEXT NOT NULL
+  updated_at TEXT NOT NULL
+  deleted_at TEXT
+  FOREIGN KEY (document_id) REFERENCES item_files(file_id) ON UPDATE NO ACTION ON DELETE CASCADE
+  FOREIGN KEY (source_conversation_id) REFERENCES ask_conversations(conversation_id) ON UPDATE NO ACTION ON DELETE SET NULL
+  FOREIGN KEY (source_message_id) REFERENCES ask_conversation_messages(message_id) ON UPDATE NO ACTION ON DELETE SET NULL
+  FOREIGN KEY (superseded_by) REFERENCES ask_memories(memory_id) ON UPDATE NO ACTION ON DELETE SET NULL
+  INDEX idx_ask_memories_document: CREATE INDEX idx_ask_memories_document ON ask_memories(document_id, status, updated_at) WHERE document_id IS NOT NULL
+  INDEX idx_ask_memories_scope: CREATE INDEX idx_ask_memories_scope ON ask_memories(scope, status, updated_at)
+  INDEX idx_ask_memories_source_conversation: CREATE INDEX idx_ask_memories_source_conversation ON ask_memories(source_conversation_id, created_at) WHERE source_conversation_id IS NOT NULL
+  PRIMARY KEY (memory_id)
+  TRIGGER ask_memories_fts_delete: CREATE TRIGGER ask_memories_fts_delete AFTER DELETE ON ask_memories BEGIN DELETE FROM ask_memories_fts WHERE memory_id = old.memory_id; END
+  TRIGGER ask_memories_fts_insert: CREATE TRIGGER ask_memories_fts_insert AFTER INSERT ON ask_memories BEGIN INSERT INTO ask_memories_fts (memory_id, text) VALUES (new.memory_id, new.text); END
+  TRIGGER ask_memories_fts_update: CREATE TRIGGER ask_memories_fts_update AFTER UPDATE OF text ON ask_memories BEGIN DELETE FROM ask_memories_fts WHERE memory_id = old.memory_id; INSERT INTO ask_memories_fts (memory_id, text) VALUES (new.memory_id, new.text); END
+
+CREATE VIRTUAL TABLE ask_memories_fts USING fts5(memory_id UNINDEXED, text, tokenize='trigram')
+
 TABLE ask_messages
   thread_id TEXT NOT NULL PRIMARY KEY#1
   position INTEGER NOT NULL PRIMARY KEY#2
@@ -22,6 +116,11 @@ TABLE ask_messages
   usage_json TEXT
   FOREIGN KEY (thread_id) REFERENCES ask_threads(thread_id) ON UPDATE NO ACTION ON DELETE CASCADE
   PRIMARY KEY (thread_id, position)
+
+TABLE ask_settings
+  id INTEGER PRIMARY KEY#1
+  memory_enabled INTEGER NOT NULL DEFAULT 1
+  updated_at TEXT NOT NULL
 
 TABLE ask_threads
   thread_id TEXT PRIMARY KEY#1
@@ -216,6 +315,7 @@ TABLE item_files
   INDEX idx_item_files_added_at: CREATE INDEX idx_item_files_added_at ON item_files(added_at DESC)
   INDEX idx_item_files_item: CREATE INDEX idx_item_files_item ON item_files(item_id)
   PRIMARY KEY (file_id)
+  TRIGGER ask_main_archive_before_document_delete: CREATE TRIGGER ask_main_archive_before_document_delete BEFORE DELETE ON item_files BEGIN UPDATE ask_conversations SET status = 'archived', updated_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now') WHERE kind = 'main' AND status = 'open' AND document_id = old.file_id; END
   TRIGGER item_files_item_required_insert: CREATE TRIGGER item_files_item_required_insert BEFORE INSERT ON item_files WHEN NEW.item_id IS NULL BEGIN SELECT RAISE(ABORT, 'item_files.item_id is required'); END
   TRIGGER item_files_item_required_update: CREATE TRIGGER item_files_item_required_update BEFORE UPDATE OF item_id ON item_files WHEN NEW.item_id IS NULL BEGIN SELECT RAISE(ABORT, 'item_files.item_id is required'); END
   TRIGGER sync_dirty_item_files_delete: CREATE TRIGGER sync_dirty_item_files_delete AFTER DELETE ON item_files WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('document', OLD.item_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END

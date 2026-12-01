@@ -145,6 +145,7 @@ fn builtin_agent_gets_the_model_config_and_key_through_its_environment() {
         thinking: "low".into(),
         credential_ref: "cred_ask".into(),
         job_id: String::new(),
+        conversation_id: String::new(),
     };
     let (process, _) = prepare_agent(&server, "retainpdf", &HeaderMap::new(), &query, None).unwrap();
     assert_eq!(process.program, PathBuf::from("/usr/bin/python3"));
@@ -154,8 +155,17 @@ fn builtin_agent_gets_the_model_config_and_key_through_its_environment() {
     assert_eq!(env[ASK_ENV_API_PROTOCOL], "anthropic");
     assert_eq!(env[ASK_ENV_THINKING], "low");
     assert_eq!(env[ASK_ENV_API_KEY], "synthetic-secret-value");
-    // 没给书：不给读书的东西（和以前一样只靠 prompt 里的上下文）
-    assert!(!env.contains_key(ASK_ENV_JOB_ID) && !env.contains_key(ASK_ENV_BACKEND_KEY));
+    // 没给书：不给读书的东西（和以前一样只靠 prompt 里的上下文）；后端地址和密钥照给（记忆工具用，2026-11-26），没给对话不给对话编号
+    assert!(!env.contains_key(ASK_ENV_JOB_ID) && !env.contains_key(ASK_ENV_DOCUMENT_ID));
+    assert_eq!((env[ASK_ENV_BACKEND_URL].as_str(), env[ASK_ENV_BACKEND_KEY].as_str()), ("http://127.0.0.1:41000", "agent-a"));
+    assert!(!env.contains_key(ASK_ENV_CONVERSATION_ID));
+    // 握手带了对话：交给 agent；写法不对 400
+    let with_conversation = AcpConnectQuery { conversation_id: " conv-20261126-abc ".into(), ..query.clone() };
+    let (process, _) = prepare_agent(&server, "retainpdf", &HeaderMap::new(), &with_conversation, None).unwrap();
+    let env: std::collections::HashMap<_, _> = process.env.into_iter().collect();
+    assert_eq!(env[ASK_ENV_CONVERSATION_ID], "conv-20261126-abc");
+    let bad_conversation = AcpConnectQuery { conversation_id: "../x".into(), ..query.clone() };
+    assert_eq!(prepare_agent(&server, "retainpdf", &HeaderMap::new(), &bad_conversation, None).map_err(status).unwrap_err(), 400);
 
     let bad = |change: fn(&mut AcpConnectQuery)| {
         let mut query = query.clone();
@@ -349,7 +359,7 @@ fn fake_pi_agent(root: &Path) {
     std::fs::create_dir_all(backend.join("ask-agent/retainpdf_ask_agent/prompts")).unwrap();
     std::fs::write(backend.join("pi-agent/bin/retainpdf-pi"), "#!/bin/sh\n").unwrap();
     std::fs::write(backend.join("pi-agent/extension/index.ts"), "export default () => {};\n").unwrap();
-    for name in ["ask_system.txt", "ask_tools.txt"] {
+    for name in ["ask_system.txt", "ask_tools.txt", "ask_memory.txt"] {
         std::fs::write(backend.join("ask-agent/retainpdf_ask_agent/prompts").join(name), "prompt").unwrap();
     }
 }
@@ -363,6 +373,7 @@ fn pi_query() -> AcpConnectQuery {
         thinking: String::new(),
         credential_ref: "cred_ask".into(),
         job_id: "job-1".into(),
+        conversation_id: String::new(),
     }
 }
 
@@ -470,7 +481,7 @@ fn retainpdf_pi_handshake_is_gated_and_launches_pi_acp_through_the_wrapper() {
     let settings: serde_json::Value = serde_json::from_slice(&std::fs::read(agent_dir.join("settings.json")).unwrap()).unwrap();
     assert_eq!(
         settings["defaultTools"],
-        serde_json::json!(["read_pages", "search_book", "view_page", "openui_spec", "openui_check"])
+        serde_json::json!(["read_pages", "search_book", "view_page", "openui_spec", "openui_check", "remember", "search_memories"])
     );
     assert_eq!(settings["cacheWarming"], "off");
     assert_eq!(settings["defaultProjectTrust"], "never");
@@ -481,9 +492,15 @@ fn retainpdf_pi_handshake_is_gated_and_launches_pi_acp_through_the_wrapper() {
         assert!(!text.contains("synthetic-secret-value"), "{text}");
     }
 
-    // 没给书：不给读书的东西
+    // 没给书：不给读书的东西，但记忆和取上下文不要书，照样给后端地址和密钥（2026-11-26 第二期，和 Python 版一样）
     let (process, _) = prepare_agent(&config, PI_AGENT_ID, &local_headers(), &pi_query(), None).unwrap();
-    assert!(process.env.iter().all(|(name, _)| name != ASK_ENV_JOB_ID && name != ASK_ENV_BACKEND_KEY));
+    assert!(process.env.iter().all(|(name, _)| name != ASK_ENV_JOB_ID));
+    assert!(process.env.iter().any(|(name, _)| name == ASK_ENV_BACKEND_KEY));
+    assert!(process.env.iter().all(|(name, _)| name != ASK_ENV_CONVERSATION_ID));
+    // 握手带了对话：交给 pi（扩展开会话时自己取上下文、记忆出处记它）
+    let with_conversation = AcpConnectQuery { conversation_id: "conv-20261126-a1".into(), ..pi_query() };
+    let (process, _) = prepare_agent(&config, PI_AGENT_ID, &local_headers(), &with_conversation, None).unwrap();
+    assert!(process.env.iter().any(|(name, value)| name == ASK_ENV_CONVERSATION_ID && value == "conv-20261126-a1"));
 }
 
 #[cfg(unix)]
@@ -681,4 +698,34 @@ fn openui_node_falls_back_to_the_desktop_electron_binary() {
     config.node_dir = None;
     config.node_bin = Some(root.0.join("missing"));
     assert_eq!(super::openui::find_node(&config), Some(path_dir.join("node")));
+}
+
+/// 删 pi 会话按会话头的 `id` 认，不按文件名猜；只删 `ask-pi/sessions/` 下的普通 `.jsonl`（S53）。
+#[test]
+fn pi_sessions_are_removed_by_their_header_id_only() {
+    let root = Root(std::env::temp_dir().join(format!("retain-pi-sessions-{:016x}", fastrand::u64(..))));
+    let sessions = root.0.join("ask-pi").join("sessions");
+    let nested = sessions.join("--books--");
+    std::fs::create_dir_all(&nested).unwrap();
+    let write = |path: PathBuf, id: &str| {
+        std::fs::write(&path, format!("{{\"type\":\"session\",\"version\":3,\"id\":\"{id}\",\"cwd\":\"/b\"}}\n{{\"type\":\"message\"}}\n")).unwrap();
+        path
+    };
+    let flat = write(sessions.join("2026-11-26T08-00-00-000Z_s-1.jsonl"), "s-1");
+    let deep = write(nested.join("2026-11-26T08-00-01-000Z_s-1.jsonl"), "s-1");
+    // 文件名像 s-2，会话头是别的：不删
+    let misnamed = write(sessions.join("2026-11-26T08-00-02-000Z_s-2.jsonl"), "s-other");
+    let unrelated = write(sessions.join("2026-11-26T08-00-03-000Z_s-3.jsonl"), "s-3");
+    let not_jsonl = sessions.join("s-1.json");
+    std::fs::write(&not_jsonl, "{\"type\":\"session\",\"id\":\"s-1\"}\n").unwrap();
+    let outside = root.0.join("elsewhere.jsonl");
+    write(outside.clone(), "s-1");
+
+    let result = remove_pi_sessions(&root.0, &["s-1".to_string(), "s-2".to_string(), " ".to_string()]);
+    assert_eq!(result, PiSessionsRemoved { removed: 2, failed: 0 });
+    assert!(!flat.exists() && !deep.exists());
+    assert!(misnamed.exists() && unrelated.exists() && not_jsonl.exists() && outside.exists());
+    // 没有会话目录、空名单都不是错
+    assert_eq!(remove_pi_sessions(&root.0.join("none"), &["s-3".to_string()]), PiSessionsRemoved::default());
+    assert_eq!(remove_pi_sessions(&root.0, &[]), PiSessionsRemoved::default());
 }

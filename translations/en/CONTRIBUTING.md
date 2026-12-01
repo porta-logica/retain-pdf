@@ -1,38 +1,38 @@
-> English translation of [CONTRIBUTING.md](../../../../../CONTRIBUTING.md). The Chinese original is authoritative.
+> English translation of [CONTRIBUTING.md](../../CONTRIBUTING.md). The Chinese original is authoritative.
 
-# Contribution Guidelines
+# Contributing guide
 
-Thank you for your interest in contributing to RetainPDF. This project includes a Rust API, a database, a Python OCR/translation/rendering pipeline, a static frontend, a desktop application, and Docker deployments. When contributing, it's crucial to have clear boundaries, verifiable changes, and reproducible issues.
+Thank you for wanting to take part in RetainPDF. The project comprises a Rust API, a database, a Python OCR/translation/rendering pipeline, a static frontend, a desktop app and Docker delivery. The most important things when contributing are: clear boundaries, verifiable changes, reproducible problems.
 
-## Areas of Contribution
+## Areas to contribute
 
-- **Frontend and Desktop:** Task status, side-by-side reading, terminology UI, download experience, and Electron bundle synchronization.
-- **Rust API:** Task management, library interfaces, artifact download, event streams, a reader component, breakpoint recovery, and permission boundaries.
-- **Database and Persistence:** Job/artifact/event/glossary records, schema compatibility, data recovery, and storage paths.
-- **Python Pipeline:** OCR normalization, translation consistency, formula preservation, rendering, PDF processing, and failure diagnosis.
-- **Quality Assurance:** Real-world sample regression testing, boundary case testing, fixture creation, automated scripts, performance benchmarks, and acceptance checklists.
-- **AI-Assisted Development:** Utilize Codex or Claude Code to break down tasks based on project boundaries, generate tests, conduct code reviews, and update documentation.
-- **Docker, CI, Documentation, and Release Processes:** Contributing to these areas is also welcome.
+- Frontend and desktop: job status, side-by-side reading, glossary UI, download experience and Electron bundle sync.
+- Rust API: job management, library endpoints, artifact downloads, event streams, reader, resume-from-checkpoint and permission boundaries.
+- Database and persistence: job/artifact/event/glossary records, schema compatibility, old-data recovery and storage paths.
+- Python pipeline: OCR normalization, translation consistency, formula protection, rendering, PDF processing and failure diagnostics.
+- Specialist testing: real-sample regression, edge cases, fixtures, automation scripts, performance benchmarks and acceptance checklists.
+- AI-assisted development: Codex or Claude Code are recommended for splitting tasks along project boundaries, generating tests, code review and documentation updates.
+- Docker, CI, documentation and the maintainer release process.
 
-## Sub-Documents
+## Sub-documents
 
-- [Frontend and Desktop Contribution Guide](docs/core/contributing/frontend.md)
-- [Rust API Contribution Guide](docs/core/contributing/backend.md)
-- [Database and Persistence Contribution Guide](docs/core/contributing/database.md)
-- [Python Pipeline Contribution Guide](docs/core/contributing/python-pipeline.md)
-- [Embedded Backend Package](docs/core/contributing/backend-package.md)
-- [Testing Contribution Guide](docs/core/contributing/testing.md)
-- [AI-Assisted Development Guide](docs/core/contributing/ai-development.md)
-- [Issue Management, Pull Requests, Code Style, and Release Notes](docs/core/contributing/process-and-style.md)
+- [Frontend and desktop contributing guide](docs/core/contributing/frontend.md)
+- [Rust API contributing guide](docs/core/contributing/backend.md)
+- [Database and persistence contributing guide](docs/core/contributing/database.md)
+- [Python pipeline contributing guide](docs/core/contributing/python-pipeline.md)
+- [Embedded backend package](docs/core/contributing/backend-package.md)
+- [Testing contributing guide](docs/core/contributing/testing.md)
+- [AI-assisted development guide](docs/core/contributing/ai-development.md)
+- [Issues, PRs, code style and release notes](docs/core/contributing/process-and-style.md)
 
-We also recommend reading:
+Also recommended reading:
 
-- [README](README.md)
-- [Local Setup and Configuration](docs/core/api/local-dev.md)
-- [Runtime Storage Structure](docs/core/api/storage.md)
-- [Main Documentation](docs/core/README.md)
+- [README](../../README.md)
+- [Local startup and configuration](../../docs/core/api/local-dev.md)
+- [Runtime storage layout](../../docs/core/api/storage.md)
+- [Mainline documentation](docs/core/README.md)
 
-## Minimal Local Setup
+## Minimal local startup
 
 Backend:
 
@@ -40,7 +40,9 @@ Backend:
 python3 ops/development/dev_stack.py
 ```
 
-This command prepares the `backend/.venv` environment and Rust binaries, and starts the `rust_api` and `retain-jobsd` services in `remote + supervised` mode. You can add `--no-sync --no-build` to skip the checkout process.
+This entry point prepares `backend/.venv` and the Rust binaries, and starts `rust_api` and `retain-jobsd`
+in `remote + supervised` mode
+(RetainPDF's own AI service `retainpdf-ai` was removed on 2026-11-03). On an already prepared checkout you can append `--no-sync --no-build`.
 
 Frontend:
 
@@ -50,35 +52,37 @@ npm run build:web
 python3 -m http.server 40001 --bind 0.0.0.0 --directory frontend/web
 ```
 
-All formal JavaScript workspaces share the `package-lock.json` file in the root directory. Avoid running independent installations that generate sub-lock files within `frontend/*` or `frontend/packages/*`. When adding or updating dependencies, run `npm` from the repository root.
+All official JavaScript workspaces share the root `package-lock.json`. Do not run standalone installs inside
+`frontend/*` or `frontend/packages/*` that would create nested lock files; when adding or updating dependencies,
+run npm from the repository root.
 
-Default Ports:
+Default ports:
 
 - Rust API: `41000`
-- Secondary Port (only for `/health` and `/ready`): `42000`
-- Web Frontend: `40001`
+- Second port (only `/health`, `/ready`): `42000`
+- Web frontend: `40001`
 
-The local launcher also uses a loopback port for internal backend communication: `retain-jobsd` uses `41002` (previously `41100`, which was used by the AI service and is now removed as of 2026-11-03).
+The local launcher also uses a loopback port for backend-internal communication only:
+`41002` for `retain-jobsd` (`41100`, formerly used by the AI service, was removed along with it on 2026-11-03).
 
-Docker deployments also use the same set of ports by default. If you have Docker Web running locally, you can temporarily change the local static frontend to another unused port. Changing the port only affects the browser access point and does not change the default port for the Rust API.
+Docker delivery uses the same set of ports by default. If Docker Web is already running on your machine, the local static frontend can temporarily use another free port; changing the port only affects the browser entry point, not the Rust API default port.
 
-## Minimum Requirements Before Submitting
+## Minimum requirements before submitting
 
-- Explain what you changed, why you changed it, and which modules are affected.
-- Run the appropriate tests or checks based on the scope of your changes.
-- If any checks fail, explain the reason in the pull request description.
-- Do not submit local keys, tokens, real user files, `data/db/jobs.db`, `data/jobs/*`, `tmp/*`, or large experimental output files.
-- When modifying APIs, events, database schemas, artifact structures, module boundaries, or deployment methods, update the documentation accordingly.
+- Explain what changed, why, and which modules are affected.
+- Run the tests or checks matching the scope of the change.
+- If some check was not run, explain why in the PR description.
+- Do not commit local keys, tokens, real user files, `data/db/jobs.db`, `data/jobs/*`, `tmp/*` or large experimental output.
+- When changing the API, events, database schema, artifact structure, module boundaries or deployment, update the docs too.
 
-## Directory Structure
+## Directory placement rules
 
-- Application entry points go in `frontend/`; frontend shared libraries go in `frontend/packages/`.
-- Backend services go in `backend/`; backend shared libraries go in `backend/packages/`.
-- Cross-platform contracts go in `contracts/`; data layer code goes in `database/`; project-level tests go in `tests/`.
-- Development, deployment, and release tools go in `ops/`; security guidelines and checks go in `security/`; and formal documentation goes in `docs/`.
-- Module scripts are placed with their owners, e.g., `frontend/web/scripts/`, `backend/api/scripts/`.
-- Repository-level CI tools go in `.github/scripts/`.
-- Do not recreate the root directories `apps/`, `packages/`, `services/`, `doc/`, `scripts/`, or `src/` as entry points for source code.
-- The `data/` and `tmp/` directories are only for storing local runtime and diagnostic data and should not be used as entry points for code or documentation.
+- App entry points go in `frontend/`, shared frontend libraries in `frontend/packages/`; backend services go in `backend/`, shared backend libraries in `backend/packages/`.
+- Cross-side contracts go in `contracts/`, data-layer code in `database/`, project-level tests in `tests/`.
+- Development, deployment and release tools go in `ops/`, security policies and checks in `security/`, official docs all in `docs/`.
+- Module scripts live with their owner, e.g. `frontend/web/scripts/`, `backend/api/scripts/`;
+  repository-level CI tools go in `.github/scripts/`.
+- Do not recreate root-level `apps/`, `packages/`, `services/`, `doc/`, `scripts/` or `src/` as source entry points.
+- `data/` and `tmp/` only hold local runtime and diagnostic data and must not be used as code or documentation entry points.
 
-Maintenance releases, Docker deployments, and online operations are not included in the main contribution flow. See the [Operations and Process Documentation](docs/ops/README.md) and Docker documentation for details.
+Maintainer release, Docker delivery and production ops processes are not part of the regular contributor mainline; see [Ops and process records](../../docs/ops/README.md) and the Docker docs.

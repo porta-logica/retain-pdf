@@ -1,4 +1,4 @@
-import { MessagePrimitive, type ToolCallMessagePartComponent } from "@assistant-ui/react";
+import { MessagePrimitive, type TextMessagePartComponent, type ToolCallMessagePartComponent } from "@assistant-ui/react";
 import { type ComponentType, type FC, type PropsWithChildren } from "react";
 export type ThreadGroupPart = MessagePrimitive.GroupedParts.GroupPart;
 /**
@@ -29,6 +29,18 @@ export type ThreadComponents = {
     ComposerExtra?: ComponentType | undefined;
     /** RetainPDF：回答底下操作条下面再放一样东西（用量那一行）。 */
     MessageFooter?: ComponentType | undefined;
+    /** RetainPDF：消息列表最上面（「看更早的」）。 */
+    HistoryTop?: ComponentType | undefined;
+    /** RetainPDF：输入框上面（这一问带的出处）。 */
+    ComposerTop?: ComponentType | undefined;
+    /** RetainPDF：问题上面（这一问问的是哪儿）。 */
+    UserMessageTop?: ComponentType | undefined;
+    /** RetainPDF：回答正文下面、操作条上面（「已记住」、压缩点）。 */
+    MessageAfter?: ComponentType | undefined;
+    /** RetainPDF：发问之前改输入框的字（带上回答里引用的那段）；返回原样就不改。 */
+    prepareSend?: ((text: string) => string) | undefined;
+    /** RetainPDF：问题气泡里的字（开头的引用画成引用框）。 */
+    UserText?: TextMessagePartComponent | undefined;
 };
 export type ThreadProps = {
     components?: ThreadComponents | undefined;
