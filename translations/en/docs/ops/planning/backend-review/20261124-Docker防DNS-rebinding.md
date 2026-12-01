@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/backend-review/20261124-Docker防DNS-rebinding.md](../../../../../docs/ops/planning/backend-review/20261124-Docker防DNS-rebinding.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/backend-review/20261124-Docker防DNS-rebinding.md](../../../../../../docs/ops/planning/backend-review/20261124-Docker防DNS-rebinding.md). The Chinese original is authoritative.
 
 # Docker DNS Rebinding Protection
 

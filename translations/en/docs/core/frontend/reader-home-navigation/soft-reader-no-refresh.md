@@ -1,4 +1,4 @@
-> English translation of [docs/core/frontend/reader-home-navigation/soft-reader-no-refresh.md](../../../../../docs/core/frontend/reader-home-navigation/soft-reader-no-refresh.md). The Chinese original is authoritative.
+> English translation of [docs/core/frontend/reader-home-navigation/soft-reader-no-refresh.md](../../../../../../docs/core/frontend/reader-home-navigation/soft-reader-no-refresh.md). The Chinese original is authoritative.
 
 # Homepage ↔ Reader: Close Without Refresh (Soft Reader)
 

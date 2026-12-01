@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/frontend-migration/dialogs-blueprint.md](../../../../../docs/ops/planning/frontend-migration/dialogs-blueprint.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/frontend-migration/dialogs-blueprint.md](../../../../../../docs/ops/planning/frontend-migration/dialogs-blueprint.md). The Chinese original is authoritative.
 
 # Phase 3 Blueprint for Dialog Components (StatusDetail / Credentials / Glossaries / ReaderDialog / AppUpdate / developer / artifact-downloads)
 

@@ -1,4 +1,4 @@
-> English translation of [contracts/README.md](../../../../../contracts/README.md). The Chinese original is authoritative.
+> English translation of [contracts/README.md](../../../contracts/README.md). The Chinese original is authoritative.
 
 # Schemas — Single Source of Truth for Contracts
 

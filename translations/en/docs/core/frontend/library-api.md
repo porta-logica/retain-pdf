@@ -8,7 +8,7 @@
 >
 > The original content of this document (updated September 2, 2026) is available in the git history.
 
-The fields adhere to the following contract: [`library-documents.v1.schema.json`](../../../contracts/library-documents.v1.schema.json). The TypeScript types are imported from `@retainpdf/contracts/library-documents`. For task lists, refer to `job-status.v1.schema.json`. All business APIs use the `X-API-Key` header. JSON responses are structured as `{code, message, data}`.
+The fields adhere to the following contract: [`library-documents.v1.schema.json`](../../../../../contracts/library-documents.v1.schema.json). The TypeScript types are imported from `@retainpdf/contracts/library-documents`. For task lists, refer to `job-status.v1.schema.json`. All business APIs use the `X-API-Key` header. JSON responses are structured as `{code, message, data}`.
 
 ## Key Points for Frontend Developers
 

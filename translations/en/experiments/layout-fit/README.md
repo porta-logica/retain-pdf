@@ -1,4 +1,4 @@
-> English translation of [experiments/layout-fit/README.md](../../../../../experiments/layout-fit/README.md). The Chinese original is authoritative.
+> English translation of [experiments/layout-fit/README.md](../../../../experiments/layout-fit/README.md). The Chinese original is authoritative.
 
 # Layout Fit Lab
 

@@ -1,4 +1,4 @@
-> English translation of [backend/pipeline/devtools/agent_lab/README.md](../../../../../backend/pipeline/devtools/agent_lab/README.md). The Chinese original is authoritative.
+> English translation of [backend/pipeline/devtools/agent_lab/README.md](../../../../../../backend/pipeline/devtools/agent_lab/README.md). The Chinese original is authoritative.
 
 # Translation Agent Testing System
 

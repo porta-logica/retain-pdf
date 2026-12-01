@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/frontend-migration/20261101-Agent只留OpenAI兼容.md](../../../../../docs/ops/planning/frontend-migration/20261101-Agent只留OpenAI兼容.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/frontend-migration/20261101-Agent只留OpenAI兼容.md](../../../../../../docs/ops/planning/frontend-migration/20261101-Agent只留OpenAI兼容.md). The Chinese original is authoritative.
 
 # AI Agent: Only "OpenAI Compatible" Option Available
 

@@ -1,4 +1,4 @@
-> English translation of [backend/pipeline/README.md](../../../../../backend/pipeline/README.md). The Chinese original is authoritative.
+> English translation of [backend/pipeline/README.md](../../../../backend/pipeline/README.md). The Chinese original is authoritative.
 
 ```
 # Pipeline Overview
@@ -246,7 +246,7 @@ In other words, the actual execution scope of the "overall process" is as follow
 
 ## Truth Source for Python Packages and Dependencies
 
-The `retainpdf-pipeline` package is a standalone installable package. The truth source for dependencies is located in this directory: [`pyproject.toml`](./pyproject.toml). The backend workspace root is [`backend/pyproject.toml`](../pyproject.toml), which combines the members `base`, `math`, `pipeline`, `translation`, `translation-agent`, and `translation-classic`. The monorepo root no longer holds the truth source for Python workspaces.
+The `retainpdf-pipeline` package is a standalone installable package. The truth source for dependencies is located in this directory: [`pyproject.toml`](../../../../backend/pipeline/pyproject.toml). The backend workspace root is [`backend/pyproject.toml`](../../../../backend/pyproject.toml), which combines the members `base`, `math`, `pipeline`, `translation`, `translation-agent`, and `translation-classic`. The monorepo root no longer holds the truth source for Python workspaces.
 
 Only the `retainpdf_pipeline.*` wheel is published. The generic top-level package names `services`, `foundation`, `runtime`, or `entrypoints` are no longer installed.
 

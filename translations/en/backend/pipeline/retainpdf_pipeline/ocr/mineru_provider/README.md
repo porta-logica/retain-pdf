@@ -1,4 +1,4 @@
-> English translation of [backend/pipeline/retainpdf_pipeline/ocr/mineru_provider/README.md](../../../../../backend/pipeline/retainpdf_pipeline/ocr/mineru_provider/README.md). The Chinese original is authoritative.
+> English translation of [backend/pipeline/retainpdf_pipeline/ocr/mineru_provider/README.md](../../../../../../../backend/pipeline/retainpdf_pipeline/ocr/mineru_provider/README.md). The Chinese original is authoritative.
 
 # MinerU Integration Guide
 

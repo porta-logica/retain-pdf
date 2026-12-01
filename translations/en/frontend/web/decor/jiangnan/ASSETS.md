@@ -1,4 +1,4 @@
-> English translation of [frontend/web/decor/jiangnan/ASSETS.md](../../../../../frontend/web/decor/jiangnan/ASSETS.md). The Chinese original is authoritative.
+> English translation of [frontend/web/decor/jiangnan/ASSETS.md](../../../../../../frontend/web/decor/jiangnan/ASSETS.md). The Chinese original is authoritative.
 
 # "素纸 · 江南" Decoration Pack - Asset Generation Guidelines
 

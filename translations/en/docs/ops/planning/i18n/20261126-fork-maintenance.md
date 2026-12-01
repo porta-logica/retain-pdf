@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/i18n/20261126-fork-maintenance.md](../../../../../docs/ops/planning/i18n/20261126-fork-maintenance.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/i18n/20261126-fork-maintenance.md](../../../../../../docs/ops/planning/i18n/20261126-fork-maintenance.md). The Chinese original is authoritative.
 
 # Fork Maintenance: English Translations, Branches, and Scheduled Agents — Proposal
 

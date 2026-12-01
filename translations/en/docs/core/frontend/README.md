@@ -23,7 +23,7 @@ This section contains documentation related to the architecture, integration, an
 - [Whiteboard](../../../frontend/packages/whiteboard/README.md) - An infinite whiteboard (where you can write Markdown directly and easily insert formulas) and a lecture script player (where lectures are written in JSON and displayed step-by-step). The demonstration page is `whiteboard.html`, which is not yet integrated into the reader page. See the design in [Learning System](../../ops/planning/learning-system/README.md).
 - [Historical Frontend Optimization Records](../../ops/reports/frontend-optimization-notes.md)
 - [React Migration Plan and Audit](../../ops/planning/frontend-migration/)
-- [Latest Frontend Status Smoke Report](../../ops/reports/frontend-status-smoke-latest.json)
+- [Latest Frontend Status Smoke Report](../../../../../docs/ops/reports/frontend-status-smoke-latest.json)
 
 Main Code Entry Points:
 

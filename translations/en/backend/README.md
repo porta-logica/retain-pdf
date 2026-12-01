@@ -1,4 +1,4 @@
-> English translation of [backend/README.md](../../../../../backend/README.md). The Chinese original is authoritative.
+> English translation of [backend/README.md](../../../backend/README.md). The Chinese original is authoritative.
 
 # RetainPDF backend workspace
 

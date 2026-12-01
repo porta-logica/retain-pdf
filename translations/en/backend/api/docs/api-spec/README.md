@@ -1,4 +1,4 @@
-> English translation of [backend/api/docs/api-spec/README.md](../../../../../backend/api/docs/api-spec/README.md). The Chinese original is authoritative.
+> English translation of [backend/api/docs/api-spec/README.md](../../../../../../backend/api/docs/api-spec/README.md). The Chinese original is authoritative.
 
 # api-spec (Maintenance Discontinued)
 

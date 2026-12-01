@@ -1,4 +1,4 @@
-> English translation of [frontend/README.md](../../../../../frontend/README.md). The Chinese original is authoritative.
+> English translation of [frontend/README.md](../../../frontend/README.md). The Chinese original is authoritative.
 
 # Frontend and Client-Side
 

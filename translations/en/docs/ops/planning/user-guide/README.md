@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/user-guide/README.md](../../../../../docs/ops/planning/user-guide/README.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/user-guide/README.md](../../../../../../docs/ops/planning/user-guide/README.md). The Chinese original is authoritative.
 
 # User Manual (Effective November 2026)
 

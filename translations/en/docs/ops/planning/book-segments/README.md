@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/book-segments/README.md](../../../../../docs/ops/planning/book-segments/README.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/book-segments/README.md](../../../../../../docs/ops/planning/book-segments/README.md). The Chinese original is authoritative.
 
 # Processing the Book in Sections, New Task Directory Structure
 

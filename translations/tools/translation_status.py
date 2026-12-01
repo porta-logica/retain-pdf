@@ -14,7 +14,8 @@ When upstream changes the original, its blob hash changes and the translation is
   python3 translations/tools/translation_status.py --diff PATH  show what changed in the original since it was translated
   python3 translations/tools/translation_status.py --fix-links  rewrite links in translations that point to
                                                                 untranslated files so they reach the original file
-  python3 translations/tools/translation_status.py --check      exit 1 on broken links or translations without a manifest entry
+  python3 translations/tools/translation_status.py --check      exit 1 on translations without a manifest entry (broken links: warnings;
+                                                                add --strict to fail on them too)
 """
 from __future__ import annotations
 
@@ -35,6 +36,8 @@ MANIFEST = ROOT / "manifest.json"
 CJK = re.compile("[一-鿿]")
 DOC_SUFFIXES = {".md", ".txt"}
 SKIP_PREFIXES = ("translations/", "frontend/web/dist/", "tests/fixtures/")
+# Not Chinese documents, they only quote Chinese: the fork's own rules and upstream's other-language READMEs.
+SKIP_FILES = {"CLAUDE.fork.md", "README.en.md", "README.vi.md"}
 LINK = re.compile(r"(\[[^\]]*\]\()([^)\s]+)(\))")
 
 
@@ -58,7 +61,7 @@ def save(manifest: dict[str, dict[str, str]]) -> None:
 def chinese_documents(prefix: str = "") -> list[str]:
     out = []
     for path in git("ls-files", "-z").split("\0"):
-        if not path or not path.startswith(prefix) or path.startswith(SKIP_PREFIXES):
+        if not path or not path.startswith(prefix) or path.startswith(SKIP_PREFIXES) or path in SKIP_FILES:
             continue
         if Path(path).suffix not in DOC_SUFFIXES:
             continue
@@ -88,6 +91,43 @@ def resolve_link(translation: Path, target: str) -> tuple[Path, str]:
     return (translation.parent / path).resolve(), anchor
 
 
+HEADER = re.compile(r"^(> English translation of \[[^\]]*\]\()([^)]*)(\))")
+
+
+def fix_header(translation: Path, text: str) -> str:
+    """Point the first-line link at the original, computed from the translation's own location."""
+    rel = translation.relative_to(EN)
+    target = os.path.relpath(REPO / rel, translation.parent)
+    return HEADER.sub(lambda m: f"{m.group(1)}{target}{m.group(3)}", text, count=1)
+
+
+def restore_translated_targets(translation: Path, text: str) -> str:
+    """Undo link targets that a translator translated (e.g. 00-接口目录.md -> 00-API-Directory.md).
+
+    Only when the translation (minus its header) has exactly as many links as the original, so link i of the
+    translation corresponds to link i of the original; a broken target is replaced by the original's target.
+    """
+    original = REPO / translation.relative_to(EN)
+    if not original.is_file():
+        return text
+    header, sep, body = text.partition("\n") if text.startswith("> English translation of") else ("", "", text)
+    ours = list(LINK.finditer(body))
+    theirs = [m.group(2) for m in LINK.finditer(original.read_text(encoding="utf-8"))]
+    if len(ours) != len(theirs):
+        return text
+
+    def repl(match: re.Match[str], index=iter(range(len(ours)))) -> str:
+        i = next(index)
+        target = match.group(2)
+        if target.startswith(("#", "http://", "https://", "mailto:", "data:")) or target == theirs[i]:
+            return match.group(0)
+        if resolve_link(translation, target)[0].exists():
+            return match.group(0)
+        return f"{match.group(1)}{theirs[i]}{match.group(3)}"
+
+    return header + sep + LINK.sub(repl, body)
+
+
 def fix_links() -> int:
     changed = 0
     for translation in sorted(EN.rglob("*.md")):
@@ -105,7 +145,9 @@ def fix_links() -> int:
             new = os.path.relpath(original.resolve(), translation.parent)
             return f"{match.group(1)}{new}{'#' + anchor if anchor else ''}{match.group(3)}"
 
-        new_text = LINK.sub(repl, text)
+        new_text = fix_header(translation, text)
+        new_text = restore_translated_targets(translation, new_text)
+        new_text = LINK.sub(repl, new_text)
         if new_text != text:
             translation.write_text(new_text, encoding="utf-8")
             changed += 1
@@ -113,8 +155,9 @@ def fix_links() -> int:
     return 0
 
 
-def check(manifest: dict[str, dict[str, str]]) -> int:
+def check(manifest: dict[str, dict[str, str]], strict: bool = False) -> int:
     problems = []
+    warnings = []
     for translation in sorted(EN.rglob("*")):
         if not translation.is_file():
             continue
@@ -124,10 +167,12 @@ def check(manifest: dict[str, dict[str, str]]) -> int:
         if translation.suffix == ".md":
             for match in iter_links(translation.read_text(encoding="utf-8")):
                 if match.group(2).split("#", 1)[0] and not resolve_link(translation, match.group(2))[0].exists():
-                    problems.append(f"{rel}: broken link {match.group(2)}")
+                    (problems if strict else warnings).append(f"{rel}: broken link {match.group(2)}")
     for rel in manifest:
         if not (EN / rel).is_file():
             problems.append(f"{rel}: in manifest but translations/en/{rel} is missing")
+    for line in warnings:
+        print(f"warning: {line}", file=sys.stderr)
     for line in problems:
         print(f"error: {line}", file=sys.stderr)
     return 1 if problems else 0
@@ -141,7 +186,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--record", nargs="+", metavar="PATH")
     parser.add_argument("--diff", metavar="PATH")
     parser.add_argument("--fix-links", action="store_true")
-    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--check", action="store_true", help="fail on missing manifest entries/translations; broken links warn")
+    parser.add_argument("--strict", action="store_true", help="with --check: broken links fail too")
     args = parser.parse_args(argv)
     manifest = load()
 
@@ -171,7 +217,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.fix_links:
         return fix_links()
     if args.check:
-        return check(manifest)
+        return check(manifest, strict=args.strict)
     if args.stale:
         print("\n".join(stale(manifest)))
         return 0

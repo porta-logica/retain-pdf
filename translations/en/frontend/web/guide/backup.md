@@ -2,13 +2,13 @@
 
 # Backup
 
-![Backup](images/backup/backup.jpg)
+![Backup](../../../../../frontend/web/guide/images/backup/backup.jpg)
 
 The library is automatically backed up once a day, keeping a copy for each of the last 7 days, and a weekly copy for older backups.
 
 | What you want | Click here |
 |---|---|
-| Back up immediately | ![Settings](icons/settings.svg) → ![Backup](icons/backup.svg) **Backup** → **Back up now** |
+| Back up immediately | ![Settings](../../../../../frontend/web/guide/icons/settings.svg) → ![Backup](../../../../../frontend/web/guide/icons/backup.svg) **Backup** → **Back up now** |
 | Restore to a previous day | Click the **Restore** button next to the desired backup (the current library will be automatically backed up before restoring). |
 
 The backup includes the library data (catalog, reading status, collections, glossary, etc.), but **the PDF files themselves are not included in the backup.**

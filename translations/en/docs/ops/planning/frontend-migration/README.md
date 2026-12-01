@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/frontend-migration/README.md](../../../../../docs/ops/planning/frontend-migration/README.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/frontend-migration/README.md](../../../../../../docs/ops/planning/frontend-migration/README.md). The Chinese original is authoritative.
 
 # Frontend Migration Plan and Audit
 

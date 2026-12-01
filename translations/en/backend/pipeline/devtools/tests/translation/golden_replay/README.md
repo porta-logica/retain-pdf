@@ -1,4 +1,4 @@
-> English translation of [backend/pipeline/devtools/tests/translation/golden_replay/README.md](../../../../../backend/pipeline/devtools/tests/translation/golden_replay/README.md). The Chinese original is authoritative.
+> English translation of [backend/pipeline/devtools/tests/translation/golden_replay/README.md](../../../../../../../../backend/pipeline/devtools/tests/translation/golden_replay/README.md). The Chinese original is authoritative.
 
 # Translation Replay Golden Cases
 

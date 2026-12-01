@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/backend-review/20261103-删掉RetainPDF自己的AI.md](../../../../../docs/ops/planning/backend-review/20261103-删掉RetainPDF自己的AI.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/backend-review/20261103-删掉RetainPDF自己的AI.md](../../../../../../docs/ops/planning/backend-review/20261103-删掉RetainPDF自己的AI.md). The Chinese original is authoritative.
 
 # Removing RetainPDF's Internal AI
 

@@ -1,4 +1,4 @@
-> English translation of [backend/translation/retainpdf_translation/llm/README.md](../../../../../backend/translation/retainpdf_translation/llm/README.md). The Chinese original is authoritative.
+> English translation of [backend/translation/retainpdf_translation/llm/README.md](../../../../../../backend/translation/retainpdf_translation/llm/README.md). The Chinese original is authoritative.
 
 # LLM Directory Conventions
 

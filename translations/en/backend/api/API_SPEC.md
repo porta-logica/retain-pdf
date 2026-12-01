@@ -1,4 +1,4 @@
-> English translation of [backend/api/API_SPEC.md](../../../../../backend/api/API_SPEC.md). The Chinese original is authoritative.
+> English translation of [backend/api/API_SPEC.md](../../../../backend/api/API_SPEC.md). The Chinese original is authoritative.
 
 # Rust API Specification (Entry Point Moved)
 

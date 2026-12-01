@@ -2,9 +2,9 @@
 
 # Task Center
 
-![Task Center](images/task-center/task-center.jpg)
+![Task Center](../../../../../frontend/web/guide/images/task-center/task-center.jpg)
 
-Bottom: ![Task Center](icons/task-center.svg)  Tapping this opens the Task Center, which displays all ongoing, queued, failed, and completed tasks.
+Bottom: ![Task Center](../../../../../frontend/web/guide/icons/task-center.svg)  Tapping this opens the Task Center, which displays all ongoing, queued, failed, and completed tasks.
 
 | What you want to do | Tap here |
 |---|---|

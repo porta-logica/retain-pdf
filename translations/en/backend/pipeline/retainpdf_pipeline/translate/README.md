@@ -1,4 +1,4 @@
-> English translation of [backend/pipeline/retainpdf_pipeline/translate/README.md](../../../../../backend/pipeline/retainpdf_pipeline/translate/README.md). The Chinese original is authoritative.
+> English translation of [backend/pipeline/retainpdf_pipeline/translate/README.md](../../../../../../backend/pipeline/retainpdf_pipeline/translate/README.md). The Chinese original is authoritative.
 
 # Translation Worker Shell
 

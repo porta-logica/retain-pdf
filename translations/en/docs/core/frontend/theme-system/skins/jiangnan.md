@@ -1,4 +1,4 @@
-> English translation of [docs/core/frontend/theme-system/skins/jiangnan.md](../../../../../docs/core/frontend/theme-system/skins/jiangnan.md). The Chinese original is authoritative.
+> English translation of [docs/core/frontend/theme-system/skins/jiangnan.md](../../../../../../../docs/core/frontend/theme-system/skins/jiangnan.md). The Chinese original is authoritative.
 
 # Theme: "Su Zhi" (ID remains `jiangnan`)
 

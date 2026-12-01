@@ -1,4 +1,4 @@
-> English translation of [docs/reference/README.md](../../../../../docs/reference/README.md). The Chinese original is authoritative.
+> English translation of [docs/reference/README.md](../../../../docs/reference/README.md). The Chinese original is authoritative.
 
 # References
 

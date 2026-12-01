@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/api-reorg/20261018-任务接口审计明细/A-任务本身与建任务.md](../../../../../docs/ops/planning/api-reorg/20261018-任务接口审计明细/A-任务本身与建任务.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/api-reorg/20261018-任务接口审计明细/A-任务本身与建任务.md](../../../../../../../docs/ops/planning/api-reorg/20261018-任务接口审计明细/A-任务本身与建任务.md). The Chinese original is authoritative.
 
 # Task Management: Task Creation and Lifecycle
 

@@ -2,11 +2,11 @@
 
 # Stage Actions List
 
-> The endpoint has been reorganized into 8 categories (new endpoint: `/jobs/{job_id}/actions`). The old endpoints have been removed on 2026-10-18 (returning 404). See the mapping between old and new endpoints in the [Task Interface Classification](../01-Tasks/04-Task-Interface-Classification.md) document.
+> The endpoint has been reorganized into 8 categories (new endpoint: `/jobs/{job_id}/actions`). The old endpoints have been removed on 2026-10-18 (returning 404). See the mapping between old and new endpoints in the [Task Interface Classification](../01-任务/04-任务接口分类.md) document.
 
-Contract: [`job-actions.v1`](../../../contracts/job-actions.v1.schema.json) (The frontend type is imported from `@retainpdf/contracts/job-actions` and returns a `StageActionsView`; this contract also includes resuming a job, retrying, canceling, and handling OCR ambiguities). The `error.details.reason` values for 409 errors are defined in the `ActionBlockReason` section of the contract.
+Contract: [`job-actions.v1`](../../../../../contracts/job-actions.v1.schema.json) (The frontend type is imported from `@retainpdf/contracts/job-actions` and returns a `StageActionsView`; this contract also includes resuming a job, retrying, canceling, and handling OCR ambiguities). The `error.details.reason` values for 409 errors are defined in the `ActionBlockReason` section of the contract.
 
-When resuming a job with `POST /jobs/{job_id}/actions/resume`, if a new job has already been resumed/retried, the API returns `409 derived_job_active`. The `error.details.active_job_id` field indicates the ID of that running job. You must either wait for it to complete or cancel it (starting on 2026-11-24). Resuming, retrying, and handling OCR ambiguities all accept the `Idempotency-Key` request header. See [Preventing Duplicate Submissions](../00-Conventions/06-Preventing-Duplicate-Submissions.md) for more information.
+When resuming a job with `POST /jobs/{job_id}/actions/resume`, if a new job has already been resumed/retried, the API returns `409 derived_job_active`. The `error.details.active_job_id` field indicates the ID of that running job. You must either wait for it to complete or cancel it (starting on 2026-11-24). Resuming, retrying, and handling OCR ambiguities all accept the `Idempotency-Key` request header. See [Preventing Duplicate Submissions](../00-约定/06-防重复提交.md) for more information.
 
 ## Endpoint
 
@@ -89,7 +89,7 @@ The `stages` array includes the following: `ocr` ("Retry OCR"), `translation` ("
 
 ## Reasons for Not Being Able to Retry
 
-The `disabled_reason` field provides a human-readable explanation, while the `disabled_code` field provides a machine-readable version (which is `null` if `disabled_reason` is empty). The values are consistent with the `error.details.reason` values returned when a retry is rejected in the `retry-stage` endpoint (see [Error Conventions](../00-Conventions/02-Authentication-and-Errors.md#409-reasons-for-task-operations]): `job_active`, `artifacts_missing`, `translations_not_owned`, `model_executor_unsupported`, `request_journal_corrupt`, and `ambiguous_translation_request`.
+The `disabled_reason` field provides a human-readable explanation, while the `disabled_code` field provides a machine-readable version (which is `null` if `disabled_reason` is empty). The values are consistent with the `error.details.reason` values returned when a retry is rejected in the `retry-stage` endpoint (see [Error Conventions](../00-约定/02-认证与错误.md#任务操作的-409-原因): `job_active`, `artifacts_missing`, `translations_not_owned`, `model_executor_unsupported`, `request_journal_corrupt`, and `ambiguous_translation_request`.
 
 An exception: For the translation stage, `can_retry` remains `true` even when the request result is uncertain (it can be retried with `ambiguous_request_policy=accept_duplicate_risk`). In this case, `disabled_code` is `ambiguous_translation_request`, and `danger` is `true`.
 

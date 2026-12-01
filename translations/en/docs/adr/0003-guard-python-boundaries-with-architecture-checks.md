@@ -1,4 +1,4 @@
-> English translation of [docs/adr/0003-guard-python-boundaries-with-architecture-checks.md](../../../../../docs/adr/0003-guard-python-boundaries-with-architecture-checks.md). The Chinese original is authoritative.
+> English translation of [docs/adr/0003-guard-python-boundaries-with-architecture-checks.md](../../../../docs/adr/0003-guard-python-boundaries-with-architecture-checks.md). The Chinese original is authoritative.
 
 # 0003 Enforcing Python Module Boundaries with Architectural Checks
 

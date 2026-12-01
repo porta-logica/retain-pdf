@@ -1,4 +1,4 @@
-> English translation of [backend/pipeline/retainpdf_pipeline/runtime/pipeline/README.md](../../../../../backend/pipeline/retainpdf_pipeline/runtime/pipeline/README.md). The Chinese original is authoritative.
+> English translation of [backend/pipeline/retainpdf_pipeline/runtime/pipeline/README.md](../../../../../../../backend/pipeline/retainpdf_pipeline/runtime/pipeline/README.md). The Chinese original is authoritative.
 
 # Pipeline Directory Structure
 

@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/api-reorg/20261022-设置与平台接口审计明细/B-术语表.md](../../../../../docs/ops/planning/api-reorg/20261022-设置与平台接口审计明细/B-术语表.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/api-reorg/20261022-设置与平台接口审计明细/B-术语表.md](../../../../../../../docs/ops/planning/api-reorg/20261022-设置与平台接口审计明细/B-术语表.md). The Chinese original is authoritative.
 
 # Glossary
 

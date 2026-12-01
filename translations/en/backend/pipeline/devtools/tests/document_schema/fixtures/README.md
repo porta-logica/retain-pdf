@@ -1,4 +1,4 @@
-> English translation of [backend/pipeline/devtools/tests/document_schema/fixtures/README.md](../../../../../backend/pipeline/devtools/tests/document_schema/fixtures/README.md). The Chinese original is authoritative.
+> English translation of [backend/pipeline/devtools/tests/document_schema/fixtures/README.md](../../../../../../../../backend/pipeline/devtools/tests/document_schema/fixtures/README.md). The Chinese original is authoritative.
 
 ## Document Schema Fixtures
 

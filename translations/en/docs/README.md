@@ -1,4 +1,4 @@
-> English translation of [docs/README.md](../../../../../docs/README.md). The Chinese original is authoritative.
+> English translation of [docs/README.md](../../../docs/README.md). The Chinese original is authoritative.
 
 # RetainPDF Documentation
 

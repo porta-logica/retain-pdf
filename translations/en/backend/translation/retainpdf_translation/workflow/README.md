@@ -1,4 +1,4 @@
-> English translation of [backend/translation/retainpdf_translation/workflow/README.md](../../../../../backend/translation/retainpdf_translation/workflow/README.md). The Chinese original is authoritative.
+> English translation of [backend/translation/retainpdf_translation/workflow/README.md](../../../../../../backend/translation/retainpdf_translation/workflow/README.md). The Chinese original is authoritative.
 
 # Workflow Boundaries
 

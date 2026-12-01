@@ -1,4 +1,4 @@
-> English translation of [tests/fixtures/tables/labels/README.md](../../../../../tests/fixtures/tables/labels/README.md). The Chinese original is authoritative.
+> English translation of [tests/fixtures/tables/labels/README.md](../../../../../../tests/fixtures/tables/labels/README.md). The Chinese original is authoritative.
 
 # Standard Answer Key for Table Evaluation Sets
 

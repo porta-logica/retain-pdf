@@ -1,4 +1,4 @@
-> English translation of [experiments/doc2x-gs/README.md](../../../../../experiments/doc2x-gs/README.md). The Chinese original is authoritative.
+> English translation of [experiments/doc2x-gs/README.md](../../../../experiments/doc2x-gs/README.md). The Chinese original is authoritative.
 
 # doc2x-gs: Experiment to Remove Text from PDF Content Stream
 

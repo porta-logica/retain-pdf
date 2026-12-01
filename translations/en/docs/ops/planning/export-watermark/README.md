@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/export-watermark/README.md](../../../../../docs/ops/planning/export-watermark/README.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/export-watermark/README.md](../../../../../../docs/ops/planning/export-watermark/README.md). The Chinese original is authoritative.
 
 # Exporting Watermarks
 

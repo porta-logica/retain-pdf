@@ -1,4 +1,4 @@
-> English translation of [backend/translation-classic/README.md](../../../../../backend/translation-classic/README.md). The Chinese original is authoritative.
+> English translation of [backend/translation-classic/README.md](../../../../backend/translation-classic/README.md). The Chinese original is authoritative.
 
 # retainpdf-translation-classic
 

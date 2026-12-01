@@ -1,4 +1,4 @@
-> English translation of [security/README.md](../../../../../security/README.md). The Chinese original is authoritative.
+> English translation of [security/README.md](../../../security/README.md). The Chinese original is authoritative.
 
 # Security Responsibilities and Verification
 

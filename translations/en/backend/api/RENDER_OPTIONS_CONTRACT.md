@@ -1,4 +1,4 @@
-> English translation of [backend/api/RENDER_OPTIONS_CONTRACT.md](../../../../../backend/api/RENDER_OPTIONS_CONTRACT.md). The Chinese original is authoritative.
+> English translation of [backend/api/RENDER_OPTIONS_CONTRACT.md](../../../../backend/api/RENDER_OPTIONS_CONTRACT.md). The Chinese original is authoritative.
 
 # Render Options Contract
 

@@ -1,4 +1,4 @@
-> English translation of [backend/base/README.md](../../../../../backend/base/README.md). The Chinese original is authoritative.
+> English translation of [backend/base/README.md](../../../../backend/base/README.md). The Chinese original is authoritative.
 
 # retainpdf-base
 

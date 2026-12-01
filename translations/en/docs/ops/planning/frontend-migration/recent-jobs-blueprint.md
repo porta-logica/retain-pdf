@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/frontend-migration/recent-jobs-blueprint.md](../../../../../docs/ops/planning/frontend-migration/recent-jobs-blueprint.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/frontend-migration/recent-jobs-blueprint.md](../../../../../../docs/ops/planning/frontend-migration/recent-jobs-blueprint.md). The Chinese original is authoritative.
 
 ```text
 # recent-jobs + job-runtime Subdomain: React Migration Blueprint (Phase 3 Core)

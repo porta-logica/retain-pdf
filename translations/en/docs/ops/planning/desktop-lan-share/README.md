@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/desktop-lan-share/README.md](../../../../../docs/ops/planning/desktop-lan-share/README.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/desktop-lan-share/README.md](../../../../../../docs/ops/planning/desktop-lan-share/README.md). The Chinese original is authoritative.
 
 # Desktop Local Network Sharing (Starting November 2026)
 

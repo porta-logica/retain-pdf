@@ -1,4 +1,4 @@
-> English translation of [backend/api/OCR_PROVIDER_CONTRACT.md](../../../../../backend/api/OCR_PROVIDER_CONTRACT.md). The Chinese original is authoritative.
+> English translation of [backend/api/OCR_PROVIDER_CONTRACT.md](../../../../backend/api/OCR_PROVIDER_CONTRACT.md). The Chinese original is authoritative.
 
 # OCR Provider Contract
 
@@ -36,10 +36,10 @@ In other words:
 
 ## 2. Current Directory Structure
 
-- [../packages/retainpdf-data/src/ocr_provider/mod.rs](../packages/retainpdf-data/src/ocr_provider/mod.rs)
-- [../packages/retainpdf-data/src/ocr_provider/types.rs](../packages/retainpdf-data/src/ocr_provider/types.rs)
-- [../packages/retainpdf-data/src/ocr_provider/catalog.rs](../packages/retainpdf-data/src/ocr_provider/catalog.rs)
-- [../packages/retainpdf-data/src/ocr_provider/mineru](../packages/retainpdf-data/src/ocr_provider/mineru)
+- [../packages/retainpdf-data/src/ocr_provider/mod.rs](../../../../backend/packages/retainpdf-data/src/ocr_provider/mod.rs)
+- [../packages/retainpdf-data/src/ocr_provider/types.rs](../../../../backend/packages/retainpdf-data/src/ocr_provider/types.rs)
+- [../packages/retainpdf-data/src/ocr_provider/catalog.rs](../../../../backend/packages/retainpdf-data/src/ocr_provider/catalog.rs)
+- [../packages/retainpdf-data/src/ocr_provider/mineru](../../../../backend/packages/retainpdf-data/src/ocr_provider/mineru)
 - [../packages/retainpdf-data/src/ocr_provider/paddle](../packages/retainpdf-data/src/ocr_provider/paddle)
 
 ## 3. Responsibilities
@@ -198,4 +198,4 @@ Provider capabilities can only be registered in one place; we should not have `m
 
 The current registration point is:
 
-- [catalog.rs](../packages/retainpdf-data/src/ocr_provider/catalog.rs)
+- [catalog.rs](../../../../backend/packages/retainpdf-data/src/ocr_provider/catalog.rs)

@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/backend-review/README.md](../../../../../docs/ops/planning/backend-review/README.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/backend-review/README.md](../../../../../../docs/ops/planning/backend-review/README.md). The Chinese original is authoritative.
 
 # Backend Engineering Review
 

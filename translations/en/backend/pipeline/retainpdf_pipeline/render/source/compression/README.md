@@ -1,4 +1,4 @@
-> English translation of [backend/pipeline/retainpdf_pipeline/render/source/compression/README.md](../../../../../backend/pipeline/retainpdf_pipeline/render/source/compression/README.md). The Chinese original is authoritative.
+> English translation of [backend/pipeline/retainpdf_pipeline/render/source/compression/README.md](../../../../../../../../backend/pipeline/retainpdf_pipeline/render/source/compression/README.md). The Chinese original is authoritative.
 
 # Rendering/Source/Compression
 

@@ -1,4 +1,4 @@
-> English translation of [frontend/web/src/features/book-detail/ui/ARCHITECTURE.md](../../../../../frontend/web/src/features/book-detail/ui/ARCHITECTURE.md). The Chinese original is authoritative.
+> English translation of [frontend/web/src/features/book-detail/ui/ARCHITECTURE.md](../../../../../../../../frontend/web/src/features/book-detail/ui/ARCHITECTURE.md). The Chinese original is authoritative.
 
 # Book Detail Component Boundaries
 

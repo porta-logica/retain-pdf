@@ -1,4 +1,4 @@
-> English translation of [backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/README.md](../../../../../backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/README.md). The Chinese original is authoritative.
+> English translation of [backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/README.md](../../../../../../../backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/README.md). The Chinese original is authoritative.
 
 # OCR Provider API Documentation
 

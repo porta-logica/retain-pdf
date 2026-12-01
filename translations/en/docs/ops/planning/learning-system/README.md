@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/learning-system/README.md](../../../../../docs/ops/planning/learning-system/README.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/learning-system/README.md](../../../../../../docs/ops/planning/learning-system/README.md). The Chinese original is authoritative.
 
 # Learning System (Starting November 2026)
 
@@ -13,4 +13,4 @@ The overall design is based on the user's design document v1 from November 23, 2
 | 2026-11-25 | [Questions, Whiteboard, and Notes Based on PDF](./20261125-以PDF为主体的提问白板笔记.md) | **Replaces the previous two documents:** The "Learning" tab is removed. In all three modes, right-clicking offers an option to "Ask a question here," and the question is linked to the book (with a question mark icon on the page margin). Answers are displayed in an infinite whiteboard (a floating window), and notes can be taken in a separate floating window. The reader only provides a right-click menu, page markers, and floating layers.                                                                                                                                                                                                                                                                                              |
 
 After November 25, 2026: The user decided to prioritize completing the reading page itself, and the whiteboard functionality will be added later (potentially by a different AI). The "Learning" tab, the second column of the reader, and the learning area prototype have been removed.
-See [Reading Page Second Column (Deleted)](../../core/frontend/reader-side-pane.md). The whiteboard package `@retainpdf/whiteboard` and the demo page `whiteboard.html` are retained.
+See [Reading Page Second Column (Deleted)](../../../core/frontend/reader-side-pane.md). The whiteboard package `@retainpdf/whiteboard` and the demo page `whiteboard.html` are retained.

@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/translation-agent/20261118-agent接OpenAI协议.md](../../../../../docs/ops/planning/translation-agent/20261118-agent接OpenAI协议.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/translation-agent/20261118-agent接OpenAI协议.md](../../../../../../docs/ops/planning/translation-agent/20261118-agent接OpenAI协议.md). The Chinese original is authoritative.
 
 # Agent Integration with OpenAI Protocol
 

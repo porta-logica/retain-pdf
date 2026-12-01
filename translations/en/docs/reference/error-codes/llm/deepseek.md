@@ -1,4 +1,4 @@
-> English translation of [docs/reference/error-codes/llm/deepseek.md](../../../../../docs/reference/error-codes/llm/deepseek.md). The Chinese original is authoritative.
+> English translation of [docs/reference/error-codes/llm/deepseek.md](../../../../../../docs/reference/error-codes/llm/deepseek.md). The Chinese original is authoritative.
 
 ```
 <!-- This file is generated from backend/api/src/api_tests/provider_error_codes.rs in the backend/packages/retainpdf-providers/error-codes/ directory.  Do not modify it manually:
@@ -6,7 +6,7 @@
 
 # DeepSeek Error Codes
 
-This section describes the error codes for the DeepSeek translation model service. The API hostname is `api.deepseek.com`. Data is located at [`backend/packages/retainpdf-providers/error-codes/llm/deepseek.json`](../../../../backend/packages/retainpdf-providers/error-codes/llm/deepseek.json); the API endpoint is `GET /api/v1/providers/error-codes?provider=deepseek`.  Return to the [error code index](../README.md).
+This section describes the error codes for the DeepSeek translation model service. The API hostname is `api.deepseek.com`. Data is located at [`backend/packages/retainpdf-providers/error-codes/llm/deepseek.json`](../../../../../../backend/packages/retainpdf-providers/error-codes/llm/deepseek.json); the API endpoint is `GET /api/v1/providers/error-codes?provider=deepseek`.  Return to the [error code index](../README.md).
 
 The meanings and prompts are paraphrased; the original source is indicated for each entry.
 
@@ -45,14 +45,14 @@ The "Code" column shows the code returned by the service provider. If the servic
 
 ## Related Code
 
-- [`backend/packages/retainpdf-providers/src/model_executor/upstream_codes.rs`](../../../../backend/packages/retainpdf-providers/src/model_executor/upstream_codes.rs)
-- [`backend/pipeline/retainpdf_pipeline/foundation/shared/structured_errors.py`](../../../../backend/pipeline/retainpdf_pipeline/foundation/shared/structured_errors.py)
-- [`backend/translation-agent/retainpdf_translation_agent/agent.py`](../../../../backend/translation-agent/retainpdf_translation_agent/agent.py)
-- [`backend/translation-agent/retainpdf_translation_agent_engine/agent_openai.py`](../../../../backend/translation-agent/retainpdf_translation_agent_engine/agent_openai.py)
-- [`backend/translation/retainpdf_translation/llm/providers/deepseek/client.py`](../../../../backend/translation/retainpdf_translation/llm/providers/deepseek/client.py)
-- [`backend/translation/retainpdf_translation/llm/providers/deepseek/transport.py`](../../../../backend/translation/retainpdf_translation/llm/providers/deepseek/transport.py)
-- [`backend/translation/retainpdf_translation/llm/shared/upstream_error_codes.py`](../../../../backend/translation/retainpdf_translation/llm/shared/upstream_error_codes.py)
-- [`backend/translation/retainpdf_translation/llm/shared/upstream_resilience.py`](../../../../backend/translation/retainpdf_translation/llm/shared/upstream_resilience.py)
+- [`backend/packages/retainpdf-providers/src/model_executor/upstream_codes.rs`](../../../../../../backend/packages/retainpdf-providers/src/model_executor/upstream_codes.rs)
+- [`backend/pipeline/retainpdf_pipeline/foundation/shared/structured_errors.py`](../../../../../../backend/pipeline/retainpdf_pipeline/foundation/shared/structured_errors.py)
+- [`backend/translation-agent/retainpdf_translation_agent/agent.py`](../../../../../../backend/translation-agent/retainpdf_translation_agent/agent.py)
+- [`backend/translation-agent/retainpdf_translation_agent_engine/agent_openai.py`](../../../../../../backend/translation-agent/retainpdf_translation_agent_engine/agent_openai.py)
+- [`backend/translation/retainpdf_translation/llm/providers/deepseek/client.py`](../../../../../../backend/translation/retainpdf_translation/llm/providers/deepseek/client.py)
+- [`backend/translation/retainpdf_translation/llm/providers/deepseek/transport.py`](../../../../../../backend/translation/retainpdf_translation/llm/providers/deepseek/transport.py)
+- [`backend/translation/retainpdf_translation/llm/shared/upstream_error_codes.py`](../../../../../../backend/translation/retainpdf_translation/llm/shared/upstream_error_codes.py)
+- [`backend/translation/retainpdf_translation/llm/shared/upstream_resilience.py`](../../../../../../backend/translation/retainpdf_translation/llm/shared/upstream_resilience.py)
 
 ## Notes
 

@@ -6,8 +6,8 @@
 2026-11-24: This document consolidates information from the following files located in `backend/api/docs/api-spec/`: `runtime-and-events.md`, `jobs-submission.md` (upload handling), `storage-and-errors.md` (implementation notes), `live-translation.md` (requirements from the client), `reader-read-model.md` (handoff), `artifacts.md` (download endpoint). The externally facing portions have been incorporated into the corresponding sections in `docs/api`.
 
 Related: [Storage Structure](storage.md), [Local Development and Configuration](local-dev.md), [Event Cursor v2](event-feed-v2.md),
-[Current API Map](../../backend/api/CURRENT_API_MAP.md), [Rust API Architecture Boundaries](../rust_api/README.md),
-[Stage Execution Contract](../../backend/api/STAGE_EXECUTION_CONTRACT.md).
+[Current API Map](../../../backend/api/CURRENT_API_MAP.md), [Rust API Architecture Boundaries](../rust_api/README.md),
+[Stage Execution Contract](../../../backend/api/STAGE_EXECUTION_CONTRACT.md).
 
 ## Division of Labor between Rust and Python
 

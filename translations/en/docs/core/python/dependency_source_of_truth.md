@@ -4,8 +4,8 @@
 
 The Python backend maintains dependencies using a deployable unit approach:
 
-- Pipeline: [`backend/pipeline/pyproject.toml`](../../../backend/pipeline/pyproject.toml)
-- The backend workspace [`backend/pyproject.toml`](../../../backend/pyproject.toml) only includes `uv` workspace members, eliminating redundant declarations of third-party dependencies.
+- Pipeline: [`backend/pipeline/pyproject.toml`](../../../../../backend/pipeline/pyproject.toml)
+- The backend workspace [`backend/pyproject.toml`](../../../../../backend/pyproject.toml) only includes `uv` workspace members, eliminating redundant declarations of third-party dependencies.
 
 ## Current Maintenance Practices
 

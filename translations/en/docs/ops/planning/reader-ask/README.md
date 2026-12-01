@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/reader-ask/README.md](../../../../../docs/ops/planning/reader-ask/README.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/reader-ask/README.md](../../../../../../docs/ops/planning/reader-ask/README.md). The Chinese original is authoritative.
 
 # Question Answering on Reading Pages (Starting November 2026)
 

@@ -1,4 +1,4 @@
-> English translation of [backend/packages/retainpdf-data/src/ocr_provider/paddle/JSON_README/outputImages_README.md](../../../../../backend/packages/retainpdf-data/src/ocr_provider/paddle/JSON_README/outputImages_README.md). The Chinese original is authoritative.
+> English translation of [backend/packages/retainpdf-data/src/ocr_provider/paddle/JSON_README/outputImages_README.md](../../../../../../../../../backend/packages/retainpdf-data/src/ocr_provider/paddle/JSON_README/outputImages_README.md). The Chinese original is authoritative.
 
 # `layoutParsingResults[*].outputImages` Usage Guide
 

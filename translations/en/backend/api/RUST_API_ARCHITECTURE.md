@@ -1,4 +1,4 @@
-> English translation of [backend/api/RUST_API_ARCHITECTURE.md](../../../../../backend/api/RUST_API_ARCHITECTURE.md). The Chinese original is authoritative.
+> English translation of [backend/api/RUST_API_ARCHITECTURE.md](../../../../backend/api/RUST_API_ARCHITECTURE.md). The Chinese original is authoritative.
 
 ## Rust API Architecture
 
@@ -21,7 +21,7 @@ Related documentation:
 - Stage runtime contract:
   [`STAGE_EXECUTION_CONTRACT.md`](STAGE_EXECUTION_CONTRACT.md)
 - Rust-side artifact boundary:
-  [`../../docs/core/rust_api/10-Rust %E4%BE%A7 Artifact Boundary.md`](../../docs/core/rust_api/10-Rust%20%E4%BE%A7%20Artifact%20Boundary.md)
+  [`../../docs/core/rust_api/10-Rust %E4%BE%A7 Artifact Boundary.md`](../../../../docs/core/rust_api/10-Rust 侧 Artifact Boundary.md)
 - External API specifications:
   [`API_SPEC.md`](API_SPEC.md)
 
@@ -245,13 +245,13 @@ The minimum definition for each layer is:
 
 Key Rust-side points:
 
-- [../packages/retainpdf-core/src/storage_paths.rs](../packages/retainpdf-core/src/storage_paths.rs)
+- [../packages/retainpdf-core/src/storage_paths.rs](../../../../backend/packages/retainpdf-core/src/storage_paths.rs)
   Facade; now split into `constants / job_paths / path_ops / resolvers / registry`.
-- [../packages/retainpdf-files/src/artifacts/mod.rs](../packages/retainpdf-files/src/artifacts/mod.rs)
+- [../packages/retainpdf-files/src/artifacts/mod.rs](../../../../backend/packages/retainpdf-files/src/artifacts/mod.rs)
   Artifact facade (the file package has been separated into the `retainpdf-files` package); now split into `registry / bundle / response`.
-- [src/routes/download_response.rs](src/routes/download_response.rs)
+- [src/routes/download_response.rs](../../../../backend/api/src/routes/download_response.rs)
   Responsible for the HTTP response boundary for file downloads, Markdown, previews, covers, and thumbnails.
-- [src/routes/common/response.rs](src/routes/common/response.rs)
+- [src/routes/common/response.rs](../../../../backend/api/src/routes/common/response.rs)
   Responsible for the unified packaging of JSON responses (`ok_json`).
 
 Boundary rules:
@@ -326,11 +326,11 @@ The reason is simple:
 
 Files:
 
-- [src/app/mod.rs](src/app/mod.rs)
-- [src/app/state.rs](src/app/state.rs)
-- [src/app/router.rs](src/app/router.rs)
-- [src/app/endpoints.rs](src/app/endpoints.rs) (Definition of the API registry; routes are registered in the tables in `app/router/**`)
-- [src/app/server.rs](src/app/server.rs)
+- [src/app/mod.rs](../../../../backend/api/src/app/mod.rs)
+- [src/app/state.rs](../../../../backend/api/src/app/state.rs)
+- [src/app/router.rs](../../../../backend/api/src/app/router.rs)
+- [src/app/endpoints.rs](../../../../backend/api/src/app/endpoints.rs) (Definition of the API registry; routes are registered in the tables in `app/router/**`)
+- [src/app/server.rs](../../../../backend/api/src/app/server.rs)
 
 Responsibilities:
 
@@ -349,7 +349,7 @@ What it should not do:
 
 Directory:
 
-- [src/routes](src/routes)
+- [src/routes](../../../../backend/api/src/routes)
 
 Responsibilities:
 
@@ -366,11 +366,11 @@ What it should not do:
 
 The routes have now been unified to the application facade:
 
-- jobs → [packages/retainpdf-jobs/src/facade.rs](../packages/retainpdf-jobs/src/facade.rs)
-- library → [packages/retainpdf-library/src/api.rs](../packages/retainpdf-library/src/api.rs)
-- glossaries → [../packages/retainpdf-glossaries/src/api.rs](../packages/retainpdf-glossaries/src/api.rs)
+- jobs → [packages/retainpdf-jobs/src/facade.rs](../../../../backend/packages/retainpdf-jobs/src/facade.rs)
+- library → [packages/retainpdf-library/src/api.rs](../../../../backend/packages/retainpdf-library/src/api.rs)
+- glossaries → [../packages/retainpdf-glossaries/src/api.rs](../../../../backend/packages/retainpdf-glossaries/src/api.rs)
   → `retainpdf-glossaries` package containing `{records,entries,csv}.rs`
-- uploads → [../packages/retainpdf-ingest/src/uploads/api.rs](../packages/retainpdf-ingest/src/uploads/api.rs) (entry point has been split into a separate package `retainpdf-ingest`)
+- uploads → [../packages/retainpdf-ingest/src/uploads/api.rs](../../../../backend/packages/retainpdf-ingest/src/uploads/api.rs) (entry point has been split into a separate package `retainpdf-ingest`)
 
 (AI agent, agent document operations, and runtime sessions were removed along with RetainPDF's own AI services on 2026-11-03, leaving only the AI in Studio.)
 
@@ -409,7 +409,7 @@ Quick check:
 
 Directory:
 
-- [src/services](src/services) (only `mod.rs` remains, which bundles the 8 domain packages into `crate::services::<domain>`; the code is in `../packages/retainpdf-<domain>/src`)
+- [src/services](../../../../backend/api/src/services) (only `mod.rs` remains, which bundles the 8 domain packages into `crate::services::<domain>`; the code is in `../packages/retainpdf-<domain>/src`)
 
 Responsibilities:
 
@@ -419,10 +419,10 @@ Responsibilities:
 
 Currently established application entry points:
 
-- [packages/retainpdf-jobs/src/facade.rs](../packages/retainpdf-jobs/src/facade.rs)
-- [packages/retainpdf-library/src/api.rs](../packages/retainpdf-library/src/api.rs)
-- [../packages/retainpdf-glossaries/src/api.rs](../packages/retainpdf-glossaries/src/api.rs)
-- [../packages/retainpdf-ingest/src/uploads/api.rs](../packages/retainpdf-ingest/src/uploads/api.rs)
+- [packages/retainpdf-jobs/src/facade.rs](../../../../backend/packages/retainpdf-jobs/src/facade.rs)
+- [packages/retainpdf-library/src/api.rs](../../../../backend/packages/retainpdf-library/src/api.rs)
+- [../packages/retainpdf-glossaries/src/api.rs](../../../../backend/packages/retainpdf-glossaries/src/api.rs)
+- [../packages/retainpdf-ingest/src/uploads/api.rs](../../../../backend/packages/retainpdf-ingest/src/uploads/api.rs)
 
 The glossary application entry point uses `GlossaryApiDeps` to hide `Db`; HTTP routes can only hold this narrow dependency.
 The internal implementation is divided by responsibility into `records.rs` (persistence CRUD), `entries.rs` (task merging and normalization),
@@ -451,9 +451,9 @@ routes/library*.rs, collections.rs
       → derived_artifacts (only used internally by media for cover/thumbnail)
 ```
 
-- [packages/retainpdf-library/src/api.rs](../packages/retainpdf-library/src/api.rs)
+- [packages/retainpdf-library/src/api.rs](../../../../backend/packages/retainpdf-library/src/api.rs)
   The only allowed library service import for routes.
-- [packages/retainpdf-library/src/](../packages/retainpdf-library/src)
+- [packages/retainpdf-library/src/](../../../../backend/packages/retainpdf-library/src)
   Internal implementation; `LibraryDeps` holds `db + data_root + output_root + downloads_dir + scripts_dir + python_bin`.
 - Translation initiated from the library: `library/translate.rs` only calls
   `JobsFacade::create_submission` after a document upload, avoiding the job creation pipeline; passes
@@ -475,21 +475,21 @@ Other cross-domain correctness boundaries:
 
 Current key responsibilities:
 
-- [packages/retainpdf-jobs/src/lifecycle/snapshot_factory.rs](../packages/retainpdf-jobs/src/lifecycle/snapshot_factory.rs)
+- [packages/retainpdf-jobs/src/lifecycle/snapshot_factory.rs](../../../../backend/packages/retainpdf-jobs/src/lifecycle/snapshot_factory.rs)
   Responsible for job snapshot/command assembly.
-- [packages/retainpdf-jobs/src/lifecycle/launcher.rs](../packages/retainpdf-jobs/src/lifecycle/launcher.rs)
+- [packages/retainpdf-jobs/src/lifecycle/launcher.rs](../../../../backend/packages/retainpdf-jobs/src/lifecycle/launcher.rs)
   Responsible for job persistence and execution launch.
-- [packages/retainpdf-jobs/src/runtime_gateway.rs](../packages/retainpdf-jobs/src/runtime_gateway.rs)
+- [packages/retainpdf-jobs/src/runtime_gateway.rs](../../../../backend/packages/retainpdf-jobs/src/runtime_gateway.rs)
   Responsible for consolidating runtime capabilities from the services side.
-- [packages/retainpdf-jobs/src](../packages/retainpdf-jobs/src)
+- [packages/retainpdf-jobs/src](../../../../backend/packages/retainpdf-jobs/src)
   Responsible for job-related business logic.
-- [packages/retainpdf-library/src](../packages/retainpdf-library/src)
+- [packages/retainpdf-library/src](../../../../backend/packages/retainpdf-library/src)
   Responsible for library domain business logic (see 2.3).
-- [../packages/retainpdf-files/src/artifacts/presentation.rs](../packages/retainpdf-files/src/artifacts/presentation.rs)
+- [../packages/retainpdf-files/src/artifacts/presentation.rs](../../../../backend/packages/retainpdf-files/src/artifacts/presentation.rs)
   Only converts `ArtifactLinksView` to public artifact display data, and provides this through the files package facade (`services::files`)
   for use in task projection; it does not read the DB, task status, or file system, and cannot call back to task or library business modules.
   (The bookshelf projection `book_projection` was removed along with `/library/books` on 2026-10-22).
-- [../packages/retainpdf-files/src/derived_artifacts](../packages/retainpdf-files/src/derived_artifacts)
+- [../packages/retainpdf-files/src/derived_artifacts](../../../../backend/packages/retainpdf-files/src/derived_artifacts)
   Responsible for derived artifacts such as covers/thumbnails/page previews (called by library media/jobs downloads, but **not** directly by routes).
 
 The following `services/<domain>/...` are **logical paths**: the 8 domains are independent packages, and the actual code is in
@@ -516,7 +516,7 @@ The root directory contains shared components: `facade.rs`, `deps/`, `presentati
 
 File:
 
-- [packages/retainpdf-jobs/src/facade.rs](../packages/retainpdf-jobs/src/facade.rs)
+- [packages/retainpdf-jobs/src/facade.rs](../../../../backend/packages/retainpdf-jobs/src/facade.rs)
 
 Responsibilities:
 
@@ -537,7 +537,7 @@ Rules:
 
 Directory:
 
-- [packages/retainpdf-jobs/src/lifecycle/creation](../packages/retainpdf-jobs/src/lifecycle/creation)
+- [packages/retainpdf-jobs/src/lifecycle/creation](../../../../backend/packages/retainpdf-jobs/src/lifecycle/creation)
 
 Responsibilities:
 
@@ -561,7 +561,7 @@ Rules:
 
 Directory:
 
-- [packages/retainpdf-jobs/src/presentation](../packages/retainpdf-jobs/src/presentation)
+- [packages/retainpdf-jobs/src/presentation](../../../../backend/packages/retainpdf-jobs/src/presentation)
 
 Responsibilities:
 
@@ -583,7 +583,7 @@ Rules:
 
 Directory:
 
-- [../packages/retainpdf-runner/src/job_runner](../packages/retainpdf-runner/src/job_runner)
+- [../packages/retainpdf-runner/src/job_runner](../../../../backend/packages/retainpdf-runner/src/job_runner)
 
 Responsibilities:
 
@@ -644,7 +644,7 @@ Current split:
 
 Directory:
 
-- [../packages/retainpdf-data/src/worker_command](../packages/retainpdf-data/src/worker_command)
+- [../packages/retainpdf-data/src/worker_command](../../../../backend/packages/retainpdf-data/src/worker_command)
 
 Responsibilities:
 
@@ -654,7 +654,7 @@ Responsibilities:
   Selects Python script entry points and assembles entry parameters.
 - `command_builder.rs`
   Only does command line construction details.
-- [../packages/retainpdf-data/src/worker_command.rs](../packages/retainpdf-data/src/worker_command.rs)
+- [../packages/retainpdf-data/src/worker_command.rs](../../../../backend/packages/retainpdf-data/src/worker_command.rs)
   Only retains the external `build_*` facade.
 
 Rules:
@@ -667,13 +667,13 @@ Rules:
 
 File:
 
-- [../packages/retainpdf-runner/src/job_runner/process_runner.rs](../packages/retainpdf-runner/src/job_runner/process_runner.rs)
-- [../packages/retainpdf-runner/src/job_runner/process_runner/startup.rs](../packages/retainpdf-runner/src/job_runner/process_runner/startup.rs)
-- [../packages/retainpdf-runner/src/job_runner/process_runner/execution.rs](../packages/retainpdf-runner/src/job_runner/process_runner/execution.rs)
-- [../packages/retainpdf-runner/src/job_runner/process_runner/completion.rs](../packages/retainpdf-runner/src/job_runner/process_runner/completion.rs)
-- [../packages/retainpdf-runner/src/job_runner/process_runner/timeout_support.rs](../packages/retainpdf-runner/src/job_runner/process_runner/timeout_support.rs)
-- [../packages/retainpdf-runner/src/job_runner/process_runner/failure_ai_diagnosis.rs](../packages/retainpdf-runner/src/job_runner/process_runner/failure_ai_diagnosis.rs)
-- [../packages/retainpdf-runner/src/job_runner/process_runner/io_support.rs](../packages/retainpdf-runner/src/job_runner/process_runner/io_support.rs)
+- [../packages/retainpdf-runner/src/job_runner/process_runner.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/process_runner.rs)
+- [../packages/retainpdf-runner/src/job_runner/process_runner/startup.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/process_runner/startup.rs)
+- [../packages/retainpdf-runner/src/job_runner/process_runner/execution.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/process_runner/execution.rs)
+- [../packages/retainpdf-runner/src/job_runner/process_runner/completion.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/process_runner/completion.rs)
+- [../packages/retainpdf-runner/src/job_runner/process_runner/timeout_support.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/process_runner/timeout_support.rs)
+- [../packages/retainpdf-runner/src/job_runner/process_runner/failure_ai_diagnosis.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/process_runner/failure_ai_diagnosis.rs)
+- [../packages/retainpdf-runner/src/job_runner/process_runner/io_support.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/process_runner/io_support.rs)
 
 Responsibilities:
 
@@ -706,10 +706,10 @@ This is where decoupling efforts should stop:
 
 Files:
 
-- [../packages/retainpdf-runner/src/job_runner/translation_flow.rs](../packages/retainpdf-runner/src/job_runner/translation_flow.rs)
-- [../packages/retainpdf-runner/src/job_runner/translation_flow_child.rs](../packages/retainpdf-runner/src/job_runner/translation_flow_child.rs)
-- [../packages/retainpdf-runner/src/job_runner/translation_flow_stage.rs](../packages/retainpdf-runner/src/job_runner/translation_flow_stage.rs)
-- [../packages/retainpdf-runner/src/job_runner/translation_flow_support.rs](../packages/retainpdf-runner/src/job_runner/translation_flow_support.rs)
+- [../packages/retainpdf-runner/src/job_runner/translation_flow.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/translation_flow.rs)
+- [../packages/retainpdf-runner/src/job_runner/translation_flow_child.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/translation_flow_child.rs)
+- [../packages/retainpdf-runner/src/job_runner/translation_flow_stage.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/translation_flow_stage.rs)
+- [../packages/retainpdf-runner/src/job_runner/translation_flow_support.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/translation_flow_support.rs)
 
 Responsibilities:
 
@@ -728,8 +728,8 @@ Rules:
 
 Files:
 
-- [../packages/retainpdf-runner/src/job_runner/ocr_flow/mod.rs](../packages/retainpdf-runner/src/job_runner/ocr_flow/mod.rs)
-- [../packages/retainpdf-runner/src/job_runner/ocr_flow/support.rs](../packages/retainpdf-runner/src/job_runner/ocr_flow/support.rs)
+- [../packages/retainpdf-runner/src/job_runner/ocr_flow/mod.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/ocr_flow/mod.rs)
+- [../packages/retainpdf-runner/src/job_runner/ocr_flow/support.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/ocr_flow/support.rs)
 - And `transport / polling / mineru / paddle / artifacts / provider_result / workspace / markdown_bundle / bundle_download / status / page_subset / mineru_retry / mineru_polling / paddle_markdown`
 
 Responsibilities:
@@ -742,12 +742,12 @@ Responsibilities:
 
 Files:
 
-- [../packages/retainpdf-runner/src/job_runner/stdout_parser/mod.rs](../packages/retainpdf-runner/src/job_runner/stdout_parser/mod.rs)
-- [../packages/retainpdf-runner/src/job_runner/stdout_parser/labels.rs](../packages/retainpdf-runner/src/job_runner/stdout_parser/labels.rs)
-- [../packages/retainpdf-runner/src/job_runner/stdout_parser/state.rs](../packages/retainpdf-runner/src/job_runner/stdout_parser/state.rs)
-- [../packages/retainpdf-runner/src/job_runner/stdout_parser/stage_rules.rs](../packages/retainpdf-runner/src/job_runner/stdout_parser/stage_rules.rs)
-- [../packages/retainpdf-runner/src/job_runner/stdout_parser/artifact_rules.rs](../packages/retainpdf-runner/src/job_runner/stdout_parser/artifact_rules.rs)
-- [../packages/retainpdf-runner/src/job_runner/stdout_parser/failure.rs](../packages/retainpdf-runner/src/job_runner/stdout_parser/failure.rs)
+- [../packages/retainpdf-runner/src/job_runner/stdout_parser/mod.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/stdout_parser/mod.rs)
+- [../packages/retainpdf-runner/src/job_runner/stdout_parser/labels.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/stdout_parser/labels.rs)
+- [../packages/retainpdf-runner/src/job_runner/stdout_parser/state.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/stdout_parser/state.rs)
+- [../packages/retainpdf-runner/src/job_runner/stdout_parser/stage_rules.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/stdout_parser/stage_rules.rs)
+- [../packages/retainpdf-runner/src/job_runner/stdout_parser/artifact_rules.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/stdout_parser/artifact_rules.rs)
+- [../packages/retainpdf-runner/src/job_runner/stdout_parser/failure.rs](../../../../backend/packages/retainpdf-runner/src/job_runner/stdout_parser/failure.rs)
 
 Responsibilities:
 

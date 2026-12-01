@@ -1,4 +1,4 @@
-> English translation of [frontend/packages/reader/src/LEGACY.md](../../../../../frontend/packages/reader/src/LEGACY.md). The Chinese original is authoritative.
+> English translation of [frontend/packages/reader/src/LEGACY.md](../../../../../../frontend/packages/reader/src/LEGACY.md). The Chinese original is authoritative.
 
 # Current Status of the Legacy Reader
 

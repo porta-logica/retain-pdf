@@ -1,4 +1,4 @@
-> English translation of [docs/core/frontend/theme-system/ADDING_A_THEME.md](../../../../../docs/core/frontend/theme-system/ADDING_A_THEME.md). The Chinese original is authoritative.
+> English translation of [docs/core/frontend/theme-system/ADDING_A_THEME.md](../../../../../../docs/core/frontend/theme-system/ADDING_A_THEME.md). The Chinese original is authoritative.
 
 # How to Add a New Theme
 

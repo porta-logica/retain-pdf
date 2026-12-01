@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/frontend-migration/batch5/api-canonical-diff.md](../../../../../docs/ops/planning/frontend-migration/batch5/api-canonical-diff.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/frontend-migration/batch5/api-canonical-diff.md](../../../../../../../docs/ops/planning/frontend-migration/batch5/api-canonical-diff.md). The Chinese original is authoritative.
 
 # Comparison of Two HTTP Client Implementations
 

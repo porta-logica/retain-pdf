@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/api-reorg/20261017-包名统一为retainpdf.md](../../../../../docs/ops/planning/api-reorg/20261017-包名统一为retainpdf.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/api-reorg/20261017-包名统一为retainpdf.md](../../../../../../docs/ops/planning/api-reorg/20261017-包名统一为retainpdf.md). The Chinese original is authoritative.
 
 # Package Name Standardization: retainpdf
 

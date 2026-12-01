@@ -1,4 +1,4 @@
-> English translation of [backend/pipeline/retainpdf_pipeline/ocr/document_schema/provider_adapters/mineru/NORMALIZATION.md](../../../../../backend/pipeline/retainpdf_pipeline/ocr/document_schema/provider_adapters/mineru/NORMALIZATION.md). The Chinese original is authoritative.
+> English translation of [backend/pipeline/retainpdf_pipeline/ocr/document_schema/provider_adapters/mineru/NORMALIZATION.md](../../../../../../../../../backend/pipeline/retainpdf_pipeline/ocr/document_schema/provider_adapters/mineru/NORMALIZATION.md). The Chinese original is authoritative.
 
 # MinerU Normalization Guide (provider_adapters/mineru)
 

@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/desktop-auto-update/README.md](../../../../../docs/ops/planning/desktop-auto-update/README.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/desktop-auto-update/README.md](../../../../../../docs/ops/planning/desktop-auto-update/README.md). The Chinese original is authoritative.
 
 # Automatic Updates and Mac Signing (Starting November 2026)
 

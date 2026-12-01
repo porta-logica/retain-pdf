@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/frontend-migration/feature-layout-blueprint.md](../../../../../docs/ops/planning/frontend-migration/feature-layout-blueprint.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/frontend-migration/feature-layout-blueprint.md](../../../../../../docs/ops/planning/frontend-migration/feature-layout-blueprint.md). The Chinese original is authoritative.
 
 # frontend/web: Blueprint for Restructuring the Directory Based on Product Features
 

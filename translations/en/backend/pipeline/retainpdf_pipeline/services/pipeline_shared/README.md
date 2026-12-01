@@ -1,4 +1,4 @@
-> English translation of [backend/pipeline/retainpdf_pipeline/services/pipeline_shared/README.md](../../../../../backend/pipeline/retainpdf_pipeline/services/pipeline_shared/README.md). The Chinese original is authoritative.
+> English translation of [backend/pipeline/retainpdf_pipeline/services/pipeline_shared/README.md](../../../../../../../backend/pipeline/retainpdf_pipeline/services/pipeline_shared/README.md). The Chinese original is authoritative.
 
 # Pipeline Shared Explanation
 

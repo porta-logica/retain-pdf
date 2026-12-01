@@ -1,4 +1,4 @@
-> English translation of [frontend/desktop/assets/tray/README.md](../../../../../frontend/desktop/assets/tray/README.md). The Chinese original is authoritative.
+> English translation of [frontend/desktop/assets/tray/README.md](../../../../../../frontend/desktop/assets/tray/README.md). The Chinese original is authoritative.
 
 # Tray / Menu Bar Icons
 

@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/error-codes/README.md](../../../../../docs/ops/planning/error-codes/README.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/error-codes/README.md](../../../../../../docs/ops/planning/error-codes/README.md). The Chinese original is authoritative.
 
 # Error Codes and Error Messages Compilation (Starting November 2026)
 

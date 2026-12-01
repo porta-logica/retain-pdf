@@ -1,4 +1,4 @@
-> English translation of [backend/api/frontend_request_example.md](../../../../../backend/api/frontend_request_example.md). The Chinese original is authoritative.
+> English translation of [backend/api/frontend_request_example.md](../../../../backend/api/frontend_request_example.md). The Chinese original is authoritative.
 
 # Frontend Request Examples
 

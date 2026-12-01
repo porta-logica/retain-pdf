@@ -78,7 +78,7 @@ npm run build:web
 npm run verify-frontend-sync --workspace=retain-pdf-desktop
 ```
 
-When you change styles, themes, or page structure (CSS, theme variables, component DOM), run the visual regression test. This compares each skin across 8 page states and the main build output pixel by pixel. Only allow differences in the areas you intend to change (see [frontend/web/tests/README.md](../../../frontend/web/tests/README.md]):
+When you change styles, themes, or page structure (CSS, theme variables, component DOM), run the visual regression test. This compares each skin across 8 page states and the main build output pixel by pixel. Only allow differences in the areas you intend to change (see [frontend/web/tests/README.md](../../../frontend/web/tests/README.md):
 
 ```bash
 npm --prefix frontend/web run build

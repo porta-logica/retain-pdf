@@ -1,4 +1,4 @@
-> English translation of [database/retainpdf-db/README.md](../../../../../database/retainpdf-db/README.md). The Chinese original is authoritative.
+> English translation of [database/retainpdf-db/README.md](../../../../database/retainpdf-db/README.md). The Chinese original is authoritative.
 
 # retainpdf-db
 

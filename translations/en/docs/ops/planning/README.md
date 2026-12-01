@@ -5,7 +5,7 @@
 This section contains project evaluations, subsequent execution plans, and historical task tracking records.
 If you are looking for information on how to use the current features, please do not start here.
 
-- [Project Evaluation and Subsequent Execution Plan](./project-evaluation-and-execution-plan.md)
+- [Project Evaluation and Subsequent Execution Plan](./工程评价与后续执行计划.md)
 - [Lightweight Model Executor Migration Progress](./model-executor-rollout.md)
 - [Rust API Business Directory and Boundary Unification Migration Plan](./api-boundary-migration.md)
 - [Rust API Refactoring Records (Starting October 2026)](#./api-reorg/README.md)
@@ -39,8 +39,8 @@ If you are looking for information on how to use the current features, please do
 - [AI-Accessed Book Data (Starting November 2026)](#./ai-data-access/README.md)
 - [Translation State Management (Starting November 2026)](#./translation-state/README.md)
 - [Backend State Management (Starting November 2026, Design Pending)](#./state-management/README.md)
-- [Architecture and API Contract Task Tracking](./architecture_tasks.csv)
-- [2026-04-15 Rust API Decoupling Task List](./250415_task.csv)
-- [2026-04-16 Normalize/Translation Continuous Experiment Tracking](./260416.csv)
+- [Architecture and API Contract Task Tracking](../../../../../docs/ops/planning/architecture_tasks.csv)
+- [2026-04-15 Rust API Decoupling Task List](../../../../../docs/ops/planning/250415_task.csv)
+- [2026-04-16 Normalize/Translation Continuous Experiment Tracking](../../../../../docs/ops/planning/260416.csv)
 
 The CSV files are used to record historical decisions and experimental results.  It is not recommended to overwrite existing entries; instead, append new findings.

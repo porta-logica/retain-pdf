@@ -1,4 +1,4 @@
-> English translation of [frontend/desktop/src/main/vendor/cordis/README.md](../../../../../frontend/desktop/src/main/vendor/cordis/README.md). The Chinese original is authoritative.
+> English translation of [frontend/desktop/src/main/vendor/cordis/README.md](../../../../../../../../frontend/desktop/src/main/vendor/cordis/README.md). The Chinese original is authoritative.
 
 # vendor/cordis
 

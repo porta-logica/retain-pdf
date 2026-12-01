@@ -1,4 +1,4 @@
-> English translation of [tests/fixtures/golden-jobs/chem-6ada81-10p/README.md](../../../../../tests/fixtures/golden-jobs/chem-6ada81-10p/README.md). The Chinese original is authoritative.
+> English translation of [tests/fixtures/golden-jobs/chem-6ada81-10p/README.md](../../../../../../tests/fixtures/golden-jobs/chem-6ada81-10p/README.md). The Chinese original is authoritative.
 
 # Golden fixture: chem-6ada81-10p
 

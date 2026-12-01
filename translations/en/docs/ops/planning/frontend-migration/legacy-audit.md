@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/frontend-migration/legacy-audit.md](../../../../../docs/ops/planning/frontend-migration/legacy-audit.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/frontend-migration/legacy-audit.md](../../../../../../docs/ops/planning/frontend-migration/legacy-audit.md). The Chinese original is authoritative.
 
 # React Migration: Reachability Audit of Legacy Code (Phase 0 Output)
 

@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/api-reorg/20261022-设置与平台接口审计明细/C-备份同步上传与内部.md](../../../../../docs/ops/planning/api-reorg/20261022-设置与平台接口审计明细/C-备份同步上传与内部.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/api-reorg/20261022-设置与平台接口审计明细/C-备份同步上传与内部.md](../../../../../../../docs/ops/planning/api-reorg/20261022-设置与平台接口审计明细/C-备份同步上传与内部.md). The Chinese original is authoritative.
 
 # Backup, Sync, Upload, Health Check, Model Executor Internal Interfaces
 

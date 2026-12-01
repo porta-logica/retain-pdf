@@ -1,4 +1,4 @@
-> English translation of [docs/api/README.md](../../../../../docs/api/README.md). The Chinese original is authoritative.
+> English translation of [docs/api/README.md](../../../../docs/api/README.md). The Chinese original is authoritative.
 
 # RetainPDF API Wiki
 

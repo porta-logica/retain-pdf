@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/studio-workbench/README.md](../../../../../docs/ops/planning/studio-workbench/README.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/studio-workbench/README.md](../../../../../../docs/ops/planning/studio-workbench/README.md). The Chinese original is authoritative.
 
 # Notes, Knowledge Base, and Translation Integration (Conceptual Design)
 

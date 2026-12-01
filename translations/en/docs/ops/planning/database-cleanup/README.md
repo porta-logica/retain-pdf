@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/database-cleanup/README.md](../../../../../docs/ops/planning/database-cleanup/README.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/database-cleanup/README.md](../../../../../../docs/ops/planning/database-cleanup/README.md). The Chinese original is authoritative.
 
 # Database Cleanup
 

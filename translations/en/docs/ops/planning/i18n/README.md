@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/i18n/README.md](../../../../../docs/ops/planning/i18n/README.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/i18n/README.md](../../../../../../docs/ops/planning/i18n/README.md). The Chinese original is authoritative.
 
 # i18n (UI Text Internationalization)
 

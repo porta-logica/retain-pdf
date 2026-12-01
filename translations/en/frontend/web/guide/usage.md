@@ -2,9 +2,9 @@
 
 # Usage and Costs
 
-![Total Usage](images/usage/usage.jpg)
+![Total Usage](../../../../../frontend/web/guide/images/usage/usage.jpg)
 
-![Settings](icons/settings.svg) → ![Usage](icons/usage.svg) **Total Usage:** This section displays the total number of tokens used for all books, an estimated cost, and breaks it down by month, model, and stage.
+![Settings](../../../../../frontend/web/guide/icons/settings.svg) → ![Usage](../../../../../frontend/web/guide/icons/usage.svg) **Total Usage:** This section displays the total number of tokens used for all books, an estimated cost, and breaks it down by month, model, and stage.
 
 The estimated cost is based on publicly available pricing from the service provider (using an exchange rate of 7.16 yuan per 1 USD). **The actual charges will be reflected in the service provider's invoice.**
 

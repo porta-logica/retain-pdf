@@ -2,10 +2,10 @@
 
 # Resuming, Canceling, and Handling OCR Ambiguity
 
-Contracts: [`job-actions.v1`](../../../contracts/job-actions.v1.schema.json) (Resume plan `JobResumePlanView`, resume request `ResumeJobInput`,
+Contracts: [`job-actions.v1`](../../../../../contracts/job-actions.v1.schema.json) (Resume plan `JobResumePlanView`, resume request `ResumeJobInput`,
 cancel and resume return `JobSubmissionView`, OCR ambiguity resolution `OcrAmbiguityResolutionRequest` / `OcrAmbiguityResolutionView`);
-`reports/failure`'s `ocr_ambiguity` is located in [`job-reports.v1`](../../../contracts/job-reports.v1.schema.json).
-For 409 errors, refer to [Error Conventions](../00-conventions/02-authentication-and-errors.md#reasons-for-job-operation-409-errors) for the possible values of `error.details.reason`.
+`reports/failure`'s `ocr_ambiguity` is located in [`job-reports.v1`](../../../../../contracts/job-reports.v1.schema.json).
+For 409 errors, refer to [Error Conventions](../00-约定/02-认证与错误.md#任务操作的-409-原因) for the possible values of `error.details.reason`.
 
 ```http
 GET  /api/v1/jobs/{job_id}/actions/resume
@@ -15,7 +15,7 @@ POST /api/v1/jobs/{job_id}/actions/resolve-ocr-ambiguity
 ```
 
 The old endpoints `/resume-plan`, `/resume`, `/rerun`, `/cancel`, and `/ocr/resolve-ambiguity` were removed on 2026-10-18. See
-[Job Interface Classification](../01-jobs/04-job-interface-classification.md) for a mapping. The old name `actions/rerun` for `actions/resume` was also removed on 2026-11-25 (404).
+[Job Interface Classification](../01-任务/04-任务接口分类.md) for a mapping. The old name `actions/rerun` for `actions/resume` was also removed on 2026-11-25 (404).
 
 ## Resuming
 
@@ -78,7 +78,7 @@ Rejections (all 409):
 - `glossary_missing` / `glossary_disabled`: When creating a new task, the original task's glossary is missing or disabled.
 - `derived_job_active`: When creating a new task, the original task has already been resumed or retried, resulting in a new task that is either queued or running (2026-11-24). The `error.details.active_job_id` field contains the ID of that task, which should be waited for or canceled before proceeding. The system checks the database again within the same transaction to ensure that only one task is created from multiple requests.
 
-The resume endpoint also accepts the `Idempotency-Key` request header: Duplicate requests with the same key will return the result of the first request. Use `Idempotent-Replayed: true` as described in [Preventing Duplicate Submissions](../00-conventions/06-preventing-duplicate-submissions.md).
+The resume endpoint also accepts the `Idempotency-Key` request header: Duplicate requests with the same key will return the result of the first request. Use `Idempotent-Replayed: true` as described in [Preventing Duplicate Submissions](../00-约定/06-防重复提交.md).
 
 Use the [retry-stage](02-retry-stage.md) endpoint to select a stage, modify parameters, or accept the risk of duplicate translation requests.
 
@@ -119,7 +119,7 @@ The `{job_id}` in the endpoint refers to the job ID visible to the user. OCR for
 
 ### Reading `ocr_ambiguity` in `reports/failure`
 
-When a task fails or is canceled, and the last OCR submission is still in an uncertain state, the `ocr_ambiguity` field is returned in [`GET /jobs/{job_id}/reports/failure`](../08-debugging-and-diagnostics/01-failure-structure.md#job-diagnostics), otherwise it is `null`:
+When a task fails or is canceled, and the last OCR submission is still in an uncertain state, the `ocr_ambiguity` field is returned in [`GET /jobs/{job_id}/reports/failure`](../08-调试诊断/01-失败结构.md#任务诊断), otherwise it is `null`:
 
 ```json
 {
@@ -170,4 +170,4 @@ The diagnosis and processing results will not return `upload_url`, request hashe
 ## Automatic Resuming After Restart
 
 Tasks that are interrupted during runtime and paused will automatically resume. However, they will not resume in two cases: if the translation request log contains an uncertain request (recorded as `translation_request_ambiguous`), or if the task has not made progress after three consecutive automatic resume attempts (recorded as `auto_resume_limit_exceeded`). The failure fields and handling methods for both cases can be found in
-[Failure Structure](../08-debugging-and-diagnostics/01-failure-structure.md#automatic-resuming-after-restart-and-translation_request_ambiguous).
+[Failure Structure](../08-调试诊断/01-失败结构.md#重启后的自动续跑与-translation_request_ambiguous).

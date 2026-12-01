@@ -5,7 +5,7 @@
 > Addresses have been organized into 8 categories (new addresses are `/jobs/{job_id}/translations`). The corresponding old addresses have been removed on 2026-10-18 (returning 404). See [Task Interface Classification](../01-任务/04-任务接口分类.md) for a comparison of old and new addresses.
 
 These APIs are used to troubleshoot missing translations, incorrect output, model errors, and replay translations, as well as to manually edit translations (using `PATCH`) and view revision history.
-Contract: [`translation-revisions.v1`](../../../contracts/translation-revisions.v1.schema.json) (list, single item, re-translation, rewrite, revision history).
+Contract: [`translation-revisions.v1`](../../../../../contracts/translation-revisions.v1.schema.json) (list, single item, re-translation, rewrite, revision history).
 Translation diagnosis, quality control, refinement, and formatting reports can be found in [Translation Report](06-翻译报告.md).
 
 ```http

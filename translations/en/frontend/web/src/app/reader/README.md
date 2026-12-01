@@ -1,4 +1,4 @@
-> English translation of [frontend/web/src/app/reader/README.md](../../../../../frontend/web/src/app/reader/README.md). The Chinese original is authoritative.
+> English translation of [frontend/web/src/app/reader/README.md](../../../../../../../frontend/web/src/app/reader/README.md). The Chinese original is authoritative.
 
 # Reader host boundary
 

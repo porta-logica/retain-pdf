@@ -2,9 +2,9 @@
 
 # API Settings: Enter OCR and Translation Keys
 
-![API Settings](images/credentials/settings-api.jpg)
+![API Settings](../../../../../frontend/web/guide/images/credentials/settings-api.jpg)
 
-At the bottom, click ![Settings](icons/settings.svg) → **API Settings**. You need to enter keys for two services, and the costs are based on usage by the respective providers:
+At the bottom, click ![Settings](../../../../../frontend/web/guide/icons/settings.svg) → **API Settings**. You need to enter keys for two services, and the costs are based on usage by the respective providers:
 
 1. **OCR Recognition**: Choose a provider and enter its Token. Click "Test".
 2. **Translation API**: Choose a provider and enter its API Key. Click "Test API".

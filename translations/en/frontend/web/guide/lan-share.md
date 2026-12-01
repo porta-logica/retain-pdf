@@ -4,8 +4,8 @@
 
 This feature is only available in the desktop version. It allows mobile phones and tablets connected to the same Wi-Fi network to access RetainPDF on your computer using a web browser.
 
-1. ![Settings](icons/settings.svg) → ![Local Network Sharing](icons/lan-share.svg) **Local Network Sharing**, check the box "Allow devices on the local network to access".
-2. Scan the ![QR Code](icons/qr.svg) with your mobile phone, or click ![Copy](icons/copy.svg) **Copy Full Link** and send it to the device.
+1. ![Settings](../../../../../frontend/web/guide/icons/settings.svg) → ![Local Network Sharing](../../../../../frontend/web/guide/icons/lan-share.svg) **Local Network Sharing**, check the box "Allow devices on the local network to access".
+2. Scan the ![QR Code](../../../../../frontend/web/guide/icons/qr.svg) with your mobile phone, or click ![Copy](../../../../../frontend/web/guide/icons/copy.svg) **Copy Full Link** and send it to the device.
 
 **Only share the link with trusted devices, as it allows them to use your Key for translation.** If you send it to the wrong person, click **Reset Access Code** to immediately invalidate the old link.
 

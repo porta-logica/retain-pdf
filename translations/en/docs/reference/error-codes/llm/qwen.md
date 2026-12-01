@@ -1,11 +1,11 @@
-> English translation of [docs/reference/error-codes/llm/qwen.md](../../../../../docs/reference/error-codes/llm/qwen.md). The Chinese original is authoritative.
+> English translation of [docs/reference/error-codes/llm/qwen.md](../../../../../../docs/reference/error-codes/llm/qwen.md). The Chinese original is authoritative.
 
 <!-- Generated from backend/api/src/api_tests/provider_error_codes.rs, do not modify manually:
      UPDATE_ERROR_CODES=1 cargo test -p retainpdf-api --lib provider_error_codes -->
 
 # Aliyun DashScope Error Codes
 
-Translation model provider. Host: `dashscope.aliyuncs.com`, `dashscope-intl.aliyuncs.com`. Data: [`backend/packages/retainpdf-providers/error-codes/llm/qwen.json`](../../../../backend/packages/retainpdf-providers/error-codes/llm/qwen.json); Endpoint: `GET /api/v1/providers/error-codes?provider=qwen`. Return to the [error code index](../README.md).
+Translation model provider. Host: `dashscope.aliyuncs.com`, `dashscope-intl.aliyuncs.com`. Data: [`backend/packages/retainpdf-providers/error-codes/llm/qwen.json`](../../../../../../backend/packages/retainpdf-providers/error-codes/llm/qwen.json); Endpoint: `GET /api/v1/providers/error-codes?provider=qwen`. Return to the [error code index](../README.md).
 
 The meanings and descriptions are paraphrased; the original source is indicated for each entry.
 
@@ -83,24 +83,24 @@ The "Code" column shows the code returned by the provider. If the provider does 
 
 ## Related Code
 
-- [`backend/packages/retainpdf-providers/src/model_executor/limits.rs`](../../../../backend/packages/retainpdf-providers/src/model_executor/limits.rs)
-- [`backend/packages/retainpdf-providers/src/model_executor/upstream_codes.rs`](../../../../backend/packages/retainpdf-providers/src/model_executor/upstream_codes.rs)
-- [`backend/packages/retainpdf-providers/src/upstream_limits.rs`](../../../../backend/packages/retainpdf-providers/src/upstream_limits.rs)
-- [`backend/pipeline/retainpdf_pipeline/foundation/shared/structured_errors.py`](../../../../backend/pipeline/retainpdf_pipeline/foundation/shared/structured_errors.py)
-- [`backend/translation-agent/retainpdf_translation_agent/agent.py`](../../../../backend/translation-agent/retainpdf_translation_agent/agent.py)
-- [`backend/translation-agent/retainpdf_translation_agent_engine/agent_flow.py`](../../../../backend/translation-agent/retainpdf_translation_agent_engine/agent_flow.py)
-- [`backend/translation-agent/retainpdf_translation_agent_engine/agent_openai.py`](../../../../backend/translation-agent/retainpdf_translation_agent_engine/agent_openai.py)
-- [`backend/translation-classic/retainpdf_translation_classic/llm/shared/orchestration/batched_plain.py`](../../../../backend/translation-classic/retainpdf_translation_classic/llm/shared/orchestration/batched_plain.py)
-- [`backend/translation-classic/retainpdf_translation_classic/llm/shared/orchestration/output_limit_failures.py`](../../../../backend/translation-classic/retainpdf_translation_classic/llm/shared/orchestration/output_limit_failures.py)
-- [`backend/translation-classic/retainpdf_translation_classic/llm/shared/orchestration/single_item_flow.py`](../../../../backend/translation-classic/retainpdf_translation_classic/llm/shared/orchestration/single_item_flow.py)
-- [`backend/translation-classic/retainpdf_translation_classic/llm/shared/orchestration/terminal_payloads.py`](../../../../backend/translation-classic/retainpdf_translation_classic/llm/shared/orchestration/terminal_payloads.py)
-- [`backend/translation/retainpdf_translation/llm/providers/deepseek/client.py`](../../../../backend/translation/retainpdf_translation/llm/providers/deepseek/client.py)
-- [`backend/translation/retainpdf_translation/llm/providers/deepseek/transport.py`](../../../../backend/translation/retainpdf_translation/llm/providers/deepseek/transport.py)
-- [`backend/translation/retainpdf_translation/llm/shared/model_wire.py`](../../../../backend/translation/retainpdf_translation/llm/shared/model_wire.py)
-- [`backend/translation/retainpdf_translation/llm/shared/output_limits.py`](../../../../backend/translation/retainpdf_translation/llm/shared/output_limits.py)
-- [`backend/translation/retainpdf_translation/llm/shared/rust_executor.py`](../../../../backend/translation/retainpdf_translation/llm/shared/rust_executor.py)
-- [`backend/translation/retainpdf_translation/llm/shared/upstream_error_codes.py`](../../../../backend/translation/retainpdf_translation/llm/shared/upstream_error_codes.py)
-- [`backend/translation/retainpdf_translation/llm/shared/upstream_resilience.py`](../../../../backend/translation/retainpdf_translation/llm/shared/upstream_resilience.py)
+- [`backend/packages/retainpdf-providers/src/model_executor/limits.rs`](../../../../../../backend/packages/retainpdf-providers/src/model_executor/limits.rs)
+- [`backend/packages/retainpdf-providers/src/model_executor/upstream_codes.rs`](../../../../../../backend/packages/retainpdf-providers/src/model_executor/upstream_codes.rs)
+- [`backend/packages/retainpdf-providers/src/upstream_limits.rs`](../../../../../../backend/packages/retainpdf-providers/src/upstream_limits.rs)
+- [`backend/pipeline/retainpdf_pipeline/foundation/shared/structured_errors.py`](../../../../../../backend/pipeline/retainpdf_pipeline/foundation/shared/structured_errors.py)
+- [`backend/translation-agent/retainpdf_translation_agent/agent.py`](../../../../../../backend/translation-agent/retainpdf_translation_agent/agent.py)
+- [`backend/translation-agent/retainpdf_translation_agent_engine/agent_flow.py`](../../../../../../backend/translation-agent/retainpdf_translation_agent_engine/agent_flow.py)
+- [`backend/translation-agent/retainpdf_translation_agent_engine/agent_openai.py`](../../../../../../backend/translation-agent/retainpdf_translation_agent_engine/agent_openai.py)
+- [`backend/translation-classic/retainpdf_translation_classic/llm/shared/orchestration/batched_plain.py`](../../../../../../backend/translation-classic/retainpdf_translation_classic/llm/shared/orchestration/batched_plain.py)
+- [`backend/translation-classic/retainpdf_translation_classic/llm/shared/orchestration/output_limit_failures.py`](../../../../../../backend/translation-classic/retainpdf_translation_classic/llm/shared/orchestration/output_limit_failures.py)
+- [`backend/translation-classic/retainpdf_translation_classic/llm/shared/orchestration/single_item_flow.py`](../../../../../../backend/translation-classic/retainpdf_translation_classic/llm/shared/orchestration/single_item_flow.py)
+- [`backend/translation-classic/retainpdf_translation_classic/llm/shared/orchestration/terminal_payloads.py`](../../../../../../backend/translation-classic/retainpdf_translation_classic/llm/shared/orchestration/terminal_payloads.py)
+- [`backend/translation/retainpdf_translation/llm/providers/deepseek/client.py`](../../../../../../backend/translation/retainpdf_translation/llm/providers/deepseek/client.py)
+- [`backend/translation/retainpdf_translation/llm/providers/deepseek/transport.py`](../../../../../../backend/translation/retainpdf_translation/llm/providers/deepseek/transport.py)
+- [`backend/translation/retainpdf_translation/llm/shared/model_wire.py`](../../../../../../backend/translation/retainpdf_translation/llm/shared/model_wire.py)
+- [`backend/translation/retainpdf_translation/llm/shared/output_limits.py`](../../../../../../backend/translation/retainpdf_translation/llm/shared/output_limits.py)
+- [`backend/translation/retainpdf_translation/llm/shared/rust_executor.py`](../../../../../../backend/translation/retainpdf_translation/llm/shared/rust_executor.py)
+- [`backend/translation/retainpdf_translation/llm/shared/upstream_error_codes.py`](../../../../../../backend/translation/retainpdf_translation/llm/shared/upstream_error_codes.py)
+- [`backend/translation/retainpdf_translation/llm/shared/upstream_resilience.py`](../../../../../../backend/translation/retainpdf_translation/llm/shared/upstream_resilience.py)
 
 ## Notes
 

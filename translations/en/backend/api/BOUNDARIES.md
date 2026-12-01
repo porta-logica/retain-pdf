@@ -1,4 +1,4 @@
-> English translation of [backend/api/BOUNDARIES.md](../../../../../backend/api/BOUNDARIES.md). The Chinese original is authoritative.
+> English translation of [backend/api/BOUNDARIES.md](../../../../backend/api/BOUNDARIES.md). The Chinese original is authoritative.
 
 # Rust API Boundaries
 

@@ -1,4 +1,4 @@
-> English translation of [docs/reference/icon-design/deliverables/svg/instruments/README.md](../../../../../docs/reference/icon-design/deliverables/svg/instruments/README.md). The Chinese original is authoritative.
+> English translation of [docs/reference/icon-design/deliverables/svg/instruments/README.md](../../../../../../../../docs/reference/icon-design/deliverables/svg/instruments/README.md). The Chinese original is authoritative.
 
 # Scientific Instrument Line Icons (RetainPDF)
 

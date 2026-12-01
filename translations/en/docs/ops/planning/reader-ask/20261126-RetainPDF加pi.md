@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/reader-ask/20261126-RetainPDF加pi.md](../../../../../docs/ops/planning/reader-ask/20261126-RetainPDF加pi.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/reader-ask/20261126-RetainPDF加pi.md](../../../../../../docs/ops/planning/reader-ask/20261126-RetainPDF加pi.md). The Chinese original is authoritative.
 
 ## RetainPDF + pi: Using pi as a Second Built-in Agent
 

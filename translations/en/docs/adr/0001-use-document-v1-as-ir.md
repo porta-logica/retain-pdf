@@ -1,4 +1,4 @@
-> English translation of [docs/adr/0001-use-document-v1-as-ir.md](../../../../../docs/adr/0001-use-document-v1-as-ir.md). The Chinese original is authoritative.
+> English translation of [docs/adr/0001-use-document-v1-as-ir.md](../../../../docs/adr/0001-use-document-v1-as-ir.md). The Chinese original is authoritative.
 
 # 0001 Using `document.v1` as an intermediate representation for OCR to downstream processes
 

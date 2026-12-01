@@ -1,4 +1,4 @@
-> English translation of [locales/README.md](../../../../../locales/README.md). The Chinese original is authoritative.
+> English translation of [locales/README.md](../../../locales/README.md). The Chinese original is authoritative.
 
 # UI Message Catalogs
 

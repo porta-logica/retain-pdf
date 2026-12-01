@@ -59,7 +59,7 @@ Basic rules:
 - `backend/packages/retainpdf-proc` only provides generic, safe, low-level primitives for subprocesses; `retain-jobsd` is the independent job supervision entry point.
 - Avoid passing `AppState` to helper functions that only need `Db`, `AppConfig`, `Path`, or a semaphore.
 
-See [Rust API Collaboration Development Guidelines](../rust_api/09-collaboration-development-agreement.md) for more detailed rules.
+See [Rust API Collaboration Development Guidelines](../rust_api/09-协同开发约定.md) for more detailed rules.
 
 ## API Changes
 

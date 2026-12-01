@@ -1,4 +1,4 @@
-> English translation of [docs/ops/planning/desktop-size/README.md](../../../../../docs/ops/planning/desktop-size/README.md). The Chinese original is authoritative.
+> English translation of [docs/ops/planning/desktop-size/README.md](../../../../../../docs/ops/planning/desktop-size/README.md). The Chinese original is authoritative.
 
 # Reducing the Size of Desktop Installation Packages (Starting November 2026)
 
