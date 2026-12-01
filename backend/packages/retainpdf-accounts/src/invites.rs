@@ -143,8 +143,14 @@ pub fn normalize_invite_code(input: &str) -> Option<String> {
     )
 }
 
-fn invalid_invite_input(field: &str, message: String) -> AppError {
-    AppError::account(StatusCode::BAD_REQUEST, "INVALID_INVITE_INPUT", message, json!({ "field": field }))
+/// `error.details`: `field` plus its limits (`min`/`max`, or `max` characters for the note), so clients can
+/// build their own message instead of parsing the Chinese one.
+fn invalid_invite_input(field: &str, message: String, limits: serde_json::Value) -> AppError {
+    let mut details = json!({ "field": field });
+    if let (Some(target), serde_json::Value::Object(extra)) = (details.as_object_mut(), limits) {
+        target.extend(extra);
+    }
+    AppError::account(StatusCode::BAD_REQUEST, "INVALID_INVITE_INPUT", message, details)
 }
 
 fn invite_not_found(invite_id: &str) -> AppError {
@@ -165,11 +171,11 @@ impl AccountsService {
     pub fn create_invite(&self, acting_admin_id: &str, input: NewInvite) -> Result<InviteView, AppError> {
         let max_uses = input.max_uses.unwrap_or(1);
         if !(1..=MAX_INVITE_USES).contains(&max_uses) {
-            return Err(invalid_invite_input("max_uses", format!("可用次数要在 1～{MAX_INVITE_USES} 之间")));
+            return Err(invalid_invite_input("max_uses", format!("可用次数要在 1～{MAX_INVITE_USES} 之间"), json!({ "min": 1, "max": MAX_INVITE_USES })));
         }
         let initial_pages = input.initial_pages.unwrap_or(0);
         if !(0..=MAX_INVITE_PAGES).contains(&initial_pages) {
-            return Err(invalid_invite_input("initial_pages", format!("赠送页数要在 0～{MAX_INVITE_PAGES} 之间")));
+            return Err(invalid_invite_input("initial_pages", format!("赠送页数要在 0～{MAX_INVITE_PAGES} 之间"), json!({ "min": 0, "max": MAX_INVITE_PAGES })));
         }
         let expires_at = match input.expires_in_days {
             None => String::new(),
@@ -177,12 +183,12 @@ impl AccountsService {
                 (Utc::now() + Duration::days(days)).to_rfc3339_opts(SecondsFormat::Secs, true)
             }
             Some(_) => {
-                return Err(invalid_invite_input("expires_in_days", format!("有效天数要在 1～{MAX_INVITE_DAYS} 之间")))
+                return Err(invalid_invite_input("expires_in_days", format!("有效天数要在 1～{MAX_INVITE_DAYS} 之间"), json!({ "min": 1, "max": MAX_INVITE_DAYS })))
             }
         };
         let note = input.note.trim().to_string();
         if note.chars().count() > MAX_NOTE_CHARS {
-            return Err(invalid_invite_input("note", format!("备注最多 {MAX_NOTE_CHARS} 个字")));
+            return Err(invalid_invite_input("note", format!("备注最多 {MAX_NOTE_CHARS} 个字"), json!({ "max": MAX_NOTE_CHARS })));
         }
         let now_at = now();
         // 邀请码随机生成，撞上已有的概率可以忽略；真撞上就换一个。

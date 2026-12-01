@@ -144,19 +144,20 @@ async fn only_admins_manage_invites_and_inputs_are_validated() {
         assert_eq!(response.status(), StatusCode::UNAUTHORIZED, "{method} {uri}");
     }
 
-    for (body, field) in [
-        (json!({ "max_uses": 0 }), "max_uses"),
-        (json!({ "max_uses": 1001 }), "max_uses"),
-        (json!({ "initial_pages": -1 }), "initial_pages"),
-        (json!({ "expires_in_days": 0 }), "expires_in_days"),
-        (json!({ "expires_in_days": 366 }), "expires_in_days"),
-        (json!({ "note": "长".repeat(201) }), "note"),
+    // details: the field plus its limits, so clients build their own message (2026-12-01).
+    for (body, details) in [
+        (json!({ "max_uses": 0 }), json!({ "field": "max_uses", "min": 1, "max": 1000 })),
+        (json!({ "max_uses": 1001 }), json!({ "field": "max_uses", "min": 1, "max": 1000 })),
+        (json!({ "initial_pages": -1 }), json!({ "field": "initial_pages", "min": 0, "max": 100_000 })),
+        (json!({ "expires_in_days": 0 }), json!({ "field": "expires_in_days", "min": 1, "max": 365 })),
+        (json!({ "expires_in_days": 366 }), json!({ "field": "expires_in_days", "min": 1, "max": 365 })),
+        (json!({ "note": "长".repeat(201) }), json!({ "field": "note", "max": 200 })),
     ] {
         let response = send(&state, Method::POST, "/api/v1/admin/invites", Some(&admin), Some(body.clone())).await;
         assert_eq!(response.status(), StatusCode::BAD_REQUEST, "{body}");
         let json = read_json(response).await;
         assert_eq!(json["code"], "INVALID_INVITE_INPUT", "{body}");
-        assert_eq!(json["error"]["details"]["field"], field, "{json}");
+        assert_eq!(json["error"]["details"], details, "{json}");
     }
     let unknown = send(&state, Method::POST, "/api/v1/admin/invites", Some(&admin), Some(json!({ "pages": 5 }))).await;
     assert_eq!(unknown.status(), StatusCode::BAD_REQUEST, "不认识的字段是请求写错了");

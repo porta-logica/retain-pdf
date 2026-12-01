@@ -38,7 +38,13 @@ fn db_error(error: anyhow::Error) -> AppError {
 }
 
 fn invalid(code: &'static str, message: impl Into<String>) -> AppError {
-    AppError::account(StatusCode::BAD_REQUEST, code, message, json!({}))
+    invalid_with(code, message, json!({}))
+}
+
+/// Like [`invalid`], with the values the message mentions in `error.details` (`allowed`, `min`/`max`, …),
+/// so clients can build their own message instead of parsing the Chinese one.
+fn invalid_with(code: &'static str, message: impl Into<String>, details: serde_json::Value) -> AppError {
+    AppError::account(StatusCode::BAD_REQUEST, code, message, details)
 }
 
 // ---------------------------------------------------------------- 建任务时现读
@@ -301,12 +307,14 @@ fn provided(secret: &Option<String>) -> Option<&str> {
         .filter(|value| !value.is_empty())
 }
 
-fn clean_text(name: &'static str, value: &str) -> Result<String, AppError> {
+/// `name` is the Chinese label used in the message, `field` the request field name sent in `error.details`.
+fn clean_text(name: &'static str, field: &'static str, value: &str) -> Result<String, AppError> {
     let value = value.trim();
     if value.chars().count() > MAX_TEXT_CHARS || value.chars().any(char::is_control) {
-        return Err(invalid(
+        return Err(invalid_with(
             "INVALID_SETTING",
             format!("{name} 太长或含有非法字符"),
+            json!({ "field": field, "max_chars": MAX_TEXT_CHARS }),
         ));
     }
     Ok(value.to_string())
@@ -358,26 +366,29 @@ pub fn save(
 ) -> Result<PlatformSettingsView, AppError> {
     let (current, _) = current_record(db, env)?;
     let translation = &input.translation;
-    let model = clean_text("模型名", &translation.model)?;
-    let base_url = clean_text("接口地址", &translation.base_url)?;
+    let model = clean_text("模型名", "model", &translation.model)?;
+    let base_url = clean_text("接口地址", "base_url", &translation.base_url)?;
     let api_protocol = translation.api_protocol.trim().to_ascii_lowercase();
     let thinking = translation.thinking.trim().to_ascii_lowercase();
     if !api_protocol.is_empty() && !TRANSLATION_API_PROTOCOLS.contains(&api_protocol.as_str()) {
-        return Err(invalid(
+        return Err(invalid_with(
             "INVALID_API_PROTOCOL",
             format!("接口协议只能是 {}", TRANSLATION_API_PROTOCOLS.join("、")),
+            json!({ "allowed": TRANSLATION_API_PROTOCOLS }),
         ));
     }
     if !thinking.is_empty() && !TRANSLATION_THINKING_LEVELS.contains(&thinking.as_str()) {
-        return Err(invalid(
+        return Err(invalid_with(
             "INVALID_THINKING",
             format!("思考深度只能是 {}", TRANSLATION_THINKING_LEVELS.join("、")),
+            json!({ "allowed": TRANSLATION_THINKING_LEVELS }),
         ));
     }
     if !(0..=MAX_WORKERS_LIMIT).contains(&translation.max_workers) {
-        return Err(invalid(
+        return Err(invalid_with(
             "INVALID_MAX_WORKERS",
             format!("并发上限要在 0～{MAX_WORKERS_LIMIT} 之间（0 = 不限）"),
+            json!({ "min": 0, "max": MAX_WORKERS_LIMIT }),
         ));
     }
     if !base_url.is_empty() {
@@ -394,9 +405,10 @@ pub fn save(
     }
     let provider = input.ocr.provider.trim().to_ascii_lowercase();
     if !provider.is_empty() && !PLATFORM_OCR_PROVIDERS.contains(&provider.as_str()) {
-        return Err(invalid(
+        return Err(invalid_with(
             "INVALID_OCR_PROVIDER",
             format!("OCR 服务商只能是 {}", PLATFORM_OCR_PROVIDERS.join("、")),
+            json!({ "allowed": PLATFORM_OCR_PROVIDERS }),
         ));
     }
     let new_token = provided(&input.ocr.token);
@@ -633,17 +645,19 @@ pub async fn test(
                     .await
                 }
                 _ => {
-                    return Err(invalid(
+                    return Err(invalid_with(
                         "INVALID_OCR_PROVIDER",
                         format!("OCR 服务商只能是 {}", PLATFORM_OCR_PROVIDERS.join("、")),
+                        json!({ "allowed": PLATFORM_OCR_PROVIDERS }),
                     ))
                 }
             };
             Ok(from_probe(target, result))
         }
-        _ => Err(invalid(
+        _ => Err(invalid_with(
             "INVALID_TEST_TARGET",
             "target 只能是 translation 或 ocr",
+            json!({ "allowed": ["translation", "ocr"] }),
         )),
     }
 }

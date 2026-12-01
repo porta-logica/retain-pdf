@@ -127,7 +127,13 @@ async fn list_searches_filters_sorts_and_pages_without_breaking_the_old_call() {
     )
     .await;
     assert_eq!(bad.status(), StatusCode::BAD_REQUEST);
-    assert_eq!(read_json(bad).await["error"]["code"], "INVALID_QUERY");
+    let bad = read_json(bad).await;
+    assert_eq!(bad["error"]["code"], "INVALID_QUERY");
+    // Clients build their own message from these instead of parsing the Chinese one (2026-12-01).
+    assert_eq!(
+        bad["error"]["details"],
+        json!({ "param": "sort", "allowed": ["username", "created_at", "last_login_at", "page_balance"] })
+    );
 }
 
 #[tokio::test]

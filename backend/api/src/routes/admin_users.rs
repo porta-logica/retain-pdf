@@ -29,12 +29,18 @@ const MAX_PAGE_SIZE: usize = 500;
 const DEFAULT_JOBS_PAGE_SIZE: usize = 20;
 const MAX_JOBS_PAGE_SIZE: usize = 200;
 
-fn invalid_query(name: &str, allowed: &str) -> AppError {
+/// `error.details` carries `param` plus what is allowed (`allowed` list, or `min`/`max`), so clients can
+/// build their own message instead of parsing the Chinese one.
+fn invalid_query(name: &str, allowed: &str, limits: serde_json::Value) -> AppError {
+    let mut details = json!({ "param": name });
+    if let (Some(target), serde_json::Value::Object(extra)) = (details.as_object_mut(), limits) {
+        target.extend(extra);
+    }
     AppError::account(
         StatusCode::BAD_REQUEST,
         "INVALID_QUERY",
         format!("查询参数 {name} 不对，可选：{allowed}"),
-        json!({ "param": name }),
+        details,
     )
 }
 
@@ -67,12 +73,12 @@ fn parse_list_query(params: &HashMap<String, String>) -> Result<UserListQuery, A
         Some("active") => Some(UserStatusFilter::Active),
         Some("disabled") => Some(UserStatusFilter::Disabled),
         Some("deleted") => Some(UserStatusFilter::Deleted),
-        Some(_) => return Err(invalid_query("status", "active、disabled、deleted")),
+        Some(_) => return Err(invalid_query("status", "active、disabled、deleted", json!({ "allowed": ["active", "disabled", "deleted"] }))),
     };
     query.role = match get("role") {
         None => None,
         Some(role @ ("admin" | "user")) => Some(role.to_string()),
-        Some(_) => return Err(invalid_query("role", "admin、user")),
+        Some(_) => return Err(invalid_query("role", "admin、user", json!({ "allowed": ["admin", "user"] }))),
     };
     query.sort = match get("sort") {
         None | Some("created_at") => UserSortKey::CreatedAt,
@@ -83,26 +89,27 @@ fn parse_list_query(params: &HashMap<String, String>) -> Result<UserListQuery, A
             return Err(invalid_query(
                 "sort",
                 "username、created_at、last_login_at、page_balance",
+                json!({ "allowed": ["username", "created_at", "last_login_at", "page_balance"] }),
             ))
         }
     };
     query.descending = match get("order") {
         None | Some("asc") => false,
         Some("desc") => true,
-        Some(_) => return Err(invalid_query("order", "asc、desc")),
+        Some(_) => return Err(invalid_query("order", "asc、desc", json!({ "allowed": ["asc", "desc"] }))),
     };
     query.limit = match get("limit") {
         None => None,
         Some(raw) => match raw.parse::<usize>() {
             Ok(limit) if (1..=MAX_PAGE_SIZE).contains(&limit) => Some(limit),
-            _ => return Err(invalid_query("limit", &format!("1～{MAX_PAGE_SIZE}"))),
+            _ => return Err(invalid_query("limit", &format!("1～{MAX_PAGE_SIZE}"), json!({ "min": 1, "max": MAX_PAGE_SIZE }))),
         },
     };
     query.offset = match get("offset") {
         None => 0,
         Some(raw) => raw
             .parse::<usize>()
-            .map_err(|_| invalid_query("offset", "不小于 0 的整数"))?,
+            .map_err(|_| invalid_query("offset", "不小于 0 的整数", json!({ "min": 0 })))?,
     };
     Ok(query)
 }
@@ -147,7 +154,7 @@ pub async fn user_jobs_route(
     admin_only(&state, &principal)?;
     let limit = page.limit.unwrap_or(DEFAULT_JOBS_PAGE_SIZE);
     if !(1..=MAX_JOBS_PAGE_SIZE).contains(&limit) {
-        return Err(invalid_query("limit", &format!("1～{MAX_JOBS_PAGE_SIZE}")));
+        return Err(invalid_query("limit", &format!("1～{MAX_JOBS_PAGE_SIZE}"), json!({ "min": 1, "max": MAX_JOBS_PAGE_SIZE })));
     }
     let offset = page.offset.unwrap_or(0);
     let accounts = build_accounts_route_deps(&state);

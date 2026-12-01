@@ -67,6 +67,13 @@ fn error_code(error: AppError) -> &'static str {
     }
 }
 
+fn error_details(error: AppError) -> (&'static str, serde_json::Value) {
+    match error {
+        AppError::Account { code, details, .. } => (code, details),
+        other => panic!("unexpected error: {other:?}"),
+    }
+}
+
 fn credential_exists(root: &Path, credential_ref: &str, kind: &str) -> bool {
     retainpdf_data::credentials::resolve_credential(root, credential_ref, kind).is_ok()
 }
@@ -450,4 +457,32 @@ async fn test_reports_missing_inputs_without_calling_anyone() {
         .await
         .unwrap_err();
     assert_eq!(error_code(bad_target), "INVALID_TEST_TARGET");
+}
+
+
+/// Validation errors carry the values their message mentions, so clients build their own text (2026-12-01).
+#[test]
+fn invalid_values_carry_allowed_values_and_limits() {
+    let env_ = env("invalid-details");
+    let none = PlatformModels::default();
+    let with = |edit: fn(&mut SavePlatformSettingsInput)| {
+        let mut value = input("m", Some("sk-x-key-zzzz"), "", None);
+        edit(&mut value);
+        value
+    };
+    let save_err = |bad| error_details(save(&env_.db, &env_.root, &none, &runtime(), "u1", bad).unwrap_err());
+    assert_eq!(
+        save_err(with(|i| i.translation.max_workers = 65)),
+        ("INVALID_MAX_WORKERS", serde_json::json!({ "min": 0, "max": MAX_WORKERS_LIMIT }))
+    );
+    assert_eq!(
+        save_err(with(|i| i.ocr.provider = "local".into())),
+        ("INVALID_OCR_PROVIDER", serde_json::json!({ "allowed": PLATFORM_OCR_PROVIDERS }))
+    );
+    let (code, details) = save_err(with(|i| i.translation.api_protocol = "grpc".into()));
+    assert_eq!(code, "INVALID_API_PROTOCOL");
+    assert!(details["allowed"].as_array().is_some_and(|list| !list.is_empty()), "{details}");
+    let (code, details) = save_err(with(|i| i.translation.model = "x".repeat(600)));
+    assert_eq!(code, "INVALID_SETTING");
+    assert_eq!(details["field"], "model");
 }
