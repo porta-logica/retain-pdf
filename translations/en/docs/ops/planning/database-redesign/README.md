@@ -1,0 +1,17 @@
+> English translation of [docs/ops/planning/database-redesign/README.md](../../../../../docs/ops/planning/database-redesign/README.md). The Chinese original is authoritative.
+
+# Database Rebuild
+
+Rebuild the database in chunks, by domain (starting November 2026). The preceding cleanup steps (removing dead tables, streamlining, table structure snapshots) are documented in [Database Cleanup](../database-cleanup/README.md).
+
+| Date       | File                                       | Content                                                                                                                                                                                          |
+|------------|--------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 2026-11-20 | [Overall Design for Database Rebuild](./20261120-数据库重做总体设计.md) | User requirements: rebuild by domain, maintain existing interfaces, do not modify multi-user tables, support version upgrades. Principles, current issues in each domain, target structure, migration strategy, sequence (0-6 steps), key decisions. |
+| 2026-11-21 | [Library Entry Model](./20261121-书库条目模型.md)   | User needs: add notes, literature management (learn Zotero, avoid porting MIT code), highlighting. Plugins: The library should be restructured into a main entry table and separate detail tables for each type. Separate bibliography and PDF files. Annotations should be linked to the PDF. Step 5 will be modified based on this design, and broken down into 5a-5f.                                  |
+| 2026-11-21 | [Implementation Progress and Adjustments](./20261121-实施进度与调整.md) | Results and validation of steps 0-3. Step 1c will be skipped. Usage optimization will be integrated into step 2a. Step 3 will be moved before step 2b. Step 2b will be simplified to only modify absolute paths. Incremental shrinking will be limited to a single page.                                                 |
+| 2026-11-21 | [Library Entry, Step 5a](./20261121-书库条目第5a步.md) | v36: PDFs will be treated as file records associated with an entry (not as separate entries). Automatically generated entry IDs will use content fingerprints (user-defined). The `documents` directory will be renamed to `item_files`. Bibliography, author, title status, selected translation, and title suggestions will be migrated. Data will be read from views. Synchronization format 6.                                |
+| 2026-11-21 | [Library Entry, Step 5b](./20261121-书库条目第5b步.md) | v37: Collections will be modified to allow any entry. Tags (IDs calculated from names; same name on different devices represents the same tag). Entry associations. The tag interface will only support adding new tags. The recycle bin will only include table structures (user-defined). Synchronization format 7.                                                                 |
+
+Progress:
+
+- Step 0: Comparison Tool (`feat/db-snapshot-diff`, 2026-11-21): `retainpdf db-snapshot dump|diff`. See the [Database Contribution Guide](../../../core/contributing/database.md) for usage. Running this twice on a real database replica results in the same output (714 entries). A manual change to a single field will result in a difference being detected.

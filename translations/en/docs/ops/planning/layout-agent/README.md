@@ -1,0 +1,12 @@
+> English translation of [docs/ops/planning/layout-agent/README.md](../../../../../docs/ops/planning/layout-agent/README.md). The Chinese original is authoritative.
+
+# Layout Agent (Temporarily Suspended)
+
+First, use the existing layout tools to format the content. Then, the agent will review the formatted pages, adjust font sizes and spacing. 2026-11-12 User request: Put the layout plan on hold for now and focus on translating the tables.
+File names should follow the format `YYYYMMDD-Topic.md`. New decisions should be documented in new files, while existing files should be preserved and not modified.
+
+| Date      | Document                                      | Content                                                                                                                                                                                                                                 |
+|-----------|-----------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 2026-11-12 | [Layout Agent Plan (Temporarily Suspended)] | The plan involves selecting problem pages, having the agent review only the selected pages and adjust a few parameters, creating "layout correction" files, and conducting evaluations. We need to decide when to revisit this. |
+| 2026-11-22 | [Table Layout Agent Plan]                   | User suggestion: "Create a cyclical process for generating tables, similar to writing code."  We have researched existing solutions. The agent will modify the table layout descriptions sent to the engine, focusing on rule checks and using visual cues as a secondary reference.  A maximum of 3 rounds of adjustments will be allowed. The first three steps are free. |
+| 2026-11-22 | [Model Requests with Images]                | The Python model calling layer supports sending images with all three protocols. The new interface `POST /providers/translation/ask` allows querying the model once using the translation interface (with a maximum of 4 images). The request body size has been increased to 24 MB using the `large_body` option. |

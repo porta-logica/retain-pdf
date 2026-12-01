@@ -1,21 +1,21 @@
-> English translation of [docs/core/README.md](../../../../docs/core/README.md). The Chinese original is authoritative.
+> English translation of [docs/core/README.md](../../../../../docs/core/README.md). The Chinese original is authoritative.
 
-# Mainline documentation
+# Main Documentation
 
-This holds RetainPDF's mainline documents directly involved in current development, integration and runtime.
+This section contains the main documentation for RetainPDF, focusing on areas where we are currently actively developing, integrating, and running.
 
-## Entry points
+## Entry Points
 
-- [API and integration](../../../../docs/core/api/README.md)
-- [Overall backend architecture](../../../../docs/core/backend/README.md)
-- [Contributing docs](./contributing/README.md)
-- [Rust API](../../../../docs/core/rust_api/README.md)
-- [OCR / document parsing providers](../../../../docs/core/paddle_ocr_api/README.md)
-- [Python backend](../../../../docs/core/python/README.md)
-- [Frontend docs](../../../../docs/core/frontend/README.md)
-- [Running locally from source (no Docker / WSL2)](../../../../docs/core/local-from-source.md)
+- [API and Integration](./api/README.md)
+- [Backend Architecture Overview](./backend/README.md)
+- [Contribution Guidelines](./contributing/README.md)
+- [Rust API](./rust_api/README.md)
+- [OCR / Document Parsing Provider](./paddle_ocr_api/README.md)
+- [Python Backend](./python/README.md)
+- [Frontend Documentation](./frontend/README.md)
+- [Running Locally from Source (without Docker / WSL2)](./local-from-source.md)
 
-## How to read
+## How to Read
 
-First find the entry point by "API / AI / backend / OCR / Python / frontend", then go into the specific sub-documents.
-This level holds no external material and no historical ledgers.
+Start by finding the entry point based on the category: "API," "AI," "Backend," "OCR," "Python," or "Frontend," and then navigate to the specific sub-documents.
+This section does not include external resources or historical records.

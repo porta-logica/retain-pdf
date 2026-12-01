@@ -1,0 +1,19 @@
+> English translation of [docs/ops/planning/error-codes/README.md](../../../../../docs/ops/planning/error-codes/README.md). The Chinese original is authoritative.
+
+# Error Codes and Error Messages Compilation (Starting November 2026)
+
+This document compiles error codes and error messages encountered by users, categorized by the upstream service provider and component. It includes information on how each service provider defines these codes, how we handle them (e.g., retries, immediate failure, user-facing messages), which issues they are related to, and what information is still missing.
+
+Definitions of fields and interfaces for failed objects are located in [Failure Structure](../../../api/08-调试诊断/01-失败结构.md) and [Phase Events and Failure Protocols](../../../core/rust_api/11-阶段事件与失败协议.md).  Original error code tables for each service provider are available in [PaddleOCR Error Codes](../../../reference/ocr/PaddleOCR/错误码.md) and [DeepSeek Error Codes](../../../reference/LLM_api/DeepSeek/错误码.md).
+
+The cross-reference table for error codes (starting November 23, 2026) is located in the data: `backend/packages/retainpdf-providers/error-codes/`. The generated documentation is available in [Service Provider Error Codes](../../../reference/error-codes/README.md) (one file per provider, a summary of gaps, and RetainPDF failure codes).  The API endpoint is `GET /api/v1/providers/error-codes`.
+
+Changes to the cross-reference table are made directly to the data. This document only contains the compilation process and decisions.
+
+| Date       | File                                      | Content                                                                                                                                                                                                                                                                        |
+|------------|-------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 2026-11-23 | [Error Code Summary](./20261123-错误码汇总.md) | Review of 104 issues, along with failure classifications in the code.  Cross-reference tables for error codes from GLM-OCR, PaddleOCR, MinerU, OpenAI, Anthropic, DeepSeek, and Zhipu.  A prioritized list of issues to be addressed, based on user impact, along with current handling methods and missing information. |
+| 2026-11-23 | [Frontend Error Reporting and Task Allocation](./20261123-前端报错线索与分工.md) | Task allocation for the backend, divided into 5 branches.  Frontend requests should include backend log IDs, and diagnostic information should be provided for completion.  After the backend is merged, vendor-specific prompts will be added.                                                                                                             |
+| 2026-11-24 | [Failure Report with Failure Code](./20261124-失败简报带失败码.md) | Failure reports in the task list now include a `failure_code`.  "Region not supported" errors have been separated from "auth_failed" and now use the code `upstream_region_unsupported`.  The frontend will use specific titles based on the failure code.                                                                                                       |
+
+New compilations or decisions should be documented in new files (`YYYYMMDD-Topic.md`) instead of modifying existing files.  A new row should be added to the table above for each new file.

@@ -1,93 +1,91 @@
 > English translation of [docs/core/contributing/frontend.md](../../../../../docs/core/contributing/frontend.md). The Chinese original is authoritative.
 
-# Frontend and Desktop Contributing Guide
+# Frontend and Desktop Contribution Guidelines
 
-## Directory boundaries
+## Directory Structure
 
-- `frontend/web/`: the static frontend source currently used in production, and the input to the desktop bundle.
-- `frontend/web-react/`: migration area for the new React frontend; it does not currently replace `frontend/web/` directly.
-- `frontend/desktop/`: Electron desktop packaging.
-- `frontend/desktop/app/frontend/**`: the frontend bundle the desktop app actually reads; it should not be the primary place to edit.
+- `frontend/web/`: The static frontend source code currently used in production, and also the input for the desktop bundle.
+- `frontend/web-react/`: The new React frontend migration area, which does not directly replace `frontend/web/` at this time.
+- `frontend/desktop/`: Electron desktop application bundling.
+- `frontend/desktop/app/frontend/**`: The actual frontend bundle read by the desktop application. This should not be the primary entry point for editing.
 
-## Local startup
+## Local Setup
 
-First install the uniformly locked workspace dependencies from the repository root:
+First, install the unified workspace dependencies in the root directory of the repository:
 
 ```bash
 npm ci
 ```
 
-The root `package-lock.json` is the only official npm
-lockfile for `frontend/*` and `packages/*`. Do not commit separate `package-lock.json` files inside workspaces.
+The `package-lock.json` file in the root directory is the only official npm lock file for `frontend/*` and `packages/*`. Do not submit independent `package-lock.json` files within the workspace.
+
+To start the web frontend locally:
 
 ```bash
 cd frontend/web
 python3 -m http.server 40001 --bind 0.0.0.0
 ```
 
-To start the React migration area on its own:
+To start the React migration area separately:
 
 ```bash
 npm run dev --workspace=frontend-react
 ```
 
-Default port: `40002`. This entry is still a migration area and does not directly replace the production `frontend/web/`.
+The default port is `40002`. This entry point is still in the migration area and does not directly replace the production `frontend/web/`.
 
 Default ports:
 
-- Web frontend: `40001`
+- Web Frontend: `40001`
 - Rust API: `41000`
-- Second port (only `/health`, `/ready`): `42000`
+- Second Port (only for `/health` and `/ready`): `42000`
 
-For frontend API base rules see [Local startup and configuration](../../../../../docs/core/api/local-dev.md).
+See [Local Setup and Configuration](../api/local-dev.md) for the frontend API base rules.
 
-## Desktop sync
+## Desktop Synchronization
 
-After changing `frontend/web/src/**`, `frontend/web/*.html`, `frontend/web/src/styles/**` or other frontend resources that go into the desktop bundle, you must sync the desktop app:
+After modifying files in `frontend/web/src/**`, `frontend/web/*.html`, `frontend/web/src/styles/**`, or other frontend resources that will be included in the desktop bundle, you must synchronize the desktop application:
 
 ```bash
 npm run verify-frontend-sync --workspace=retain-pdf-desktop
 ```
 
-This command rebuilds the static frontend, syncs it into the desktop bundle and runs the desktop frontend smoke test.
+This command will rebuild the static frontend, synchronize it with the desktop bundle, and run the desktop frontend smoke tests.
 
-### Troubleshooting desktop errors
+### Troubleshooting Desktop Errors
 
-The desktop main-process log is `logs/desktop-main.log` under the Electron user data directory (`frontend/desktop/src/main/desktop-logging.js`).
-The directory name follows the app name: on Windows look under `%APPDATA%\`, on Mac under `~/Library/Application Support/`, for `RetainPDF` or
-`retain-pdf-desktop`; the `[desktop] app ready … userData=` line at startup gives the exact path. Errors in pages are all logged as lines starting with `[desktop][renderer-issue]`:
+The main process log for the desktop application is located in the Electron user data directory under `logs/desktop-main.log` (`frontend/desktop/src/main/desktop-logging.js`).
+The directory name follows the application name. On Windows, it's under `%APPDATA%`, and on macOS, it's under `~/Library/Application Support/`, looking for `RetainPDF` or `retain-pdf-desktop`. The exact path is indicated in the line `[desktop] app ready … userData=`. Errors on the page should be logged as lines starting with `[desktop][renderer-issue]`:
 
-- `type=error` / `unhandledrejection`: errors not caught on window (`frontend/desktop/preload.js`).
-- `type=react-caught` / `react-uncaught`: React component errors (caught by an error boundary, or the whole tree unmounted), followed by two sections, `component-stack:` and `stack:`.
-  Every page's React root uses `reactRootErrorOptions()` from `web/src/platform/desktop/renderer-issue.ts` (home and detail pages via
-  `app/shell-boot.ts`, the reader page via `bootReader({ rootOptions })`), and reports to the main process through the desktop bridge `reportRendererIssue`.
-- The production bundle is minified, but function and class names are kept during bundling (`keepNames` in `web/scripts/build-js-bundle.mjs`), so component names are visible in component stacks;
-  for React errors that give only a number (e.g. #185 "maximum update depth exceeded"), the component stack tells you which component it is.
+- `type=error` / `unhandledrejection`: Uncaught errors on the window (from `frontend/desktop/preload.js`).
+- `type=react-caught` / `react-uncaught`: React component errors (caught and handled, or the entire tree is unmounted), followed by `component-stack:` and `stack:`.
+  The React root for the page is typically in `web/src/platform/desktop/renderer-issue.ts` (for the homepage and detail pages, it's in `app/shell-boot.ts`; for reading pages, it's in `bootReader({ rootOptions })`). These errors are reported to the main process via the desktop bridge `reportRendererIssue`.
+- The production bundle is compressed, but function and class names are preserved (in `web/scripts/build-js-bundle.mjs` via the `keepNames` option), so you can see the component names in the component stack.
+  For React errors that only provide a number (e.g., #185 "Maximum Depth Exceeded"), the component stack will indicate which component is involved.
 
-## Change rules
+## Modification Rules
 
-- Do not change only `frontend/desktop/app/frontend/**`; change the `frontend/web/**` sources and then sync.
-- Put UI logic preferably in existing feature/controller/view modules; do not stuff new flows back into one big entry file.
-- When adding download, reader, status card or glossary capabilities, confirm the desktop bundle also passes `npm run verify-frontend-sync --workspace=retain-pdf-desktop`.
-- When the frontend needs new API fields, first confirm the backend has a stable view/projection; do not make the frontend guess from internal payloads, raw artifacts or database fields.
-- Changes to `frontend/web-react/` should be clearly migration-area capabilities, unless the PR's goal is to switch the production entry.
+- Do not directly modify files in `frontend/desktop/app/frontend/**`. Instead, modify the source files in `frontend/web/**` and then synchronize.
+- Prioritize placing new UI logic into existing feature/controller/view modules, rather than adding new workflows to a large entry file.
+- When adding new download, reader, status card, or glossary features, ensure that the desktop bundle can also pass the `npm run verify-frontend-sync --workspace=retain-pdf-desktop` test.
+- Before adding new API fields in the frontend, confirm that the backend has stable views/projections, rather than relying on the frontend to guess based on internal payloads, raw artifacts, or database fields.
+- Changes in `frontend/web-react/` should be explicitly marked as part of the migration effort, unless the PR's goal is to switch the production entry point.
 
-## Common checks
+## Common Checks
 
 ```bash
 npm run build:web
 npm run verify-frontend-sync --workspace=retain-pdf-desktop
 ```
 
-When you change styles, skins or page structure (CSS, theme variables, component DOM), also run the visual regression: each skin × 8 page states is compared pixel by pixel against main's build output,
-and only the places you intended to change may differ (usage in [frontend/web/tests/README.md](../../../../../frontend/web/tests/README.md)):
+When you change styles, themes, or page structure (CSS, theme variables, component DOM), run the visual regression test. This compares each skin across 8 page states and the main build output pixel by pixel. Only allow differences in the areas you intend to change (see [frontend/web/tests/README.md](../../../frontend/web/tests/README.md]):
 
 ```bash
 npm --prefix frontend/web run build
 npm --prefix frontend/web run visual:check -- --base main
 ```
 
-The frontend end-to-end status smoke really submits jobs and usually needs a local Rust API, an OCR token, a model key and a sample PDF; run it only when you have these:
+The frontend end-to-end status smoke test performs actual task submissions. It typically requires a local Rust API, OCR token, model key, and sample PDF. Run this test only when you have these requirements:
 
 ```bash
 cd frontend/web

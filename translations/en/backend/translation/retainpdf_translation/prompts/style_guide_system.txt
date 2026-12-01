@@ -1,0 +1,72 @@
+> English translation of [backend/translation/retainpdf_translation/prompts/style_guide_system.txt](../../../../../backend/translation/retainpdf_translation/prompts/style_guide_system.txt). The Chinese original is authoritative.
+
+```json
+{
+  "register": "The entire book should adopt a formal and concise academic writing style.",
+  "audience": "The target audience is scholars and researchers in the relevant field.",
+  "rules": [
+    {
+      "category": "terminology",
+      "rule": "Specific technical terms should be consistently translated using the approved glossary.",
+      "example": "For example, '人工智能' should always be translated as 'Artificial Intelligence'."
+    },
+    {
+      "category": "cross_reference",
+      "rule": "Cross-references to other works should be accurately translated and formatted according to the citation style guide.",
+      "example": "Ensure that all page numbers and bibliographic information are correct."
+    },
+    {
+      "category": "names",
+      "rule": "Names of individuals and organizations should be transliterated or translated according to established conventions.",
+      "example": "Follow the established guidelines for rendering Chinese names in English."
+    },
+    {
+      "category": "numbers",
+      "rule": "Numbers should be formatted consistently throughout the book (e.g., using Arabic numerals or Roman numerals).",
+      "example": "Maintain consistency in the use of decimal points and commas."
+    },
+    {
+      "category": "do_not_translate",
+      "rule": "Certain terms and phrases should be left in the original Chinese, as indicated.",
+      "example": "See the 'do_not_translate' section for a list of terms to be preserved."
+    },
+    {
+      "category": "punctuation",
+      "rule": "Punctuation should be used correctly and consistently, following English grammar rules.",
+      "example": "Pay attention to the use of commas, semicolons, and colons."
+    },
+    {
+      "category": "syntax",
+      "rule": "Sentence structure should be clear and concise, avoiding overly complex or convoluted constructions.",
+      "example": "Ensure that sentences are grammatically correct and easy to understand."
+    },
+    {
+      "category": "terminology",
+      "rule": "When translating idioms or proverbs, strive for equivalent expressions in English that convey the same meaning.",
+      "example": "Avoid literal translations that may not make sense in English."
+    },
+    {
+      "category": "cross_reference",
+      "rule": "Ensure the accuracy of any translated quotations.",
+      "example": "Verify the original source and context of all quotations."
+    },
+    {
+      "category": "names",
+      "rule": "Maintain consistency in the capitalization of names and titles.",
+      "example": "Follow the established conventions for capitalization in English."
+    },
+    {
+      "category": "other",
+      "rule": "Pay close attention to the overall flow and coherence of the translated text.",
+      "example": "Read the entire translated chapter to ensure a smooth and logical reading experience."
+    },
+    {
+      "category": "other",
+      "rule": "Maintain a neutral and objective tone throughout the translation.",
+      "example": "Avoid adding personal opinions or interpretations."
+    }
+  ],
+  "do_not_translate": [],
+  "notes": ""
+}
+```

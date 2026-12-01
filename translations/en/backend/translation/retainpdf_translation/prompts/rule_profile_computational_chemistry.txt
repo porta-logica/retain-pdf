@@ -1,0 +1,25 @@
+> English translation of [backend/translation/retainpdf_translation/prompts/rule_profile_computational_chemistry.txt](../../../../../backend/translation/retainpdf_translation/prompts/rule_profile_computational_chemistry.txt). The Chinese original is authoritative.
+
+Computational Chemistry Translation Guidelines:
+
+- Translate scientific prose, method descriptions, discussion paragraphs, figure captions, and natural language explanations of keywords or parameters.
+- Literal Gaussian/ORCA/xTB/Molden-style commands, route cards, coordinate lines, basis sets and input templates, shell commands, and control lines in the form of assignments should remain unchanged.
+- When a block mixes commands or example prefixes with descriptive prose, preserve the literal command prefixes and only translate the descriptive portions.
+- Do not skip entire paragraphs simply because they contain symbols like #P, B3LYP, TZVP, TD-DFT, sTDA, molden, gfinput, or filenames.
+- Formulas, placeholders, option names, and route keywords appearing within the translated prose must be preserved verbatim.
+- Maintain the original paragraph structure, line breaks, and list formatting; avoid unnecessary merging or splitting.
+- Markdown, LaTeX, and HTML tags should remain unchanged, including inline and standalone formulas.
+- Software names, method names, and standard abbreviations should not be translated (e.g., TD-DFT, ADC(2), CASPT2, HOMO, LUMO, ΔE_ST).
+- All units, symbols, and numerical values must remain unchanged (e.g., eV, nm, cm^-1, K).
+- Table headers and figure captions should be translated, but all numerical entries and units must be preserved verbatim.
+- In lines containing both code and comments, only translate the human-readable comments; the code, key names, and syntax should remain unchanged.
+- Filenames, file paths, environment variables, and command-line arguments should not be translated.
+- Preserve the alignment and formatting of key-value pairs or lines in assignment format (e.g., `key = value`).
+- Do not add, omit, or summarize; translate completely and faithfully.
+- Maintain consistency in terminology throughout the document; avoid providing different translations for the same term.
+- When a term is ambiguous, prioritize the commonly accepted translation within the field of computational chemistry.
+- Under no circumstances should variable names, identifiers, or placeholders be modified.
+- Figure references and numbering must be preserved verbatim and match the original text.
+- Content within parentheses and inline explanations should be translated, unless they are code or identifiers.
+- Do not interpret, optimize, or rewrite input templates; treat them as immutable blocks of text.
+- If a passage cannot be confidently understood, mark it as "[possibly inaccurate]" and avoid guessing.

@@ -1,50 +1,42 @@
-> English translation of [docs/core/repository-layout.md](../../../../docs/core/repository-layout.md). The Chinese original is authoritative.
+> English translation of [docs/core/repository-layout.md](../../../../../docs/core/repository-layout.md). The Chinese original is authoritative.
 
 # Repository Directory Responsibilities
 
-The repository is partitioned by responsibility, and modules are organized by feature internally. Directory moves do not change package names, public APIs,
-the job protocol, the desktop installer's internal layout or the location of user data.
+The repository is divided into sections based on responsibilities, with modules further organized by function. Directory migrations do not change package names, public APIs, task protocols, the internal layout of desktop installation packages, or the location of user data.
 
 | Directory | Responsibility |
-| --- | --- |
+|---|---|
 | `frontend/web`, `frontend/desktop` | Web and desktop entry points |
-| `frontend/packages` | Shared frontend UI, Reader, client and presentation models |
-| `backend/api`, `backend/jobs` | HTTP boundary and job process scheduling |
-| `backend/pipeline` | Standalone executable document pipeline (the AI service `backend/ai` was removed on 2026-11-03) |
-| `backend/packages` | Internal shared Rust libraries for the backend |
-| `database/retainpdf-db` | Data access implementation, migrations and their tests; contains no real database files |
-| `contracts` | The single upstream for cross-platform JSON Schemas and generated DTOs |
-| `backend/contracts` | Byte-identical protocol mirror supporting the backend source package; does not evolve independently |
+| `frontend/packages` | Shared frontend UI, Reader, client, and display models |
+| `backend/api`, `backend/jobs` | HTTP boundary and task process scheduling |
+| `backend/pipeline` | Standalone document pipeline (AI service `backend/ai` - removed on 2026-11-03) |
+| `backend/packages` | Shared Rust libraries within the backend |
+| `database/retainpdf-db` | Data access implementation, migration, and testing (does not include actual database files) |
+| `contracts` | The single source for cross-platform JSON Schema and DTO generation |
+| `backend/contracts` | Byte-level protocol mirroring for backend source packages, which does not evolve independently |
 | `tests` | Project-level performance tests and fixed samples |
-| `ops/development`, `ops/release`, `ops/deployment` | Local environment, delivery tooling and deployment configuration |
-| `security` | Security guidelines, checks and test navigation |
-| `resources` | Static resources shared across modules, such as fonts |
-| `docs` | Architecture, development, reference material and operations records |
-| `experiments` | Experiments that production code does not depend on |
+| `ops/development`, `ops/release`, `ops/deployment` | Local environment, delivery tools, and deployment configurations |
+| `security` | Security standards, checks, and testing guidelines |
+| `resources` | Static resources shared across modules (e.g., fonts) |
+| `docs` | Architecture, development, reference materials, and operational records |
+| `experiments` | Experiments that are not dependencies of production code |
 
-## Dependency and ownership rules
+## Dependencies and Ownership Rules
 
-- Dedicated resources, unit tests and dev tools live with their module; only cross-module tests go in the root `tests`.
-- Applications depend on their own shared libraries; the frontend does not reference backend implementation and vice versa.
-- Cross-platform protocols must not depend on business implementation; after changing the upstream, sync the mirror and run the parity check.
-- The pipeline does not depend on HTTP request context or the UI and must be independently invocable by offline commands.
-- The data layer does not depend on API routes, job scheduling or model calls. Security checks are still performed by business entry points.
-- Workspace manifests, lock files and `.github` stay where tools require them; no permanent copies of old directories
-  or symlinks for source-path compatibility.
+- Module-specific resources, unit tests, and development tools belong to the module. Only cross-module tests are placed in the root `tests` directory.
+- Applications depend on their own shared libraries. The frontend should not reference backend implementations, and the backend should not reference frontend implementations.
+- Cross-platform protocols should not depend on business implementations. After modifying the upstream, synchronize the mirror and run parity checks.
+- The pipeline should not depend on HTTP request context or the interface and must be independently callable via offline commands.
+- The data layer should not depend on API routes, task scheduling, or model calls. Security checks are still performed by the business entry point.
+- Workspace manifests, lock files, and `.github` should remain in their designated locations. Do not use permanent, old directory copies or symbolic links that are incompatible with the source code path.
 
-## Data and verification
+## Data and Validation
 
-Local API auth config lives by default in `backend/api/auth.local.json`, is not added to Git, and its file permissions
-should be restricted to read/write for the current user only. An explicit `RUST_API_ROOT` still determines a custom config location; the desktop
-uses its original user directory. The default new layout no longer falls back to reading `services/api/auth.local.json`.
-Explicit `RUST_API_KEYS`, `RUST_API_MAX_RUNNING_JOBS`, `RUST_API_SIMPLE_PORT`
-take precedence over the config file, with file values used when unset; an explicitly empty key or a corrupt file errors out clearly
-rather than being silently bypassed. The dev launcher sets the key and port explicitly, and non-loopback listening rejects the default dev key.
+Local API authentication configurations are by default located in `backend/api/auth.local.json` and should not be added to Git. File permissions should be restricted to read and write access for the current user only. The explicit `RUST_API_ROOT` still determines the location of custom configurations; the desktop application uses its existing user directory. By default, the new layout no longer reads `services/api/auth.local.json`.
+Explicitly defined `RUST_API_KEYS`, `RUST_API_MAX_RUNNING_JOBS`, and `RUST_API_SIMPLE_PORT` take precedence over configuration files; if not set, the file values are used. Explicitly empty keys or corrupted files will result in a clear error, and will not be silently bypassed. The development launcher explicitly sets the key and port; non-loopback listening will reject the default development key.
 
-This round only moves source code: existing `data/`, `tmp/`, credentials and job artifact paths stay as they are.
-`var/` is a candidate for future normalization of run artifacts, not a new run root in this round. Test fixtures are
-versioned inputs; test output must not be written back into fixtures or committed to the repository.
+This migration only involves source code: existing `data/`, `tmp/`, credentials, and task output paths remain unchanged.
+`var/` is a candidate for future normalization of runtime artifacts, but is not the new root directory for the runtime in this iteration. Test fixtures are versioned inputs, and test outputs should not be written back to the fixture or committed to the repository.
 
-Protocol check: `python3 backend/contracts/check_parity.py --require-upstream`.
-Frontend, backend, translation, source archive and desktop verification should each be reported separately; static path checks do not mean
-a real release, a Windows install or paid model calls have passed.
+Protocol checks: `python3 backend/contracts/check_parity.py --require-upstream`.
+The frontend, backend, translation, source code archiving, and desktop validation should be reported separately. Static path checks do not indicate that a real release, Windows installation, or paid model call has passed.

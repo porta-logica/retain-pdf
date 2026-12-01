@@ -1,65 +1,63 @@
 > English translation of [docs/core/contributing/testing.md](../../../../../docs/core/contributing/testing.md). The Chinese original is authoritative.
 
-# Testing Contribution Guide
+# Contribution Guidelines for Testing
 
-Test contributions matter as much as code contributions. Professional testers can contribute high-value work without first understanding the whole internal implementation.
+Contributions to testing are just as important as contributions to code. Professional testers don't necessarily need to understand the entire internal implementation to contribute valuable work.
 
-## What you can contribute
+## What You Can Contribute
 
-- Public or anonymized PDF samples, with the expected behavior, page numbers, bboxes, screenshots and job_ids.
-- Regression cases for OCR normalization, translation, formula protection, rendering, downloads, reader, library and resume.
-- Large-sample performance benchmarks, e.g. stage durations, memory use and output size for 100-, 500- and 1000-page PDFs.
-- End-to-end acceptance checklists, e.g. desktop first launch, Docker upgrade, retry after network loss, token errors, job cancellation, re-rendering, bulk deletion.
-- Manual test reports, including environment, version, reproduction steps, expected results, actual results and attachments.
-- Automated test scripts or fixtures, provided they contain no private tokens, real user files or non-public content.
+- Publicly available or anonymized PDF samples, along with the expected behavior, page numbers, bounding boxes (bboxes), screenshots, and job IDs.
+- Regression test cases for OCR normalization, translation, formula protection, rendering, downloading, the reader, the library, and resume processing.
+- Performance benchmarks for large sample sizes, such as the processing time, memory usage, and output size for 100, 500, and 1000-page PDFs.
+- End-to-end acceptance checklists, such as for the initial launch on the desktop, Docker upgrades, retry mechanisms after network interruptions, token errors, task cancellations, re-rendering, and batch deletions.
+- Manual test reports, including the environment, version, reproduction steps, expected results, actual results, and attachments.
+- Automated test scripts or fixtures, but these must not contain private tokens, real user files, or content that cannot be made public.
 
-## Suggested test issue format
+## Suggested Format for Test Issues
 
 ```md
-## 环境
+## Environment
 
-- RetainPDF 版本：
-- 运行方式：桌面端 / Docker / 本地开发
-- 系统和浏览器：
-- OCR provider：
-- 模型 provider：
+- RetainPDF Version:
+- Execution Method: Desktop / Docker / Local Development
+- Operating System and Browser:
+- OCR Provider:
+- Model Provider:
 
-## 样本
+## Sample
 
-- 是否可公开：
-- 页数：
-- 相关页码 / bbox：
-- job_id：
+- Is Publicly Available:
+- Number of Pages:
+- Relevant Page Numbers / Bounding Boxes:
+- Job ID:
 
-## 步骤
+## Steps
 
 1. ...
 2. ...
 
-## 期望结果
+## Expected Result
 
 ...
 
-## 实际结果
+## Actual Result
 
 ...
 
-## 附件
+## Attachments
 
-- 截图 / 脱敏 PDF / 日志 / 事件流片段
+- Screenshots / Anonymized PDF / Logs / Event Stream Snippets
 ```
 
-(Template glossary: 环境 = Environment — RetainPDF version, how it runs: desktop / Docker / local development, OS and browser, OCR provider, model provider; 样本 = Sample — can it be public, page count, relevant pages / bbox, job_id; 步骤 = Steps; 期望结果 = Expected result; 实际结果 = Actual result; 附件 = Attachments — screenshots / anonymized PDF / logs / event stream excerpts.)
+## Suggested Practices for Test Pull Requests (PRs)
 
-## Test PR suggestions
+- Keep fixtures as small as possible. If a problem can be reproduced with 1 to 3 pages, don't submit the entire book.
+- Large files, batches of PDFs, and benchmark outputs should typically be placed in the `experiments/` directory or linked externally. Only small sample sizes that are explicitly needed for automated testing should be submitted to the repository.
+- When adding new tests, explain which bug, module, or user flow they protect against.
+- For performance tests, clearly state the machine environment, sample page count, command used, old processing time, new processing time, and the acceptable range of variation.
+- For visual/rendering issues, try to include the page number, bounding box, screenshot, and expected behavior. Simply saying "it looks wrong" makes it difficult to create a regression test.
 
-- Keep fixtures small; if 1 to 3 pages reproduce it, don't commit a whole book.
-- Large files, batches of PDFs and benchmark output go in `experiments/` or external links by default; only commit small samples that clearly need to be part of automated tests.
-- When adding a test, state which bug, module or user flow it protects.
-- For performance tests, state the machine environment, sample page count, command, old duration, new duration and allowed variance.
-- For visual/rendering problems, attach page numbers, bboxes, screenshots and expected behavior where possible; just saying "it looks wrong" is hard to turn into a regression test.
-
-## Common test entry points
+## Common Test Entry Points
 
 Rust API:
 
@@ -77,7 +75,7 @@ uv run --project "$BACKEND_ROOT" python -m pytest "$BACKEND_ROOT/pipeline/devtoo
 python3 "$BACKEND_ROOT/pipeline/devtools/check_pipeline_architecture.py"
 ```
 
-Frontend and desktop:
+Frontend and Desktop:
 
 ```bash
 npm --prefix frontend/web test
@@ -85,9 +83,9 @@ npm --prefix frontend/web run build
 npm --prefix frontend/desktop run verify-frontend-sync
 ```
 
-`npm --prefix frontend/web test` uses Node's native test runner and focuses on regressions in pure functions that don't depend on a browser or backend services, such as job progress and status shaping.
+`npm --prefix frontend/web test` uses the Node native test runner and prioritizes regression tests for pure functions that do not depend on the browser or backend services, such as task progress and status formatting.
 
-The frontend end-to-end status smoke test actually submits jobs and usually needs a local Rust API, an OCR token, a model key and a sample PDF; run it only when you have these:
+The frontend end-to-end status smoke test actually submits tasks and typically requires a local Rust API, OCR token, model key, and sample PDF. Run this only if you have these prerequisites:
 
 ```bash
 cd frontend/web

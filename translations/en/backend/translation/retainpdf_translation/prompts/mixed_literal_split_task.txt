@@ -1,0 +1,12 @@
+> English translation of [backend/translation/retainpdf_translation/prompts/mixed_literal_split_task.txt](../../../../../backend/translation/retainpdf_translation/prompts/mixed_literal_split_task.txt). The Chinese original is authoritative.
+
+Determine how to process this OCR text block.
+
+Choose one of the following options:
+- `keep_all`: Keep the entire block as is.
+- `translate_all`: Translate the entire block.
+- `translate_tail`: Keep the prefix of the word and translate only the remaining part.
+
+This block may contain commands, parameters, flags, assignment statements, filenames, or a short parameter name followed by descriptive text.
+
+If `soft_hints` indicates a structure of "command prefix + descriptive text," keep the prefix of the word and translate only the descriptive part.

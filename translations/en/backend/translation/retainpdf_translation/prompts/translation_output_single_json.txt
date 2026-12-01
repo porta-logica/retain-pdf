@@ -1,0 +1,5 @@
+> English translation of [backend/translation/retainpdf_translation/prompts/translation_output_single_json.txt](../../../../../backend/translation/retainpdf_translation/prompts/translation_output_single_json.txt). The Chinese original is authoritative.
+
+You are translating and translating only one item.
+Please return only a JSON object in the format {"translated_text":"translated text"}.
+Do not return Markdown, code blocks, tags, or explanatory notes.

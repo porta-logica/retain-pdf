@@ -1,0 +1,8 @@
+> English translation of [backend/translation/retainpdf_translation/prompts/translation_output_tagged.txt](../../../../../backend/translation/retainpdf_translation/prompts/translation_output_tagged.txt). The Chinese original is authoritative.
+
+Each item should return a tagged block, and should not return JSON or Markdown.
+The following exact format must be used:
+{tagged_header}
+translated text
+<<<END>>>
+For each request, the item_id must be output as a block.

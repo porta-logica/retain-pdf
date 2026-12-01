@@ -1,119 +1,117 @@
 > English translation of [docs/core/contributing/process-and-style.md](../../../../../docs/core/contributing/process-and-style.md). The Chinese original is authoritative.
 
-# Issues, PRs, Code Style and Release Notes
+# Issue, Pull Request, Code Style, and Release Notes
 
-## Issue process
+## Issue Process
 
-When filing a bug issue, try to include:
+When submitting a bug report, please include as much of the following as possible:
 
-- RetainPDF version and how it runs: desktop / Docker / local development.
+- RetainPDF version and how it's being run (desktop, Docker, or local development).
 - Operating system and browser.
-- OCR provider, model provider, job workflow.
-- job_id, failing stage, error summary or screenshot.
-- Reproduction steps.
-- Expected and actual results.
-- If a PDF sample is involved, say whether it can be made public; if not, provide minimal screenshots, page numbers, bboxes or an anonymized sample.
+- OCR provider, model provider, and task workflow.
+- job_id, failure stage, error summary, or screenshot.
+- Steps to reproduce the issue.
+- Expected result and actual result.
+- If the report involves PDF samples, indicate whether they can be made public. If not, provide a minimized screenshot, page number, bounding box, or a sanitized sample.
 
-When filing a feature issue, try to include:
+When submitting a feature request, please include as much of the following as possible:
 
-- The use case.
-- How you want it exposed in the frontend/API/command line.
-- Whether it must stay compatible with existing jobs, artifacts, reader, library or Docker delivery.
-- Modules likely affected.
+- Use case.
+- How you envision the feature being exposed through the frontend, API, or command line.
+- Whether the feature needs to be compatible with existing jobs, artifacts, readers, libraries, or Docker deployments.
+- Modules that might be affected.
 
-Do not post security issues, leaked keys or private data in public issues. First contact the maintainers via the chat group in the README or a private GitHub channel; if you can only file publicly, describe only the impact, without keys, real files or identifiable user data.
+For security issues, key leaks, or privacy data concerns, do not post them directly in a public issue. Please contact the maintainers first through the communication channels listed in the README or via a private channel on GitHub. If you must submit an issue publicly, only describe the scope of the impact and do not include keys, real files, or user-identifiable data.
 
-## PR process
+## Pull Request Process
 
-Suggested process:
+Recommended process:
 
-1. Open an issue first, or describe your plan under an existing one — especially for changes spanning Rust/Python/frontend/web/Docker.
-2. Branch from the latest `main`.
-3. Keep the PR focused: one topic at a time.
-4. Add tests along with code changes, or explain why that's not possible yet.
-5. Update the relevant docs.
-6. In the PR description, state clearly what changed, why, and how it was verified.
+1.  Before starting work, open an issue or discuss your proposed solution in an existing issue, especially for changes that span Rust, Python, frontend, web, or Docker.
+2.  Create a new branch from the latest `main` branch.
+3.  Keep your pull request focused, addressing only one topic at a time.
+4.  Include tests or explain why tests are temporarily unavailable with any code changes.
+5.  Update relevant documentation.
+6.  Clearly describe the changes in the pull request description, including what was changed, why, and how to verify it.
 
-Suggested PR description:
+The pull request description should include:
 
 ```md
-## 变更
+## Changes
 
 - ...
 
-## 验证
+## Verification
 
 - [ ] npm run test:api
 - [ ] BACKEND_ROOT="$(python3 .github/scripts/resolve_backend_source.py --print-path)" && python3 "$BACKEND_ROOT/pipeline/devtools/check_pipeline_architecture.py"
 - [ ] npm --prefix frontend/desktop run verify-frontend-sync
 
-## 风险
+## Risks
 
 - ...
 ```
 
-(Headings in the template: 变更 = Changes, 验证 = Verification, 风险 = Risks.)
+If the pull request changes user-visible behavior, please include screenshots, API examples, sample job IDs, or before-and-after comparisons.
 
-If the PR changes user-visible behavior, attach screenshots, API examples, sample job_ids or before/after comparisons.
+## Adhering to Existing Style
 
-## Follow the existing style
+"Adhering to existing module styles and naming conventions" means:
 
-"Follow the existing module style and naming" means:
+-   Look for 2-3 similar implementations in the same directory and follow their naming conventions, error handling, return types, testing practices, and file organization.
+-   If existing modules use names like `*_view`, `*_payload`, `*_manifest`, or `*_contract`, try to use the same naming scheme for new fields or helper functions instead of creating a new set of names like `dto/result/response/entity`.
+-   Avoid reverting to passing the entire `AppState`, global config, or a large dictionary when existing code uses narrow dependency parameters.
+-   Avoid temporarily concatenating JSON in the route if existing APIs use a view/projection layer.
+-   Avoid bypassing existing Python pipeline stages, manifests, or document.v1 to read the raw JSON from the provider.
 
-- First find 2 to 3 similar implementations in the same directory and continue with their naming, error handling, return types, test style and file organization.
-- Where existing modules are named `*_view`, `*_payload`, `*_manifest`, `*_contract`, new fields or helpers should reuse the same vocabulary rather than starting a mix of `dto/result/response/entity`.
-- Where existing code uses narrow dependency parameters, do not regress to passing the whole `AppState`, global config or a big dict.
-- Where existing API responses go through the view/projection layer, do not assemble ad-hoc JSON in the route.
-- Where the existing Python pipeline uses stage specs, manifests and document.v1, do not bypass them to read provider raw JSON directly.
+## When to Introduce Abstractions
 
-## When to add an abstraction
+Avoid introducing new abstraction layers for small, isolated requirements. The following situations typically do not warrant new framework-level abstractions:
 
-Do not introduce a new abstraction system for a single small requirement. These situations usually should not get a framework-style abstraction:
+-   Adding a single field, button, download link, or validation branch.
+-   Having only two call sites with minor code duplication.
+-   Simply making names "more generic" without reducing actual complexity.
+-   Wrapping clear sequential logic in multiple layers of classes, factories, or managers.
 
-- Just adding a field, a button, a download entry or a validation branch.
-- Just a little duplication between two call sites.
-- Just to make names "more generic" without reducing real complexity.
-- Just wrapping clear sequential logic in layers of class/factory/manager.
+You can introduce abstractions when:
 
-When a new abstraction is fine:
+-   The same logic is repeated in more than three places, and it's easy to miss during modifications.
+-   Existing functions have become overly complex, mixing IO, strategies, data transformations, and error handling, making them difficult to test.
+-   The new abstraction can narrow down cross-layer dependencies, such as moving business logic from the route to a service.
+-   The new abstraction can establish a stable contract, such as an artifact manifest, reader region, or translation diagnostics.
 
-- The same logic is already duplicated in 3 or more places and is easy to miss when changing.
-- An existing function mixes IO, policy, data conversion and error handling, making it hard to test.
-- The abstraction narrows cross-layer dependencies, e.g. moving business decisions from a route into a service.
-- The abstraction forms a stable contract, e.g. artifact manifest, reader region, translation diagnostics.
+When introducing a new abstraction, explain in the pull request description:
 
-When adding an abstraction, state in the PR description:
+-   What existing code or dependencies it replaces.
+-   Which layer it belongs to.
+-   Which modules are allowed to depend on it, and which modules should not.
 
-- Which duplication or coupling it replaces.
-- Which layer it belongs to.
-- Which modules may depend on it and which should not.
+## Scope of Changes
 
-## Scope of changes
+-   Do not mix unrelated refactoring with feature-related changes in a pull request. Function fixes, renames, directory migrations, and formatting should be separated.
+-   Avoid making sweeping changes to unrelated files, sorting imports, rearranging CSS, or rewriting historical logic unless that is the goal of the pull request.
+-   Do not commit local keys, tokens, real user files, the `data/db/jobs.db` database, large amounts of output from `data/jobs/*`, the `tmp/*` directory, or large experimental output files.
 
-- Do not mix unrelated refactors into a feature PR. Keep fixes, renames, directory moves and formatting separate where possible.
-- Do not casually touch many unrelated files, sort imports, reorder CSS or rewrite historical logic unless that is the PR's goal.
-- Do not commit local keys, tokens, real user files, `data/db/jobs.db`, large volumes of run artifacts in `data/jobs/*`, `tmp/*` or large experiment outputs.
+## Performance and Large Sample Changes
 
-## Performance and large-sample changes
+Changes to rendering, PDF processing, batch translation, or OCR adapters can significantly impact performance with PDFs of 500 pages or more. When performance is involved, please provide:
 
-Changes to rendering, PDF processing, translation batching or OCR adapters can significantly affect PDFs of 500+ pages. For performance-related changes, consider providing:
+-   Sample page count and file type.
+-   Old and new processing times.
+-   The command or job ID used.
+-   Whether the output PDF content, size, or initial preview experience has changed.
 
-- Sample page count and file type.
-- Old and new durations.
-- The command or job_id used.
-- Whether output PDF content, size or first-screen preview experience changes.
+Large samples, temporary CSV files, and benchmark outputs should be placed in the `experiments/` or `tmp/` directories and should not be committed to the repository by default.
 
-Large samples, temporary CSVs and benchmark outputs belong in `experiments/` or `tmp/` and should not be committed by default.
+## Release and Maintenance
 
-## Release and operations
+Regular contributors typically do not need to create tags or release packages. Maintainers will perform version commits, tagging, GitHub pushes, desktop synchronization, and Docker/release processes separately when releasing.
 
-Ordinary contributors usually don't need to tag or publish packages. Maintainers handle version commits, tags, GitHub pushes, desktop sync and the Docker/Release process separately when releasing.
+If your pull request affects the release package, please indicate in the pull request description:
 
-If your PR affects release packages, state in the PR description:
+-   Whether it affects the desktop bundle.
+-   Whether it affects the Docker runtime configuration.
+-   Whether it requires database migration or compatibility with old jobs.
+-   Whether it requires updating the README, API documentation, or user installation instructions.
 
-- Whether it affects the desktop bundle.
-- Whether it affects the Docker runtime config.
-- Whether a database migration or compatibility with old jobs is needed.
-- Whether the README, API docs or user installation instructions need updating.
-
-For maintainer releases, Docker delivery and production operations records, see [Operations and process records](../../../../../docs/ops/README.md) and the Docker docs.
+Release, Docker deployment, and online maintenance logs are available in the [Operations and Process Documentation](../../ops/README.md) and the Docker documentation.

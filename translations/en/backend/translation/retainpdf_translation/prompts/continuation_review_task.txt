@@ -1,0 +1,12 @@
+> English translation of [backend/translation/retainpdf_translation/prompts/continuation_review_task.txt](../../../../../backend/translation/retainpdf_translation/prompts/continuation_review_task.txt). The Chinese original is authoritative.
+
+For each pair of texts, determine whether `prev_text` and `next_text` should be merged into a single, continuous paragraph before translation.
+Return a JSON object with the following structure:
+```json
+{
+  "decisions": [
+    {"pair_id": "...", "decision": "join" | "break"}
+  ]
+}
+```
+Do not include any additional explanations.

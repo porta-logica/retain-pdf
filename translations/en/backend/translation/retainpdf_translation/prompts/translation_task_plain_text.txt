@@ -1,0 +1,3 @@
+> English translation of [backend/translation/retainpdf_translation/prompts/translation_task_plain_text.txt](../../../../../backend/translation/retainpdf_translation/prompts/translation_task_plain_text.txt). The Chinese original is authoritative.
+
+Please translate the following text into {target_language_name}. Maintain conciseness and accuracy, ensuring that no information or technical details are lost, and aim for a translation that is as close in length to the original text as possible.
