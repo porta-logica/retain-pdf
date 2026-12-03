@@ -14,8 +14,10 @@ from pathlib import Path
 
 DEFAULT_HOST = os.environ.get("RETAIN_PDF_FRONTEND_BIND_HOST", "0.0.0.0")
 DEFAULT_PORT = int(os.environ.get("RETAIN_PDF_FRONTEND_PORT", "40001"))
+# 默认服务本脚本所在的 frontend/web（index.html 所在目录），和 serve_same_origin.py、dev.sh 一致；
+# 以前写死的是作者本机的路径，别的机器上没有 --root 就起不来。
 DEFAULT_ROOT = Path(
-    os.environ.get("RETAIN_PDF_FRONTEND_ROOT", "/home/wxyhgk/tmp/Code/frontend")
+    os.environ.get("RETAIN_PDF_FRONTEND_ROOT", str(Path(__file__).resolve().parents[1]))
 ).resolve()
 DEFAULT_OCR_PROVIDER = os.environ.get("RETAIN_PDF_FRONTEND_OCR_PROVIDER", "").strip()
 DEFAULT_PADDLE_TOKEN = os.environ.get("RETAIN_PDF_FRONTEND_PADDLE_TOKEN", "").strip()
