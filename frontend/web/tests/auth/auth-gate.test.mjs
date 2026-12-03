@@ -88,7 +88,7 @@ test("错误说成人话", () => {
   assert.equal(authErrorText({ code: "ACCOUNT_DISABLED" }), "This account has been disabled. Please contact an administrator.");
   assert.equal(authErrorText({ code: "TOO_MANY_ATTEMPTS", details: { retry_after_secs: 290 } }), "Too many attempts. Please try again in 5 minutes.");
   assert.equal(authErrorText(new TypeError("Failed to fetch")), "Cannot reach the server. Please try again later.");
-  assert.equal(authErrorText({ status: 400, code: "WRONG_PASSWORD", message: "当前密码不对" }), "当前密码不对", "后端的中文说明直接显示");
+  assert.equal(authErrorText({ status: 400, code: "WRONG_PASSWORD", message: "当前密码不对" }), "The current password is incorrect.", "code picks the text; the Chinese message is not shown in the en UI");
   assert.equal(authErrorText({ status: 409, code: "USERNAME_TAKEN", message: "username taken" }), "This username is already taken.");
   assert.equal(authErrorText({ status: 400, code: "WEAK_PASSWORD", details: { min_length: 8 } }), "The password must have at least 8 characters.");
   assert.equal(passwordProblem("short", "short"), "The new password must have at least 8 characters.");

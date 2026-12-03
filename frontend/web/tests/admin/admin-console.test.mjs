@@ -123,7 +123,7 @@ function makeApi(initialUsers) {
     pages: async (id) => ({ unlimited: false, balance: users.find((u) => u.user_id === id)?.page_balance ?? 0, entries: [{ entry_id: 2, delta: -12, kind: "charge", job_id: "job-1", note: "", actor_user_id: "", created_at: "2026-10-10T12:00:00Z" }] }),
     adjustPages: async (id, delta, note) => {
       calls.push(["adjustPages", id, delta, note]);
-      if (id === "u-zhang") throw Object.assign(new Error("扣完余额会变成负数：现在只有 0 页"), { status: 400, code: "PAGE_BALANCE_NEGATIVE" });
+      if (id === "u-zhang") throw Object.assign(new Error("扣完余额会变成负数：现在只有 0 页"), { status: 400, code: "PAGE_BALANCE_NEGATIVE", details: { balance: 0 } });
       users = users.map((u) => (u.user_id === id ? { ...u, page_balance: (u.page_balance || 0) + delta } : u));
       return { balance: users.find((u) => u.user_id === id).page_balance };
     },
@@ -170,7 +170,7 @@ test("账号列表：搜索带上 q、点表头按列排序；勾选后批量发
   click(doc.getElementById("admin-bulk-dialog-confirm"));
   const report = await waitFor(() => host.querySelector("[data-admin-bulk-report]"), "批量结果");
   assert.match(report.textContent, /发放页数：成功 1 个，失败 1 个，跳过 1 个/);
-  assert.match(report.textContent, /zhang：扣完余额会变成负数/);
+  assert.match(report.textContent, /zhang：The balance would become negative: only 0 pages left\./);
   assert.deepEqual(calls.filter(([n]) => n === "adjustPages").map(([, id, delta]) => [id, delta]), [["u-li", 20], ["u-zhang", 20]]);
   await waitFor(() => host.querySelector('[data-auth-user="li"] [data-page-balance]')?.textContent === "30 页", "列表刷新");
   unmount();
