@@ -34,6 +34,7 @@ import { useRecentJobsListDerivation } from "./useRecentJobsListDerivation.js";
 import { useRecentJobsBatchSelection } from "./useRecentJobsBatchSelection.js";
 import { VIEW_TEXT } from "./recent-jobs-library-helpers.js";
 import { useLibraryServices } from "../library-services-context.js";
+import { t } from "@/platform/i18n/index.js";
 
 export function RecentJobsLibrary({ onBatchModeChange }: { onBatchModeChange?: (active: boolean) => void } = {}) {
   const { viewPort, recentJobsStore, actions } = useLibraryServices();
@@ -112,7 +113,7 @@ export function RecentJobsLibrary({ onBatchModeChange }: { onBatchModeChange?: (
   }
 
   return (
-    <section id="library-view" className="library-view" aria-label="图书馆">
+    <section id="library-view" className="library-view" aria-label={t("library.title")}>
       <div id="recent-jobs-scroll-body" className="library-scroll-body" ref={scrollBodyRef}>
         <div id="recent-jobs-summary" className="status-panel-note library-summary">{summary.text}</div>
         <RecentJobsLibraryEmpty

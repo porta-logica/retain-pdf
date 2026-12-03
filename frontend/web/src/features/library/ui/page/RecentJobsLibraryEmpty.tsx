@@ -1,5 +1,6 @@
 import { Button } from "@retainpdf/ui";
 import { EmptyState } from "@/ui/icons/EmptyState.jsx";
+import { t } from "@/platform/i18n/index.js";
 
 type RecentJobsLibraryEmptyProps = {
   mode: string;
@@ -13,17 +14,17 @@ export function RecentJobsLibraryEmpty({ mode, errorMessage, emptyMessage, onUpl
   return (
     <div id="recent-jobs-empty" className={mode === "list" ? "hidden" : undefined}>
       {mode === "loading" ? (
-        <div className="events-empty">正在加载最近任务…</div>
+        <div className="events-empty">{t("library.loading")}</div>
       ) : mode === "error" ? (
         <div className="events-empty">{errorMessage}</div>
       ) : (
         <EmptyState
           instrument="microscope"
-          title={emptyMessage || "暂无最近任务"}
-          hint="上传 PDF 后会出现在这里，处理完成即可阅读。"
+          title={emptyMessage || t("library.empty")}
+          hint={t("library.empty_hint")}
         >
           <Button variant="primary" size="lg" className="empty-state-action" onClick={onUpload}>
-            上传 PDF
+            {t("library.upload_pdf")}
           </Button>
         </EmptyState>
       )}

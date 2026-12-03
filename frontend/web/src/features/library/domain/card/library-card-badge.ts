@@ -25,10 +25,11 @@ import {
 } from "./recent-job-card-presenter.js";
 import { hasReadableTranslation, isOcrOnlyItem } from "./library-card-semantics.js";
 import { isCanceledStatus, isFailedStatus } from "@/platform/contracts/job-status.js";
+import { t } from "@/platform/i18n/index.js";
 
 function ocrDoneBadge(): LibraryCardBadge {
   return {
-    label: "OCR 完成",
+    label: t("library.badge.ocr_done"),
     icon: "scan-text",
     cls: "bg-secondary text-secondary-foreground",
   };
@@ -41,7 +42,7 @@ function ocrDoneBadge(): LibraryCardBadge {
 export function libraryCardBadge(item: LibraryCardItem = {}): LibraryCardBadge | null {
   if (isLibraryOnlyItem(item)) {
     return {
-      label: "存档",
+      label: t("library.badge.archived"),
       icon: "archive",
       cls: "border border-border bg-white/95 text-muted-foreground",
     };
@@ -49,7 +50,7 @@ export function libraryCardBadge(item: LibraryCardItem = {}): LibraryCardBadge |
 
   if (!item.status && (item.runtime_pending || item.runtime_unavailable)) {
     return {
-      label: item.runtime_pending ? "读取状态…" : "状态待刷新",
+      label: item.runtime_pending ? t("library.badge.loading_status") : t("library.badge.status_stale"),
       icon: "clock",
       cls: "bg-muted text-muted-foreground",
     };
@@ -63,20 +64,20 @@ export function libraryCardBadge(item: LibraryCardItem = {}): LibraryCardBadge |
     // 书坏了 —— 降成次要提示：白底、红字、细边框，阅读入口照旧是对照阅读。
     if (hasReadableTranslation(item)) {
       return {
-        label: "更新失败",
+        label: t("library.badge.update_failed"),
         icon: "alert",
         cls: "border border-destructive/25 bg-white/95 text-destructive",
       };
     }
     return {
-      label: "失败",
+      label: t("library.badge.failed"),
       icon: "alert",
       cls: "bg-destructive/12 text-destructive",
     };
   }
   if (isCanceledStatus(status) || stageKey === "canceled") {
     return {
-      label: "已取消",
+      label: t("library.badge.canceled"),
       icon: "clock",
       cls: "bg-muted text-muted-foreground",
     };

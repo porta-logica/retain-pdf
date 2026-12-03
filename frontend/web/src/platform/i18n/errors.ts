@@ -1,9 +1,9 @@
 // API errors -> translated text (decision: docs/ops/planning/i18n/20261201-i18n-error-reasons.md).
 //
 // The backend's stable identifiers pick the catalog key; its Chinese `message` is never parsed:
+//   0. zh-CN UI only: the backend's Chinese `message` as-is (upstream's own wording and behaviour)
 //   1. errors.<error.code>.<details.reason>   when the error has a reason and the key exists
 //   2. errors.<error.code>                    when the key exists
-//   3. the Chinese `message` as-is            only in the zh-CN UI (more specific than any fallback)
 //   4. errors.http.401 / 403                  (these say more than an action-specific fallback)
 //   5. the caller's fallback text             e.g. "Sign-in failed. Please try again later."
 //   6. errors.http.<status>, then errors.generic
@@ -80,10 +80,10 @@ export function errorMessage(error: unknown, fallback?: string): string {
   const code = `${e.code || ""}`.toUpperCase();
   const params = { ...toParams(details), ...(DERIVED[code]?.(details) ?? {}) };
 
+  if (getLanguage() === "zh-CN" && e.message && HAS_CJK.test(e.message)) return e.message;
   const key = errorKey(e);
   const known = key ? tryTranslate(key, params) : null;
   if (known) return known;
-  if (getLanguage() === "zh-CN" && e.message && HAS_CJK.test(e.message)) return e.message;
   if (e.status === 401 || e.status === 403) {
     const auth = tryTranslate(`errors.http.${e.status}`, params);
     if (auth) return auth;

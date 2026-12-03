@@ -16,6 +16,7 @@ import type { LibraryCardItem } from "../../domain/types.js";
 import {
   recentJobTitle,
 } from "../../domain/card/recent-job-card-presenter.js";
+import { t } from "@/platform/i18n/index.js";
 
 function formatDate(value: string | null | undefined) {
   const raw = `${value || ""}`.trim();
@@ -179,7 +180,7 @@ function BookListRowImpl({
 
       <div className="relative min-w-0 flex-1 pr-2 pt-0.5">
         <h3 className="recent-job-id line-clamp-2 min-w-0 text-sm font-semibold leading-snug text-foreground" title={fullTitle}>{title}</h3>
-        <p className="mt-2 text-[11px] tabular-nums text-muted-foreground/55">{pageCount} 页 · 更新 {formatDate(item.updated_at)}</p>
+        <p className="mt-2 text-[11px] tabular-nums text-muted-foreground/55">{t("library.pages_updated", { count: Number(pageCount) || 0, date: formatDate(item.updated_at) })}</p>
       </div>
 
       {batchMode ? null : (

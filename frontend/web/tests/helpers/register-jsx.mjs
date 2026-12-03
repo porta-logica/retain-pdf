@@ -11,3 +11,6 @@ if (!("navigator" in globalThis)) {
 }
 
 register(new URL("./jsx-loader.mjs", import.meta.url));
+
+// Fork only: run tests in the zh-CN UI (see fork-test-language.mjs).
+await import("./fork-test-language.mjs");

@@ -14,6 +14,7 @@ import type {
 } from "../types.js";
 import { friendlyTranslateError, type ErrorLike } from "./error-messages.js";
 import { assembleOcrPayload, assembleTranslatePayload } from "./submit-payloads.js";
+import { t } from "@/platform/i18n/index.js";
 
 export function createDocumentSubmitActions({
   buildTranslateConfig,
@@ -86,9 +87,9 @@ export function createDocumentSubmitActions({
       if (isRefusedSubmission(error)) throw error;
       const message = typeof error === "string" ? error : `${(error as Error)?.message || error || ""}`;
       if (/(token|key|凭据|令牌|密钥|credential)/i.test(message)) {
-        throw new Error("OCR 需要先在「设置」里配置 OCR 凭据后再试。");
+        throw new Error(t("library.error.ocr_needs_credentials"));
       }
-      throw new Error(message || "发起 OCR 失败，请稍后重试。");
+      throw new Error(message || t("library.error.ocr_failed"));
     } finally {
       ocrDocumentIds.delete(normalizedId);
     }

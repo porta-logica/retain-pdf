@@ -7,6 +7,7 @@ import {
 import type { LibraryCardItem } from "../types.js";
 import { escapeAttribute, truncateDisplayName } from "@/platform/utils/html-formatting.js";
 import { JOB_STATUS_LABELS, isActiveJobStatus, jobStatusLabel, normalizeJobStatus } from "@retainpdf/domain/job";
+import { t } from "@/platform/i18n/index.js";
 
 export function recentJobStatusLabel(status: unknown) {
   return jobStatusLabel(status, { idleLabel: "-" });
@@ -56,11 +57,11 @@ export function stageKeyForRecentJobLabel(item: LibraryCardItem = {}) {
 export function recentJobStageLabel(item: LibraryCardItem | null | undefined) {
   switch (stageKeyForRecentJobLabel(item ?? undefined)) {
     case "ocr":
-      return "OCR 中";
+      return t("library.stage.ocr");
     case "translate":
-      return "翻译中";
+      return t("library.stage.translate");
     case "render":
-      return "渲染中";
+      return t("library.stage.render");
     case "done":
       return JOB_STATUS_LABELS.succeeded;
     case "queued":

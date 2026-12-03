@@ -13,6 +13,7 @@ import type {
   LibrarySearchHit,
   LibrarySearchPorts,
 } from "./index.js";
+import { t } from "@/platform/i18n/index.js";
 
 function Snippet({ text }: { text?: string }) {
   return (
@@ -33,11 +34,11 @@ function SearchHit({ hit, onOpenReader }: { hit: LibrarySearchHit; onOpenReader:
       className="lib-search-hit"
       // 契约的 BlockSearchHit 是 interface，没有索引签名；展开成对象字面量才能当锚点传。
       onClick={() => onOpenReader({ ...hit })}
-      title={`第 ${Number(hit.page_idx) + 1} 页 · ${hit.block_id}`}
+      title={`${t("library.search.page", { page: Number(hit.page_idx) + 1 })} · ${hit.block_id}`}
     >
       <Snippet text={hit.source_snippet} />
       {hit.translated_snippet ? <Snippet text={hit.translated_snippet} /> : null}
-      <span className="lib-search-hit-meta">第 {Number(hit.page_idx) + 1} 页</span>
+      <span className="lib-search-hit-meta">{t("library.search.page", { page: Number(hit.page_idx) + 1 })}</span>
     </button>
   );
 }
@@ -57,14 +58,14 @@ function DocumentRow({ doc, onOpenReader, onCycleStatus }: {
       >
         <span className="lib-search-doc-title">{doc.title || doc.source_filename}</span>
         <span className="lib-search-doc-meta">
-          {doc.page_count} 页
+          {t("library.pages", { count: Number(doc.page_count) || 0 })}
         </span>
       </button>
       <button
         type="button"
         className={`lib-search-doc-status is-${doc.reading_status}`}
         onClick={() => onCycleStatus(doc)}
-        title="点击切换阅读状态"
+        title={t("library.search.toggle_reading")}
       >
         {meta.label}
       </button>
@@ -73,7 +74,7 @@ function DocumentRow({ doc, onOpenReader, onCycleStatus }: {
 }
 
 const STATUS_FILTER_OPTIONS = [
-  { value: "", label: "全部" },
+  { value: "", get label() { return t("library.reading.all"); } },
   ...Object.entries(READING_STATUS_META).map(([value, meta]) => ({ value, label: meta.label })),
 ];
 
@@ -128,7 +129,7 @@ function LibrarySearchPanel({ ports }: { ports: LibrarySearchPorts }) {
         setError("");
       } catch (searchError) {
         if (requestSeqRef.current === seq) {
-          setError((searchError as { message?: string } | null)?.message || "检索失败");
+          setError((searchError as { message?: string } | null)?.message || t("library.search.failed"));
         }
       } finally {
         if (requestSeqRef.current === seq) {
@@ -168,13 +169,13 @@ function LibrarySearchPanel({ ports }: { ports: LibrarySearchPorts }) {
   const matchedDocuments = filterDocuments(documents, { query: trimmed, readingStatus: statusFilter });
 
   return (
-    <div className="lib-search-panel" role="region" aria-label="库检索结果">
+    <div className="lib-search-panel" role="region" aria-label={t("library.search.region")}>
       <div className="lib-search-head">
-        <strong>库检索</strong>
-        <span className="lib-search-status">{busy ? "检索中…" : error || `${hits.length} 条全文命中 · ${matchedDocuments.length} 篇文档`}</span>
+        <strong>{t("library.search.title")}</strong>
+        <span className="lib-search-status">{busy ? t("library.search.busy") : error || t("library.search.summary", { hits: hits.length, docs: matchedDocuments.length })}</span>
         <SegmentedControl
           size="sm"
-          label="按阅读状态过滤"
+          label={t("library.search.reading_filter")}
           value={statusFilter}
           onChange={setStatusFilter}
           options={STATUS_FILTER_OPTIONS}
@@ -182,7 +183,7 @@ function LibrarySearchPanel({ ports }: { ports: LibrarySearchPorts }) {
       </div>
       {hits.length > 0 && (
         <section className="lib-search-section">
-          <h4>全文命中</h4>
+          <h4>{t("library.search.hits")}</h4>
           <div className="lib-search-hits">
             {hits.map((hit) => (
               <SearchHit key={`${hit.job_id}-${hit.page_idx}-${hit.block_id}`} hit={hit} onOpenReader={ports.openReader} />
@@ -191,9 +192,9 @@ function LibrarySearchPanel({ ports }: { ports: LibrarySearchPorts }) {
         </section>
       )}
       <section className="lib-search-section">
-        <h4>文档</h4>
+        <h4>{t("library.search.documents")}</h4>
         {matchedDocuments.length === 0
-          ? <p className="lib-search-empty">没有匹配的文档</p>
+          ? <p className="lib-search-empty">{t("library.search.no_documents")}</p>
           : (
             <div className="lib-search-docs">
               {matchedDocuments.map((doc) => (
@@ -208,7 +209,7 @@ function LibrarySearchPanel({ ports }: { ports: LibrarySearchPorts }) {
 
 export function mountLibrarySearchApp(host: HTMLElement, ports: LibrarySearchPorts) {
   const root = createRoot(host);
-  root.render(<ErrorBoundary scope="section" label="搜索"><LibrarySearchPanel ports={ports} /></ErrorBoundary>);
+  root.render(<ErrorBoundary scope="section" label={t("library.search.label")}><LibrarySearchPanel ports={ports} /></ErrorBoundary>);
   return {
     unmount: () => root.unmount(),
   };

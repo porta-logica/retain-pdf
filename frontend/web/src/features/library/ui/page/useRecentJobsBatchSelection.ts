@@ -6,6 +6,7 @@ import type {
   LibraryCardItem,
 } from "../../domain/types.js";
 import { libraryItemDocumentId } from "./recent-jobs-library-helpers.js";
+import { t } from "@/platform/i18n/index.js";
 
 /**
  * 批量「加入合集」只用合集的这两件事。按形状接（合集控制器正好满足），不引用合集功能：
@@ -114,9 +115,9 @@ export function useRecentJobsBatchSelection({
   }
 
   function reportBatchDeleteResult(confirmed: number, failed: number) {
-    if (failed === 0) toast.success(`已删除 ${confirmed} 篇`);
-    else if (confirmed > 0) toast.warning(`已删除 ${confirmed} 篇，${failed} 篇失败`);
-    else toast.error("删除失败，请稍后重试");
+    if (failed === 0) toast.success(t("library.batch.deleted", { count: confirmed }));
+    else if (confirmed > 0) toast.warning(t("library.batch.deleted_partly", { count: confirmed, failed }));
+    else toast.error(t("library.batch.delete_failed"));
   }
 
   async function confirmBatchDelete() {
@@ -131,7 +132,7 @@ export function useRecentJobsBatchSelection({
       setBatchMode(false);
       setPendingDeleteIds(null);
     } catch (err) {
-      toast.error((err as { message?: string } | null)?.message || "删除失败，请稍后重试");
+      toast.error((err as { message?: string } | null)?.message || t("library.batch.delete_failed"));
       setPendingDeleteIds(null);
     } finally {
       setBatchBusy(false);
@@ -144,10 +145,10 @@ export function useRecentJobsBatchSelection({
     setBatchBusy(true);
     try {
       await collectionsController.addDocuments(collectionId, ids);
-      toast.success(`已加入合集，共 ${ids.length} 篇`);
+      toast.success(t("library.batch.added_to_collection", { count: ids.length }));
       setBatchMode(false);
     } catch (err) {
-      toast.error((err as { message?: string } | null)?.message || "加入合集失败，请稍后重试");
+      toast.error((err as { message?: string } | null)?.message || t("library.batch.add_failed"));
     } finally {
       setBatchBusy(false);
     }

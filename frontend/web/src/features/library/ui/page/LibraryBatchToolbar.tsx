@@ -8,6 +8,7 @@
 import type { SVGProps } from "react";
 import { Button, Menu } from "@retainpdf/ui";
 import type { CollectionRecord } from "@retainpdf/contracts/library-documents";
+import { t } from "@/platform/i18n/index.js";
 
 type LibraryBatchToolbarProps = {
   count: number;
@@ -52,26 +53,26 @@ export function LibraryBatchToolbar({
   const hasSelection = count > 0;
 
   return (
-    <div className="library-search-dock" aria-label="批量操作工具栏">
+    <div className="library-search-dock" aria-label={t("library.batch.toolbar_aria")}>
       <div className="library-search-batchbar">
-        <Button variant="ghost" size="sm" className="text-muted-foreground" onClick={onCancel}>取消</Button>
+        <Button variant="ghost" size="sm" className="text-muted-foreground" onClick={onCancel}>{t("library.batch.cancel")}</Button>
 
         <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
-          已选 {count}{Number.isFinite(totalSelectable) ? ` / ${totalSelectable}` : ""}
+          {Number.isFinite(totalSelectable) ? t("library.batch.selected_of", { count, total: totalSelectable }) : t("library.batch.selected", { count })}
         </span>
 
         <Button variant="secondary" size="sm" disabled={busy || !totalSelectable} onClick={onSelectAll}>
-          {allSelected ? "取消全选" : `全选已加载${Number.isFinite(totalSelectable) ? `(${totalSelectable})` : ""}`}
+          {allSelected ? t("library.batch.deselect_all") : Number.isFinite(totalSelectable) ? t("library.batch.select_loaded_count", { total: totalSelectable }) : t("library.batch.select_loaded")}
         </Button>
 
         <div className="ml-auto flex shrink-0 items-center gap-2">
           <Menu
             align="end"
-            label="选择合集"
+            label={t("library.batch.choose_collection")}
             trigger={(
               <Button variant="secondary" size="sm" disabled={busy || !hasSelection || collections.length === 0}>
                 <IconFolderPlus className="opacity-70" />
-                加入合集
+                {t("library.batch.add_to_collection")}
               </Button>
             )}
             items={collections.map((c) => ({
@@ -83,7 +84,7 @@ export function LibraryBatchToolbar({
 
           <Button variant="danger" size="sm" disabled={busy || !hasSelection} onClick={onDelete}>
             <IconTrash />
-            删除
+            {t("library.batch.delete")}
           </Button>
         </div>
       </div>

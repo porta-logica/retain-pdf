@@ -4,6 +4,7 @@
 import type * as React from "react";
 import { IconButton, cn } from "@retainpdf/ui";
 import type { BookCardAction, LibraryCardItem } from "../../../domain/types.js";
+import { t } from "@/platform/i18n/index.js";
 
 function IconEye(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -56,7 +57,7 @@ export function BookCardActionButton({
   item?: LibraryCardItem;
   className?: string;
 }) {
-  const label = `${action?.label || action?.id || "操作"}`.trim();
+  const label = `${action?.label || action?.id || t("library.action_fallback")}`.trim();
   return (
     <IconButton
       variant="secondary"

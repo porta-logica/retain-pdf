@@ -15,6 +15,7 @@ import type { RecentJobsStatePort } from "./state.js";
 
 export type { RecentJobsInvocationSummary } from "./pagination.js";
 import type { RecentJobsInvocationSummary } from "./pagination.js";
+import { t } from "@/platform/i18n/index.js";
 
 export interface RecentJobsRenderListOptions {
   items?: LibraryJobItem[];
@@ -174,7 +175,7 @@ export function commitRecentJobsEmpty({
   recentJobsStatePort.setItems([]);
   recentJobsStatePort.setHasMore(false);
   homeStatePort.setRecentJobsLoadingState(RECENT_JOBS_LOADING_STATES.READY);
-  const message = `${query || ""}`.trim() ? "没有匹配的书籍" : "暂无最近任务";
+  const message = `${query || ""}`.trim() ? t("library.empty_search") : t("library.empty");
   return { message };
 }
 
@@ -192,7 +193,7 @@ export function commitRecentJobsError({
   homeStatePort,
   recentJobsStatePort,
 }: CommitRecentJobsErrorOptions): { message: string } {
-  const message = error?.message || "读取最近任务失败";
+  const message = error?.message || t("library.load_failed");
   if (!reset) {
     recentJobsStatePort.setHasMore(false);
   }

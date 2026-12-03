@@ -104,7 +104,106 @@ export type I18nKey =
   | "errors.http.409"
   | "errors.http.429"
   | "errors.http.500"
-  | "errors.network";
+  | "errors.network"
+  | "library.action_fallback"
+  | "library.all_books"
+  | "library.badge.archived"
+  | "library.badge.canceled"
+  | "library.badge.failed"
+  | "library.badge.loading_status"
+  | "library.badge.ocr_done"
+  | "library.badge.status_stale"
+  | "library.badge.update_failed"
+  | "library.batch.add_failed"
+  | "library.batch.add_to_collection"
+  | "library.batch.added_to_collection"
+  | "library.batch.cancel"
+  | "library.batch.choose_collection"
+  | "library.batch.delete"
+  | "library.batch.delete_confirm"
+  | "library.batch.delete_description"
+  | "library.batch.delete_failed"
+  | "library.batch.delete_title"
+  | "library.batch.deleted"
+  | "library.batch.deleted_partly"
+  | "library.batch.deselect_all"
+  | "library.batch.select_loaded"
+  | "library.batch.select_loaded_count"
+  | "library.batch.selected"
+  | "library.batch.selected_of"
+  | "library.batch.toggle"
+  | "library.batch.toggle_aria"
+  | "library.batch.toolbar_aria"
+  | "library.card.read_compare"
+  | "library.card.read_source"
+  | "library.card.translate"
+  | "library.card.view_ocr"
+  | "library.empty"
+  | "library.empty_hint"
+  | "library.empty_search"
+  | "library.error.delete_blocked_active"
+  | "library.error.delete_blocked_dependents"
+  | "library.error.delete_failed"
+  | "library.error.ocr_failed"
+  | "library.error.ocr_needs_credentials"
+  | "library.error.ocr_not_reusable"
+  | "library.error.ocr_pages_missing"
+  | "library.error.translate_failed"
+  | "library.error.translate_needs_api"
+  | "library.error.translate_needs_credentials"
+  | "library.filter.active"
+  | "library.filter.all"
+  | "library.filter.aria"
+  | "library.filter.button"
+  | "library.filter.clear"
+  | "library.filter.done"
+  | "library.filter.failed"
+  | "library.filter.ocr"
+  | "library.filter.status"
+  | "library.filter.untranslated"
+  | "library.load_failed"
+  | "library.load_more"
+  | "library.load_more_loading"
+  | "library.loading"
+  | "library.missing_job_id"
+  | "library.missing_job_id_compare"
+  | "library.pages"
+  | "library.pages_updated"
+  | "library.reading.all"
+  | "library.reading.done"
+  | "library.reading.reading"
+  | "library.reading.unread"
+  | "library.retry.failed"
+  | "library.retry.timeout"
+  | "library.retry.unreachable"
+  | "library.retry.with_message"
+  | "library.search.busy"
+  | "library.search.documents"
+  | "library.search.failed"
+  | "library.search.hits"
+  | "library.search.label"
+  | "library.search.no_documents"
+  | "library.search.page"
+  | "library.search.reading_filter"
+  | "library.search.region"
+  | "library.search.summary"
+  | "library.search.title"
+  | "library.search.toggle_reading"
+  | "library.sort.created"
+  | "library.sort.label"
+  | "library.sort.opened"
+  | "library.sort.title"
+  | "library.sort.updated"
+  | "library.stage.ocr"
+  | "library.stage.render"
+  | "library.stage.translate"
+  | "library.title"
+  | "library.upload_pdf"
+  | "library.view.grid"
+  | "library.view.grid_aria"
+  | "library.view.label"
+  | "library.view.list"
+  | "library.view.list_aria";
 export const RESOURCES: Record<string, Record<string, string>> = {
   "en": {
     "auth.change_password.confirm_new_password": "Repeat new password",
@@ -193,7 +292,106 @@ export const RESOURCES: Record<string, Record<string, string>> = {
     "errors.http.409": "This is not possible in the current state.",
     "errors.http.429": "Too many requests. Please try again later.",
     "errors.http.500": "Server error. Please try again later.",
-    "errors.network": "Cannot reach the server. Please try again later."
+    "errors.network": "Cannot reach the server. Please try again later.",
+    "library.action_fallback": "Action",
+    "library.all_books": "All books",
+    "library.badge.archived": "Archived",
+    "library.badge.canceled": "Canceled",
+    "library.badge.failed": "Failed",
+    "library.badge.loading_status": "Loading status…",
+    "library.badge.ocr_done": "OCR done",
+    "library.badge.status_stale": "Status pending refresh",
+    "library.badge.update_failed": "Update failed",
+    "library.batch.add_failed": "Adding to the collection failed. Please try again later.",
+    "library.batch.add_to_collection": "Add to collection",
+    "library.batch.added_to_collection": "{count, plural, one {Added # document to the collection} other {Added # documents to the collection}}",
+    "library.batch.cancel": "Cancel",
+    "library.batch.choose_collection": "Choose collection",
+    "library.batch.delete": "Delete",
+    "library.batch.delete_confirm": "Delete",
+    "library.batch.delete_description": "{count, plural, one {# document will be deleted permanently. This cannot be undone.} other {# documents will be deleted permanently. This cannot be undone.}}",
+    "library.batch.delete_failed": "Deleting failed. Please try again later.",
+    "library.batch.delete_title": "Delete selected documents?",
+    "library.batch.deleted": "{count, plural, one {Deleted # document} other {Deleted # documents}}",
+    "library.batch.deleted_partly": "Deleted {count}, {failed} failed",
+    "library.batch.deselect_all": "Deselect all",
+    "library.batch.select_loaded": "Select all loaded",
+    "library.batch.select_loaded_count": "Select all loaded ({total})",
+    "library.batch.selected": "{count} selected",
+    "library.batch.selected_of": "{count} / {total} selected",
+    "library.batch.toggle": "Select",
+    "library.batch.toggle_aria": "Batch actions",
+    "library.batch.toolbar_aria": "Batch actions toolbar",
+    "library.card.read_compare": "Side by side",
+    "library.card.read_source": "Read original",
+    "library.card.translate": "Translate",
+    "library.card.view_ocr": "View OCR",
+    "library.empty": "No recent jobs yet",
+    "library.empty_hint": "Uploaded PDFs appear here and can be read once processing is done.",
+    "library.empty_search": "No matching books",
+    "library.error.delete_blocked_active": "There are queued or running jobs; cancel them before deleting.",
+    "library.error.delete_blocked_dependents": "Other jobs use this job's results (e.g. versions re-rendered with another font); delete those first.",
+    "library.error.delete_failed": "Deleting the document failed",
+    "library.error.ocr_failed": "Starting OCR failed. Please try again later.",
+    "library.error.ocr_needs_credentials": "OCR needs an OCR credential: set it up under Settings and try again.",
+    "library.error.ocr_not_reusable": "The existing OCR results cannot be reused right now, so nothing was recognized again. Run OCR again and retry.",
+    "library.error.ocr_pages_missing": "The existing OCR does not cover the selected pages, so nothing was recognized again. Run OCR for the missing pages first.",
+    "library.error.translate_failed": "Starting the translation failed. Please try again later.",
+    "library.error.translate_needs_api": "Translation needs a translation API: set it up under Settings and try again.",
+    "library.error.translate_needs_credentials": "Translation needs OCR / translation credentials: set them up under Settings and try again.",
+    "library.filter.active": "Processing",
+    "library.filter.all": "All",
+    "library.filter.aria": "Filter library",
+    "library.filter.button": "Filter",
+    "library.filter.clear": "Clear filter",
+    "library.filter.done": "Translated",
+    "library.filter.failed": "Failed",
+    "library.filter.ocr": "OCR only",
+    "library.filter.status": "Processing status",
+    "library.filter.untranslated": "Saved only",
+    "library.load_failed": "Could not load recent jobs",
+    "library.load_more": "More",
+    "library.load_more_loading": "Loading…",
+    "library.loading": "Loading recent jobs…",
+    "library.missing_job_id": "This job has no job_id and cannot be opened.",
+    "library.missing_job_id_compare": "This job has no job_id; the side-by-side view cannot be opened.",
+    "library.pages": "{count, plural, one {# page} other {# pages}}",
+    "library.pages_updated": "{count, plural, one {# page} other {# pages}} · updated {date}",
+    "library.reading.all": "All",
+    "library.reading.done": "Finished",
+    "library.reading.reading": "Reading",
+    "library.reading.unread": "Unread",
+    "library.retry.failed": "Could not load recent jobs, retrying automatically…",
+    "library.retry.timeout": "The backend is not responding, retrying automatically…",
+    "library.retry.unreachable": "Cannot reach the backend, retrying automatically…",
+    "library.retry.with_message": "{message} (retrying automatically…)",
+    "library.search.busy": "Searching…",
+    "library.search.documents": "Documents",
+    "library.search.failed": "Search failed",
+    "library.search.hits": "Full-text hits",
+    "library.search.label": "Search",
+    "library.search.no_documents": "No matching documents",
+    "library.search.page": "Page {page}",
+    "library.search.reading_filter": "Filter by reading status",
+    "library.search.region": "Library search results",
+    "library.search.summary": "{hits, plural, one {# full-text hit} other {# full-text hits}} · {docs, plural, one {# document} other {# documents}}",
+    "library.search.title": "Library search",
+    "library.search.toggle_reading": "Click to change the reading status",
+    "library.sort.created": "Recently uploaded",
+    "library.sort.label": "Sort by",
+    "library.sort.opened": "Recently read",
+    "library.sort.title": "Title",
+    "library.sort.updated": "Recently updated",
+    "library.stage.ocr": "OCR running",
+    "library.stage.render": "Rendering",
+    "library.stage.translate": "Translating",
+    "library.title": "Library",
+    "library.upload_pdf": "Upload PDF",
+    "library.view.grid": "Grid",
+    "library.view.grid_aria": "Grid view",
+    "library.view.label": "View",
+    "library.view.list": "List",
+    "library.view.list_aria": "List view"
   },
   "de": {
     "auth.change_password.confirm_new_password": "Neues Passwort wiederholen",
@@ -282,7 +480,106 @@ export const RESOURCES: Record<string, Record<string, string>> = {
     "errors.http.409": "Das ist im aktuellen Zustand nicht möglich.",
     "errors.http.429": "Zu viele Anfragen. Bitte später erneut versuchen.",
     "errors.http.500": "Serverfehler. Bitte später erneut versuchen.",
-    "errors.network": "Der Server ist nicht erreichbar. Bitte später erneut versuchen."
+    "errors.network": "Der Server ist nicht erreichbar. Bitte später erneut versuchen.",
+    "library.action_fallback": "Aktion",
+    "library.all_books": "Alle Bücher",
+    "library.badge.archived": "Archiviert",
+    "library.badge.canceled": "Abgebrochen",
+    "library.badge.failed": "Fehlgeschlagen",
+    "library.badge.loading_status": "Status wird geladen…",
+    "library.badge.ocr_done": "OCR fertig",
+    "library.badge.status_stale": "Status wird aktualisiert",
+    "library.badge.update_failed": "Aktualisierung fehlgeschlagen",
+    "library.batch.add_failed": "Hinzufügen zur Sammlung fehlgeschlagen. Bitte später erneut versuchen.",
+    "library.batch.add_to_collection": "Zur Sammlung hinzufügen",
+    "library.batch.added_to_collection": "{count, plural, one {# Dokument zur Sammlung hinzugefügt} other {# Dokumente zur Sammlung hinzugefügt}}",
+    "library.batch.cancel": "Abbrechen",
+    "library.batch.choose_collection": "Sammlung wählen",
+    "library.batch.delete": "Löschen",
+    "library.batch.delete_confirm": "Löschen",
+    "library.batch.delete_description": "{count, plural, one {# Dokument wird endgültig gelöscht. Das kann nicht rückgängig gemacht werden.} other {# Dokumente werden endgültig gelöscht. Das kann nicht rückgängig gemacht werden.}}",
+    "library.batch.delete_failed": "Löschen fehlgeschlagen. Bitte später erneut versuchen.",
+    "library.batch.delete_title": "Ausgewählte Dokumente löschen?",
+    "library.batch.deleted": "{count, plural, one {# Dokument gelöscht} other {# Dokumente gelöscht}}",
+    "library.batch.deleted_partly": "{count} gelöscht, {failed} fehlgeschlagen",
+    "library.batch.deselect_all": "Auswahl aufheben",
+    "library.batch.select_loaded": "Alle geladenen auswählen",
+    "library.batch.select_loaded_count": "Alle geladenen auswählen ({total})",
+    "library.batch.selected": "{count} ausgewählt",
+    "library.batch.selected_of": "{count} / {total} ausgewählt",
+    "library.batch.toggle": "Auswählen",
+    "library.batch.toggle_aria": "Stapelaktionen",
+    "library.batch.toolbar_aria": "Werkzeugleiste für Stapelaktionen",
+    "library.card.read_compare": "Gegenüberstellung",
+    "library.card.read_source": "Original lesen",
+    "library.card.translate": "Übersetzen",
+    "library.card.view_ocr": "OCR ansehen",
+    "library.empty": "Noch keine Aufträge",
+    "library.empty_hint": "Hochgeladene PDFs erscheinen hier und können gelesen werden, sobald die Verarbeitung fertig ist.",
+    "library.empty_search": "Keine passenden Bücher",
+    "library.error.delete_blocked_active": "Es gibt wartende oder laufende Aufträge; bitte vor dem Löschen abbrechen.",
+    "library.error.delete_blocked_dependents": "Andere Aufträge verwenden Ergebnisse dieses Auftrags (z. B. mit anderer Schrift neu gerenderte Versionen); bitte diese zuerst löschen.",
+    "library.error.delete_failed": "Löschen des Dokuments fehlgeschlagen",
+    "library.error.ocr_failed": "OCR konnte nicht gestartet werden. Bitte später erneut versuchen.",
+    "library.error.ocr_needs_credentials": "OCR braucht Zugangsdaten: bitte unter Einstellungen einrichten und erneut versuchen.",
+    "library.error.ocr_not_reusable": "Die vorhandenen OCR-Ergebnisse sind gerade nicht wiederverwendbar; es wurde nichts neu erkannt. Bitte OCR erneut ausführen und es nochmals versuchen.",
+    "library.error.ocr_pages_missing": "Die vorhandene OCR deckt die gewählten Seiten nicht ab; es wurde nichts neu erkannt. Bitte zuerst OCR für die fehlenden Seiten ausführen.",
+    "library.error.translate_failed": "Die Übersetzung konnte nicht gestartet werden. Bitte später erneut versuchen.",
+    "library.error.translate_needs_api": "Die Übersetzung braucht eine Übersetzungs-API: bitte unter Einstellungen einrichten und erneut versuchen.",
+    "library.error.translate_needs_credentials": "Die Übersetzung braucht OCR-/Übersetzungs-Zugangsdaten: bitte unter Einstellungen einrichten und erneut versuchen.",
+    "library.filter.active": "In Bearbeitung",
+    "library.filter.all": "Alle",
+    "library.filter.aria": "Bibliothek filtern",
+    "library.filter.button": "Filter",
+    "library.filter.clear": "Filter zurücksetzen",
+    "library.filter.done": "Übersetzt",
+    "library.filter.failed": "Fehlgeschlagen",
+    "library.filter.ocr": "Nur OCR",
+    "library.filter.status": "Verarbeitungsstatus",
+    "library.filter.untranslated": "Nur gespeichert",
+    "library.load_failed": "Aufträge konnten nicht geladen werden",
+    "library.load_more": "Mehr",
+    "library.load_more_loading": "Wird geladen…",
+    "library.loading": "Aufträge werden geladen…",
+    "library.missing_job_id": "Dieser Auftrag hat keine job_id und kann nicht geöffnet werden.",
+    "library.missing_job_id_compare": "Dieser Auftrag hat keine job_id; die Gegenüberstellung kann nicht geöffnet werden.",
+    "library.pages": "{count, plural, one {# Seite} other {# Seiten}}",
+    "library.pages_updated": "{count, plural, one {# Seite} other {# Seiten}} · aktualisiert {date}",
+    "library.reading.all": "Alle",
+    "library.reading.done": "Gelesen",
+    "library.reading.reading": "Am Lesen",
+    "library.reading.unread": "Ungelesen",
+    "library.retry.failed": "Aufträge konnten nicht geladen werden, neuer Versuch läuft…",
+    "library.retry.timeout": "Das Backend antwortet nicht, neuer Versuch läuft…",
+    "library.retry.unreachable": "Backend nicht erreichbar, neuer Versuch läuft…",
+    "library.retry.with_message": "{message} (neuer Versuch läuft…)",
+    "library.search.busy": "Suche läuft…",
+    "library.search.documents": "Dokumente",
+    "library.search.failed": "Suche fehlgeschlagen",
+    "library.search.hits": "Volltexttreffer",
+    "library.search.label": "Suche",
+    "library.search.no_documents": "Keine passenden Dokumente",
+    "library.search.page": "Seite {page}",
+    "library.search.reading_filter": "Nach Lesestatus filtern",
+    "library.search.region": "Suchergebnisse der Bibliothek",
+    "library.search.summary": "{hits, plural, one {# Volltexttreffer} other {# Volltexttreffer}} · {docs, plural, one {# Dokument} other {# Dokumente}}",
+    "library.search.title": "Bibliothekssuche",
+    "library.search.toggle_reading": "Klicken, um den Lesestatus zu ändern",
+    "library.sort.created": "Zuletzt hochgeladen",
+    "library.sort.label": "Sortieren nach",
+    "library.sort.opened": "Zuletzt gelesen",
+    "library.sort.title": "Titel",
+    "library.sort.updated": "Zuletzt aktualisiert",
+    "library.stage.ocr": "OCR läuft",
+    "library.stage.render": "Wird gerendert",
+    "library.stage.translate": "Wird übersetzt",
+    "library.title": "Bibliothek",
+    "library.upload_pdf": "PDF hochladen",
+    "library.view.grid": "Raster",
+    "library.view.grid_aria": "Rasteransicht",
+    "library.view.label": "Ansicht",
+    "library.view.list": "Liste",
+    "library.view.list_aria": "Listenansicht"
   },
   "zh-CN": {
     "auth.change_password.confirm_new_password": "再输一次新密码",
@@ -371,7 +668,106 @@ export const RESOURCES: Record<string, Record<string, string>> = {
     "errors.http.409": "当前状态下不能这样做。",
     "errors.http.429": "请求太多，请稍后再试。",
     "errors.http.500": "服务器出错，请稍后再试。",
-    "errors.network": "连不上服务器，请稍后再试。"
+    "errors.network": "连不上服务器，请稍后再试。",
+    "library.action_fallback": "操作",
+    "library.all_books": "全部书库",
+    "library.badge.archived": "存档",
+    "library.badge.canceled": "已取消",
+    "library.badge.failed": "失败",
+    "library.badge.loading_status": "读取状态…",
+    "library.badge.ocr_done": "OCR 完成",
+    "library.badge.status_stale": "状态待刷新",
+    "library.badge.update_failed": "更新失败",
+    "library.batch.add_failed": "加入合集失败，请稍后重试",
+    "library.batch.add_to_collection": "加入合集",
+    "library.batch.added_to_collection": "已加入合集，共 {count} 篇",
+    "library.batch.cancel": "取消",
+    "library.batch.choose_collection": "选择合集",
+    "library.batch.delete": "删除",
+    "library.batch.delete_confirm": "确认删除",
+    "library.batch.delete_description": "将永久删除选中的 {count} 篇文档，此操作无法撤销。",
+    "library.batch.delete_failed": "删除失败，请稍后重试",
+    "library.batch.delete_title": "删除所选文档？",
+    "library.batch.deleted": "已删除 {count} 篇",
+    "library.batch.deleted_partly": "已删除 {count} 篇，{failed} 篇失败",
+    "library.batch.deselect_all": "取消全选",
+    "library.batch.select_loaded": "全选已加载",
+    "library.batch.select_loaded_count": "全选已加载({total})",
+    "library.batch.selected": "已选 {count}",
+    "library.batch.selected_of": "已选 {count} / {total}",
+    "library.batch.toggle": "批量",
+    "library.batch.toggle_aria": "批量操作",
+    "library.batch.toolbar_aria": "批量操作工具栏",
+    "library.card.read_compare": "对照阅读",
+    "library.card.read_source": "读原文",
+    "library.card.translate": "翻译",
+    "library.card.view_ocr": "查看 OCR",
+    "library.empty": "暂无最近任务",
+    "library.empty_hint": "上传 PDF 后会出现在这里，处理完成即可阅读。",
+    "library.empty_search": "没有匹配的书籍",
+    "library.error.delete_blocked_active": "还有排队或运行中的任务，请先取消再删除。",
+    "library.error.delete_blocked_dependents": "还有别的任务在用这个任务的产物（比如换字体重排出的版本），请先删掉那些任务再删。",
+    "library.error.delete_failed": "删除文档失败",
+    "library.error.ocr_failed": "发起 OCR 失败，请稍后重试。",
+    "library.error.ocr_needs_credentials": "OCR 需要先在「设置」里配置 OCR 凭据后再试。",
+    "library.error.ocr_not_reusable": "现有 OCR 产物暂时无法复用，未自动重新识别。请重新执行 OCR 后再试。",
+    "library.error.ocr_pages_missing": "现有 OCR 未覆盖所选页码，未自动重新识别。请先为缺失页码执行 OCR。",
+    "library.error.translate_failed": "发起翻译失败，请稍后重试。",
+    "library.error.translate_needs_api": "翻译需要先在「设置」里配置翻译 API 后再试。",
+    "library.error.translate_needs_credentials": "翻译需要先在「设置」里配置 OCR / 翻译凭据后再试。",
+    "library.filter.active": "处理中",
+    "library.filter.all": "全部",
+    "library.filter.aria": "筛选书库",
+    "library.filter.button": "筛选",
+    "library.filter.clear": "清空筛选",
+    "library.filter.done": "已翻译",
+    "library.filter.failed": "失败",
+    "library.filter.ocr": "仅 OCR",
+    "library.filter.status": "处理状态",
+    "library.filter.untranslated": "仅收藏",
+    "library.load_failed": "读取最近任务失败",
+    "library.load_more": "更多",
+    "library.load_more_loading": "加载中…",
+    "library.loading": "正在加载最近任务…",
+    "library.missing_job_id": "该任务缺少 job_id，无法打开。",
+    "library.missing_job_id_compare": "该任务缺少 job_id，无法打开对照阅读。",
+    "library.pages": "{count} 页",
+    "library.pages_updated": "{count} 页 · 更新 {date}",
+    "library.reading.all": "全部",
+    "library.reading.done": "读完",
+    "library.reading.reading": "在读",
+    "library.reading.unread": "未读",
+    "library.retry.failed": "读取最近任务失败，正在自动重试…",
+    "library.retry.timeout": "后端迟迟没有响应，正在自动重试…",
+    "library.retry.unreachable": "连不上后端服务，正在自动重试…",
+    "library.retry.with_message": "{message}（正在自动重试…）",
+    "library.search.busy": "检索中…",
+    "library.search.documents": "文档",
+    "library.search.failed": "检索失败",
+    "library.search.hits": "全文命中",
+    "library.search.label": "搜索",
+    "library.search.no_documents": "没有匹配的文档",
+    "library.search.page": "第 {page} 页",
+    "library.search.reading_filter": "按阅读状态过滤",
+    "library.search.region": "库检索结果",
+    "library.search.summary": "{hits} 条全文命中 · {docs} 篇文档",
+    "library.search.title": "库检索",
+    "library.search.toggle_reading": "点击切换阅读状态",
+    "library.sort.created": "最近上传",
+    "library.sort.label": "排序方式",
+    "library.sort.opened": "最近阅读",
+    "library.sort.title": "标题",
+    "library.sort.updated": "最近更新",
+    "library.stage.ocr": "OCR 中",
+    "library.stage.render": "渲染中",
+    "library.stage.translate": "翻译中",
+    "library.title": "图书馆",
+    "library.upload_pdf": "上传 PDF",
+    "library.view.grid": "网格",
+    "library.view.grid_aria": "网格视图",
+    "library.view.label": "视图",
+    "library.view.list": "列表",
+    "library.view.list_aria": "列表视图"
   },
   "xx": {
     "auth.change_password.confirm_new_password": "[!! Repeat new password !!]",
@@ -460,6 +856,105 @@ export const RESOURCES: Record<string, Record<string, string>> = {
     "errors.http.409": "[!! This is not possible in the current state. !!]",
     "errors.http.429": "[!! Too many requests. Please try again later. !!]",
     "errors.http.500": "[!! Server error. Please try again later. !!]",
-    "errors.network": "[!! Cannot reach the server. Please try again later. !!]"
+    "errors.network": "[!! Cannot reach the server. Please try again later. !!]",
+    "library.action_fallback": "[!! Action !!]",
+    "library.all_books": "[!! All books !!]",
+    "library.badge.archived": "[!! Archived !!]",
+    "library.badge.canceled": "[!! Canceled !!]",
+    "library.badge.failed": "[!! Failed !!]",
+    "library.badge.loading_status": "[!! Loading status… !!]",
+    "library.badge.ocr_done": "[!! OCR done !!]",
+    "library.badge.status_stale": "[!! Status pending refresh !!]",
+    "library.badge.update_failed": "[!! Update failed !!]",
+    "library.batch.add_failed": "[!! Adding to the collection failed. Please try again later. !!]",
+    "library.batch.add_to_collection": "[!! Add to collection !!]",
+    "library.batch.added_to_collection": "[!! {count, plural, one {Added # document to the collection} other {Added # documents to the collection}} !!]",
+    "library.batch.cancel": "[!! Cancel !!]",
+    "library.batch.choose_collection": "[!! Choose collection !!]",
+    "library.batch.delete": "[!! Delete !!]",
+    "library.batch.delete_confirm": "[!! Delete !!]",
+    "library.batch.delete_description": "[!! {count, plural, one {# document will be deleted permanently. This cannot be undone.} other {# documents will be deleted permanently. This cannot be undone.}} !!]",
+    "library.batch.delete_failed": "[!! Deleting failed. Please try again later. !!]",
+    "library.batch.delete_title": "[!! Delete selected documents? !!]",
+    "library.batch.deleted": "[!! {count, plural, one {Deleted # document} other {Deleted # documents}} !!]",
+    "library.batch.deleted_partly": "[!! Deleted {count}, {failed} failed !!]",
+    "library.batch.deselect_all": "[!! Deselect all !!]",
+    "library.batch.select_loaded": "[!! Select all loaded !!]",
+    "library.batch.select_loaded_count": "[!! Select all loaded ({total}) !!]",
+    "library.batch.selected": "[!! {count} selected !!]",
+    "library.batch.selected_of": "[!! {count} / {total} selected !!]",
+    "library.batch.toggle": "[!! Select !!]",
+    "library.batch.toggle_aria": "[!! Batch actions !!]",
+    "library.batch.toolbar_aria": "[!! Batch actions toolbar !!]",
+    "library.card.read_compare": "[!! Side by side !!]",
+    "library.card.read_source": "[!! Read original !!]",
+    "library.card.translate": "[!! Translate !!]",
+    "library.card.view_ocr": "[!! View OCR !!]",
+    "library.empty": "[!! No recent jobs yet !!]",
+    "library.empty_hint": "[!! Uploaded PDFs appear here and can be read once processing is done. !!]",
+    "library.empty_search": "[!! No matching books !!]",
+    "library.error.delete_blocked_active": "[!! There are queued or running jobs; cancel them before deleting. !!]",
+    "library.error.delete_blocked_dependents": "[!! Other jobs use this job's results (e.g. versions re-rendered with another font); delete those first. !!]",
+    "library.error.delete_failed": "[!! Deleting the document failed !!]",
+    "library.error.ocr_failed": "[!! Starting OCR failed. Please try again later. !!]",
+    "library.error.ocr_needs_credentials": "[!! OCR needs an OCR credential: set it up under Settings and try again. !!]",
+    "library.error.ocr_not_reusable": "[!! The existing OCR results cannot be reused right now, so nothing was recognized again. Run OCR again and retry. !!]",
+    "library.error.ocr_pages_missing": "[!! The existing OCR does not cover the selected pages, so nothing was recognized again. Run OCR for the missing pages first. !!]",
+    "library.error.translate_failed": "[!! Starting the translation failed. Please try again later. !!]",
+    "library.error.translate_needs_api": "[!! Translation needs a translation API: set it up under Settings and try again. !!]",
+    "library.error.translate_needs_credentials": "[!! Translation needs OCR / translation credentials: set them up under Settings and try again. !!]",
+    "library.filter.active": "[!! Processing !!]",
+    "library.filter.all": "[!! All !!]",
+    "library.filter.aria": "[!! Filter library !!]",
+    "library.filter.button": "[!! Filter !!]",
+    "library.filter.clear": "[!! Clear filter !!]",
+    "library.filter.done": "[!! Translated !!]",
+    "library.filter.failed": "[!! Failed !!]",
+    "library.filter.ocr": "[!! OCR only !!]",
+    "library.filter.status": "[!! Processing status !!]",
+    "library.filter.untranslated": "[!! Saved only !!]",
+    "library.load_failed": "[!! Could not load recent jobs !!]",
+    "library.load_more": "[!! More !!]",
+    "library.load_more_loading": "[!! Loading… !!]",
+    "library.loading": "[!! Loading recent jobs… !!]",
+    "library.missing_job_id": "[!! This job has no job_id and cannot be opened. !!]",
+    "library.missing_job_id_compare": "[!! This job has no job_id; the side-by-side view cannot be opened. !!]",
+    "library.pages": "[!! {count, plural, one {# page} other {# pages}} !!]",
+    "library.pages_updated": "[!! {count, plural, one {# page} other {# pages}} · updated {date} !!]",
+    "library.reading.all": "[!! All !!]",
+    "library.reading.done": "[!! Finished !!]",
+    "library.reading.reading": "[!! Reading !!]",
+    "library.reading.unread": "[!! Unread !!]",
+    "library.retry.failed": "[!! Could not load recent jobs, retrying automatically… !!]",
+    "library.retry.timeout": "[!! The backend is not responding, retrying automatically… !!]",
+    "library.retry.unreachable": "[!! Cannot reach the backend, retrying automatically… !!]",
+    "library.retry.with_message": "[!! {message} (retrying automatically…) !!]",
+    "library.search.busy": "[!! Searching… !!]",
+    "library.search.documents": "[!! Documents !!]",
+    "library.search.failed": "[!! Search failed !!]",
+    "library.search.hits": "[!! Full-text hits !!]",
+    "library.search.label": "[!! Search !!]",
+    "library.search.no_documents": "[!! No matching documents !!]",
+    "library.search.page": "[!! Page {page} !!]",
+    "library.search.reading_filter": "[!! Filter by reading status !!]",
+    "library.search.region": "[!! Library search results !!]",
+    "library.search.summary": "[!! {hits, plural, one {# full-text hit} other {# full-text hits}} · {docs, plural, one {# document} other {# documents}} !!]",
+    "library.search.title": "[!! Library search !!]",
+    "library.search.toggle_reading": "[!! Click to change the reading status !!]",
+    "library.sort.created": "[!! Recently uploaded !!]",
+    "library.sort.label": "[!! Sort by !!]",
+    "library.sort.opened": "[!! Recently read !!]",
+    "library.sort.title": "[!! Title !!]",
+    "library.sort.updated": "[!! Recently updated !!]",
+    "library.stage.ocr": "[!! OCR running !!]",
+    "library.stage.render": "[!! Rendering !!]",
+    "library.stage.translate": "[!! Translating !!]",
+    "library.title": "[!! Library !!]",
+    "library.upload_pdf": "[!! Upload PDF !!]",
+    "library.view.grid": "[!! Grid !!]",
+    "library.view.grid_aria": "[!! Grid view !!]",
+    "library.view.label": "[!! View !!]",
+    "library.view.list": "[!! List !!]",
+    "library.view.list_aria": "[!! List view !!]"
   }
 };
