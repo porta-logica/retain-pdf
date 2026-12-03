@@ -1,4 +1,4 @@
-> English translation of [docs/reference/LLM_api/DeepSeek/Token 用量计算.md](<../../../../../../docs/reference/LLM_api/DeepSeek/Token 用量计算.md>). The Chinese original is authoritative.
+> English translation of [docs/reference/LLM_api/DeepSeek/Token 用量计算.md](../../../../../../docs/reference/LLM_api/DeepSeek/Token 用量计算.md). The Chinese original is authoritative.
 
 A token is the basic unit a model uses to represent natural-language text, and it is also our billing unit; you can think of it intuitively as a "character" or a "word". Typically 1 Chinese word, 1 English word, 1 number or 1 symbol counts as 1 token.
 

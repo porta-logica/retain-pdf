@@ -5,9 +5,9 @@ Tools that exist only in this fork, for keeping `i18n` in step with upstream. Pl
 
 | Job | Where | What |
 |---|---|---|
-| 1. Mirror | GitHub Actions, daily 03:17 UTC (`.github/workflows/fork-mirror-upstream.yml`) | fast-forwards `main` to `upstream/main` |
-| 2. Integrate | local `systemd --user` timer, Mondays 07:30 (this directory) | merges `main` into a new branch `sync/<date>` from `i18n`, pushes it for review |
-| 3. Translations | local `systemd --user` timer, Tuesdays 07:30 (this directory) | updates stale translations and adds up to 10 new ones on a branch `translations/<date>`, pushes it for review |
+| 1. Mirror | GitHub Actions, daily 04:23 UTC (`.github/workflows/fork-mirror-upstream.yml`) | fast-forwards `main` to `upstream/main` |
+| 2. Integrate | local `systemd --user` timer, Mondays 08:30 (this directory) | merges `main` into a new branch `sync/<date>` from `i18n`, pushes it for review |
+| 3. Translations | local `systemd --user` timer, Tuesdays 08:30 (this directory) | updates stale translations and adds up to 10 new ones on a branch `translations/<date>`, pushes it for review |
 
 ## Job 2: weekly main → i18n sync
 

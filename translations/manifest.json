@@ -671,6 +671,10 @@
     "source_blob": "1da56cadccc2f90392510f9c2085035a149d7e98",
     "translated": "2026-12-01"
   },
+  "docs/api/00-接口目录/25-AI-对话和记忆.md": {
+    "source_blob": "2eac30611fb75be6db55c7bb33b3cdf8c231d111",
+    "translated": "2026-12-03"
+  },
   "docs/api/00-约定/01-响应格式.md": {
     "source_blob": "89b8a7eaa46a9fccbfda7cb3df7c7ce9d0726ed0",
     "translated": "2026-12-01"
@@ -878,6 +882,10 @@
   "docs/api/16-AI/01-阅读页提问.md": {
     "source_blob": "6f9fdeff2d0e554508069c6c406ede9a403a6c51",
     "translated": "2026-12-01"
+  },
+  "docs/api/16-AI/02-主对话和记忆.md": {
+    "source_blob": "79f85c209cbbf7a1f93ec8aa93ac0149f6f77221",
+    "translated": "2026-12-03"
   },
   "docs/api/README.md": {
     "source_blob": "489fb713659c5e4a228cdc0c45d11d6cc368a17f",
@@ -1195,13 +1203,25 @@
     "source_blob": "ce0aad3f14683c8e7d53360b82c3f3c987f1ad2f",
     "translated": "2026-12-01"
   },
+  "docs/core/rust_api/08-Provider 校验接口.md": {
+    "source_blob": "2a5f831b07a75b500e69427f13f34008930a25e7",
+    "translated": "2026-12-03"
+  },
   "docs/core/rust_api/09-协同开发约定.md": {
     "source_blob": "1bacd96d0dc3b3123ed715c7e637df53e3f77527",
     "translated": "2026-12-01"
   },
+  "docs/core/rust_api/10-Rust 侧 Artifact Boundary.md": {
+    "source_blob": "1695c580316b420515c1dcf925faf4a2503fc261",
+    "translated": "2026-12-03"
+  },
   "docs/core/rust_api/11-阶段事件与失败协议.md": {
     "source_blob": "10493b47d8d0d9eae05034a02f771687956d582e",
     "translated": "2026-12-01"
+  },
+  "docs/core/rust_api/12-job_runner 边界.md": {
+    "source_blob": "1b889e21cd49001ba890ec420b71b8d77998a930",
+    "translated": "2026-12-03"
   },
   "docs/core/rust_api/README.md": {
     "source_blob": "490bf9902a9225fd0657e295d0d711b66410f188",
@@ -2759,6 +2779,14 @@
     "source_blob": "9d3f217d247a31c91afe02bd1ba6de83e231c5fa",
     "translated": "2026-12-01"
   },
+  "docs/reference/LLM_api/DeepSeek/Token 用量计算.md": {
+    "source_blob": "6eb86123aba5c00e95cfb565984a5d7b93abd53a",
+    "translated": "2026-12-03"
+  },
+  "docs/reference/LLM_api/DeepSeek/Tool Calls.md": {
+    "source_blob": "e749a4a000ee16118834d56d90a67e3f6b3830f3",
+    "translated": "2026-12-03"
+  },
   "docs/reference/LLM_api/DeepSeek/多轮对话.md": {
     "source_blob": "a222771c8d8618fb4e1e6275524db7d7550c4267",
     "translated": "2026-12-01"
@@ -2767,13 +2795,25 @@
     "source_blob": "55b2feea29e8d89ab90b539d7b3231a01afd91b1",
     "translated": "2026-12-01"
   },
+  "docs/reference/LLM_api/DeepSeek/接入 Coding Agents.md": {
+    "source_blob": "1c196028ae8fad04c8efefe642b69cf93a9bad7e",
+    "translated": "2026-12-03"
+  },
   "docs/reference/LLM_api/DeepSeek/查询余额.md": {
     "source_blob": "b912447562b51ce76b49fb040c149ce7ba2b5857",
     "translated": "2026-12-01"
   },
+  "docs/reference/LLM_api/DeepSeek/模型 & 价格.md": {
+    "source_blob": "41b159187f7bf04fcadc450ba5179f035457b83a",
+    "translated": "2026-12-03"
+  },
   "docs/reference/LLM_api/DeepSeek/错误码.md": {
     "source_blob": "8c7dd647b7f497b038bdcaac0b7f71efeb51a4a0",
     "translated": "2026-12-01"
+  },
+  "docs/reference/LLM_api/DeepSeek/首次调用 API.md": {
+    "source_blob": "49230a573171f312b8213b725cf0d368822a00ac",
+    "translated": "2026-12-03"
   },
   "docs/reference/LLM_api/README.md": {
     "source_blob": "569b763e9c742295fb54a6a216a5e89655b28f3b",

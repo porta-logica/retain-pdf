@@ -38,6 +38,8 @@ DOC_SUFFIXES = {".md", ".txt"}
 SKIP_PREFIXES = ("translations/", "frontend/web/dist/", "tests/fixtures/")
 # Not Chinese documents, they only quote Chinese: the fork's own rules and upstream's other-language READMEs.
 SKIP_FILES = {"CLAUDE.fork.md", "README.en.md", "README.vi.md"}
+# Files in translations/en/ that are not translations (the owner's list of translated file names).
+EN_METADATA = {"directory.lst"}
 LINK = re.compile(r"(\[[^\]]*\]\()([^)\s]+)(\))")
 
 
@@ -162,6 +164,8 @@ def check(manifest: dict[str, dict[str, str]], strict: bool = False) -> int:
         if not translation.is_file():
             continue
         rel = str(translation.relative_to(EN))
+        if rel in EN_METADATA:
+            continue
         if rel not in manifest:
             problems.append(f"{rel}: translation has no manifest entry (run --record {rel})")
         if translation.suffix == ".md":

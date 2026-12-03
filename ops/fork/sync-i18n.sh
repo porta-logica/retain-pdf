@@ -58,7 +58,15 @@ if git -C "$REPO" ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1
   branch="sync/$DATE-$(date +%H%M)"
 fi
 
-if [ ! -d "$WORKTREE" ]; then
+# The worktree must be a real git worktree of $REPO. A leftover directory (e.g. emptied by hand, or its worktree
+# removed with `git worktree remove` but the directory kept) is replaced when empty; anything else stops the run.
+is_worktree() { [ -d "$1" ] && [ "$(git -C "$1" rev-parse --show-toplevel 2>/dev/null)" = "$(cd "$1" && pwd -P)" ]; }
+if ! is_worktree "$WORKTREE"; then
+  git -C "$REPO" worktree prune
+  if [ -d "$WORKTREE" ] && [ -z "$(ls -A "$WORKTREE")" ]; then
+    rmdir "$WORKTREE"
+  fi
+  [ ! -e "$WORKTREE" ] || fail "$WORKTREE exists but is not a git worktree; move it away and run again"
   git -C "$REPO" worktree add -q --detach "$WORKTREE" "$BASE"
 fi
 cd "$WORKTREE"

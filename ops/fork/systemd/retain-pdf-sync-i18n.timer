@@ -3,8 +3,8 @@
 Description=Weekly retain-pdf main -> i18n sync
 
 [Timer]
-# Monday 07:30 local time, i.e. after the daily GitHub mirror job (03:17 UTC) has updated main.
-OnCalendar=Mon *-*-* 07:30
+# Monday 08:30 local time, i.e. after the daily GitHub mirror job (03:17 UTC) has updated main.
+OnCalendar=Mon *-*-* 08:30
 Persistent=true
 RandomizedDelaySec=10min
 

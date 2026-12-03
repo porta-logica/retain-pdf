@@ -1,4 +1,4 @@
-> English translation of [docs/reference/LLM_api/DeepSeek/首次调用 API.md](<../../../../../../docs/reference/LLM_api/DeepSeek/首次调用 API.md>). The Chinese original is authoritative.
+> English translation of [docs/reference/LLM_api/DeepSeek/首次调用 API.md](../../../../../../docs/reference/LLM_api/DeepSeek/首次调用 API.md). The Chinese original is authoritative.
 
 The DeepSeek API uses an API format compatible with OpenAI/Anthropic. By changing the configuration, you can use the OpenAI/Anthropic SDK to access the DeepSeek API, or use software compatible with the OpenAI/Anthropic API.
 
