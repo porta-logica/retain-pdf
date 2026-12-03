@@ -3,6 +3,7 @@
 
 import type { ReactNode, SVGProps } from "react";
 import { Button, SegmentedControl, Select } from "@retainpdf/ui";
+import { t } from "@/platform/i18n/index.js";
 
 type LibraryToolbarProps = {
   count: number;
@@ -16,10 +17,10 @@ type LibraryToolbarProps = {
 };
 
 const SORT_OPTIONS = [
-  { value: "updated", label: "最近更新" },
-  { value: "created", label: "最近上传" },
-  { value: "opened", label: "最近阅读" },
-  { value: "title", label: "标题" },
+  { value: "updated", get label() { return t("library.sort.updated"); } },
+  { value: "created", get label() { return t("library.sort.created"); } },
+  { value: "opened", get label() { return t("library.sort.opened"); } },
+  { value: "title", get label() { return t("library.sort.title"); } },
 ];
 
 function IconGrid() {
@@ -47,8 +48,8 @@ function IconCheckSquare(props: SVGProps<SVGSVGElement>) {
 }
 
 const VIEW_OPTIONS = [
-  { value: "grid", label: <IconGrid />, props: { "aria-label": "网格视图", title: "网格" } },
-  { value: "list", label: <IconList />, props: { "aria-label": "列表视图", title: "列表" } },
+  { value: "grid", label: <IconGrid />, get props() { return { "aria-label": t("library.view.grid_aria"), title: t("library.view.grid") }; } },
+  { value: "list", label: <IconList />, get props() { return { "aria-label": t("library.view.list_aria"), title: t("library.view.list") }; } },
 ] as const;
 
 export function LibraryToolbar({
@@ -59,7 +60,7 @@ export function LibraryToolbar({
     <div className="mb-4 border-b border-border/10 pb-3">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="library-toolbar-heading flex min-w-0 items-baseline gap-2">
-          <span className="library-toolbar-title">全部书库</span>
+          <span className="library-toolbar-title">{t("library.all_books")}</span>
           {/* 装饰位钩子：标题旁的印章（装饰包 ornaments.library-title） */}
           <span className="theme-ornament" data-ornament="library-title" aria-hidden="true" />
           {Number.isFinite(count) ? (
@@ -71,14 +72,14 @@ export function LibraryToolbar({
           {onToggleBatchMode ? (
             <Button
               variant="secondary" size="sm"
-              title="批量操作" aria-label="批量操作" aria-pressed={batchMode}
+              title={t("library.batch.toggle_aria")} aria-label={t("library.batch.toggle_aria")} aria-pressed={batchMode}
               onClick={() => onToggleBatchMode(!batchMode)}
-            ><IconCheckSquare className="opacity-70" />批量</Button>
+            ><IconCheckSquare className="opacity-70" />{t("library.batch.toggle")}</Button>
           ) : null}
 
           {filterSlot}
 
-          <Select size="sm" value={sortMode} onChange={(e) => setSortMode(e.target.value)} aria-label="排序方式">
+          <Select size="sm" value={sortMode} onChange={(e) => setSortMode(e.target.value)} aria-label={t("library.sort.label")}>
             {SORT_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
           </Select>
 
@@ -86,7 +87,7 @@ export function LibraryToolbar({
 
           <SegmentedControl
             size="sm"
-            label="视图"
+            label={t("library.view.label")}
             value={viewMode === "list" ? "list" : "grid"}
             onChange={setViewMode}
             options={VIEW_OPTIONS}

@@ -9,6 +9,7 @@ import {
   type RecentJobsNavigationPort,
 } from "./navigation-port.js";
 import type { LibraryJobItem, RecentJobsStatePort } from "./state.js";
+import { t } from "@/platform/i18n/index.js";
 
 export type CreateRecentJobActionsOptions = {
   apiPrefix?: string;
@@ -55,7 +56,7 @@ export function createRecentJobActions({
   function selectJob(jobId: string) {
     const normalizedJobId = `${jobId || ""}`.trim();
     if (!normalizedJobId) {
-      renderRecentJobsError("该任务缺少 job_id，无法打开。", { reset: false });
+      renderRecentJobsError(t("library.missing_job_id"), { reset: false });
       return;
     }
     navigationPort.openJob(normalizedJobId);
@@ -80,7 +81,7 @@ export function createRecentJobActions({
     statePort.removeJobFamily(normalizedJobId);
     const nextItems = statePort.getSnapshot().items;
     if (nextItems.length === 0) {
-      renderRecentJobsEmpty("暂无最近任务");
+      renderRecentJobsEmpty(t("library.empty"));
       return;
     }
     renderCurrentRecentJobs({ reset: true });
@@ -91,7 +92,7 @@ export function createRecentJobActions({
   function openJobReader(jobId: string, documentId = "", options: { pinJob?: boolean } = {}) {
     const normalizedJobId = `${jobId || ""}`.trim();
     if (!normalizedJobId) {
-      renderRecentJobsError("该任务缺少 job_id，无法打开对照阅读。", { reset: false });
+      renderRecentJobsError(t("library.missing_job_id_compare"), { reset: false });
       return;
     }
     navigationPort.openReader(normalizedJobId, `${documentId || ""}`.trim(), pinJobOptions(options));

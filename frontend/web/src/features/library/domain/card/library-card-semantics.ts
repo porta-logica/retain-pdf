@@ -1,4 +1,5 @@
 import type { LibraryCardItem } from "../types.js";
+import { t } from "@/platform/i18n/index.js";
 
 export type LibraryReadTarget = "job" | "source" | "none";
 
@@ -37,18 +38,18 @@ export function resolveLibraryReadPresentation(
   // 有译文就对照阅读，不管当前任务是什么状态。传给阅读器的 jobId 只是个起点：没有锚点时
   // 阅读器会按 documentId 改问后端该打开哪个任务（见 reader/domain/resolve-reading-target）。
   if (hasReadableTranslation(item) && documentId) {
-    return { label: "对照阅读", target: "job", jobId, documentId };
+    return { label: t("library.card.read_compare"), target: "job", jobId, documentId };
   }
   if (succeeded && jobId) {
     return {
-      label: isOcrOnlyItem(item) ? "查看 OCR" : "对照阅读",
+      label: isOcrOnlyItem(item) ? t("library.card.view_ocr") : t("library.card.read_compare"),
       target: "job",
       jobId,
       documentId,
     };
   }
   if (documentId) {
-    return { label: "读原文", target: "source", jobId, documentId };
+    return { label: t("library.card.read_source"), target: "source", jobId, documentId };
   }
-  return { label: "读原文", target: "none", jobId, documentId };
+  return { label: t("library.card.read_source"), target: "none", jobId, documentId };
 }

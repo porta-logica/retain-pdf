@@ -1,3 +1,4 @@
+import { t } from "@/platform/i18n/index.js";
 export type LibraryPageMode = "list" | "loading" | "error" | "empty";
 
 export type DeriveLibraryPageStateInput = {
@@ -17,8 +18,8 @@ export type LibraryPageState = {
   emptyMessage: string;
 };
 
-const EMPTY_MESSAGE = "暂无最近任务";
-const EMPTY_SEARCH_MESSAGE = "没有匹配的书籍";
+const EMPTY_MESSAGE = () => t("library.empty");
+const EMPTY_SEARCH_MESSAGE = () => t("library.empty_search");
 
 /** 空态 CTA 推导：有搜索词 → 「清搜索」；新库（无搜索词）→ 「去上传」。 */
 export type LibraryEmptyAction = "upload" | "clear-search";
@@ -54,13 +55,13 @@ export function deriveLibraryPageState({
   const normalizedQuery = text(query);
   const isLoading = normalizedLoadingState === "loading";
   const isError = normalizedLoadingState === "error" || normalizedViewMode === "error";
-  const emptyMessage = normalizedQuery ? EMPTY_SEARCH_MESSAGE : EMPTY_MESSAGE;
+  const emptyMessage = normalizedQuery ? EMPTY_SEARCH_MESSAGE() : EMPTY_MESSAGE();
   const compatibilityError = normalizedViewMode === "error" ? text(viewMessage) : "";
 
   return {
     mode: hasItems ? "list" : (isLoading ? "loading" : (isError ? "error" : "empty")),
     loadMoreLoading: hasItems && isLoading,
-    errorMessage: compatibilityError || text(error) || EMPTY_MESSAGE,
+    errorMessage: compatibilityError || text(error) || EMPTY_MESSAGE(),
     emptyMessage,
   };
 }

@@ -1,4 +1,5 @@
 import { ConfirmDialog } from "@retainpdf/ui";
+import { t } from "@/platform/i18n/index.js";
 
 type RecentJobsLibraryBatchDialogsProps = {
   pendingDeleteIds: string[] | null;
@@ -22,9 +23,9 @@ export function RecentJobsLibraryBatchDialogs({
         onOpenChange={(nextOpen) => {
           if (!nextOpen) onCancelDelete();
         }}
-        title="删除所选文档？"
-        description={`将永久删除选中的 ${pendingDeleteIds?.length || 0} 篇文档，此操作无法撤销。`}
-        confirmLabel="确认删除"
+        title={t("library.batch.delete_title")}
+        description={t("library.batch.delete_description", { count: pendingDeleteIds?.length || 0 })}
+        confirmLabel={t("library.batch.delete_confirm")}
         pending={batchBusy}
         tone="danger"
         onConfirm={onConfirmDelete}

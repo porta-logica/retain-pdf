@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button, SegmentedControl } from "@retainpdf/ui";
 import { isOcrOnlyItem } from "../../domain/card/library-card-semantics.js";
 import type { LibraryCardItem } from "../../domain/types.js";
+import { t } from "@/platform/i18n/index.js";
 
 /** 状态归类需要的两个判定，由调用方注入（避免 domain 反向依赖 ui）。 */
 type LibraryStatusDependencies = {
@@ -20,12 +21,12 @@ type LibraryFilterMenuProps = {
 };
 
 export const STATUS_FILTERS = [
-  { value: "all", label: "全部" },
-  { value: "untranslated", label: "仅收藏" },
-  { value: "ocr", label: "仅 OCR" },
-  { value: "done", label: "已翻译" },
-  { value: "active", label: "处理中" },
-  { value: "failed", label: "失败" },
+  { value: "all", get label() { return t("library.filter.all"); } },
+  { value: "untranslated", get label() { return t("library.filter.untranslated"); } },
+  { value: "ocr", get label() { return t("library.filter.ocr"); } },
+  { value: "done", get label() { return t("library.filter.done"); } },
+  { value: "active", get label() { return t("library.filter.active"); } },
+  { value: "failed", get label() { return t("library.filter.failed"); } },
 ];
 
 const EMPTY_STATUS_COUNTS: Readonly<Record<string, number>> = Object.freeze({
@@ -93,7 +94,7 @@ export function LibraryFilterMenu({
         aria-haspopup="dialog"
         onClick={() => setOpen((v) => !v)}
       >
-        筛选
+        {t("library.filter.button")}
         {activeCount > 0 ? <span className="tabular-nums text-muted-foreground/70">{activeCount}</span> : null}
       </Button>
 
@@ -105,12 +106,12 @@ export function LibraryFilterMenu({
           id="library-filter-surface"
           className="app-floating-surface absolute right-0 z-30 mt-2 w-64 origin-top-right p-4"
           role="dialog"
-          aria-label="筛选书库"
+          aria-label={t("library.filter.aria")}
         >
-          <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">处理状态</p>
+          <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{t("library.filter.status")}</p>
           <SegmentedControl
             size="sm"
-            label="处理状态"
+            label={t("library.filter.status")}
             columns={3}
             value={statusFilter}
             onChange={setStatusFilter}
@@ -121,7 +122,7 @@ export function LibraryFilterMenu({
           />
 
           {activeCount > 0 ? (
-            <Button variant="ghost" size="sm" className="mt-3 -ml-2.5 text-muted-foreground" onClick={() => setStatusFilter("all")}>清空筛选</Button>
+            <Button variant="ghost" size="sm" className="mt-3 -ml-2.5 text-muted-foreground" onClick={() => setStatusFilter("all")}>{t("library.filter.clear")}</Button>
           ) : null}
         </div>
       ) : null}

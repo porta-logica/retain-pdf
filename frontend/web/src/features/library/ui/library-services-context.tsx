@@ -24,6 +24,6 @@ export function LibraryServicesProvider({ value, children }: { value: LibrarySer
 
 export function useLibraryServices(): LibraryServices {
   const value = useContext(LibraryServicesContext);
-  if (!value) throw new Error("useLibraryServices 需要外层 LibraryServicesProvider");
+  if (!value) throw new Error("useLibraryServices must be used inside a LibraryServicesProvider");
   return value;
 }

@@ -48,6 +48,12 @@ test("reason-specific key wins over the code key", async () => {
   assert.equal(errorMessage(apiError(409, "CONFLICT", { reason: "unknown_reason" })), "Conflict.");
 });
 
+test("zh-CN UI shows the backend's Chinese message first (upstream behaviour)", async () => {
+  await i18n.setLanguage("zh-CN");
+  assert.equal(errorMessage(apiError(400, "INVITE_USED_UP", {}, "这个邀请码已经用完了")), "这个邀请码已经用完了");
+  assert.equal(errorMessage(apiError(400, "INVITE_USED_UP", {}, "invite used up")), "这个邀请码已经用完了。");
+});
+
 test("unknown codes: Chinese message only in the zh-CN UI, else fallback / http status / generic", async () => {
   const unknown = apiError(400, "SOMETHING_NEW", {}, "某个新的中文说明");
   await i18n.setLanguage("en");

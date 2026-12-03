@@ -123,7 +123,7 @@ class LibrarySearchIsland extends HTMLElement {
         .catch((error) => {
           this.appPromise = null;
           // node 测试环境无法解析 JSX,这里静默降级;浏览器构建产物已内联该模块
-          console.error("library-search island 加载失败", error);
+          console.error("library-search island failed to load", error);
           return null;
         });
     }

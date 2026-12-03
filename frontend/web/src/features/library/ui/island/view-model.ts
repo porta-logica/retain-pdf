@@ -1,6 +1,7 @@
 // 库检索岛的纯逻辑层:不碰 DOM/React,便于 node 单测
 
 import type { DocumentReadingStatus } from "@/platform/api/index.js";
+import { t } from "@/platform/i18n/index.js";
 
 // 后端 snippet 用 [ ] 包裹命中词,拆成分段供展示层渲染 <mark>
 export function highlightSegments(snippet = "") {
@@ -24,9 +25,9 @@ export function highlightSegments(snippet = "") {
 }
 
 export const READING_STATUS_META: Readonly<Record<string, { label: string; order: number }>> = Object.freeze({
-  unread: { label: "未读", order: 0 },
-  reading: { label: "在读", order: 1 },
-  done: { label: "读完", order: 2 },
+  unread: { get label() { return t("library.reading.unread"); }, order: 0 },
+  reading: { get label() { return t("library.reading.reading"); }, order: 1 },
+  done: { get label() { return t("library.reading.done"); }, order: 2 },
 });
 
 const READING_STATUS_CYCLE: readonly DocumentReadingStatus[] = ["unread", "reading", "done"];

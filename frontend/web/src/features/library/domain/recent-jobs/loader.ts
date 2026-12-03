@@ -21,6 +21,7 @@ import type { LibraryJobItem } from "./runtime-item.js";
 import type { RecentJobsRuntimePatches } from "./runtime-patches.js";
 import type { RecentJobsStatePort } from "./state.js";
 import { libraryCardIdentityAliases } from "./library-card-identity.js";
+import { t } from "@/platform/i18n/index.js";
 
 export interface LoadRecentJobsOptions {
   reset?: boolean;
@@ -72,12 +73,12 @@ class RecentJobsLoadTimeout extends Error {
 
 /** 给用户看的失败原因：浏览器的网络错误是英文（Failed to fetch），说中文。 */
 export function recentJobsLoadErrorText(error: unknown): string {
-  if (error instanceof RecentJobsLoadTimeout) return "后端迟迟没有响应，正在自动重试…";
+  if (error instanceof RecentJobsLoadTimeout) return t("library.retry.timeout");
   const message = `${(error as { message?: string } | null)?.message || ""}`.trim();
   if (/failed to fetch|networkerror|load failed|network request failed/i.test(message)) {
-    return "连不上后端服务，正在自动重试…";
+    return t("library.retry.unreachable");
   }
-  return message ? `${message}（正在自动重试…）` : "读取最近任务失败，正在自动重试…";
+  return message ? t("library.retry.with_message", { message }) : t("library.retry.failed");
 }
 
 export interface CreateRecentJobsLoaderOptions {
@@ -183,7 +184,7 @@ export function createRecentJobsLoader({
       clearTimeout(timer);
     }
     if (snapshot.status === "error") {
-      throw snapshot.error || new Error("读取最近任务失败");
+      throw snapshot.error || new Error(t("library.load_failed"));
     }
     return (snapshot.data || {
       collected: [],

@@ -1,10 +1,11 @@
 // RecentJobsLibrary 的纯派生 helper(从组件抽出,行为不变)。
 
 import type { LibraryCardItem } from "../../domain/types.js";
+import { t } from "@/platform/i18n/index.js";
 
 export const VIEW_TEXT = Object.freeze({
-  loadMore: "更多",
-  loadMoreLoading: "加载中…",
+  get loadMore() { return t("library.load_more"); },
+  get loadMoreLoading() { return t("library.load_more_loading"); },
 });
 
 // 客户端排序(只排已加载的这几页;/documents 无 sort 参数,和参考项目一样在前端排)。

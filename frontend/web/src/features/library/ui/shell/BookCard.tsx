@@ -41,6 +41,7 @@ import {
 import { cardSignatureOf, formatCardDate } from "./book-card/format.js";
 import { BookCardCover } from "./book-card/BookCardCover.jsx";
 import { BookCardMediaOverlays } from "./book-card/BookCardMediaOverlays.jsx";
+import { t } from "@/platform/i18n/index.js";
 
 export { cardSignatureOf } from "./book-card/format.js";
 export { BookCardActionButton } from "./book-card/BookCardActionButton.jsx";
@@ -193,7 +194,7 @@ function BookCardImpl({
           {title}
         </h3>
         <p className="book-card-meta recent-job-real-id line-clamp-1 text-muted-foreground">
-          {pageCount} 页 · {updatedAt}
+          {t("library.pages", { count: Number(pageCount) || 0 })} · {updatedAt}
         </p>
       </div>
     </div>
