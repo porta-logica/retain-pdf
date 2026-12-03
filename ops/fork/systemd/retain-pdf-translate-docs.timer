@@ -3,7 +3,7 @@
 Description=Weekly retain-pdf translation update
 
 [Timer]
-OnCalendar=Tue *-*-* 07:30
+OnCalendar=Tue *-*-* 08:30
 Persistent=true
 RandomizedDelaySec=10min
 

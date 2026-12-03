@@ -3,6 +3,8 @@
 #
 # Scheduled workflows run from the repository's default branch, so the fork's default branch must be `i18n`
 # (this file never lands on `main`, which stays identical to upstream).
+# GitHub registers the schedule when this file changes on the default branch; if runs never appear under
+# Actions, a commit that touches this file (e.g. the cron line) registers it again.
 #
 # Needs the secret MIRROR_TOKEN: a fine-grained personal access token for this fork with
 # "Contents: read and write" and "Workflows: read and write". The built-in GITHUB_TOKEN is not enough:
@@ -12,7 +14,7 @@ name: Fork mirror upstream main
 
 "on":
   schedule:
-    - cron: "17 3 * * *" # daily, 03:17 UTC
+    - cron: "23 4 * * *" # daily, 04:23 UTC (05:23 CET), before the local sync at 08:30
   workflow_dispatch: {}
 
 permissions:

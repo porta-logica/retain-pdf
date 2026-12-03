@@ -1,4 +1,4 @@
-> English translation of [docs/core/rust_api/08-Provider 校验接口.md](<../../../../../docs/core/rust_api/08-Provider 校验接口.md>). The Chinese original is authoritative.
+> English translation of [docs/core/rust_api/08-Provider 校验接口.md](../../../../../docs/core/rust_api/08-Provider 校验接口.md). The Chinese original is authoritative.
 
 # Provider Validation Endpoint
 
