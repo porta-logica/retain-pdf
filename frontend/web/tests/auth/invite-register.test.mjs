@@ -102,7 +102,7 @@ test("登录页：「用邀请码注册」切到注册；带 ?invite= 直接注�
   assert.equal(calls.length, 0, "前端拦住，不发请求");
   typeInto(confirm, "secret-123");
   submit(form);
-  await waitFor(() => form.querySelector(".auth-error")?.textContent === "这个邀请码已经用完了", "后端原因原样显示");
+  await waitFor(() => form.querySelector(".auth-error")?.textContent === "This invite code has been used up.", "the backend's code picks the text");
   assert.equal(registered, 0);
   submit(form);
   await waitFor(() => registered === 1, "注册成功进首页");
@@ -125,7 +125,7 @@ test("管理后台 · 邀请码：字段错误标在输入框上；生成后显�
     list: async () => ({ invites }),
     create: async (input) => {
       calls.push(["create", input]);
-      if (rejectNote) { rejectNote = false; throw Object.assign(new Error("备注最多 200 字"), { status: 400, code: "INVALID_INVITE_INPUT", details: { field: "note" } }); }
+      if (rejectNote) { rejectNote = false; throw Object.assign(new Error("备注最多 200 字"), { status: 400, code: "INVALID_INVITE_INPUT", details: { field: "note", max: 200 } }); }
       const created = invite("i-new", "ABCD-EFGH-JKMN", { max_uses: input.max_uses, initial_pages: input.initial_pages, expires_at: "2026-10-19T02:00:00Z", note: input.note || "" });
       invites = [created, ...invites];
       return created;
@@ -146,7 +146,7 @@ test("管理后台 · 邀请码：字段错误标在输入框上；生成后显�
   assert.equal(calls.length, 0);
   typeInto(pages, "50");
   submit(form);
-  await waitFor(() => form.querySelector('[data-invite-field="note"] .auth-error')?.textContent === "备注最多 200 字", "后端字段错误标在备注上");
+  await waitFor(() => form.querySelector('[data-invite-field="note"] .auth-error')?.textContent === "The note can have at most 200 characters.", "后端字段错误标在备注上");
   submit(form);
   const issued = await waitFor(() => host.querySelector("[data-admin-issued-invite]"), "新邀请码");
   assert.equal(issued.querySelector(".auth-issued-password").textContent, "ABCD-EFGH-JKMN");

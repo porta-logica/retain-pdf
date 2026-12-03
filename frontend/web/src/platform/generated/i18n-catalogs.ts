@@ -26,18 +26,6 @@ export type I18nKey =
   | "auth.change_password.new_password"
   | "auth.change_password.submit"
   | "auth.change_password.submitting"
-  | "auth.error.account_disabled"
-  | "auth.error.forbidden"
-  | "auth.error.generic"
-  | "auth.error.invalid_credentials"
-  | "auth.error.invalid_username"
-  | "auth.error.network"
-  | "auth.error.same_password"
-  | "auth.error.too_many_attempts"
-  | "auth.error.too_many_attempts_minutes"
-  | "auth.error.username_taken"
-  | "auth.error.weak_password"
-  | "auth.error.wrong_password"
   | "auth.error_screen.aria"
   | "auth.error_screen.retry"
   | "auth.field.confirm_password"
@@ -73,7 +61,50 @@ export type I18nKey =
   | "auth.validation.new_password_too_short"
   | "auth.validation.password_length"
   | "auth.validation.password_mismatch"
-  | "common.language.label";
+  | "common.language.label"
+  | "errors.ACCOUNT_DELETED"
+  | "errors.ACCOUNT_DISABLED"
+  | "errors.ADMIN_UNLIMITED"
+  | "errors.CANNOT_CHANGE_OWN_ROLE"
+  | "errors.CANNOT_DELETE_SELF"
+  | "errors.INVALID_API_PROTOCOL"
+  | "errors.INVALID_BASE_URL"
+  | "errors.INVALID_CREDENTIALS"
+  | "errors.INVALID_INVITE_INPUT"
+  | "errors.INVALID_MAX_WORKERS"
+  | "errors.INVALID_OCR_PROVIDER"
+  | "errors.INVALID_PAGE_DELTA"
+  | "errors.INVALID_QUERY"
+  | "errors.INVALID_ROLE"
+  | "errors.INVALID_SETTING"
+  | "errors.INVALID_TEST_TARGET"
+  | "errors.INVALID_THINKING"
+  | "errors.INVALID_USERNAME"
+  | "errors.INVITE_EXPIRED"
+  | "errors.INVITE_INVALID"
+  | "errors.INVITE_NOT_FOUND"
+  | "errors.INVITE_REVOKED"
+  | "errors.INVITE_USED_UP"
+  | "errors.LAST_ADMIN"
+  | "errors.NOTE_TOO_LONG"
+  | "errors.OCR_TOKEN_REQUIRED"
+  | "errors.PAGE_BALANCE_NEGATIVE"
+  | "errors.PAGE_QUOTA_EXCEEDED"
+  | "errors.SAME_PASSWORD"
+  | "errors.TOO_MANY_ATTEMPTS"
+  | "errors.USERNAME_TAKEN"
+  | "errors.USER_NOT_FOUND"
+  | "errors.WEAK_PASSWORD"
+  | "errors.WRONG_PASSWORD"
+  | "errors.generic"
+  | "errors.http.400"
+  | "errors.http.401"
+  | "errors.http.403"
+  | "errors.http.404"
+  | "errors.http.409"
+  | "errors.http.429"
+  | "errors.http.500"
+  | "errors.network";
 export const RESOURCES: Record<string, Record<string, string>> = {
   "en": {
     "auth.change_password.confirm_new_password": "Repeat new password",
@@ -84,18 +115,6 @@ export const RESOURCES: Record<string, Record<string, string>> = {
     "auth.change_password.new_password": "New password (at least {min} characters)",
     "auth.change_password.submit": "Change password",
     "auth.change_password.submitting": "Submitting…",
-    "auth.error.account_disabled": "This account has been disabled. Please contact an administrator.",
-    "auth.error.forbidden": "You do not have permission to do this.",
-    "auth.error.generic": "The operation failed. Please try again later.",
-    "auth.error.invalid_credentials": "Incorrect username or password.",
-    "auth.error.invalid_username": "Usernames have 3–32 characters and may only use letters, digits, dot, underscore and hyphen.",
-    "auth.error.network": "Cannot reach the server. Please try again later.",
-    "auth.error.same_password": "The new password must differ from the current one.",
-    "auth.error.too_many_attempts": "Too many attempts. Please try again later.",
-    "auth.error.too_many_attempts_minutes": "Too many attempts. Please try again in {minutes, plural, one {# minute} other {# minutes}}.",
-    "auth.error.username_taken": "This username is already taken.",
-    "auth.error.weak_password": "The password must have at least {min} characters.",
-    "auth.error.wrong_password": "The current password is incorrect.",
     "auth.error_screen.aria": "Something went wrong",
     "auth.error_screen.retry": "Retry",
     "auth.field.confirm_password": "Confirm password",
@@ -131,7 +150,50 @@ export const RESOURCES: Record<string, Record<string, string>> = {
     "auth.validation.new_password_too_short": "The new password must have at least {min} characters.",
     "auth.validation.password_length": "The password must have {min}–{max} characters.",
     "auth.validation.password_mismatch": "The two passwords do not match.",
-    "common.language.label": "Language"
+    "common.language.label": "Language",
+    "errors.ACCOUNT_DELETED": "This account has been deleted.",
+    "errors.ACCOUNT_DISABLED": "This account has been disabled. Please contact an administrator.",
+    "errors.ADMIN_UNLIMITED": "Administrators have no page limit; nothing to grant.",
+    "errors.CANNOT_CHANGE_OWN_ROLE": "You cannot change your own role.",
+    "errors.CANNOT_DELETE_SELF": "You cannot delete your own account.",
+    "errors.INVALID_API_PROTOCOL": "The API protocol must be one of: {allowed}.",
+    "errors.INVALID_BASE_URL": "The API address cannot be used: it must be an http(s) address without username or password; private network addresses are not allowed by default.",
+    "errors.INVALID_CREDENTIALS": "Incorrect username or password.",
+    "errors.INVALID_INVITE_INPUT": "{field, select, max_uses {The number of uses must be between {min} and {max}.} initial_pages {The free pages must be between {min} and {max}.} expires_in_days {The validity in days must be between {min} and {max}.} note {The note can have at most {max} characters.} other {Invalid value for {field}.}}",
+    "errors.INVALID_MAX_WORKERS": "The concurrency limit must be between {min} and {max} (0 = unlimited).",
+    "errors.INVALID_OCR_PROVIDER": "The OCR provider must be one of: {allowed}.",
+    "errors.INVALID_PAGE_DELTA": "The number of pages must be between 1 and {max} (positive to grant, negative to deduct).",
+    "errors.INVALID_QUERY": "Invalid value for the query parameter {param}.",
+    "errors.INVALID_ROLE": "The role must be admin or user.",
+    "errors.INVALID_SETTING": "{field, select, model {The model name} base_url {The API address} other {{field}}} is too long (at most {max_chars} characters) or contains invalid characters.",
+    "errors.INVALID_TEST_TARGET": "The test target must be one of: {allowed}.",
+    "errors.INVALID_THINKING": "The thinking level must be one of: {allowed}.",
+    "errors.INVALID_USERNAME": "Usernames have 3–32 characters and may only use letters, digits, dot, underscore and hyphen.",
+    "errors.INVITE_EXPIRED": "This invite code has expired.",
+    "errors.INVITE_INVALID": "This invite code is not valid. Please check it and try again.",
+    "errors.INVITE_NOT_FOUND": "This invite code does not exist.",
+    "errors.INVITE_REVOKED": "This invite code has been revoked.",
+    "errors.INVITE_USED_UP": "This invite code has been used up.",
+    "errors.LAST_ADMIN": "At least one active administrator must remain.",
+    "errors.NOTE_TOO_LONG": "The note can have at most {max} characters.",
+    "errors.OCR_TOKEN_REQUIRED": "When changing the OCR provider, also enter its new token.",
+    "errors.PAGE_BALANCE_NEGATIVE": "The balance would become negative: only {balance} pages left.",
+    "errors.PAGE_QUOTA_EXCEEDED": "Not enough pages: this needs {required_pages}, {balance} left. Please contact an administrator.",
+    "errors.SAME_PASSWORD": "The new password must differ from the current one.",
+    "errors.TOO_MANY_ATTEMPTS": "{minutes, plural, =0 {Too many attempts. Please try again later.} one {Too many attempts. Please try again in # minute.} other {Too many attempts. Please try again in # minutes.}}",
+    "errors.USERNAME_TAKEN": "This username is already taken.",
+    "errors.USER_NOT_FOUND": "This account does not exist.",
+    "errors.WEAK_PASSWORD": "The password must have at least {min_length} characters.",
+    "errors.WRONG_PASSWORD": "The current password is incorrect.",
+    "errors.generic": "The operation failed. Please try again later.",
+    "errors.http.400": "The request was not accepted.",
+    "errors.http.401": "Please sign in again.",
+    "errors.http.403": "You do not have permission to do this.",
+    "errors.http.404": "Not found.",
+    "errors.http.409": "This is not possible in the current state.",
+    "errors.http.429": "Too many requests. Please try again later.",
+    "errors.http.500": "Server error. Please try again later.",
+    "errors.network": "Cannot reach the server. Please try again later."
   },
   "de": {
     "auth.change_password.confirm_new_password": "Neues Passwort wiederholen",
@@ -142,18 +204,6 @@ export const RESOURCES: Record<string, Record<string, string>> = {
     "auth.change_password.new_password": "Neues Passwort (mindestens {min} Zeichen)",
     "auth.change_password.submit": "Passwort ändern",
     "auth.change_password.submitting": "Wird gesendet…",
-    "auth.error.account_disabled": "Dieses Konto wurde deaktiviert. Bitte wende dich an einen Administrator.",
-    "auth.error.forbidden": "Dazu fehlt dir die Berechtigung.",
-    "auth.error.generic": "Der Vorgang ist fehlgeschlagen. Bitte später erneut versuchen.",
-    "auth.error.invalid_credentials": "Benutzername oder Passwort ist falsch.",
-    "auth.error.invalid_username": "Benutzernamen haben 3–32 Zeichen und dürfen nur Buchstaben, Ziffern, Punkt, Unterstrich und Bindestrich enthalten.",
-    "auth.error.network": "Der Server ist nicht erreichbar. Bitte später erneut versuchen.",
-    "auth.error.same_password": "Das neue Passwort muss sich vom aktuellen unterscheiden.",
-    "auth.error.too_many_attempts": "Zu viele Versuche. Bitte später erneut versuchen.",
-    "auth.error.too_many_attempts_minutes": "Zu viele Versuche. Bitte in {minutes, plural, one {# Minute} other {# Minuten}} erneut versuchen.",
-    "auth.error.username_taken": "Dieser Benutzername ist bereits vergeben.",
-    "auth.error.weak_password": "Das Passwort muss mindestens {min} Zeichen haben.",
-    "auth.error.wrong_password": "Das aktuelle Passwort ist falsch.",
     "auth.error_screen.aria": "Etwas ist schiefgelaufen",
     "auth.error_screen.retry": "Erneut versuchen",
     "auth.field.confirm_password": "Passwort bestätigen",
@@ -189,7 +239,50 @@ export const RESOURCES: Record<string, Record<string, string>> = {
     "auth.validation.new_password_too_short": "Das neue Passwort muss mindestens {min} Zeichen haben.",
     "auth.validation.password_length": "Das Passwort muss {min}–{max} Zeichen haben.",
     "auth.validation.password_mismatch": "Die beiden Passwörter stimmen nicht überein.",
-    "common.language.label": "Sprache"
+    "common.language.label": "Sprache",
+    "errors.ACCOUNT_DELETED": "Dieses Konto wurde gelöscht.",
+    "errors.ACCOUNT_DISABLED": "Dieses Konto wurde deaktiviert. Bitte wende dich an einen Administrator.",
+    "errors.ADMIN_UNLIMITED": "Administratoren haben kein Seitenlimit; nichts zu vergeben.",
+    "errors.CANNOT_CHANGE_OWN_ROLE": "Du kannst deine eigene Rolle nicht ändern.",
+    "errors.CANNOT_DELETE_SELF": "Du kannst dein eigenes Konto nicht löschen.",
+    "errors.INVALID_API_PROTOCOL": "Das API-Protokoll muss eines davon sein: {allowed}.",
+    "errors.INVALID_BASE_URL": "Die API-Adresse ist nicht verwendbar: Sie muss eine http(s)-Adresse ohne Benutzername oder Passwort sein; private Netzwerkadressen sind standardmäßig nicht erlaubt.",
+    "errors.INVALID_CREDENTIALS": "Benutzername oder Passwort ist falsch.",
+    "errors.INVALID_INVITE_INPUT": "{field, select, max_uses {Die Anzahl der Nutzungen muss zwischen {min} und {max} liegen.} initial_pages {Die Freiseiten müssen zwischen {min} und {max} liegen.} expires_in_days {Die Gültigkeit in Tagen muss zwischen {min} und {max} liegen.} note {Die Notiz darf höchstens {max} Zeichen haben.} other {Ungültiger Wert für {field}.}}",
+    "errors.INVALID_MAX_WORKERS": "Das Parallelitätslimit muss zwischen {min} und {max} liegen (0 = unbegrenzt).",
+    "errors.INVALID_OCR_PROVIDER": "Der OCR-Anbieter muss einer davon sein: {allowed}.",
+    "errors.INVALID_PAGE_DELTA": "Die Seitenzahl muss zwischen 1 und {max} liegen (positiv vergeben, negativ abziehen).",
+    "errors.INVALID_QUERY": "Ungültiger Wert für den Abfrageparameter {param}.",
+    "errors.INVALID_ROLE": "Die Rolle muss admin oder user sein.",
+    "errors.INVALID_SETTING": "{field, select, model {Der Modellname} base_url {Die API-Adresse} other {{field}}} ist zu lang (höchstens {max_chars} Zeichen) oder enthält ungültige Zeichen.",
+    "errors.INVALID_TEST_TARGET": "Das Testziel muss eines davon sein: {allowed}.",
+    "errors.INVALID_THINKING": "Die Denkstufe muss eine davon sein: {allowed}.",
+    "errors.INVALID_USERNAME": "Benutzernamen haben 3–32 Zeichen und dürfen nur Buchstaben, Ziffern, Punkt, Unterstrich und Bindestrich enthalten.",
+    "errors.INVITE_EXPIRED": "Dieser Einladungscode ist abgelaufen.",
+    "errors.INVITE_INVALID": "Dieser Einladungscode ist ungültig. Bitte prüfen und erneut eingeben.",
+    "errors.INVITE_NOT_FOUND": "Dieser Einladungscode existiert nicht.",
+    "errors.INVITE_REVOKED": "Dieser Einladungscode wurde widerrufen.",
+    "errors.INVITE_USED_UP": "Dieser Einladungscode ist aufgebraucht.",
+    "errors.LAST_ADMIN": "Mindestens ein aktiver Administrator muss bleiben.",
+    "errors.NOTE_TOO_LONG": "Die Notiz darf höchstens {max} Zeichen haben.",
+    "errors.OCR_TOKEN_REQUIRED": "Beim Wechsel des OCR-Anbieters bitte auch das neue Token eingeben.",
+    "errors.PAGE_BALANCE_NEGATIVE": "Das Guthaben würde negativ: nur noch {balance} Seiten.",
+    "errors.PAGE_QUOTA_EXCEEDED": "Nicht genug Seiten: benötigt {required_pages}, übrig {balance}. Bitte wende dich an einen Administrator.",
+    "errors.SAME_PASSWORD": "Das neue Passwort muss sich vom aktuellen unterscheiden.",
+    "errors.TOO_MANY_ATTEMPTS": "{minutes, plural, =0 {Zu viele Versuche. Bitte später erneut versuchen.} one {Zu viele Versuche. Bitte in # Minute erneut versuchen.} other {Zu viele Versuche. Bitte in # Minuten erneut versuchen.}}",
+    "errors.USERNAME_TAKEN": "Dieser Benutzername ist bereits vergeben.",
+    "errors.USER_NOT_FOUND": "Dieses Konto existiert nicht.",
+    "errors.WEAK_PASSWORD": "Das Passwort muss mindestens {min_length} Zeichen haben.",
+    "errors.WRONG_PASSWORD": "Das aktuelle Passwort ist falsch.",
+    "errors.generic": "Der Vorgang ist fehlgeschlagen. Bitte später erneut versuchen.",
+    "errors.http.400": "Die Anfrage wurde nicht angenommen.",
+    "errors.http.401": "Bitte melde dich erneut an.",
+    "errors.http.403": "Dazu fehlt dir die Berechtigung.",
+    "errors.http.404": "Nicht gefunden.",
+    "errors.http.409": "Das ist im aktuellen Zustand nicht möglich.",
+    "errors.http.429": "Zu viele Anfragen. Bitte später erneut versuchen.",
+    "errors.http.500": "Serverfehler. Bitte später erneut versuchen.",
+    "errors.network": "Der Server ist nicht erreichbar. Bitte später erneut versuchen."
   },
   "zh-CN": {
     "auth.change_password.confirm_new_password": "再输一次新密码",
@@ -200,18 +293,6 @@ export const RESOURCES: Record<string, Record<string, string>> = {
     "auth.change_password.new_password": "新密码（至少 {min} 位）",
     "auth.change_password.submit": "修改密码",
     "auth.change_password.submitting": "正在提交…",
-    "auth.error.account_disabled": "这个账号已停用，请联系管理员。",
-    "auth.error.forbidden": "没有权限做这件事。",
-    "auth.error.generic": "操作失败，请稍后再试。",
-    "auth.error.invalid_credentials": "用户名或密码不对。",
-    "auth.error.invalid_username": "用户名 3～32 位，只能用字母、数字、点、下划线、连字符。",
-    "auth.error.network": "连不上服务器，请稍后再试。",
-    "auth.error.same_password": "新密码不能和当前密码一样。",
-    "auth.error.too_many_attempts": "尝试次数太多，请稍后再试。",
-    "auth.error.too_many_attempts_minutes": "尝试次数太多，请 {minutes} 分钟后再试。",
-    "auth.error.username_taken": "这个用户名已经有人用了。",
-    "auth.error.weak_password": "密码至少 {min} 位。",
-    "auth.error.wrong_password": "当前密码不对。",
     "auth.error_screen.aria": "出错了",
     "auth.error_screen.retry": "重试",
     "auth.field.confirm_password": "确认密码",
@@ -247,7 +328,50 @@ export const RESOURCES: Record<string, Record<string, string>> = {
     "auth.validation.new_password_too_short": "新密码至少 {min} 位。",
     "auth.validation.password_length": "密码要 {min}～{max} 位。",
     "auth.validation.password_mismatch": "两次输入的密码不一样。",
-    "common.language.label": "语言"
+    "common.language.label": "语言",
+    "errors.ACCOUNT_DELETED": "账号已删除。",
+    "errors.ACCOUNT_DISABLED": "这个账号已停用，请联系管理员。",
+    "errors.ADMIN_UNLIMITED": "管理员不限额，不用发放。",
+    "errors.CANNOT_CHANGE_OWN_ROLE": "不能改自己的身份。",
+    "errors.CANNOT_DELETE_SELF": "不能删除自己的账号。",
+    "errors.INVALID_API_PROTOCOL": "接口协议只能是 {allowed}。",
+    "errors.INVALID_BASE_URL": "接口地址不可用：要是 http(s) 地址，不能带账号密码，内网地址默认不允许。",
+    "errors.INVALID_CREDENTIALS": "用户名或密码不对。",
+    "errors.INVALID_INVITE_INPUT": "{field, select, max_uses {可用次数要在 {min}～{max} 之间。} initial_pages {赠送页数要在 {min}～{max} 之间。} expires_in_days {有效天数要在 {min}～{max} 之间。} note {备注最多 {max} 个字。} other {{field} 不对。}}",
+    "errors.INVALID_MAX_WORKERS": "并发上限要在 {min}～{max} 之间（0 = 不限）。",
+    "errors.INVALID_OCR_PROVIDER": "OCR 服务商只能是 {allowed}。",
+    "errors.INVALID_PAGE_DELTA": "页数要是 1～{max} 之间的正数（发放）或负数（扣减）。",
+    "errors.INVALID_QUERY": "查询参数 {param} 不对。",
+    "errors.INVALID_ROLE": "身份只能是 admin 或 user。",
+    "errors.INVALID_SETTING": "{field, select, model {模型名} base_url {接口地址} other {{field}}}太长（最多 {max_chars} 个字符）或含有非法字符。",
+    "errors.INVALID_TEST_TARGET": "检测对象只能是 {allowed}。",
+    "errors.INVALID_THINKING": "思考深度只能是 {allowed}。",
+    "errors.INVALID_USERNAME": "用户名 3～32 位，只能用字母、数字、点、下划线、连字符。",
+    "errors.INVITE_EXPIRED": "这个邀请码已经过期了。",
+    "errors.INVITE_INVALID": "邀请码不对，请检查后重新输入。",
+    "errors.INVITE_NOT_FOUND": "邀请码不存在。",
+    "errors.INVITE_REVOKED": "这个邀请码已经作废了。",
+    "errors.INVITE_USED_UP": "这个邀请码已经用完了。",
+    "errors.LAST_ADMIN": "至少要保留一个可用的管理员。",
+    "errors.NOTE_TOO_LONG": "备注最多 {max} 个字。",
+    "errors.OCR_TOKEN_REQUIRED": "换了 OCR 服务商，要同时填新的 token。",
+    "errors.PAGE_BALANCE_NEGATIVE": "扣完余额会变成负数：现在只有 {balance} 页。",
+    "errors.PAGE_QUOTA_EXCEEDED": "页数额度不够：这次要 {required_pages} 页，还剩 {balance} 页，请联系管理员。",
+    "errors.SAME_PASSWORD": "新密码不能和当前密码一样。",
+    "errors.TOO_MANY_ATTEMPTS": "{minutes, plural, =0 {尝试次数太多，请稍后再试。} other {尝试次数太多，请 # 分钟后再试。}}",
+    "errors.USERNAME_TAKEN": "这个用户名已经有人用了。",
+    "errors.USER_NOT_FOUND": "账号不存在。",
+    "errors.WEAK_PASSWORD": "密码至少 {min_length} 位。",
+    "errors.WRONG_PASSWORD": "当前密码不对。",
+    "errors.generic": "操作失败，请稍后再试。",
+    "errors.http.400": "请求没有被接受。",
+    "errors.http.401": "请重新登录。",
+    "errors.http.403": "没有权限做这件事。",
+    "errors.http.404": "没有找到。",
+    "errors.http.409": "当前状态下不能这样做。",
+    "errors.http.429": "请求太多，请稍后再试。",
+    "errors.http.500": "服务器出错，请稍后再试。",
+    "errors.network": "连不上服务器，请稍后再试。"
   },
   "xx": {
     "auth.change_password.confirm_new_password": "[!! Repeat new password !!]",
@@ -258,18 +382,6 @@ export const RESOURCES: Record<string, Record<string, string>> = {
     "auth.change_password.new_password": "[!! New password (at least {min} characters) !!]",
     "auth.change_password.submit": "[!! Change password !!]",
     "auth.change_password.submitting": "[!! Submitting… !!]",
-    "auth.error.account_disabled": "[!! This account has been disabled. Please contact an administrator. !!]",
-    "auth.error.forbidden": "[!! You do not have permission to do this. !!]",
-    "auth.error.generic": "[!! The operation failed. Please try again later. !!]",
-    "auth.error.invalid_credentials": "[!! Incorrect username or password. !!]",
-    "auth.error.invalid_username": "[!! Usernames have 3–32 characters and may only use letters, digits, dot, underscore and hyphen. !!]",
-    "auth.error.network": "[!! Cannot reach the server. Please try again later. !!]",
-    "auth.error.same_password": "[!! The new password must differ from the current one. !!]",
-    "auth.error.too_many_attempts": "[!! Too many attempts. Please try again later. !!]",
-    "auth.error.too_many_attempts_minutes": "[!! Too many attempts. Please try again in {minutes, plural, one {# minute} other {# minutes}}. !!]",
-    "auth.error.username_taken": "[!! This username is already taken. !!]",
-    "auth.error.weak_password": "[!! The password must have at least {min} characters. !!]",
-    "auth.error.wrong_password": "[!! The current password is incorrect. !!]",
     "auth.error_screen.aria": "[!! Something went wrong !!]",
     "auth.error_screen.retry": "[!! Retry !!]",
     "auth.field.confirm_password": "[!! Confirm password !!]",
@@ -305,6 +417,49 @@ export const RESOURCES: Record<string, Record<string, string>> = {
     "auth.validation.new_password_too_short": "[!! The new password must have at least {min} characters. !!]",
     "auth.validation.password_length": "[!! The password must have {min}–{max} characters. !!]",
     "auth.validation.password_mismatch": "[!! The two passwords do not match. !!]",
-    "common.language.label": "[!! Language !!]"
+    "common.language.label": "[!! Language !!]",
+    "errors.ACCOUNT_DELETED": "[!! This account has been deleted. !!]",
+    "errors.ACCOUNT_DISABLED": "[!! This account has been disabled. Please contact an administrator. !!]",
+    "errors.ADMIN_UNLIMITED": "[!! Administrators have no page limit; nothing to grant. !!]",
+    "errors.CANNOT_CHANGE_OWN_ROLE": "[!! You cannot change your own role. !!]",
+    "errors.CANNOT_DELETE_SELF": "[!! You cannot delete your own account. !!]",
+    "errors.INVALID_API_PROTOCOL": "[!! The API protocol must be one of: {allowed}. !!]",
+    "errors.INVALID_BASE_URL": "[!! The API address cannot be used: it must be an http(s) address without username or password; private network addresses are not allowed by default. !!]",
+    "errors.INVALID_CREDENTIALS": "[!! Incorrect username or password. !!]",
+    "errors.INVALID_INVITE_INPUT": "[!! {field, select, max_uses {The number of uses must be between {min} and {max}.} initial_pages {The free pages must be between {min} and {max}.} expires_in_days {The validity in days must be between {min} and {max}.} note {The note can have at most {max} characters.} other {Invalid value for {field}.}} !!]",
+    "errors.INVALID_MAX_WORKERS": "[!! The concurrency limit must be between {min} and {max} (0 = unlimited). !!]",
+    "errors.INVALID_OCR_PROVIDER": "[!! The OCR provider must be one of: {allowed}. !!]",
+    "errors.INVALID_PAGE_DELTA": "[!! The number of pages must be between 1 and {max} (positive to grant, negative to deduct). !!]",
+    "errors.INVALID_QUERY": "[!! Invalid value for the query parameter {param}. !!]",
+    "errors.INVALID_ROLE": "[!! The role must be admin or user. !!]",
+    "errors.INVALID_SETTING": "[!! {field, select, model {The model name} base_url {The API address} other {{field}}} is too long (at most {max_chars} characters) or contains invalid characters. !!]",
+    "errors.INVALID_TEST_TARGET": "[!! The test target must be one of: {allowed}. !!]",
+    "errors.INVALID_THINKING": "[!! The thinking level must be one of: {allowed}. !!]",
+    "errors.INVALID_USERNAME": "[!! Usernames have 3–32 characters and may only use letters, digits, dot, underscore and hyphen. !!]",
+    "errors.INVITE_EXPIRED": "[!! This invite code has expired. !!]",
+    "errors.INVITE_INVALID": "[!! This invite code is not valid. Please check it and try again. !!]",
+    "errors.INVITE_NOT_FOUND": "[!! This invite code does not exist. !!]",
+    "errors.INVITE_REVOKED": "[!! This invite code has been revoked. !!]",
+    "errors.INVITE_USED_UP": "[!! This invite code has been used up. !!]",
+    "errors.LAST_ADMIN": "[!! At least one active administrator must remain. !!]",
+    "errors.NOTE_TOO_LONG": "[!! The note can have at most {max} characters. !!]",
+    "errors.OCR_TOKEN_REQUIRED": "[!! When changing the OCR provider, also enter its new token. !!]",
+    "errors.PAGE_BALANCE_NEGATIVE": "[!! The balance would become negative: only {balance} pages left. !!]",
+    "errors.PAGE_QUOTA_EXCEEDED": "[!! Not enough pages: this needs {required_pages}, {balance} left. Please contact an administrator. !!]",
+    "errors.SAME_PASSWORD": "[!! The new password must differ from the current one. !!]",
+    "errors.TOO_MANY_ATTEMPTS": "[!! {minutes, plural, =0 {Too many attempts. Please try again later.} one {Too many attempts. Please try again in # minute.} other {Too many attempts. Please try again in # minutes.}} !!]",
+    "errors.USERNAME_TAKEN": "[!! This username is already taken. !!]",
+    "errors.USER_NOT_FOUND": "[!! This account does not exist. !!]",
+    "errors.WEAK_PASSWORD": "[!! The password must have at least {min_length} characters. !!]",
+    "errors.WRONG_PASSWORD": "[!! The current password is incorrect. !!]",
+    "errors.generic": "[!! The operation failed. Please try again later. !!]",
+    "errors.http.400": "[!! The request was not accepted. !!]",
+    "errors.http.401": "[!! Please sign in again. !!]",
+    "errors.http.403": "[!! You do not have permission to do this. !!]",
+    "errors.http.404": "[!! Not found. !!]",
+    "errors.http.409": "[!! This is not possible in the current state. !!]",
+    "errors.http.429": "[!! Too many requests. Please try again later. !!]",
+    "errors.http.500": "[!! Server error. Please try again later. !!]",
+    "errors.network": "[!! Cannot reach the server. Please try again later. !!]"
   }
 };

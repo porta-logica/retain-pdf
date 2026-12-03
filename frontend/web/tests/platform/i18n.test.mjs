@@ -32,10 +32,10 @@ test("t(): source language by default in tests, fallback to en, then the key", a
   const i18n = await import("../../src/platform/i18n/index.ts");
   await i18n.setLanguage("en");
   assert.equal(i18n.t("auth.field.password_hint", { min: 8, max: 128 }), "8–128 characters");
-  assert.equal(i18n.t("auth.error.too_many_attempts_minutes", { minutes: 1 }), "Too many attempts. Please try again in 1 minute.");
+  assert.equal(i18n.t("errors.TOO_MANY_ATTEMPTS", { minutes: 1 }), "Too many attempts. Please try again in 1 minute.");
   await i18n.setLanguage("de-AT");
   assert.equal(i18n.getLanguage(), "de");
-  assert.equal(i18n.t("auth.error.too_many_attempts_minutes", { minutes: 2 }), "Zu viele Versuche. Bitte in 2 Minuten erneut versuchen.");
+  assert.equal(i18n.t("errors.TOO_MANY_ATTEMPTS", { minutes: 2 }), "Zu viele Versuche. Bitte in 2 Minuten erneut versuchen.");
   await i18n.setLanguage("zh-Hans");
   assert.equal(i18n.getLanguage(), "zh-CN");
   assert.equal(i18n.t("auth.field.password_hint", { min: 8, max: 128 }), "8～128 位");

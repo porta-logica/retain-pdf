@@ -35,7 +35,7 @@ export function registerProblem({
   confirm: string;
 }): string {
   if (!inviteCode.trim()) return t("auth.validation.invite_required");
-  if (!USERNAME_PATTERN.test(username.trim())) return t("auth.error.invalid_username");
+  if (!USERNAME_PATTERN.test(username.trim())) return t("errors.INVALID_USERNAME");
   if (password.length < MIN_PASSWORD_LENGTH || password.length > MAX_PASSWORD_LENGTH) {
     return t("auth.validation.password_length", { min: MIN_PASSWORD_LENGTH, max: MAX_PASSWORD_LENGTH });
   }
