@@ -41,8 +41,9 @@ After changing `ops/fork/*.sh`, rerun `ops/fork/install-sync-timer.sh`.
 
 ## Translations
 
-- Documents and agent instructions are translated into `translations/en/<original path>`, never in place;
-  `translations/manifest.json` + `translations/tools/translation_status.py` track staleness. Conventions:
+- Documents and agent instructions are translated into `translations/en/` at English paths (folder and file names
+  translated, recorded in `translations/manifest.json`), never in place; `translations/tools/translation_status.py`
+  maps paths, tracks staleness and points links at the translations. Conventions:
   [translations/README.md](translations/README.md).
 - Code comments are not mass-translated; translate them on request without writing, or in place only in files a
   fork change touches anyway.

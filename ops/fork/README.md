@@ -41,11 +41,14 @@ RETAIN_SYNC_NO_PUSH=1 ~/.local/bin/retain-pdf-sync-i18n # try without pushing
 1. branches `translations/<date>` from `origin/i18n`;
 2. every stale translation (original changed upstream) is updated by headless Claude using
    `translation_status.py --diff`, changing only what changed;
-3. up to `RETAIN_TRANSLATE_MAX` (10) new documents are translated, taken in order from
-   `RETAIN_TRANSLATE_AREAS` (`docs/core docs/api docs/reference`);
-4. one Claude call per file, allowed to write only `translations/en/**`; the script fails the run if anything else
-   changed, drops files without the header line, and warns about translations much shorter or longer than the original;
-5. `--fix-links`, `--record`, `--check`, commit, push, desktop notification.
+3. up to `RETAIN_TRANSLATE_MAX` (10) new or queued (`--retranslate`) documents are translated, taken in order from
+   `RETAIN_TRANSLATE_AREAS` (`docs/core docs/api docs/reference *`, `*` = everything else);
+4. new documents get an English path first: known folder names from the manifest, the remaining Chinese names from a
+   short Claude call without tools, validated and registered by `--set-en`;
+5. one Claude call per file, allowed to write only `translations/en/**`; the script fails the run if anything else
+   (except the manifest) changed, drops files without the header line, and warns about translations much shorter or
+   longer than the original;
+6. `--record`, then `--fix-links` (links to the new translations too), `--check`, commit, push, notification.
 
 ```bash
 systemctl --user start retain-pdf-translate-docs.service    # run now

@@ -169,9 +169,10 @@ outside=$(git status --porcelain=v1 -z --untracked-files=all | tr '\0' '\n' | gr
 [ -z "$outside" ] || fail "files changed outside translations/en/: $outside"
 [ "${#done_files[@]}" -gt 0 ] || fail "no file was translated (${#failed_files[@]} failed)"
 
-$STATUS --fix-links
+# Record first: --fix-links only handles recorded translations, and other translations may now link to the new ones.
 $STATUS --record "${done_files[@]}"
-$STATUS --check || fail "translation check failed (broken links or manifest)"
+$STATUS --fix-links
+$STATUS --check || fail "translation check failed (manifest or English paths)"
 
 # Sanity: a translation is roughly as long as its original (header adds 2 lines).
 warnings=""
