@@ -32,7 +32,7 @@ Details: [ops/fork/README.md](ops/fork/README.md), plan: [docs/ops/planning/i18n
 
 | Job | Where, when | Output |
 |---|---|---|
-| 1. Mirror | GitHub Actions `.github/workflows/fork-mirror-upstream.yml`, daily 04:23 UTC | `main` fast-forwarded to upstream |
+| 1. Mirror | local timer `retain-pdf-mirror-main`, daily 08:00 (GitHub workflow `fork-mirror-upstream.yml` for manual runs) | `main` fast-forwarded to upstream |
 | 2. Sync | local timer `retain-pdf-sync-i18n`, Mondays | branch `sync/<date>`: `main` merged into `i18n` |
 | 3. Translations | local timer `retain-pdf-translate-docs`, Tuesdays | branch `translations/<date>`: stale + up to 10 new translations |
 

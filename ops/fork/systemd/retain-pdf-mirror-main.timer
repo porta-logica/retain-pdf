@@ -1,0 +1,11 @@
+# Fork only: daily mirror of upstream main, before the Monday sync at 08:30. Persistent=true catches up at login.
+[Unit]
+Description=Daily retain-pdf upstream mirror
+
+[Timer]
+OnCalendar=*-*-* 08:00
+Persistent=true
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target

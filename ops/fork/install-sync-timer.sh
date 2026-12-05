@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
 # Install (or update) the fork's local maintenance timers for the current user:
+#   retain-pdf-mirror-main     job 1, daily: fast-forward the fork's main to upstream's main
 #   retain-pdf-sync-i18n       job 2, Mondays: merge main into a sync/<date> branch of i18n
 #   retain-pdf-translate-docs  job 3, Tuesdays: update/add English translations on a translations/<date> branch
 #
-#   ops/fork/install-sync-timer.sh            install/update and enable both timers
+#   ops/fork/install-sync-timer.sh            install/update and enable all timers
 #   ops/fork/install-sync-timer.sh --remove   disable and remove them
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 units=${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user
 bindir=$HOME/.local/bin
-jobs=("retain-pdf-sync-i18n:sync-i18n.sh" "retain-pdf-translate-docs:translate-docs.sh")
+jobs=("retain-pdf-mirror-main:mirror-main.sh" "retain-pdf-sync-i18n:sync-i18n.sh" "retain-pdf-translate-docs:translate-docs.sh")
 
 if [ "${1:-}" = "--remove" ]; then
   for job in "${jobs[@]}"; do

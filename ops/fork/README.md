@@ -5,9 +5,23 @@ Tools that exist only in this fork, for keeping `i18n` in step with upstream. Pl
 
 | Job | Where | What |
 |---|---|---|
-| 1. Mirror | GitHub Actions, daily 04:23 UTC (`.github/workflows/fork-mirror-upstream.yml`) | fast-forwards `main` to `upstream/main` |
+| 1. Mirror | local `systemd --user` timer, daily 08:00 (`mirror-main.sh`); GitHub Actions workflow for manual runs | fast-forwards `main` to `upstream/main` |
 | 2. Integrate | local `systemd --user` timer, Mondays 08:30 (this directory) | merges `main` into a new branch `sync/<date>` from `i18n`, pushes it for review |
 | 3. Translations | local `systemd --user` timer, Tuesdays 08:30 (this directory) | updates stale translations and adds up to 10 new ones on a branch `translations/<date>`, pushes it for review |
+
+## Job 1: daily mirror of upstream main
+
+`mirror-main.sh` fetches upstream's `main` and the fork's `main` (refs only: no checkout, no worktree) and pushes
+upstream's commit to the fork's `main` when that is a fast-forward. If the fork's `main` has commits upstream does
+not have, it stops and notifies instead of overwriting. Pushing uses your SSH key, which may also push workflow
+changes. The GitHub Actions schedule (`.github/workflows/fork-mirror-upstream.yml`) never fired; the workflow stays
+for manual runs (Actions → "Fork mirror upstream main" → Run workflow).
+
+```bash
+systemctl --user start retain-pdf-mirror-main.service       # run now
+journalctl --user -u retain-pdf-mirror-main.service         # past runs
+RETAIN_SYNC_NO_PUSH=1 ~/.local/bin/retain-pdf-mirror-main   # report only
+```
 
 ## Job 2: weekly main → i18n sync
 
@@ -25,7 +39,7 @@ Tools that exist only in this fork, for keeping `i18n` in step with upstream. Pl
 It never changes `i18n`: review the `sync/<date>` branch and say "merge" (合).
 
 ```bash
-ops/fork/install-sync-timer.sh                          # install/update + enable both timers (jobs 2 and 3)
+ops/fork/install-sync-timer.sh                          # install/update + enable all timers (jobs 1, 2 and 3)
 ops/fork/install-sync-timer.sh --remove                 # uninstall
 systemctl --user list-timers retain-pdf-sync-i18n.timer # next run
 systemctl --user start retain-pdf-sync-i18n.service     # run now
