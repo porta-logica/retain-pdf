@@ -1,0 +1,11 @@
+# Fork only: fast-forward the fork's main on GitHub to upstream's main (ops/fork/mirror-main.sh).
+[Unit]
+Description=retain-pdf: mirror upstream main to the fork's main
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/retain-pdf-mirror-main
+TimeoutStartSec=10min
+Nice=10
