@@ -78,8 +78,6 @@ def chinese_documents(prefix: str = "") -> list[str]:
 def stale(manifest: dict[str, dict[str, str, str]]) -> list[str]:
     return sorted(p for p, entry in manifest.items() if
                   p.endswith(".md") and
-                  ("docs/ops/planning/i18n" not in p) and
-                  ("ops/fork" not in p) and
                   blob(p) != entry["source_blob"])
 
 

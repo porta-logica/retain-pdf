@@ -2473,22 +2473,6 @@
     "source_blob": "9ec650114efc7680c4e065bcca06a3a037154ec3",
     "translated": "2026-12-01"
   },
-  "docs/ops/planning/i18n/20261124-i18n-decisions.md": {
-    "source_blob": "f889342ae5aa21ae8245fec96a91230b0c0d9841",
-    "translated": "2026-12-01"
-  },
-  "docs/ops/planning/i18n/20261124-i18n-framework.md": {
-    "source_blob": "35f7ad0b76fd545642e7b61707cdf2798de69c94",
-    "translated": "2026-12-01"
-  },
-  "docs/ops/planning/i18n/20261126-fork-maintenance.md": {
-    "source_blob": "c2c7887b7253fa3dbd1cba02b8b1aea3417a6d08",
-    "translated": "2026-12-01"
-  },
-  "docs/ops/planning/i18n/README.md": {
-    "source_blob": "8f2df5a149d76dcacae3f4bc51cf91b72625c1b3",
-    "translated": "2026-12-01"
-  },
   "docs/ops/planning/layout-agent/20261112-排版agent方案（暂缓）.md": {
     "source_blob": "b63b6a06b7e5c6efbb17d51045231901f775cb53",
     "translated": "2026-12-01",
@@ -3691,10 +3675,6 @@
   },
   "ops/deployment/docker/requirements-test.txt": {
     "source_blob": "96e60415bfa6983441cc99b613b81f47099133ac",
-    "translated": "2026-12-01"
-  },
-  "ops/fork/README.md": {
-    "source_blob": "e7365fe7c7185220e2908a90fe00920676d6383d",
     "translated": "2026-12-01"
   },
   "ops/reports/api-endpoint-audit.md": {
