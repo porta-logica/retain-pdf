@@ -39,7 +39,6 @@ SKIP_PREFIXES = ("translations/", "frontend/web/dist/", "tests/fixtures/")
 # Not Chinese documents, they only quote Chinese: the fork's own rules and upstream's other-language READMEs.
 SKIP_FILES = {"CLAUDE.fork.md", "README.en.md", "README.vi.md"}
 # Files in translations/en/ that are not translations (the owner's list of translated file names).
-EN_METADATA = {"directory.lst"}
 LINK = re.compile(r"(\[[^\]]*\]\()([^)\s]+)(\))")
 
 
@@ -52,12 +51,13 @@ def blob(path: str) -> str | None:
     return git("hash-object", str(full)).strip() if full.is_file() else None
 
 
-def load() -> dict[str, dict[str, str]]:
+def load() -> dict[str, dict[str, str, str]]:
     return json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {}
 
 
-def save(manifest: dict[str, dict[str, str]]) -> None:
-    MANIFEST.write_text(json.dumps(dict(sorted(manifest.items())), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+def save(manifest: dict[str, dict[str, str, str]]) -> None:
+    MANIFEST.write_text(json.dumps(dict(sorted(manifest.items())), ensure_ascii=False, indent=2) + "\n",
+                        encoding="utf-8")
 
 
 def chinese_documents(prefix: str = "") -> list[str]:
@@ -75,14 +75,20 @@ def chinese_documents(prefix: str = "") -> list[str]:
     return sorted(out)
 
 
-def stale(manifest: dict[str, dict[str, str]]) -> list[str]:
-    return sorted(p for p, entry in manifest.items() if blob(p) != entry["source_blob"])
+def stale(manifest: dict[str, dict[str, str, str]]) -> list[str]:
+    return sorted(p for p, entry in manifest.items() if
+                  p.endswith(".md") and
+                  ("docs/ops/planning/i18n" not in p) and
+                  ("ops/fork" not in p) and
+                  blob(p) != entry["source_blob"])
 
 
 def iter_links(text: str):
     for match in LINK.finditer(text):
         target = match.group(2)
-        if target.startswith(("#", "http://", "https://", "mailto:", "data:")):
+        if os.path.exists(target):
+            continue
+        elif target.startswith(("#", "http://", "https://", "mailto:", "data:")):
             continue
         yield match
 
@@ -157,14 +163,15 @@ def fix_links() -> int:
     return 0
 
 
-def check(manifest: dict[str, dict[str, str]], strict: bool = False) -> int:
+def check(manifest: dict[str, dict[str, str, str]], strict: bool = False) -> int:
     problems = []
     warnings = []
     for translation in sorted(EN.rglob("*")):
         if not translation.is_file():
             continue
         rel = str(translation.relative_to(EN))
-        if rel in EN_METADATA:
+        translated = [v["en"] for v in manifest.values() if "en" in v]
+        if rel in translated:
             continue
         if rel not in manifest:
             problems.append(f"{rel}: translation has no manifest entry (run --record {rel})")
@@ -190,7 +197,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--record", nargs="+", metavar="PATH")
     parser.add_argument("--diff", metavar="PATH")
     parser.add_argument("--fix-links", action="store_true")
-    parser.add_argument("--check", action="store_true", help="fail on missing manifest entries/translations; broken links warn")
+    parser.add_argument("--check", action="store_true",
+                        help="fail on missing manifest entries/translations; broken links warn")
     parser.add_argument("--strict", action="store_true", help="with --check: broken links fail too")
     args = parser.parse_args(argv)
     manifest = load()
@@ -213,7 +221,8 @@ def main(argv: list[str] | None = None) -> int:
         tmp = ROOT / ".old-source.tmp"
         tmp.write_text(old, encoding="utf-8")
         try:
-            result = subprocess.run(["git", "diff", "--no-index", "--", str(tmp), str(REPO / args.diff)], cwd=REPO, capture_output=True, text=True)
+            result = subprocess.run(["git", "diff", "--no-index", "--", str(tmp), str(REPO / args.diff)], cwd=REPO,
+                                    capture_output=True, text=True)
             sys.stdout.write(result.stdout)
         finally:
             tmp.unlink()

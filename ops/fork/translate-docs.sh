@@ -101,22 +101,27 @@ TOOLS=("Read" "Glob" "Grep" "Write(translations/en/**)" "Edit(translations/en/**
 done_files=() failed_files=()
 translate() { # mode(update|new), path
   local mode=$1 path=$2 prompt
+  translated=$(jq -r 'to_entries[] | select(.key == "$path") | .value.en') < translations/manifest.json
+  path_en= ${translated:=$path}
   if [ "$mode" = update ]; then
-    prompt="Update the English translation translations/en/$path of $path in the repository at $WORKTREE.
+    prompt="Update the English translation translations/en/$path_en of $path in the repository at $WORKTREE.
 The Chinese original changed since it was translated. Run: python3 translations/tools/translation_status.py --diff $path
 Change the translation only where the original changed (added, removed or reworded parts); leave the rest as it is.
 $CONVENTIONS"
   else
-    prompt="Translate the Chinese document $path in the repository at $WORKTREE into English and write it to translations/en/$path.
+    if [ $(echo "$path_en" | grep -Pq '\p{Han}') ]; then
+      path_en=""
+    fi
+    prompt="If $path_en is empty then translate the string $path into English and store the result in the variable path_en. Translate the Chinese document $path in the repository at $WORKTREE into English and write it to translations/en/$path_en.
 $CONVENTIONS"
   fi
   echo "-- $mode: $path"
   if claude -p "$prompt" --allowedTools "${TOOLS[@]}" > "$STATE_DIR/claude-$DATE-$(echo "$path" | tr '/' '_').txt" 2>&1 \
-     && [ -s "translations/en/$path" ] && head -1 "translations/en/$path" | grep -q '^> English translation of '; then
+     && [ -s "translations/en/$path_en" ] && head -1 "translations/en/$path_en" | grep -q '^> English translation of '; then
     done_files+=("$path")
   else
     echo "   failed (see $STATE_DIR)"
-    git checkout -q -- "translations/en/$path" 2>/dev/null || rm -f "translations/en/$path"
+    git checkout -q -- "translations/en/$path_en" 2>/dev/null || rm -f "translations/en/$path_en"
     failed_files+=("$path")
   fi
 }
