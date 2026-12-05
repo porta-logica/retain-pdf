@@ -1,4 +1,4 @@
-> English translation of [backend/translation/retainpdf_translation/prompts/domain_inference_task.txt](../../../../../backend/translation/retainpdf_translation/prompts/domain_inference_task.txt). The Chinese original is authoritative.
+> English translation of [backend/translation/retainpdf_translation/prompts/domain_inference_task.txt](../../../../../../backend/translation/retainpdf_translation/prompts/domain_inference_task.txt). The Chinese original is authoritative.
 
 Please read the first two pages of this PDF document and determine the academic or technical field it belongs to.
 

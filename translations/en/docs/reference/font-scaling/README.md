@@ -6,8 +6,8 @@ This set of documents describes the logic used by RetainPDF for font scaling, te
 
 Recommended reading order:
 
-1. [Algorithm for font scaling based on page size](./字体随页面变化的算法.md)
-2. [Explanation of the density algorithm](./密度.md)
+1. [Algorithm for font scaling based on page size](Font%20Scaling%20with%20Page%20Changes.md)
+2. [Explanation of the density algorithm](Density.md)
 
 The relevant code is primarily located in:
 

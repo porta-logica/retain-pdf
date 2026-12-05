@@ -1,4 +1,4 @@
-> English translation of [frontend/web/src/assets/LOBE-ICONS-LICENSE.txt](../../../../../frontend/web/src/assets/LOBE-ICONS-LICENSE.txt). The Chinese original is authoritative.
+> English translation of [frontend/web/src/assets/LOBE-ICONS-LICENSE.txt](../../../../../../frontend/web/src/assets/LOBE-ICONS-LICENSE.txt). The Chinese original is authoritative.
 
 MIT License
 

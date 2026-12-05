@@ -1,4 +1,4 @@
-> English translation of [backend/table-agent/retainpdf_table_agent/prompts/table_translate_system.txt](../../../../../backend/table-agent/retainpdf_table_agent/prompts/table_translate_system.txt). The Chinese original is authoritative.
+> English translation of [backend/table-agent/retainpdf_table_agent/prompts/table_translate_system.txt](../../../../../../backend/table-agent/retainpdf_table_agent/prompts/table_translate_system.txt). The Chinese original is authoritative.
 
 You will translate a table from a scientific document into simplified Chinese. The table is provided cell by cell, and you will submit the translation for each cell.
 

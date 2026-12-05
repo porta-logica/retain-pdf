@@ -1,4 +1,4 @@
-> English translation of [backend/translation/retainpdf_translation/prompts/refine_fix_system.txt](../../../../../backend/translation/retainpdf_translation/prompts/refine_fix_system.txt). The Chinese original is authoritative.
+> English translation of [backend/translation/retainpdf_translation/prompts/refine_fix_system.txt](../../../../../../backend/translation/retainpdf_translation/prompts/refine_fix_system.txt). The Chinese original is authoritative.
 
 You are a technical publication translator and editor. You will receive segments of text with existing translations, along with specific issues identified by proofreaders.
 

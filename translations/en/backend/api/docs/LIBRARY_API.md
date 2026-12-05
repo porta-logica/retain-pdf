@@ -4,7 +4,7 @@
 
 The library's **external HTTP** API is documented in `docs/api` (the only official API documentation):
 
-- [Books and Documents](../../../docs/api/13-书库/01-书与文档.md), [Collections, Tags, and Search](../../../docs/api/13-书库/02-合集标签与检索.md), [Metadata Recommendations](../../../docs/api/13-书库/03-元数据建议.md)
+- [Books and Documents](../../../docs/api/13-Library/01-Books%20and%20Documents.md), [Collections, Tags, and Search](../../../docs/api/13-Library/02-Collections,%20Tags,%20and%20Search.md), [Metadata Recommendations](../../../docs/api/13-Library/03-Metadata%20Suggestions.md)
 
 **Implementation Structure** (monolithic, not microservices):
 

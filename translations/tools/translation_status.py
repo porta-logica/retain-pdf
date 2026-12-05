@@ -1,21 +1,34 @@
 #!/usr/bin/env python3
 """Track English translations of the repository's Chinese documents.
 
-Layout: translations/en/<original path> mirrors the original file (CLAUDE.md -> translations/en/CLAUDE.md).
-translations/manifest.json records, for every translation, the git blob hash of the original it was made from.
-When upstream changes the original, its blob hash changes and the translation is reported as stale.
+Layout: every translation lives under translations/en/ at an *English* path: folder and file names are translated
+too (docs/api/00-接口目录.md -> translations/en/docs/api/00-API Index.md). Paths without Chinese keep their names.
+Links inside translations point to other translations when those exist (at their English paths), otherwise to the
+Chinese original; the first line of each translation links to its original.
 
-  python3 translations/tools/translation_status.py              summary: up to date / stale / untranslated
-  python3 translations/tools/translation_status.py --stale      list stale translations (one path per line)
-  python3 translations/tools/translation_status.py --untranslated [--prefix docs/core]
-                                                                list Chinese documents without a translation
-  python3 translations/tools/translation_status.py --record PATH...
-                                                                mark PATH's translation as made from the current original
-  python3 translations/tools/translation_status.py --diff PATH  show what changed in the original since it was translated
-  python3 translations/tools/translation_status.py --fix-links  rewrite links in translations that point to
-                                                                untranslated files so they reach the original file
-  python3 translations/tools/translation_status.py --check      exit 1 on translations without a manifest entry (broken links: warnings;
-                                                                add --strict to fail on them too)
+translations/manifest.json:
+  "dirs":  { "<original folder>": "<English folder>" }            folders whose name contains Chinese
+  "files": { "<original file>": { "en": "<English path>",          relative to translations/en/
+                                  "source_blob": "<git blob>",     version of the original that was translated
+                                  "translated": "YYYY-MM-DD" } }
+When upstream changes an original, its blob changes and the translation is reported as stale.
+
+  translation_status.py                       summary: translated / stale / untranslated
+  translation_status.py --stale               stale translations (original paths, one per line)
+  translation_status.py --untranslated [--prefix docs/core]   Chinese documents without a translation
+  translation_status.py --en PATH             English path of PATH's translation (or the proposed one)
+  translation_status.py --original EN_PATH    original of a translation path
+  translation_status.py --propose PATH        English path from the known folder names; exit 1 if Chinese parts
+                                              remain that still need an English name
+  translation_status.py --set-en PATH EN_PATH register the English path for PATH (new translation)
+  translation_status.py --forget PATH         drop PATH's entry again if it was never recorded
+  translation_status.py --retranslate PATH... keep the English path, but queue PATH as untranslated again
+                                              (e.g. an incomplete translation); the weekly job redoes it
+  translation_status.py --record PATH...      mark PATH's translation (at its English path) as current
+  translation_status.py --diff PATH           what changed in the original since it was translated
+  translation_status.py --fix-links           header links -> originals; other links -> translations when they
+                                              exist, else originals; link targets a translator translated restored
+  translation_status.py --check [--strict]    exit 1 on structural errors (broken links only with --strict)
 """
 from __future__ import annotations
 
@@ -26,21 +39,31 @@ import os
 import re
 import subprocess
 import sys
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from urllib.parse import unquote
 
 REPO = Path(__file__).resolve().parents[2]
 ROOT = REPO / "translations"
 EN = ROOT / "en"
 MANIFEST = ROOT / "manifest.json"
-CJK = re.compile("[一-鿿]")
+CJK = re.compile("[一-鿿　-〿＀-￯]")
 DOC_SUFFIXES = {".md", ".txt"}
-SKIP_PREFIXES = ("translations/", "frontend/web/dist/", "tests/fixtures/")
+# translations/ and build output; the fork's own English documents (they only quote Chinese).
+SKIP_PREFIXES = ("translations/", "frontend/web/dist/", "tests/fixtures/", "docs/ops/planning/i18n/", "ops/fork/")
 # Not Chinese documents, they only quote Chinese: the fork's own rules and upstream's other-language READMEs.
 SKIP_FILES = {"CLAUDE.fork.md", "README.en.md", "README.vi.md"}
-# Files in translations/en/ that are not translations (the owner's list of translated file names).
-EN_METADATA = {"directory.lst"}
-LINK = re.compile(r"(\[[^\]]*\]\()([^)\s]+)(\))")
+# Link targets may contain spaces (translated names, e.g. "00-API Index/01-Login.md"); an optional "title" is split off.
+LINK = re.compile(r"(\[[^\]\n]*\]\()([^)\n]+?)(\))")
+TITLE = re.compile(r'\s+"[^"]*"$')
+HEADER = re.compile(r"^(> English translation of \[[^\]]*\]\()([^)]*)(\))")
+EXTERNAL = ("#", "http://", "https://", "mailto:", "data:")
+UNSAFE_NAME = re.compile(r'[/\\:*?"<>|]')
+
+# {"dirs": {orig folder: en folder}, "files": {orig file: {"en", "source_blob", "translated"}}}
+Manifest = dict
+
+
+# ----------------------------------------------------------------------------- git, manifest
 
 
 def git(*args: str) -> str:
@@ -52,12 +75,111 @@ def blob(path: str) -> str | None:
     return git("hash-object", str(full)).strip() if full.is_file() else None
 
 
-def load() -> dict[str, dict[str, str]]:
-    return json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {}
+def load() -> Manifest:
+    raw = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {}
+    if "files" in raw or "dirs" in raw:
+        return {"dirs": dict(raw.get("dirs", {})), "files": dict(raw.get("files", {}))}
+    # Older flat layout {orig: {"source_blob", "translated"[, "en"]}}; folder names were mixed in as entries.
+    manifest: Manifest = {"dirs": {}, "files": {}}
+    for orig, entry in raw.items():
+        if (REPO / orig).is_dir():
+            if entry.get("en"):
+                manifest["dirs"][orig] = entry["en"]
+            continue
+        manifest["files"][orig] = {"en": entry.get("en", orig), **{k: v for k, v in entry.items() if k != "en"}}
+    return manifest
 
 
-def save(manifest: dict[str, dict[str, str]]) -> None:
-    MANIFEST.write_text(json.dumps(dict(sorted(manifest.items())), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+def save(manifest: Manifest) -> None:
+    data = {
+        "dirs": dict(sorted(manifest["dirs"].items())),
+        "files": {k: dict(sorted(v.items())) for k, v in sorted(manifest["files"].items())},
+    }
+    MANIFEST.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def recorded(manifest: Manifest) -> dict[str, dict[str, str]]:
+    """File entries whose translation was recorded (has a source blob)."""
+    return {k: v for k, v in manifest["files"].items() if v.get("source_blob")}
+
+
+# ----------------------------------------------------------------------------- paths
+
+
+def has_cjk(path: str) -> bool:
+    return bool(CJK.search(path))
+
+
+def en_dir(manifest: Manifest, orig_dir: str) -> str:
+    """English path of an original folder: known folder names applied, unknown Chinese parts left as they are."""
+    if orig_dir in ("", "."):
+        return ""
+    parts = PurePosixPath(orig_dir).parts
+    result = ""
+    for i in range(1, len(parts) + 1):
+        prefix = "/".join(parts[:i])
+        result = manifest["dirs"].get(prefix) or (f"{result}/{parts[i - 1]}" if result else parts[i - 1])
+    return result
+
+
+def en_path(manifest: Manifest, orig: str) -> str:
+    """English path of a file's translation: registered, or proposed from the known folder names."""
+    entry = manifest["files"].get(orig)
+    if entry and entry.get("en"):
+        return entry["en"]
+    p = PurePosixPath(orig)
+    folder = en_dir(manifest, str(p.parent))
+    return f"{folder}/{p.name}" if folder else p.name
+
+
+def original_of(manifest: Manifest, en_rel: str) -> str | None:
+    for orig, entry in manifest["files"].items():
+        if entry.get("en") == en_rel:
+            return orig
+    return None
+
+
+def validate_en(manifest: Manifest, orig: str, en: str) -> list[str]:
+    o, e = PurePosixPath(orig).parts, PurePosixPath(en).parts
+    if len(o) != len(e):
+        return [f"{en}: must have as many folder levels as {orig}"]
+    problems = []
+    if has_cjk(en):
+        problems.append(f"{en}: English path still contains Chinese")
+    if PurePosixPath(orig).suffix != PurePosixPath(en).suffix:
+        problems.append(f"{en}: must keep the file extension of {orig}")
+    for orig_part, part in zip(o, e):
+        if part == orig_part:
+            continue  # unchanged names (e.g. upstream's own ".env" folder) are fine as they are
+        if not part.strip() or part.startswith(".") or part != part.strip() or UNSAFE_NAME.search(part):
+            problems.append(f"{en}: invalid name '{part}' (no leading dot, no / \\ : * ? \" < > |)")
+    for i in range(1, len(o)):
+        prefix, en_prefix = "/".join(o[:i]), "/".join(e[:i])
+        known = manifest["dirs"].get(prefix)
+        if known is None and has_cjk(o[i - 1]):
+            continue  # a new Chinese folder: this registration names it
+        expected = known if known is not None else en_dir(manifest, prefix)
+        if expected != en_prefix:
+            problems.append(f"{en}: folder {prefix} is {expected}, not {en_prefix}")
+    taken = original_of(manifest, en)
+    if taken and taken != orig:
+        problems.append(f"{en}: already used by the translation of {taken}")
+    return problems
+
+
+def set_en(manifest: Manifest, orig: str, en: str) -> list[str]:
+    problems = validate_en(manifest, orig, en)
+    if problems:
+        return problems
+    o, e = PurePosixPath(orig).parts, PurePosixPath(en).parts
+    for i in range(1, len(o)):
+        if has_cjk(o[i - 1]):
+            manifest["dirs"].setdefault("/".join(o[:i]), "/".join(e[:i]))
+    manifest["files"].setdefault(orig, {})["en"] = en
+    return []
+
+
+# ----------------------------------------------------------------------------- documents
 
 
 def chinese_documents(prefix: str = "") -> list[str]:
@@ -75,106 +197,200 @@ def chinese_documents(prefix: str = "") -> list[str]:
     return sorted(out)
 
 
-def stale(manifest: dict[str, dict[str, str]]) -> list[str]:
-    return sorted(p for p, entry in manifest.items() if blob(p) != entry["source_blob"])
+def stale(manifest: Manifest) -> list[str]:
+    return sorted(p for p, entry in recorded(manifest).items() if blob(p) != entry["source_blob"])
 
 
-def iter_links(text: str):
-    for match in LINK.finditer(text):
-        target = match.group(2)
-        if target.startswith(("#", "http://", "https://", "mailto:", "data:")):
-            continue
-        yield match
+def translations(manifest: Manifest):
+    """(original, translation file) for every recorded translation that exists."""
+    for orig, entry in sorted(recorded(manifest).items()):
+        path = EN / entry["en"]
+        if path.is_file():
+            yield orig, path
 
 
-def resolve_link(translation: Path, target: str) -> tuple[Path, str]:
+# ----------------------------------------------------------------------------- links
+
+
+def split_target(target: str) -> tuple[str, str]:
+    target = TITLE.sub("", target.strip())
     path, _, anchor = target.partition("#")
-    path = unquote(path.strip("<>"))
-    return (translation.parent / path).resolve(), anchor
+    return unquote(path.strip("<>")), anchor
 
 
-HEADER = re.compile(r"^(> English translation of \[[^\]]*\]\()([^)]*)(\))")
+def encode(path: str) -> str:
+    return path.replace(" ", "%20")  # link targets must not contain spaces; everything else stays readable
 
 
-def fix_header(translation: Path, text: str) -> str:
-    """Point the first-line link at the original, computed from the translation's own location."""
-    rel = translation.relative_to(EN)
-    target = os.path.relpath(REPO / rel, translation.parent)
-    return HEADER.sub(lambda m: f"{m.group(1)}{target}{m.group(3)}", text, count=1)
+def header_and_body(text: str) -> tuple[str, str]:
+    if text.startswith("> English translation of"):
+        header, sep, body = text.partition("\n")
+        return header + sep, body
+    return "", text
 
 
-def restore_translated_targets(translation: Path, text: str) -> str:
-    """Undo link targets that a translator translated (e.g. 00-接口目录.md -> 00-API-Directory.md).
+def fix_header(header: str, orig: str, translation: Path) -> str:
+    target = encode(os.path.relpath(REPO / orig, translation.parent))
+    return HEADER.sub(lambda m: f"{m.group(1)}{target}{m.group(3)}", header, count=1)
 
-    Only when the translation (minus its header) has exactly as many links as the original, so link i of the
-    translation corresponds to link i of the original; a broken target is replaced by the original's target.
-    """
-    original = REPO / translation.relative_to(EN)
-    if not original.is_file():
-        return text
-    header, sep, body = text.partition("\n") if text.startswith("> English translation of") else ("", "", text)
+
+def restore_translated_targets(orig: str, translation: Path, body: str) -> str:
+    """Undo link targets a translator translated (00-接口目录.md -> 00-API-Directory.md): only when the translation
+    has exactly as many links as the original, so link i corresponds to link i; broken targets take the original's."""
+    original = REPO / orig
     ours = list(LINK.finditer(body))
     theirs = [m.group(2) for m in LINK.finditer(original.read_text(encoding="utf-8"))]
     if len(ours) != len(theirs):
-        return text
+        return body
+    index = iter(range(len(ours)))
 
-    def repl(match: re.Match[str], index=iter(range(len(ours)))) -> str:
+    def repl(match: re.Match[str]) -> str:
         i = next(index)
         target = match.group(2)
-        if target.startswith(("#", "http://", "https://", "mailto:", "data:")) or target == theirs[i]:
+        if target.startswith(EXTERNAL) or target == theirs[i]:
             return match.group(0)
-        if resolve_link(translation, target)[0].exists():
+        path, _ = split_target(target)
+        if path and ((translation.parent / path).exists() or (original.parent / path).exists()):
             return match.group(0)
         return f"{match.group(1)}{theirs[i]}{match.group(3)}"
 
-    return header + sep + LINK.sub(repl, body)
+    return LINK.sub(repl, body)
 
 
-def fix_links() -> int:
+NUMBER_PREFIX = re.compile(r"^(\d+)[-_ .]")
+
+
+def number_key(path: str) -> tuple[str, ...] | None:
+    """Leading numbers of every path part ("00-接口目录/01-登录.md" -> ("00", "01")); None if a part has none."""
+    parts = [p for p in PurePosixPath(path).parts if p not in (".", "..")]
+    keys = [m.group(1) for m in (NUMBER_PREFIX.match(p) for p in parts) if m]
+    return tuple(keys) if parts and len(keys) == len(parts) else None
+
+
+def restore_by_number(orig: str, translation: Path, body: str) -> str:
+    """Repair a broken link whose name a translator translated, when the original document has exactly one link
+    with the same leading numbers ("00-API Directory/01-Login.md" -> "00-接口目录/01-登录和健康检查.md")."""
+    original = REPO / orig
+    candidates: dict[tuple[str, ...], list[str]] = {}
+    for m in LINK.finditer(original.read_text(encoding="utf-8")):
+        target = m.group(2)
+        if target.startswith(EXTERNAL):
+            continue
+        key = number_key(split_target(target)[0])
+        if key and target not in candidates.setdefault(key, []):
+            candidates[key].append(target)
+
+    def repl(match: re.Match[str]) -> str:
+        target = match.group(2)
+        if target.startswith(EXTERNAL):
+            return match.group(0)
+        path, anchor = split_target(target)
+        if not path or (translation.parent / path).exists() or (original.parent / path).exists():
+            return match.group(0)
+        found = candidates.get(number_key(path) or ())
+        if not found or len(found) != 1:
+            return match.group(0)
+        fixed = split_target(found[0])[0]
+        return f"{match.group(1)}{fixed}{'#' + anchor if anchor else ''}{match.group(3)}"
+
+    return LINK.sub(repl, body)
+
+
+def meant_original(orig: str, translation: Path, path: str) -> str | None:
+    """Repo-relative original a link means; None to leave the link alone. Links may be written for the
+    original's folder (as copied from upstream) or for the translation's folder (already rewritten)."""
+    repo, en = REPO.resolve(), EN.resolve()
+    here = (translation.parent / path).resolve()
+    if here.exists():
+        if here.is_relative_to(en):
+            return None  # already points to a translation
+        return here.relative_to(repo).as_posix() if here.is_relative_to(repo) else None
+    there = ((REPO / orig).parent / path).resolve()
+    if there.exists() and there.is_relative_to(repo) and not there.is_relative_to(en):
+        return there.relative_to(repo).as_posix()
+    return None
+
+
+def retarget(manifest: Manifest, orig: str, translation: Path, body: str) -> str:
+    done = recorded(manifest)
+
+    def repl(match: re.Match[str]) -> str:
+        target = match.group(2)
+        if target.startswith(EXTERNAL):
+            return match.group(0)
+        path, anchor = split_target(target)
+        meant = meant_original(orig, translation, path) if path else None
+        if meant is None:
+            return match.group(0)
+        if meant in done and (EN / done[meant]["en"]).is_file():
+            dest = EN / done[meant]["en"]
+        elif (REPO / meant).is_dir() and (EN / en_dir(manifest, meant)).is_dir():
+            dest = EN / en_dir(manifest, meant)
+        else:
+            dest = REPO / meant
+        new = encode(os.path.relpath(dest, translation.parent)) + (f"#{anchor}" if anchor else "")
+        return f"{match.group(1)}{new}{match.group(3)}"
+
+    return LINK.sub(repl, body)
+
+
+def fix_links(manifest: Manifest) -> int:
     changed = 0
-    for translation in sorted(EN.rglob("*.md")):
+    for orig, translation in translations(manifest):
         text = translation.read_text(encoding="utf-8")
-
-        def repl(match: re.Match[str]) -> str:
-            target = match.group(2)
-            resolved, anchor = resolve_link(translation, target)
-            if resolved.exists() or not target.split("#", 1)[0]:
-                return match.group(0)
-            # The link was written for the original's location: resolve it there instead.
-            original = (REPO / translation.relative_to(EN)).parent / unquote(target.split("#", 1)[0].strip("<>"))
-            if not original.resolve().exists():
-                return match.group(0)
-            new = os.path.relpath(original.resolve(), translation.parent)
-            return f"{match.group(1)}{new}{'#' + anchor if anchor else ''}{match.group(3)}"
-
-        new_text = fix_header(translation, text)
-        new_text = restore_translated_targets(translation, new_text)
-        new_text = LINK.sub(repl, new_text)
-        if new_text != text:
-            translation.write_text(new_text, encoding="utf-8")
+        header, body = header_and_body(text)
+        if header:
+            header = fix_header(header, orig, translation)
+        body = restore_translated_targets(orig, translation, body)
+        body = restore_by_number(orig, translation, body)
+        body = retarget(manifest, orig, translation, body)
+        if header + body != text:
+            translation.write_text(header + body, encoding="utf-8")
             changed += 1
     print(f"links rewritten in {changed} file(s)")
     return 0
 
 
-def check(manifest: dict[str, dict[str, str]], strict: bool = False) -> int:
-    problems = []
-    warnings = []
-    for translation in sorted(EN.rglob("*")):
-        if not translation.is_file():
+# ----------------------------------------------------------------------------- check
+
+
+def check(manifest: Manifest, strict: bool = False) -> int:
+    problems: list[str] = []
+    warnings: list[str] = []
+    known = {entry["en"] for entry in manifest["files"].values() if entry.get("en")}
+    for path in sorted(EN.rglob("*")):
+        rel = path.relative_to(EN).as_posix()
+        if path.is_file() and rel not in known:
+            problems.append(f"translations/en/{rel}: not the translation of any manifest entry")
+    for orig, entry in sorted(manifest["files"].items()):
+        if not entry.get("source_blob"):
+            continue  # queued for (re)translation: counted as untranslated
+        if not (EN / entry["en"]).is_file():
+            problems.append(f"{orig}: translations/en/{entry['en']} is missing")
             continue
-        rel = str(translation.relative_to(EN))
-        if rel in EN_METADATA:
-            continue
-        if rel not in manifest:
-            problems.append(f"{rel}: translation has no manifest entry (run --record {rel})")
-        if translation.suffix == ".md":
-            for match in iter_links(translation.read_text(encoding="utf-8")):
-                if match.group(2).split("#", 1)[0] and not resolve_link(translation, match.group(2))[0].exists():
-                    (problems if strict else warnings).append(f"{rel}: broken link {match.group(2)}")
-    for rel in manifest:
-        if not (EN / rel).is_file():
-            problems.append(f"{rel}: in manifest but translations/en/{rel} is missing")
+        problems += [f"{orig}: {p}" for p in validate_en(manifest, orig, entry["en"])]
+        o = PurePosixPath(orig).parts
+        for i in range(1, len(o)):
+            if has_cjk(o[i - 1]) and "/".join(o[:i]) not in manifest["dirs"]:
+                problems.append(f"{orig}: folder {'/'.join(o[:i])} has no English name in dirs")
+    for orig_dir, en in sorted(manifest["dirs"].items()):
+        if has_cjk(en):
+            problems.append(f"dirs: {orig_dir} -> {en} still contains Chinese")
+    for orig, translation in translations(manifest):
+        _, body = header_and_body(translation.read_text(encoding="utf-8"))
+        ours = sum(1 for m in LINK.finditer(body) if not m.group(2).startswith("http"))
+        theirs = sum(1 for m in LINK.finditer((REPO / orig).read_text(encoding="utf-8")) if not m.group(2).startswith("http"))
+        if theirs - ours >= 3 and ours < theirs * 0.9:
+            warnings.append(f"translations/en/{translation.relative_to(EN).as_posix()}: {ours} links, original has "
+                            f"{theirs}: translation probably incomplete (retranslate)")
+        for match in LINK.finditer(body):
+            target = match.group(2)
+            if target.startswith(EXTERNAL):
+                continue
+            path, _ = split_target(target)
+            if path and not (translation.parent / path).exists():
+                (problems if strict else warnings).append(
+                    f"translations/en/{translation.relative_to(EN).as_posix()}: broken link {target}")
     for line in warnings:
         print(f"warning: {line}", file=sys.stderr)
     for line in problems:
@@ -182,30 +398,87 @@ def check(manifest: dict[str, dict[str, str]], strict: bool = False) -> int:
     return 1 if problems else 0
 
 
+# ----------------------------------------------------------------------------- main
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--stale", action="store_true")
     parser.add_argument("--untranslated", action="store_true")
     parser.add_argument("--prefix", default="")
+    parser.add_argument("--en", metavar="PATH")
+    parser.add_argument("--original", metavar="EN_PATH")
+    parser.add_argument("--propose", metavar="PATH")
+    parser.add_argument("--set-en", nargs=2, metavar=("PATH", "EN_PATH"))
+    parser.add_argument("--forget", metavar="PATH")
+    parser.add_argument("--retranslate", nargs="+", metavar="PATH")
     parser.add_argument("--record", nargs="+", metavar="PATH")
     parser.add_argument("--diff", metavar="PATH")
     parser.add_argument("--fix-links", action="store_true")
-    parser.add_argument("--check", action="store_true", help="fail on missing manifest entries/translations; broken links warn")
+    parser.add_argument("--check", action="store_true", help="fail on structural errors; broken links warn")
     parser.add_argument("--strict", action="store_true", help="with --check: broken links fail too")
     args = parser.parse_args(argv)
     manifest = load()
 
+    if args.en:
+        print(en_path(manifest, args.en))
+        return 0
+    if args.original:
+        orig = original_of(manifest, args.original)
+        print(orig or "")
+        return 0 if orig else 1
+    if args.propose:
+        proposal = en_path(manifest, args.propose)
+        print(proposal)
+        return 1 if has_cjk(proposal) else 0
+    if args.set_en:
+        orig, en = args.set_en
+        problems = set_en(manifest, orig, en)
+        for line in problems:
+            print(f"error: {line}", file=sys.stderr)
+        if problems:
+            return 1
+        save(manifest)
+        return 0
+    if args.forget:
+        entry = manifest["files"].get(args.forget)
+        if entry is not None and not entry.get("source_blob"):
+            del manifest["files"][args.forget]
+            folders = {str(PurePosixPath(o).parent) for o in manifest["files"]}
+            manifest["dirs"] = {d: e for d, e in manifest["dirs"].items()
+                                if any(f == d or f.startswith(d + "/") for f in folders)}
+            save(manifest)
+        return 0
+    if args.retranslate:
+        for orig in args.retranslate:
+            entry = manifest["files"].get(orig)
+            if not entry:
+                print(f"error: {orig} has no translation", file=sys.stderr)
+                return 1
+            entry.pop("source_blob", None)
+            entry.pop("translated", None)
+        save(manifest)
+        return 0
     if args.record:
         today = dt.date.today().isoformat()
-        for path in args.record:
-            if not (EN / path).is_file():
-                print(f"error: translations/en/{path} does not exist", file=sys.stderr)
+        for orig in args.record:
+            en = en_path(manifest, orig)
+            if has_cjk(en):
+                print(f"error: {orig}: no English path yet (use --set-en first)", file=sys.stderr)
                 return 1
-            manifest[path] = {"source_blob": blob(path) or "", "translated": today}
+            if not (EN / en).is_file():
+                print(f"error: translations/en/{en} does not exist", file=sys.stderr)
+                return 1
+            problems = set_en(manifest, orig, en)
+            if problems:
+                for line in problems:
+                    print(f"error: {line}", file=sys.stderr)
+                return 1
+            manifest["files"][orig].update({"source_blob": blob(orig) or "", "translated": today})
         save(manifest)
         return 0
     if args.diff:
-        entry = manifest.get(args.diff)
+        entry = recorded(manifest).get(args.diff)
         if not entry:
             print(f"error: {args.diff} has no translation", file=sys.stderr)
             return 1
@@ -213,24 +486,26 @@ def main(argv: list[str] | None = None) -> int:
         tmp = ROOT / ".old-source.tmp"
         tmp.write_text(old, encoding="utf-8")
         try:
-            result = subprocess.run(["git", "diff", "--no-index", "--", str(tmp), str(REPO / args.diff)], cwd=REPO, capture_output=True, text=True)
+            result = subprocess.run(["git", "diff", "--no-index", "--", str(tmp), str(REPO / args.diff)],
+                                    cwd=REPO, capture_output=True, text=True)
             sys.stdout.write(result.stdout)
         finally:
             tmp.unlink()
         return 0
     if args.fix_links:
-        return fix_links()
+        return fix_links(manifest)
     if args.check:
         return check(manifest, strict=args.strict)
     if args.stale:
         print("\n".join(stale(manifest)))
         return 0
-    untranslated = [p for p in chinese_documents(args.prefix) if p not in manifest]
+    done = recorded(manifest)
+    untranslated = [p for p in chinese_documents(args.prefix) if p not in done]
     if args.untranslated:
         print("\n".join(untranslated))
         return 0
     old = stale(manifest)
-    print(f"translated: {len(manifest)} (stale: {len(old)}), untranslated Chinese documents: {len(untranslated)}")
+    print(f"translated: {len(done)} (stale: {len(old)}), untranslated Chinese documents: {len(untranslated)}")
     for path in old:
         print(f"  stale: {path}")
     return 0

@@ -60,7 +60,7 @@ Previously, these errors were reported as "Task failed, but the root cause is no
 | 400 | `1301` | `upstream_bad_request` | `GLM-OCR content security intercepted this file (1301): …` | Zhipu's content security system rejected the file. Use a different OCR service or remove the problematic pages and try again. |
 
 During retry waiting periods (429 rate limiting, 503), the task progress shows `upstream_wait` (`provider=glm_ocr`, `code` is the business code, e.g., `1302`). This indicator disappears once the waiting period is over.
-See [Querying Task Details](../01-任务/02-查询任务详情.md#服务商限流等待 stage_snapshotupstream_wait) (starting 2026-11-23; Paddle and MinerU's Python requests also report this).
+See [Querying Task Details](../01-Jobs/02-Get%20Job%20Details.md#服务商限流等待 stage_snapshotupstream_wait) (starting 2026-11-23; Paddle and MinerU's Python requests also report this).
 
 ## Execution
 
@@ -106,6 +106,6 @@ Each page is approximately 9 KB; chunks older than one year will be deleted duri
 ## Usage and Cost (2026-11-19)
 
 GLM-OCR is billed based on tokens (the official documentation states "input and output are priced the same at 0.2 RMB per million tokens"). Each chunk that was actually processed is recorded in the task's model usage log (`artifacts/token-usage.v1.jsonl`) with the following information: stage `ocr`, model `glm-ocr`, domain `open.bigmodel.cn`, protocol `glm_ocr`. The token usage is the value returned by Zhipu (`usage` for each page). Chunks that were served from the cache and not processed are not charged and are not logged.
-The book and the total usage are displayed as "OCR recognition" (for a group with pre-processing). The cost is estimated in USD based on the above price and is shown in [Model Usage](../11-用量/01-模型用量.md#估算花费).  Usage for tasks before this point was not tracked, and the OCR portion is not included in the summary.
+The book and the total usage are displayed as "OCR recognition" (for a group with pre-processing). The cost is estimated in USD based on the above price and is shown in [Model Usage](../11-Usage/01-Model%20Usage.md#估算花费).  Usage for tasks before this point was not tracked, and the OCR portion is not included in the summary.
 
 Implementation details are in the "Zhipu GLM-OCR" section of `backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/README.md`.

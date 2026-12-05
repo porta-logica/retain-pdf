@@ -2,7 +2,7 @@
 
 # @retainpdf/ui
 
-This package provides the foundational UI components for RetainPDF's frontend. It's a shared package used by both `frontend/web` and `frontend/packages/reader`. The reason for this structure and the migration plan are detailed in [Foundational Components and Scaling](../../../docs/ops/planning/frontend-migration/20261031-基础组件与刻度.md).
+This package provides the foundational UI components for RetainPDF's frontend. It's a shared package used by both `frontend/web` and `frontend/packages/reader`. The reason for this structure and the migration plan are detailed in [Foundational Components and Scaling](../../../docs/ops/planning/frontend-migration/20261031-Base%20Components%20and%20Scale%20Marks.md).
 
 ## Usage
 

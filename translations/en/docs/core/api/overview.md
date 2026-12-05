@@ -45,7 +45,7 @@ OCR-only tasks follow the same process as other tasks: first, upload the PDF usi
 
 ## Response Structure and Frontend Interpretation
 
-Information on how to interpret the response envelopes, error codes, detail fields, and button states is available in the API documentation: [Response Format](../../api/00-约定/01-响应格式.md), [Querying Task Details](../../api/01-任务/02-查询任务详情.md), [Artifact Download Overview](../../api/07-产物下载/01-下载总览.md).  This information is not repeated here (as of 2026-11-24).
+Information on how to interpret the response envelopes, error codes, detail fields, and button states is available in the API documentation: [Response Format](../../api/00-Conventions/01-Response%20Format.md), [Querying Task Details](../../api/01-Jobs/02-Get%20Job%20Details.md), [Artifact Download Overview](../../api/07-Artifact%20Downloads/01-Download%20Overview.md).  This information is not repeated here (as of 2026-11-24).
 
 ## Provider
 

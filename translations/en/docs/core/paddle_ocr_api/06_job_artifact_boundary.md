@@ -228,7 +228,7 @@ Key code:
 
 ### Stable Resource Interface
 
-These interfaces expose "stable resources," not proprietary provider fields. The old addresses (`/normalized-document`, `/markdown`, `/artifacts/{artifact_key}`, etc.) have been removed since 2026-10-18. The current addresses are as follows (see [Download Overview](../../api/07-产物下载/01-下载总览.md) for details):
+These interfaces expose "stable resources," not proprietary provider fields. The old addresses (`/normalized-document`, `/markdown`, `/artifacts/{artifact_key}`, etc.) have been removed since 2026-10-18. The current addresses are as follows (see [Download Overview](../../api/07-Artifact%20Downloads/01-Download%20Overview.md) for details):
 
 | Interface | Corresponding Resource | Description |
 | --- | --- | --- |

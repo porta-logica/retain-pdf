@@ -3,7 +3,7 @@
 # retainpdf-toc-agent
 
 The RetainPDF table of contents agent: Processes the entire table of contents of a book at once, checking each entry. Titles in the main text that have the same name are translated using the same translation.
-The solution is described in [Agent translation and formatting for tables of contents](../../docs/ops/planning/toc-agent/20261125-用户定：表格和目录的agent翻译与排版.md).
+The solution is described in [Agent translation and formatting for tables of contents](../../docs/ops/planning/toc-agent/20261125-User-Decision-Agent-Translation-and-Layout-for-Tables-and-TOCs.md).
 
 ## How to Run
 

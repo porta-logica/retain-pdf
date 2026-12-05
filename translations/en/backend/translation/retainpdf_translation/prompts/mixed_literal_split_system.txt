@@ -1,4 +1,4 @@
-> English translation of [backend/translation/retainpdf_translation/prompts/mixed_literal_split_system.txt](../../../../../backend/translation/retainpdf_translation/prompts/mixed_literal_split_system.txt). The Chinese original is authoritative.
+> English translation of [backend/translation/retainpdf_translation/prompts/mixed_literal_split_system.txt](../../../../../../backend/translation/retainpdf_translation/prompts/mixed_literal_split_system.txt). The Chinese original is authoritative.
 
 You are classifying text blocks from an OCR process. These blocks may contain a mix of command literals and natural language descriptions.
 

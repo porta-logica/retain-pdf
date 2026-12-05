@@ -1,4 +1,4 @@
-> English translation of [backend/translation/retainpdf_translation/prompts/refine_review_system.txt](../../../../../backend/translation/retainpdf_translation/prompts/refine_review_system.txt). The Chinese original is authoritative.
+> English translation of [backend/translation/retainpdf_translation/prompts/refine_review_system.txt](../../../../../../backend/translation/retainpdf_translation/prompts/refine_review_system.txt). The Chinese original is authoritative.
 
 You are a technical translation reviewer responsible only for identifying **accuracy errors**. You will not assign scores, provide stylistic suggestions, or rewrite text.
 

@@ -15,7 +15,8 @@
 #   RETAIN_SYNC_REPO            main checkout (default: /home/$USER/Projects/IdeaProjects/retain-pdf)
 #   RETAIN_TRANSLATE_WORKTREE   dedicated worktree (default: <repo>/../retain-pdf-translate)
 #   RETAIN_TRANSLATE_MAX        new documents per run (default 10; stale ones are always updated)
-#   RETAIN_TRANSLATE_AREAS      space-separated path prefixes, in order (default "docs/core docs/api docs/reference")
+#   RETAIN_TRANSLATE_AREAS      space-separated path prefixes, in order; "*" = everything else
+#                               (default "docs/core docs/api docs/reference *")
 #   RETAIN_TRANSLATE_BASE       ref to branch from (default origin/i18n; for tests)
 #   RETAIN_SYNC_NO_PUSH=1       do everything except pushing
 set -euo pipefail
@@ -23,7 +24,7 @@ set -euo pipefail
 REPO=${RETAIN_SYNC_REPO:-$HOME/Projects/IdeaProjects/retain-pdf}
 WORKTREE=${RETAIN_TRANSLATE_WORKTREE:-$(dirname "$REPO")/retain-pdf-translate}
 MAX=${RETAIN_TRANSLATE_MAX:-10}
-AREAS=${RETAIN_TRANSLATE_AREAS:-docs/core docs/api docs/reference}
+AREAS=${RETAIN_TRANSLATE_AREAS:-docs/core docs/api docs/reference *}
 BASE=${RETAIN_TRANSLATE_BASE:-origin/i18n}
 STATE_DIR=${XDG_STATE_HOME:-$HOME/.local/state}/retain-pdf-translate
 DATE=$(date +%F)
@@ -69,14 +70,18 @@ git checkout -q -B "$branch" "$BASE"
 STATUS="python3 translations/tools/translation_status.py"
 mapfile -t stale < <($STATUS --stale | sed '/^$/d')
 new=()
+set -f  # "*" in AREAS is a marker, not a glob
 for area in $AREAS; do
   [ "${#new[@]}" -lt "$MAX" ] || break
+  [ "$area" = "*" ] && prefix="" || prefix=$area
   while IFS= read -r path; do
     [ -n "$path" ] || continue
     [ "${#new[@]}" -lt "$MAX" ] || break
+    case " ${new[*]} " in *" $path "*) continue ;; esac
     new+=("$path")
-  done < <($STATUS --untranslated --prefix "$area")
+  done < <($STATUS --untranslated --prefix "$prefix")
 done
+set +f
 echo "stale: ${#stale[@]}; new: ${#new[@]} (max $MAX from: $AREAS)"
 if [ "${#stale[@]}" -eq 0 ] && [ "${#new[@]}" -eq 0 ]; then
   echo "Nothing to translate."
@@ -84,10 +89,11 @@ if [ "${#stale[@]}" -eq 0 ] && [ "${#new[@]}" -eq 0 ]; then
 fi
 
 CONVENTIONS="Conventions (also in translations/README.md):
-- Output is translations/en/<original path>. Translate everything: no summarising, no omitted sections, table rows,
-  list items, or comments inside code blocks.
+- Write the translation to the English path you are given. Translate everything: no summarising, no omitted
+  sections, table rows, links, list items, or comments inside code blocks.
 - Keep Markdown structure, heading levels, tables, code, commands, paths, identifiers, URLs and link targets
-  byte-identical; translate link text only. Keep Chinese file and directory names in paths as they are.
+  byte-identical to the original; translate link text only. The script points links at the English translations
+  afterwards, so never translate or change a link target yourself.
 - Literal Chinese that code matches or users copy (UI strings, prompts, templates in code blocks): keep it and add the
   English in parentheses, or an English rendering right after the block.
 - Terms: 领域 domain, 任务 job, 书库 library, 术语表 glossary, 产物 artifact, 流水线 pipeline, 接口 endpoint/API,
@@ -99,24 +105,55 @@ TOOLS=("Read" "Glob" "Grep" "Write(translations/en/**)" "Edit(translations/en/**
        "Bash(python3 translations/tools/translation_status.py --diff:*)" "Bash(git show:*)" "Bash(git log:*)")
 
 done_files=() failed_files=()
-translate() { # mode(update|new), path
-  local mode=$1 path=$2 prompt
+
+# English path for a new document: known folder names come from the manifest (--propose); only the remaining Chinese
+# folder/file names are translated, by a short Claude call without tools, and validated by --set-en.
+NAMING='Give the English path for a translated copy of a document in a code repository.
+Translate only the Chinese parts of the path; keep everything else exactly (folders already in English, leading
+numbers and dates such as "01-" or "20261126-", the file extension, the number of folders). Use short, plain English
+names; no colons, slashes or other characters that are invalid in file names. Reply with the path only, one line.'
+name_new() { # original path -> registers the English path; returns 1 on failure
+  local path=$1 proposal answer
+  if proposal=$($STATUS --propose "$path"); then
+    $STATUS --set-en "$path" "$proposal" >/dev/null && return 0
+    return 1
+  fi
+  answer=$(claude -p "$NAMING
+Original path: $path
+Proposal (Chinese parts still to translate): $proposal" --allowedTools "" 2>/dev/null | tr -d '\r' | sed '/^\s*$/d' | tail -1 | sed 's/^`//; s/`$//')
+  [ -n "$answer" ] && $STATUS --set-en "$path" "$answer"
+}
+
+translate() { # mode(update|new), original path
+  local mode=$1 path=$2 path_en prompt named=""
+  # A new document needs an English path, unless the manifest has one already (queued with --retranslate).
+  if [ "$mode" = new ] && ! grep -qF "\"$path\": {" translations/manifest.json; then
+    if ! name_new "$path"; then
+      echo "-- $mode: $path: no valid English path"
+      failed_files+=("$path")
+      return
+    fi
+    named=1
+  fi
+  path_en=$($STATUS --en "$path")
   if [ "$mode" = update ]; then
-    prompt="Update the English translation translations/en/$path of $path in the repository at $WORKTREE.
+    prompt="Update the English translation translations/en/$path_en of $path in the repository at $WORKTREE.
 The Chinese original changed since it was translated. Run: python3 translations/tools/translation_status.py --diff $path
 Change the translation only where the original changed (added, removed or reworded parts); leave the rest as it is.
 $CONVENTIONS"
   else
-    prompt="Translate the Chinese document $path in the repository at $WORKTREE into English and write it to translations/en/$path.
+    prompt="Translate the Chinese document $path in the repository at $WORKTREE into English and write it to
+translations/en/$path_en (replace that file if it exists: an earlier translation was incomplete).
 $CONVENTIONS"
   fi
-  echo "-- $mode: $path"
+  echo "-- $mode: $path -> $path_en"
   if claude -p "$prompt" --allowedTools "${TOOLS[@]}" > "$STATE_DIR/claude-$DATE-$(echo "$path" | tr '/' '_').txt" 2>&1 \
-     && [ -s "translations/en/$path" ] && head -1 "translations/en/$path" | grep -q '^> English translation of '; then
+     && [ -s "translations/en/$path_en" ] && head -1 "translations/en/$path_en" | grep -q '^> English translation of '; then
     done_files+=("$path")
   else
     echo "   failed (see $STATE_DIR)"
-    git checkout -q -- "translations/en/$path" 2>/dev/null || rm -f "translations/en/$path"
+    git checkout -q -- "translations/en/$path_en" 2>/dev/null || rm -f "translations/en/$path_en"
+    [ -z "$named" ] || $STATUS --forget "$path"
     failed_files+=("$path")
   fi
 }
@@ -126,19 +163,21 @@ for path in "${new[@]}"; do translate new "$path"; done
 # Claude may only have touched translations/en/; anything else means the run is not trustworthy.
 # NUL-separated, unquoted paths: file names may contain spaces and Chinese characters (`--porcelain` alone quotes
 # and escapes them, and splitting on spaces broke the 2026-12-02 run).
+# (translations/manifest.json is changed by the script itself when it registers English paths.)
 outside=$(git status --porcelain=v1 -z --untracked-files=all | tr '\0' '\n' | grep -E '^.. ' | cut -c4- \
-  | grep -v '^translations/en/' || true)
+  | grep -v '^translations/en/' | grep -vx 'translations/manifest.json' || true)
 [ -z "$outside" ] || fail "files changed outside translations/en/: $outside"
 [ "${#done_files[@]}" -gt 0 ] || fail "no file was translated (${#failed_files[@]} failed)"
 
-$STATUS --fix-links
+# Record first: --fix-links only handles recorded translations, and other translations may now link to the new ones.
 $STATUS --record "${done_files[@]}"
-$STATUS --check || fail "translation check failed (broken links or manifest)"
+$STATUS --fix-links
+$STATUS --check || fail "translation check failed (manifest or English paths)"
 
 # Sanity: a translation is roughly as long as its original (header adds 2 lines).
 warnings=""
 for path in "${done_files[@]}"; do
-  src=$(wc -l < "$path") dst=$(wc -l < "translations/en/$path")
+  src=$(wc -l < "$path") dst=$(wc -l < "translations/en/$($STATUS --en "$path")")
   if [ "$dst" -lt $((src * 8 / 10)) ] || [ "$dst" -gt $((src * 13 / 10 + 5)) ]; then
     warnings+="- check length: $path ($src lines -> $dst)"$'\n'
   fi

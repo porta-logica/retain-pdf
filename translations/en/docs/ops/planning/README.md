@@ -5,7 +5,7 @@
 This section contains project evaluations, subsequent execution plans, and historical task tracking records.
 If you are looking for information on how to use the current features, please do not start here.
 
-- [Project Evaluation and Subsequent Execution Plan](./工程评价与后续执行计划.md)
+- [Project Evaluation and Subsequent Execution Plan](Engineering%20Evaluation%20and%20Follow-Up%20Execution%20Plan.md)
 - [Lightweight Model Executor Migration Progress](./model-executor-rollout.md)
 - [Rust API Business Directory and Boundary Unification Migration Plan](./api-boundary-migration.md)
 - [Rust API Refactoring Records (Starting October 2026)](#./api-reorg/README.md)

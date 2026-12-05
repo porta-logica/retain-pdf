@@ -1,4 +1,4 @@
-> English translation of [backend/translation/retainpdf_translation/prompts/translation_zh_conventions.txt](../../../../../backend/translation/retainpdf_translation/prompts/translation_zh_conventions.txt). The Chinese original is authoritative.
+> English translation of [backend/translation/retainpdf_translation/prompts/translation_zh_conventions.txt](../../../../../../backend/translation/retainpdf_translation/prompts/translation_zh_conventions.txt). The Chinese original is authoritative.
 
 Terminology: Laws, equations, effects, and reactions named after individuals are translated into Chinese if a standard Chinese name exists (e.g., "Hooke's law" is translated as "胡克定律"). If a standard Chinese name is not available, the original name is retained (e.g., "Minisci reaction"). The same terminology should be used consistently throughout the text. Abbreviations, software names, and method names are retained in their original form.
 

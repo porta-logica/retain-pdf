@@ -2,9 +2,9 @@
 
 # Library, Credentials, Glossary: Internal Design
 
-For external API usage, see `docs/api/`: [Books and Documents](../../api/13-书库/01-书与文档.md), [Collections, Tags, and Search](../../api/13-书库/02-合集标签与检索.md),
-[Metadata Suggestions](../../api/13-书库/03-元数据建议.md), [Fonts and Runtime Resources](../../api/13-书库/04-字体与运行资源.md),
-[Credentials](../../api/14-凭据/01-凭据.md), [Glossary](../../api/04-翻译/03-术语表.md). This document outlines the implementation details and the reasoning behind the design choices.
+For external API usage, see `docs/api/`: [Books and Documents](../../api/13-Library/01-Books%20and%20Documents.md), [Collections, Tags, and Search](../../api/13-Library/02-Collections,%20Tags,%20and%20Search.md),
+[Metadata Suggestions](../../api/13-Library/03-Metadata%20Suggestions.md), [Fonts and Runtime Resources](../../api/13-Library/04-Fonts%20and%20Runtime%20Resources.md),
+[Credentials](../../api/14-Credentials/01-Credentials.md), [Glossary](../../api/04-Translation/03-Glossaries.md). This document outlines the implementation details and the reasoning behind the design choices.
 The original content was located in `backend/api/docs/api-spec/credentials.md`, `document-metadata.md`, `jobs-document-history.md`, and `glossaries.md`.
 (2026-11-24: Moved usage instructions to `docs/api/`. Implementation details remain here).
 
@@ -61,7 +61,7 @@ Multiple range translations are merged into a virtual task named `merged-<docume
 ### Translation Versions
 
 Database version 30 (2026-11-18): `translation_versions`, `translation_version_jobs` (tasks included in each version). The chosen version for a book is stored in `item_files.chosen_version_id`.
-The documentation specifies which types of tasks create new versions and which are merged into the base version (see [Books and Documents · Translation Versions](../../api/13-书库/01-书与文档.md#译文版本) and [Translation Versions Phase 1](../../ops/planning/translation-versions/20261118-译文版本第一期.md)). When reading a specific version, its own tasks are placed on top of the base version chain (its own pages are always prioritized).
+The documentation specifies which types of tasks create new versions and which are merged into the base version (see [Books and Documents · Translation Versions](../../api/13-Library/01-Books%20and%20Documents.md#译文版本) and [Translation Versions Phase 1](../../ops/planning/translation-versions/20261118-Translation%20Versions%20-%20Phase%201.md)). When reading a specific version, its own tasks are placed on top of the base version chain (its own pages are always prioritized).
 
 ## Implementation of Metadata Suggestions
 

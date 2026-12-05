@@ -21,7 +21,7 @@ Related documentation:
 - Stage runtime contract:
   [`STAGE_EXECUTION_CONTRACT.md`](STAGE_EXECUTION_CONTRACT.md)
 - Rust-side artifact boundary:
-  [`../../docs/core/rust_api/10-Rust %E4%BE%A7 Artifact Boundary.md`](../../../../docs/core/rust_api/10-Rust 侧 Artifact Boundary.md)
+  [`../../docs/core/rust_api/10-Rust %E4%BE%A7 Artifact Boundary.md`](../../docs/core/rust_api/10-Rust%20Artifact%20Boundary.md)
 - External API specifications:
   [`API_SPEC.md`](API_SPEC.md)
 

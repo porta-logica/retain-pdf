@@ -1,4 +1,4 @@
-> English translation of [frontend/desktop/requirements-desktop-windows.txt](../../../../../frontend/desktop/requirements-desktop-windows.txt). The Chinese original is authoritative.
+> English translation of [frontend/desktop/requirements-desktop-windows.txt](../../../../frontend/desktop/requirements-desktop-windows.txt). The Chinese original is authoritative.
 
 # Generated from backend/pipeline/pyproject.toml by .github/scripts/sync_backend_python_requirements.py.
 # Do not edit manually.

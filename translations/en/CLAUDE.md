@@ -150,7 +150,7 @@ cargo test --workspace   # runs all Rust packages like CI; the 16 packages liste
 ## Records
 
 - **Devlog**: `docs/ops/devlog/YYYY-MM.csv`, one row per item; add a row before merging each branch, and update the status after pushing.
-  Columns and values are in [docs/ops/devlog/README.md](../../docs/ops/devlog/README.md); check the format with `python3 ops/development/check_devlog.py`.
+  Columns and values are in [docs/ops/devlog/README.md](docs/ops/devlog/README.md); check the format with `python3 ops/development/check_devlog.py`.
 - **Plans and decisions**: by topic in `docs/ops/planning/<topic>/`, file name `YYYYMMDD-<topic>.md`.
   New decisions go in new files; don't rewrite old files; the directory's README lists all files.
 - Existing CSV ledgers (`docs/ops/planning/*.csv`) are append-only; never overwrite old rows.

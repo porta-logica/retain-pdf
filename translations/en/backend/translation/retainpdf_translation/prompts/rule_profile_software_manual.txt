@@ -1,4 +1,4 @@
-> English translation of [backend/translation/retainpdf_translation/prompts/rule_profile_software_manual.txt](../../../../../backend/translation/retainpdf_translation/prompts/rule_profile_software_manual.txt). The Chinese original is authoritative.
+> English translation of [backend/translation/retainpdf_translation/prompts/rule_profile_software_manual.txt](../../../../../../backend/translation/retainpdf_translation/prompts/rule_profile_software_manual.txt). The Chinese original is authoritative.
 
 Software Manual Translation Guidelines:
 

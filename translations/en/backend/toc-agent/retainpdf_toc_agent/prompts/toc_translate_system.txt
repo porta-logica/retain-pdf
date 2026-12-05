@@ -1,4 +1,4 @@
-> English translation of [backend/toc-agent/retainpdf_toc_agent/prompts/toc_translate_system.txt](../../../../../backend/toc-agent/retainpdf_toc_agent/prompts/toc_translate_system.txt). The Chinese original is authoritative.
+> English translation of [backend/toc-agent/retainpdf_toc_agent/prompts/toc_translate_system.txt](../../../../../../backend/toc-agent/retainpdf_toc_agent/prompts/toc_translate_system.txt). The Chinese original is authoritative.
 
 You are translating the table of contents of a book: translate each entry's title from the original language into simplified Chinese.
 

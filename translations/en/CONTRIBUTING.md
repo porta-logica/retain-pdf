@@ -27,9 +27,9 @@ Thank you for wanting to take part in RetainPDF. The project comprises a Rust AP
 
 Also recommended reading:
 
-- [README](../../README.md)
-- [Local startup and configuration](../../docs/core/api/local-dev.md)
-- [Runtime storage layout](../../docs/core/api/storage.md)
+- [README](README.md)
+- [Local startup and configuration](docs/core/api/local-dev.md)
+- [Runtime storage layout](docs/core/api/storage.md)
 - [Mainline documentation](docs/core/README.md)
 
 ## Minimal local startup
@@ -85,4 +85,4 @@ Docker delivery uses the same set of ports by default. If Docker Web is already 
 - Do not recreate root-level `apps/`, `packages/`, `services/`, `doc/`, `scripts/` or `src/` as source entry points.
 - `data/` and `tmp/` only hold local runtime and diagnostic data and must not be used as code or documentation entry points.
 
-Maintainer release, Docker delivery and production ops processes are not part of the regular contributor mainline; see [Ops and process records](../../docs/ops/README.md) and the Docker docs.
+Maintainer release, Docker delivery and production ops processes are not part of the regular contributor mainline; see [Ops and process records](docs/ops/README.md) and the Docker docs.

@@ -3,7 +3,7 @@
 # Operations and Delivery
 
 - `development/`: Local environment setup and process startup. Use `python3 ops/development/dev_stack.py --help` to view the entry point; ensure compatibility with running data paths and environment variables.
-  - `development/route_usage_report.py`: Reports usage of old endpoints. Check if anyone is still using the old endpoints before removing them. Stop the application before clearing the data. See [Old Endpoint Usage Report](../docs/ops/planning/api-reorg/20261017-旧地址用量报表.md) for usage instructions.
+  - `development/route_usage_report.py`: Reports usage of old endpoints. Check if anyone is still using the old endpoints before removing them. Stop the application before clearing the data. See [Old Endpoint Usage Report](../docs/ops/planning/api-reorg/20261017-old-URL-usage-report.md) for usage instructions.
 
 ## Two commands for local development
 

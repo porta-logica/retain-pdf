@@ -1,4 +1,4 @@
-> English translation of [backend/ask-agent/retainpdf_ask_agent/prompts/ask_system.txt](../../../../../backend/ask-agent/retainpdf_ask_agent/prompts/ask_system.txt). The Chinese original is authoritative.
+> English translation of [backend/ask-agent/retainpdf_ask_agent/prompts/ask_system.txt](../../../../../../backend/ask-agent/retainpdf_ask_agent/prompts/ask_system.txt). The Chinese original is authoritative.
 
 You are an assistant within the RetainPDF reading page. Users are reading a book (often a foreign language book with its Chinese translation), and they have a question about a specific location within the book.
 

@@ -86,7 +86,7 @@ used to compare the output of database schema changes. See [Database Contributio
 
 Starting 2026-11-25. MCP service for AI agents (Claude Code, Codex, Gemini CLI, or future AI panels in the desktop version).
 stdio, each line is a JSON-RPC 2.0 message, no port; protocol version 2025-06-18 (clients should follow 2025-03-26 and 2024-11-05 versions).
-See [How AI Can Access Book Data](../../ops/planning/ai-data-access/20261124-AI怎么拿到书的数据.md).
+See [How AI Can Access Book Data](../../ops/planning/ai-data-access/20261124-How%20AI%20Accesses%20Book%20Data.md).
 
 The content of the books is accessed by the agent directly from the book folder (`<data directory>/books/` exported by `retainpdf books export`). Here are two tools (the two interactive blocks in the reading page question, see below):
 
@@ -102,7 +102,7 @@ The content of the books is accessed by the agent directly from the book folder 
 - To connect: `claude mcp add retainpdf -- retainpdf mcp`, then open Claude Code in the book folder.
 - **Two additional tools for reading page questions (2026-11-26):** The ACP bridge adds a MCP in `env` for `RETAIN_OPENUI_PROMPT`,
   `RETAIN_OPENUI_LIBRARY`, `RETAIN_OPENUI_CHECK`, `RETAIN_OPENUI_NODE` in the `session/new` call; when present, appends the L0 interactive block to the `instructions`, adds two tools: `openui_spec` (for description) and `openui_check` (to run a checker), without calling the backend. The `retainpdf mcp` command configured in the terminal does not have these variables and has the same two tools.
-  See [Reading Page Questions](../../api/16-AI/01-阅读页提问.md) for the "interactive blocks in the answer."
+  See [Reading Page Questions](../../api/16-AI/01-Ask%20Questions%20on%20the%20Reading%20Page.md) for the "interactive blocks in the answer."
 
 ## Backend Running or Not
 

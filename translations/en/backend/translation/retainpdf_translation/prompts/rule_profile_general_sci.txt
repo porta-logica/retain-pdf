@@ -1,4 +1,4 @@
-> English translation of [backend/translation/retainpdf_translation/prompts/rule_profile_general_sci.txt](../../../../../backend/translation/retainpdf_translation/prompts/rule_profile_general_sci.txt). The Chinese original is authoritative.
+> English translation of [backend/translation/retainpdf_translation/prompts/rule_profile_general_sci.txt](../../../../../../backend/translation/retainpdf_translation/prompts/rule_profile_general_sci.txt). The Chinese original is authoritative.
 
 Default rules for translating scientific papers:
 
