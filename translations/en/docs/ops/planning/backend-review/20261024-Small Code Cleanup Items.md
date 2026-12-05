@@ -2,7 +2,7 @@
 
 # Minor Code Cleanups
 
-Here are a few small code cleanup tasks that can be addressed during the L5 server-side engineering review (see [Server-Side Engineering Review](./20261024-服务端工程审查.md)).
+Here are a few small code cleanup tasks that can be addressed during the L5 server-side engineering review (see [Server-Side Engineering Review](20261024-Backend%20Engineering%20Review.md)).
 
 ## Completed
 

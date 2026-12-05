@@ -2,7 +2,7 @@
 
 # Clients connecting to the same machine should not go through a proxy and should have timeouts
 
-> 2026-10-24, addressing the [Server-Side Engineering Review](./20261024-服务端工程审查.md) for M9. Branch: `fix/loopback-clients-no-proxy`.
+> 2026-10-24, addressing the [Server-Side Engineering Review](20261024-Backend%20Engineering%20Review.md) for M9. Branch: `fix/loopback-clients-no-proxy`.
 
 ## Problem
 

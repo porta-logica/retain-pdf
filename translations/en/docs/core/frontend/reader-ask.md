@@ -2,13 +2,13 @@
 
 # Reading Page Questioning (ACP)
 
-2026-11-25 Update: The proposed solution and user decisions can be found in [Reading Page Questioning](../../ops/planning/reader-ask/20261125-阅读页提问.md). The backend components (ACP bridge, built-in agent) are documented in the backend documentation within the same directory.
+2026-11-25 Update: The proposed solution and user decisions can be found in [Reading Page Questioning](../../ops/planning/reader-ask/20261125-Ask-Questions-in-Reader.md). The backend components (ACP bridge, built-in agent) are documented in the backend documentation within the same directory.
 
 ## Entry Points
 
 - **Right-click on the page:** A new option, "Draw," appears at the top of the right-click menu.  If no text is selected, the option is "Ask here" (asks about the area under the cursor; if the area cannot be recognized, it asks about the location on the page). If text is selected, the option is "Ask about this."
 - **Press `?` with text selected:** This functions the same as "Ask about this." If no text is selected, `?` still serves as a shortcut for help (question capture occurs first, and is only blocked when text is selected).
-- **Hovering or selecting does not trigger anything** (the selected highlight was removed twice previously [see](../../ops/planning/reader-ask/20261125-阅读页提问.md)).
+- **Hovering or selecting does not trigger anything** (the selected highlight was removed twice previously [see](../../ops/planning/reader-ask/20261125-Ask-Questions-in-Reader.md)).
 - The host must provide the `ReaderAskPort` for these entry points to function.  The web host (`frontend/web/src/features/reader/domain/ask-port.ts`) provides a mock agent in demo mode (`platform/mock/ask-agent.ts`); pages opened on a local network are not provided with access (the desktop gateway blocks `/api/v1/ai`); otherwise, the real agent is provided.
   - **List agent:** `listAiAgents` (`@retainpdf/api/ai`, contract `ai-agents.v1`).
   - **Connect agent:** ACP SDK's `client()` + `experimental/ws-client`, WebSocket `/api/v1/ai/agents/{id}/acp?api_key=…`; `initialize` → `session/new` (with `cwd` and `mcpServers` empty; the bridge supplements with the book folder and `retainpdf mcp`) → `session/prompt`. The session is cancelled with `session/cancel`.
@@ -57,7 +57,7 @@ On 2026-11-26, the second round of details (user: "Too rough", "Use more icons, 
 - **Usage:** A row of icons + short numbers (e.g., 3.8k, 2%, 6.6s); hovering displays the full information (`turnFooterItems`).
 - **When blank:** Three FAQs (explain this section, how was this formula derived, is the translation accurate); clicking directly asks the question. "Return to the bottom" is moved to the right and made smaller to avoid obscuring the main text.
 
-Starting 2026-11-26, the answer area can include **interactive blocks** (OpenUI): ` ```openui-lang ```` code blocks can be drawn as interactive interfaces, always open, and the `Image` and YouTube components are removed (leaving HtmlView); the prompt is layered (the frontend generates `contracts/openui/`, and the backend's `openui_spec` / `openui_check` instructs the agent), see [the plan](../../ops/planning/reader-ask/20261126-互动块分层提示词.md) and the [README for the questioning window package](../../../frontend/packages/ask/README.md).
+Starting 2026-11-26, the answer area can include **interactive blocks** (OpenUI): ` ```openui-lang ```` code blocks can be drawn as interactive interfaces, always open, and the `Image` and YouTube components are removed (leaving HtmlView); the prompt is layered (the frontend generates `contracts/openui/`, and the backend's `openui_spec` / `openui_check` instructs the agent), see [the plan](../../ops/planning/reader-ask/20261126-Interactive-Block-Layered-Prompts.md) and the [README for the questioning window package](../../../frontend/packages/ask/README.md).
 
 Starting 2026-11-26, the questioning window can select the **model and thinking intensity** (in the row with the input field, assistant-ui's ModelSelector): based on the ACP's `configOptions`, the local Claude Code and pi are provided; the RetainPDF's built-in agent is a synthesized "model" item (the links stored in the settings are used; opening a new question re-opens the session with the new link, `ask-port.ts`'s `builtinModelOption`); the thinking intensity is not hardcoded on the frontend (each model supports different levels), and the built-in agent reports the `thought_level` for the current model (backend `feat/ask-thought-level`), which is displayed only if reported. See the [README for the questioning window package](../../../frontend/packages/ask/README.md) for details.
 

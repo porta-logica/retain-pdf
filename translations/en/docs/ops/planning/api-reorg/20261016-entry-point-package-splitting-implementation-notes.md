@@ -4,8 +4,8 @@
 
 > Date: 2026-10-16
 > Branch: `refactor/crate-ingest` (following `refactor/crate-accounts`)
-> Approach:  Using the "template for unpacking a domain package" from the document [Unpacking Implementation Log for Terminology](20261016-术语表拆包实现记录.md);
-> Order: See [Unpacking Implementation Log for the Platform](20261016-平台拆包实现记录.md), this one is number three in the sequence.
+> Approach:  Using the "template for unpacking a domain package" from the document [Unpacking Implementation Log for Terminology](20261016-glossary-package-splitting-implementation-notes.md);
+> Order: See [Unpacking Implementation Log for the Platform](20261016-platform-package-splitting-implementation-notes.md), this one is number three in the sequence.
 
 ## What was done
 

@@ -11,9 +11,9 @@
 >
 > Excluded: AI (user indicated to defer, `/internal/agent/*` included), Account and Admin (multi-user functionality is frozen).
 > Details (each entry includes location, current status, suggestion, and impact on the frontend):
-> - [A. Provider, Key, and Usage APIs](./20261022-设置与平台接口审计明细/A-服务商密钥与用量.md)
-> - [B. Glossary APIs](./20261022-设置与平台接口审计明细/B-术语表.md)
-> - [C. Backup, Synchronization, Upload, and Internal APIs](./20261022-设置与平台接口审计明细/C-备份同步上传与内部.md)
+> - [A. Provider, Key, and Usage APIs](20261022-settings-and-platform-interface-audit-details/A-provider-keys-and-usage.md)
+> - [B. Glossary APIs](20261022-settings-and-platform-interface-audit-details/B-glossary.md)
+> - [C. Backup, Synchronization, Upload, and Internal APIs](20261022-settings-and-platform-interface-audit-details/C-backup-sync-upload-and-internal.md)
 
 ## Implementation Approach
 

@@ -4,7 +4,7 @@
 
 > Date: 2026-10-15
 > Branch: `refactor/api-entry`
-> Approach: Following step 4 of section 6 in [Modular Monolith Decomposition Plan](./20261015-模块化单体拆包规划.md): "Entry Points: Reduce to a single submission function."
+> Approach: Following step 4 of section 6 in [Modular Monolith Decomposition Plan](20261015-modular-monolith-package-splitting-plan.md): "Entry Points: Reduce to a single submission function."
 
 ## Previous Implementation
 

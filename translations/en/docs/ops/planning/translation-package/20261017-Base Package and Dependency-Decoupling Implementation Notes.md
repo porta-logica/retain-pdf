@@ -2,7 +2,7 @@
 
 # Decoupling the Translation Package and Implementing Dependency Management (Step 1)
 
-Branch: `refactor/translation-pkg-prep`.  Following Step 1 of the [Translation Package Decoupling Plan](./20261017-翻译拆包规划.md):  The file locations remain the same.  The goal is to first ensure that the core translation library no longer imports other parts of the pipeline.
+Branch: `refactor/translation-pkg-prep`.  Following Step 1 of the [Translation Package Decoupling Plan](20261017-Translation%20Package%20Modularization%20Plan.md):  The file locations remain the same.  The goal is to first ensure that the core translation library no longer imports other parts of the pipeline.
 
 ## What was moved
 

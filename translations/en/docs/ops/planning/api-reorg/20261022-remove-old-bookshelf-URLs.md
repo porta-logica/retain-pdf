@@ -5,9 +5,9 @@
 > Date: 2026-10-22
 > Branch: `refactor/drop-library-shelf-old-routes`
 > Reason: To remove the old routes for the library shelf functionality, as the frontend has been updated and the changes have been merged into the main branch (16d13071). See related issues:
-> [Library Interface Removal](20261019-书库接口删留.md),
-> [New Address for Shelf Freezing and Deletion Tasks](20261019-书架冻结与删任务新地址.md),
-> [Validation and POST for Collection Workspace ID](20261019-合集工作区编号校验与POST.md)
+> [Library Interface Removal](20261019-library-interface-removals-and-retentions.md),
+> [New Address for Shelf Freezing and Deletion Tasks](20261019-freeze-bookshelf-and-new-task-deletion-URL.md),
+> [Validation and POST for Collection Workspace ID](20261019-collection-workspace-ID-validation-and-POST.md)
 
 ## What Has Been Removed
 

@@ -2,7 +2,7 @@
 
 # Request IDs and Access Logs
 
-M11 (Remaining tasks: Replace `eprintln!` in the database package with `tracing`, see [Migrate old data correction at startup](./20261024-启动时的旧数据修正改成迁移.md); Do not log query strings in request logs, see [Key comparison and request logs](./20261024-key比较和请求日志.md)).  Review the original text at [Backend engineering review](./20261024-服务端工程审查.md) M11.
+M11 (Remaining tasks: Replace `eprintln!` in the database package with `tracing`, see [Migrate old data correction at startup](20261024-Migrate%20Startup%20Fixups%20for%20Legacy%20Data.md); Do not log query strings in request logs, see [Key comparison and request logs](20261024-Key%20Comparison%20and%20Request%20Logs.md)).  Review the original text at [Backend engineering review](20261024-Backend%20Engineering%20Review.md) M11.
 
 ## Before
 

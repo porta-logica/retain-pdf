@@ -2,7 +2,7 @@
 
 # Contract Phase 1a: Endpoint Function Names Added
 
-2026-10-22, branch `contracts/client-names-phase1a`. Following up on "[Adding Function Names and Transmission Methods to Contract Endpoints](20261022-契约端点加函数名和传输方式.md)",
+2026-10-22, branch `contracts/client-names-phase1a`. Following up on "[Adding Function Names and Transmission Methods to Contract Endpoints](20261022-add-function-name-and-transport-method-to-contract-endpoints.md)",
 This list is from the frontend's "Phase 1 API List" (`docs/ops/planning/api-client-codegen/20261022-第1期接口清单.md`, frontend branch `docs/api-client-codegen-phase1-list`, not merged yet), specifically the 1a section: endpoints that already exist in the contract, are called by the frontend, and are missing only the `client_name` (16 entries).
 
 ## What was done

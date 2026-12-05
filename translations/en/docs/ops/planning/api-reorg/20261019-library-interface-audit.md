@@ -6,9 +6,9 @@
 > Branch: `docs/library-api-audit` (Documentation only, no code changes)
 > Scope: The library section, covering 32 APIs: 17 under `/documents`, 3 under `/library/books`, 7 under `/collections`, `/search`, 2 under `/assets`, and 2 under `/fonts`.  The `POST /uploads` endpoint will be examined only in relation to its connection with books.
 > Details (Each entry includes location, current status, suggested changes, and impact on the frontend):
-> - [A: Books, Book List, Search, Collections](./20261019-书库接口审计明细/A-书与书库列表合集.md)
-> - [B: Book Files, Reading, Coverage, and Usage](./20261019-书库接口审计明细/B-书的文件阅读.md)
-> - [C: Actions and Metadata Related to Books](./20261019-书库接口审计明细/C-书的动作与元数据.md)
+> - [A: Books, Book List, Search, Collections](20261019-library-interface-audit-details/A-book-and-library-list-collection.md)
+> - [B: Book Files, Reading, Coverage, and Usage](20261019-library-interface-audit-details/B-book-file-reading.md)
+> - [C: Actions and Metadata Related to Books](20261019-library-interface-audit-details/C-book-actions-and-metadata.md)
 
 ## Methodology
 
@@ -17,7 +17,7 @@
 - Each API was evaluated using the same checklist:
   - URL and naming
   - Response structure
-  - Error handling (compared to the four established rules [Task API Rules and Deprecations](./20261019-任务接口规矩和删留.md))
+  - Error handling (compared to the four established rules [Task API Rules and Deprecations](20261019-task-interface-rules-and-removals.md))
   - Contract
   - Documentation
   - Calling parties
@@ -44,7 +44,7 @@ A total of 42 entries were identified: 0 high priority, 21 medium priority, and 
 
 ## II. Changes to Implement Based on Established Rules (Only Adds Functionality, No Changes to Existing Functionality)
 
-- **Pagination:** The `/documents`, `/library/books`, `/search`, metadata suggestion lists, and Agent version lists all silently limit the `limit` parameter to the maximum value, without returning the `limit` value or the `has_more` flag. This should be changed according to the [pagination agreement](../../../api/00-约定/03-分页.md) (A4, C8). `/documents/:id/jobs` is already compliant; only three minor adjustments are needed (B14).
+- **Pagination:** The `/documents`, `/library/books`, `/search`, metadata suggestion lists, and Agent version lists all silently limit the `limit` parameter to the maximum value, without returning the `limit` value or the `has_more` flag. This should be changed according to the [pagination agreement](../../../api/00-Conventions/03-Pagination.md) (A4, C8). `/documents/:id/jobs` is already compliant; only three minor adjustments are needed (B14).
 - **Unknown Fields Return 400:** The request bodies and query parameters for books and collections, as well as the request body for metadata suggestions, silently ignore unknown fields (A7, C7). The `parent_id` in the collection PATCH operation is particularly misleading: it does not generate an error, nor does it take effect. This should be delayed until the frontend and AI tools stop sending these tags (third section, item 2).
 - **Return 200 for Book Not Found Usage:** The `/documents/:id/usage` endpoint returns a 200 status code with an empty summary when the book does not exist. The rule is to return a 404 status code for tasks or books that do not exist, without a reason (B7).
 

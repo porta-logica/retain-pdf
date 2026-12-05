@@ -6,7 +6,7 @@ This section contains implementation documentation and compatibility entry point
 
 External HTTP APIs, library interfaces, task interfaces, product downloads, event streams, and deletion semantics are all covered under:
 
-- [docs/api/](../../../docs/api/README.md) (The only source of truth for external API specifications; the [interface directory](../../../docs/api/00-接口目录.md) is generated from the interface registry).
+- [docs/api/](../../../docs/api/README.md) (The only source of truth for external API specifications; the [interface directory](../../../docs/api/00-API%20Index.md) is generated from the interface registry).
 
 Internal design (runtime, configuration, storage, events, implementation notes) is documented in:
 

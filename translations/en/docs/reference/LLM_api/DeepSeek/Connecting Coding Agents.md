@@ -1,4 +1,4 @@
-> English translation of [docs/reference/LLM_api/DeepSeek/接入 Coding Agents.md](../../../../../../docs/reference/LLM_api/DeepSeek/接入 Coding Agents.md). The Chinese original is authoritative.
+> English translation of [docs/reference/LLM_api/DeepSeek/接入 Coding Agents.md](../../../../../../docs/reference/LLM_api/DeepSeek/接入%20Coding%20Agents.md). The Chinese original is authoritative.
 
 Connecting Claude Code
 Install Claude Code

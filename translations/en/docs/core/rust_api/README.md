@@ -10,22 +10,22 @@ If you want to integrate with the HTTP API, please refer to:
 
 If you just want to find answers quickly, please follow this order:
 
-1. [01-Basic Contracts](./01-基础契约.md)
-2. [02-Task Details and Events](./02-任务详情与事件.md)
-3. [03-Products and Downloads](./03-产物与下载.md)
-4. [04-Collaboration and Boundaries](./04-协作与边界.md)
+1. [01-Basic Contracts](01-Basic%20Contract.md)
+2. [02-Task Details and Events](02-Job%20Details%20and%20Events.md)
+3. [03-Products and Downloads](03-Artifacts%20and%20Downloads.md)
+4. [04-Collaboration and Boundaries](04-Collaboration%20and%20Boundaries.md)
 
 ## Main Documents
 
-- [01-Basic Contracts](./01-基础契约.md)
+- [01-Basic Contracts](01-Basic%20Contract.md)
   - Response formatting, lists, Provider validation, basic read operations
-- [02-Task Details and Events](./02-任务详情与事件.md)
+- [02-Task Details and Events](02-Job%20Details%20and%20Events.md)
   - Task details, timeline, event stream, lifecycle, failure handling
-- [03-Products and Downloads](./03-产物与下载.md)
+- [03-Products and Downloads](03-Artifacts%20and%20Downloads.md)
   - Product list, download links, artifact boundaries, troubleshooting
-- [04-Collaboration and Boundaries](./04-协作与边界.md)
+- [04-Collaboration and Boundaries](04-Collaboration%20and%20Boundaries.md)
   - Collaboration agreements, layered boundaries, landing rules, large model permission boundaries
-- [12-job_runner Boundaries](../../../../../docs/core/rust_api/12-job_runner 边界.md)
+- [12-job_runner Boundaries](12-job_runner%20Boundary.md)
   - Module responsibilities of the backend runtime execution layer, landing rules, boundary separation
 
 ## Legacy Documents

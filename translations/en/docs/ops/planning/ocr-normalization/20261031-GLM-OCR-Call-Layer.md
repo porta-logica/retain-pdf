@@ -2,7 +2,7 @@
 
 # GLM-OCR Calling Layer
 
-2026-10-31, Step 2 for integrating with GLM-OCR (Step 1 is described in [GLM-OCR Adapter](./20261031-GLM-OCR适配器.md)). User: "Continue development."
+2026-10-31, Step 2 for integrating with GLM-OCR (Step 1 is described in [GLM-OCR Adapter](20261031-GLM-OCR-Adapter.md)). User: "Continue development."
 
 ## Decisions
 

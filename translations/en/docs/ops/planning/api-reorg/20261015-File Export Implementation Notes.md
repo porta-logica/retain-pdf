@@ -4,7 +4,7 @@
 
 > Date: 2026-10-15
 > Branch: `refactor/api-files`
-> Proposal: Section 3 of [Task and File Interface Organization](./20261015-任务与文件接口整理.md); See [Download Overview](../../../api/07-产物下载/01-下载总览.md) for external documentation.
+> Proposal: Section 3 of [Task and File Interface Organization](20261015-Organize%20Job%20and%20File%20APIs.md); See [Download Overview](../../../api/07-Artifact%20Downloads/01-Download%20Overview.md) for external documentation.
 
 ## What was done
 

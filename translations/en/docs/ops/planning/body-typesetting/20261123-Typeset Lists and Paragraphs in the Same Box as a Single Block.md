@@ -41,6 +41,6 @@ In the report, the `members` column lists the IDs of the items within each combi
 ## Not Done
 
 - Paragraphs that span across bounding boxes and have a font size that is significantly different from the body text (e.g., example boxes spanning pages) are still remaining in the body text group (14 paragraphs).
-- General body text paragraphs are not merged: Each paragraph remains anchored at its original position (see the "No vertical spacing" section in the [Typesetting Details Checklist](./20261122-排版细节清单.md)). Only lists and paragraph blocks within bounding boxes that have a font size different from the body text are merged.
+- General body text paragraphs are not merged: Each paragraph remains anchored at its original position (see the "No vertical spacing" section in the [Typesetting Details Checklist](20261122-Typesetting%20Details%20Checklist.md)). Only lists and paragraph blocks within bounding boxes that have a font size different from the body text are merged.
 - For books that are scanned (without a text layer), the original font size cannot be determined, so only the list merging functionality works. The merging of paragraphs with the same font size and rendering them separately do not occur.
 - The list indentation (level 4) has not been implemented.

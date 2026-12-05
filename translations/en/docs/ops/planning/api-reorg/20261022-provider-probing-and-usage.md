@@ -4,10 +4,10 @@
 
 > Date: 2026-10-22
 > Branch: `fix/provider-probes`
-> Cause: [Settings and Platform Interface Audit](./20261022-设置与平台接口审计.md) Section 1, items 6, 7 (probe-related), 12 (usage), Section 2, "Unknown Field 400" (validation interface), and Section 6, "Unable to validate local model services"; details are in [A. Provider, Key, and Usage Details](./20261022-设置与平台接口审计明细/A-服务商密钥与用量.md), items 3, 4, 5, 8, 9, 11, and 13.
+> Cause: [Settings and Platform Interface Audit](20261022-settings-and-platform-interface-audit.md) Section 1, items 6, 7 (probe-related), 12 (usage), Section 2, "Unknown Field 400" (validation interface), and Section 6, "Unable to validate local model services"; details are in [A. Provider, Key, and Usage Details](20261022-settings-and-platform-interface-audit-details/A-provider-keys-and-usage.md), items 3, 4, 5, 8, 9, 11, and 13.
 > Excluding `/providers/ocr` (being modified in `fix/ocr-server-owned-options`).
 
-See interface documentation in [Provider Validation Interface](../../../../../../docs/core/rust_api/08-Provider 校验接口.md) and [Model Usage](../../../api/11-用量/01-模型用量.md).
+See interface documentation in [Provider Validation Interface](../../../core/rust_api/08-Provider%20Validation%20API.md) and [Model Usage](../../../api/11-Usage/01-Model%20Usage.md).
 
 ## Changes Made
 
@@ -63,7 +63,7 @@ Not used by `frontend/desktop`, `backend/ai`, or scripts. The `ListCredentialQue
 - The Rust type `MineruTokenValidationView` has been renamed to `ProviderProbeView` (used by all three providers) and the JSON fields remain unchanged.
 - `provider_message` and `operator_hint` are truncated to 500 characters, with "…" added if they exceed this limit (`ProviderProbeView::bounded`). The balance feature only truncates `provider_message`.
 - During review, it was found that the documentation stating "The entire segment of the non-JSON body is returned as is" was incorrect: Non-JSON bodies return `None` from `summarize_deepseek_error_payload`. The code now returns the entire segment of the body if it's "JSON but does not have `error.message` / `message`". The tests have been updated accordingly.
-- All possible `status` values for each provider have been added to [Provider Validation Interface](../../../../../../docs/core/rust_api/08-Provider 校验接口.md), which previously only listed the 5 values for MinerU.
+- All possible `status` values for each provider have been added to [Provider Validation Interface](../../../core/rust_api/08-Provider%20Validation%20API.md), which previously only listed the 5 values for MinerU.
 - **No contract is added:** Contract definitions will be finalized in the fourth section of the audit and implemented uniformly later. A `provider-probe.v1` file will be created, and the `status` field will be an `enum`. The frontend's `Promise<any>` will be replaced with the contract type.
 
 ### Usage (A11)
@@ -74,7 +74,7 @@ In `summarize`, `record.ts[..7]` slices the data by bytes: The `ts` field in the
 - The `first_at` and `last_at` fields now use the same validation: Previously, non-empty values were included in the comparison, which could result in invalid values like "zzz" being used for `last_at`. The contract specifies RFC 3339 format.
 - The test `odd_timestamps_are_left_out_of_the_monthly_breakdown` failed before the change (panicked at `mod.rs:314`).
 - **Full scan only records initially:** Each `GET /usage` call currently iterates through every task directory under `output/` and reads the ledger and report files. There is no caching. After the number of tasks increases, caching will be added based on the modification time of each directory (the ledger is appended, so the directory's modification time may not change, requiring a check of the ledger file's modification time).
-- `docs/api/` has been updated with a page for [Model Usage](../../../api/11-用量/01-模型用量.md), which links to the contract.
+- `docs/api/` has been updated with a page for [Model Usage](../../../api/11-Usage/01-Model%20Usage.md), which links to the contract.
 
 ### Inability to Validate Local Model Services (A13)
 

@@ -4,7 +4,7 @@
 
 User: "I think we need to do a more in-depth state management. I feel like we need to take a closer look at our backend." "State management is very important, and we need to design it carefully."
 
-- **Materials:** The previous round focused on translation (see [Translation State Review](../translation-state/20261126-翻译状态审查.md)), plus this round's analysis of state across five areas (the full document is in the appendix at the end of this text).
+- **Materials:** The previous round focused on translation (see [Translation State Review](../translation-state/20261126-Translation%20Status%20Review.md)), plus this round's analysis of state across five areas (the full document is in the appendix at the end of this text).
 - **Code Baseline:** Read-only snapshot 076ec527a (includes fix #224 for re-grouping and SIGALRM fix); also compared with the local main branch 223267ee8 and the pending merge branch `fix/regroup-followups`.
 - **Verification:** Checked 52 issues, including the primary and secondary issues listed in the report, as well as the most critical items from each area, by reviewing the code line by line. Reproducible issues were re-executed using scripts placed in a temporary directory (not committed to the repository). See the "Appendix: Verification" section at the end for statistics and methodology.
 - **Scope:** Only document changes. The `file:line` references below correspond to snapshot 076ec527a.

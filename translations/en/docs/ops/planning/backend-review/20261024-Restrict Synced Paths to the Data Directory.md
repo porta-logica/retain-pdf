@@ -2,7 +2,7 @@
 
 # Synchronized Paths Must Be Within the Data Directory
 
-> 2026-10-24, Addressing [Server-Side Engineering Review](./20261024-服务端工程审查.md) - M10. Branch: `fix/sync-path-confinement`.
+> 2026-10-24, Addressing [Server-Side Engineering Review](20261024-Backend%20Engineering%20Review.md) - M10. Branch: `fix/sync-path-confinement`.
 
 ## Problem
 

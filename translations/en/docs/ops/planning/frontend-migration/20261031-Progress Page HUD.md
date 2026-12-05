@@ -4,7 +4,7 @@
 
 2026-10-31. User (via backend session): "For the card section, the multi-purpose icon can combine page number, time spent, model, and the number of tokens used into a single graphic, similar to the visuals in games.
 Also, the text needs to be removed from the pipeline section, and graphics should be used as much as possible." Two mockups were presented (A: light-colored data bars, B: dark-colored game panel), and the user chose A.
-Next, [integrate usage data into the progress page](./20261031-用量并进进度页.md).
+Next, [integrate usage data into the progress page](20261031-Merge%20Usage%20into%20the%20Progress%20Page.md).
 
 ## HUD Below the Status Bar (Four white-background cards, arranged in a row, with line breaks if necessary)
 

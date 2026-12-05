@@ -4,7 +4,7 @@
 
 > Date: 2026-11-25
 > Branch: `feat/retainpdf-mcp`
-> Reason: This is the last task of Step 3 in "[How can the AI access the book data?](./20261124-AI怎么拿到书的数据.md)". The previous two tasks were:
+> Reason: This is the last task of Step 3 in "[How can the AI access the book data?](20261124-How%20AI%20Accesses%20Book%20Data.md)". The previous two tasks were:
 > "Compare the new translation with the old translation" (PR #200) and "AI-specific key" (PR #202).  Details are in the two files in this directory, dated the same day.
 
 ## Implementation

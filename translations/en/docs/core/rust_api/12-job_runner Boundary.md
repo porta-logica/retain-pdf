@@ -1,4 +1,4 @@
-> English translation of [docs/core/rust_api/12-job_runner 边界.md](../../../../../docs/core/rust_api/12-job_runner 边界.md). The Chinese original is authoritative.
+> English translation of [docs/core/rust_api/12-job_runner 边界.md](../../../../../docs/core/rust_api/12-job_runner%20边界.md). The Chinese original is authoritative.
 
 # job_runner boundaries
 

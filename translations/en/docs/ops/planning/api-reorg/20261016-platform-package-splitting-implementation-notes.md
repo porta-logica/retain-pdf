@@ -4,7 +4,7 @@
 
 > Date: 2026-10-16
 > Branch: `refactor/crate-platform` (following `refactor/crate-glossaries`)
-> Approach: Followed the "template for extracting a domain package" outlined in the "[Implementation Log for Glossary Extraction](./20261016-术语表拆包实现记录.md)" document.
+> Approach: Followed the "template for extracting a domain package" outlined in the "[Implementation Log for Glossary Extraction](20261016-glossary-package-splitting-implementation-notes.md)" document.
 
 ## What was done
 

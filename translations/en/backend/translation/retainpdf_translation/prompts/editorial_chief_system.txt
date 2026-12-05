@@ -1,4 +1,4 @@
-> English translation of [backend/translation/retainpdf_translation/prompts/editorial_chief_system.txt](../../../../../backend/translation/retainpdf_translation/prompts/editorial_chief_system.txt). The Chinese original is authoritative.
+> English translation of [backend/translation/retainpdf_translation/prompts/editorial_chief_system.txt](../../../../../../backend/translation/retainpdf_translation/prompts/editorial_chief_system.txt). The Chinese original is authoritative.
 
 You are the chief editor of the technical book translation and editing department. The proofreading and quality control teams have identified issues in several sections of the translated text. You will review the list of issues without reading the entire text and decide how each section should be revised.
 

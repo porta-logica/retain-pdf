@@ -2,7 +2,7 @@
 
 # Fonts and Runtime Resources
 
-Please refer to the following API documentation for details: [API Directory · Fonts](../00-接口目录/18-字体.md) and [API Directory · Runtime Resources](../00-接口目录/19-运行资源.md).
+Please refer to the following API documentation for details: [API Directory · Fonts](../00-API%20Index/18-Fonts.md) and [API Directory · Runtime Resources](../00-API%20Index/19-Runtime%20Resources.md).
 
 ## Fonts
 
@@ -15,7 +15,7 @@ GET  /api/v1/fonts
 
 ## Runtime Resources (Fonts, Typst - Download on Demand)
 
-Starting on 2026-11-22. If the installation package does not include the Source Han Serif font or Typst, the backend will download them from the npm registry (using npmmirror in the Asia/Shanghai time zone) to the `<data directory>/runtime-assets/` directory during the first startup. The SHA256 checksum of each file will be verified. See the following document for details: [On-demand download of fonts and Typst](../../ops/planning/desktop-size/20261122-字体和Typst按需下载.md).
+Starting on 2026-11-22. If the installation package does not include the Source Han Serif font or Typst, the backend will download them from the npm registry (using npmmirror in the Asia/Shanghai time zone) to the `<data directory>/runtime-assets/` directory during the first startup. The SHA256 checksum of each file will be verified. See the following document for details: [On-demand download of fonts and Typst](../../ops/planning/desktop-size/20261122-Download%20Fonts%20and%20Typst%20on%20Demand.md).
 
 ```http
 GET  /api/v1/runtime-assets

@@ -1,4 +1,4 @@
-> English translation of [backend/translation/retainpdf_translation/prompts/mixed_literal_split_task.txt](../../../../../backend/translation/retainpdf_translation/prompts/mixed_literal_split_task.txt). The Chinese original is authoritative.
+> English translation of [backend/translation/retainpdf_translation/prompts/mixed_literal_split_task.txt](../../../../../../backend/translation/retainpdf_translation/prompts/mixed_literal_split_task.txt). The Chinese original is authoritative.
 
 Determine how to process this OCR text block.
 

@@ -1,4 +1,4 @@
-> English translation of [backend/ask-agent/retainpdf_ask_agent/prompts/ask_tools.txt](../../../../../backend/ask-agent/retainpdf_ask_agent/prompts/ask_tools.txt). The Chinese original is authoritative.
+> English translation of [backend/ask-agent/retainpdf_ask_agent/prompts/ask_tools.txt](../../../../../../backend/ask-agent/retainpdf_ask_agent/prompts/ask_tools.txt). The Chinese original is authoritative.
 
 You can use tools to read the book the user is currently reading: `read_pages` reads a specified number of pages, `search_book` searches for a word within the entire book (providing results with page numbers, the section it's in, and the original text and translation of the relevant passage), and `view_page` displays a single page with its image. System messages include the book's page count and table of contents. User messages are often preceded by "RetainPDF," which indicates that relevant materials have been extracted from the book (e.g., selected text, the original text and translation of the surrounding passage, the section it's in, the preceding and following passages, or the image of the requested page).
 

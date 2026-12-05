@@ -20,10 +20,10 @@ Authentication failures typically return `401` or `403`.
 
 Another key is used for AI agents (`retainpdf mcp` tools, and the built-in agent for reading pages and answering questions). This key is set in the `RUST_API_AGENT_KEYS` environment variable (comma-separated, optional) and is also placed in the `X-API-Key` header:
 
-- This key can only be used to access endpoints that have "agent" listed in the "who is using" section of the [endpoint directory](../00-接口目录.md): listing books, reading a book, full-text search, retrieving a translated sentence, modifying a translated sentence, image of the original page, image of the translated page, and blocks in the reading page (`reader/regions`, starting 2026-11-25, for the built-in agent used for reading).  A `403` error is returned for other endpoints, with `error.details.reason = "agent_key_not_allowed"`.  If the address does not exist, a `404` error is returned as usual.
+- This key can only be used to access endpoints that have "agent" listed in the "who is using" section of the [endpoint directory](../00-API%20Index.md): listing books, reading a book, full-text search, retrieving a translated sentence, modifying a translated sentence, image of the original page, image of the translated page, and blocks in the reading page (`reader/regions`, starting 2026-11-25, for the built-in agent used for reading).  A `403` error is returned for other endpoints, with `error.details.reason = "agent_key_not_allowed"`.  If the address does not exist, a `404` error is returned as usual.
 - When modifying a translation (`PATCH /jobs/{job_id}/translations/{item_id}`), the `source` field must be set to "agent". Using any other value will result in a `403` error (`agent_source_required`). This allows distinguishing between edits made by humans and those made by AI in the revision history.
 - The credentials are associated with the user of the local machine (there is only one user in the single-machine version). It cannot be the same as the main key; if it is, the backend will not start.  For non-loopback listening, it must also be at least 16 characters long.
-- On the desktop version, this is just an extra layer: the agent and the user are the same system user, and the user can see the main key.  What truly prevents access is that the agent panel does not provide shell access, only the tools from `retainpdf mcp` (see [How AI Accesses Book Data](../../ops/planning/ai-data-access/20261124-AI怎么拿到书的数据.md)).
+- On the desktop version, this is just an extra layer: the agent and the user are the same system user, and the user can see the main key.  What truly prevents access is that the agent panel does not provide shell access, only the tools from `retainpdf mcp` (see [How AI Accesses Book Data](../../ops/planning/ai-data-access/20261124-How%20AI%20Accesses%20Book%20Data.md)).
 
 When comparing keys, each key is compared byte by byte. The comparison time does not change based on the number of bytes that match (starting 2026-10-24; `rust_api` and `retain-jobsd` share `retainpdf-core`'s `api_key_matches`). Previously, there was a helper terminal handshake, which was removed along with the AI service on 2026-11-03. Request logs only record the method and path, not the query string.
 
@@ -51,7 +51,7 @@ In single-machine mode, a `403` error ( `error.code = "FORBIDDEN"`, starting 202
 |---|---|
 | The backend listens on a loopback address, and the `Host` header is not `localhost`, a literal IP address, or a hostname listed in the `RUST_API_ALLOWED_HOSTS` environment variable (to prevent DNS rebinding; a list is only checked when listening on a non-loopback address). | `request host is not allowed` |
 
-Ordinary HTTP requests from origins not on the list will **not** return an error, but will not include CORS headers. See the rules in [Health Checks, Ports, and CORS](05-健康检查与跨域.md#单机模式的来源和主机).
+Ordinary HTTP requests from origins not on the list will **not** return an error, but will not include CORS headers. See the rules in [Health Checks, Ports, and CORS](05-Health%20Checks%20and%20CORS.md#单机模式的来源和主机).
 
 ## Credential Fields
 
@@ -62,7 +62,7 @@ Task requests may contain credentials for downstream providers, such as:
 - `translation.api_key`
 - `ocr.options.credential` for command providers
 
-The backend response will not echo these credentials in plain text. The frontend can only determine if they are configured by checking for boolean fields like `*_configured`.  The same applies to the credentials library (`/api/v1/credentials`): only metadata is returned. Previously, `GET /credentials?include_values=true` would return all credentials in plain text, but this was removed on 2026-10-22. Now, any query parameters will result in a `400` error. See [Credentials](../14-凭据/01-凭据.md) for information on how to create, reference, and inline credentials, and when to clear inline keys.
+The backend response will not echo these credentials in plain text. The frontend can only determine if they are configured by checking for boolean fields like `*_configured`.  The same applies to the credentials library (`/api/v1/credentials`): only metadata is returned. Previously, `GET /credentials?include_values=true` would return all credentials in plain text, but this was removed on 2026-10-22. Now, any query parameters will result in a `400` error. See [Credentials](../14-Credentials/01-Credentials.md) for information on how to create, reference, and inline credentials, and when to clear inline keys.
 
 ## Error Handling Principles
 
@@ -83,14 +83,14 @@ Common status codes:
 
 The rules defined on 2026-10-19 apply to all endpoints:
 
-- `400`: The request itself is incorrect: invalid field values, unsupported combinations (e.g., `create_new_job=false` used with `ocr`), unrecognized fields in the request body (misspelled fields will not be silently ignored). Query parameters on interfaces that have been tightened (see [Pagination](03-分页.md), section 5; book and collection library endpoints, searches also starting 2026-10-22) will also return a `400` error if they contain unrecognized parameters, with the message ``unknown field `<name>`, expected one of ... in the query string``. If the unrecognized parameter is in the request body, the message is ``... in the request body``. Only the field name is returned, not the value.
+- `400`: The request itself is incorrect: invalid field values, unsupported combinations (e.g., `create_new_job=false` used with `ocr`), unrecognized fields in the request body (misspelled fields will not be silently ignored). Query parameters on interfaces that have been tightened (see [Pagination](03-Pagination.md), section 5; book and collection library endpoints, searches also starting 2026-10-22) will also return a `400` error if they contain unrecognized parameters, with the message ``unknown field `<name>`, expected one of ... in the query string``. If the unrecognized parameter is in the request body, the message is ``... in the request body``. Only the field name is returned, not the value.
 - Invalid field types, missing required fields, and unrecognized enumeration values also result in a `400` error (starting 2026-11-24; previously, many interfaces returned the `422 UNPROCESSABLE_ENTITY` status code, while a few interfaces returned `400`.
 - If the request is valid, but the current status of the task or artifact does not allow the operation, a `409` error is returned. The same request may succeed if the status changes.
 - The order of checking is as follows: first, check if the request is written correctly (400), then check the status (409). If a running task receives a request with an error, a `400` error is returned, not a `409` error.
 
 ## Request Body Errors (400)
 
-Starting 2026-11-24 (rule #13, see [Unified 400 Errors for Request Bodies](../../ops/planning/api-reorg/20261124-请求体错误统一回400.md)): If the request body cannot be parsed, a HTTP `400` error is returned for any interface, regardless of the type of error. The envelope is a standard `400` error (top-level `code: 40000`, `error.code = "BAD_REQUEST"`), and `error.details.reason` indicates the type of error:
+Starting 2026-11-24 (rule #13, see [Unified 400 Errors for Request Bodies](../../ops/planning/api-reorg/20261124-standardize-invalid-request-bodies-to-return-400.md)): If the request body cannot be parsed, a HTTP `400` error is returned for any interface, regardless of the type of error. The envelope is a standard `400` error (top-level `code: 40000`, `error.code = "BAD_REQUEST"`), and `error.details.reason` indicates the type of error:
 
 | `reason` | When | `message` (for interfaces using the `ApiJson` parser) |
 |---|---|---|
@@ -154,7 +154,7 @@ This applies to `POST /jobs/{job_id}/actions/` for `retry-stage`, `resume`, `res
 | `ocr_dispatch_unsupported` | The uncertain OCR dispatch belongs to a service provider/operation that is not supported for binding receipts. | `resolve-ocr-ambiguity` |
 | `glossary_missing` | When creating a new task, the retry operation must re-parse using the current glossary, but the glossary used by the original task has been deleted (starting 2026-10-22, previously `404 glossary not found`). `retry-stage` can use `overrides.translation.glossary_id` to switch to a new glossary or enter a blank string; this is only known at submission time, and is not included in the `disabled_code`. | `resume`, `retry-stage` (creating new tasks for OCR and translation), `resolve-ocr-ambiguity` (binding receipts) |
 | `glossary_disabled` | Same as above, but the glossary is still present but disabled (`enabled=false`). | Same as above. |
-| `derived_job_active` | This task has created a new task through resume/retry, and that new task is queued or running: wait for it to complete or cancel it (to prevent double clicks and network retries from creating two tasks that cost money). Only two requests will create one task. This only applies when **creating new tasks** (local rerender and refine are handled by `job_active` and `stale_resolution`). This is not included in the `disabled_code` or `reason_code` and is only known at submission time (starting 2026-11-24, see [Preventing Duplicate Submissions](06-防重复提交.md)). | `resume`, `retry-stage` (when creating new tasks), `resolve-ocr-ambiguity` |
+| `derived_job_active` | This task has created a new task through resume/retry, and that new task is queued or running: wait for it to complete or cancel it (to prevent double clicks and network retries from creating two tasks that cost money). Only two requests will create one task. This only applies when **creating new tasks** (local rerender and refine are handled by `job_active` and `stale_resolution`). This is not included in the `disabled_code` or `reason_code` and is only known at submission time (starting 2026-11-24, see [Preventing Duplicate Submissions](06-Idempotency.md)). | `resume`, `retry-stage` (when creating new tasks), `resolve-ocr-ambiguity` |
 
 If multiple conditions are met, `job_active` is checked first, and the order of checking the others is not guaranteed.
 
@@ -176,7 +176,7 @@ For each stage of `GET /jobs/{job_id}/actions`, the `disabled_code`, and for `GE
 
 ### `Idempotency-Key` 409 Reasons
 
-For job creation requests that include an `Idempotency-Key` header (see [Preventing Duplicate Submissions](06-防重复提交.md) for details on the relevant interfaces and semantics), starting November 24, 2026:
+For job creation requests that include an `Idempotency-Key` header (see [Preventing Duplicate Submissions](06-Idempotency.md) for details on the relevant interfaces and semantics), starting November 24, 2026:
 
 | `reason` | When |
 |---|---|
@@ -194,11 +194,11 @@ If the key is invalid (empty, exceeds 255 characters, contains spaces or non-ASC
 | `job_active` | The job to be deleted (the document itself, the `-ocr` sub-task, or any task associated with the document) is in a queued or running state. Use `force=true` to first cancel and then delete. This is the same value as `job_active` for task operations. | `DELETE /jobs/{job_id}`, `DELETE /documents/{document_id}` |
 | `job_has_dependents` | Other tasks are using artifacts produced by the task being deleted (e.g., `source.artifact_job_id` points to it, typically a re-rendering task; or deleting only the `P-ocr` sub-task while the parent task `P` is still running). Delete the dependents first, or use `force=true`. | `DELETE /jobs/{job_id}` and its old address (`DELETE /documents/{document_id}`). The `job_has_dependents` reason can also be triggered when dependents are in another book. |
 
-Before October 19, 2026, 409 errors for jobs that were "queued/running" did not have a `reason`. Starting October 19, 2026, the `job_active` reason is included. If both reasons apply, `job_active` is reported first. See [Deleting Tasks](../01-任务/05-删除任务.md).
+Before October 19, 2026, 409 errors for jobs that were "queued/running" did not have a `reason`. Starting October 19, 2026, the `job_active` reason is included. If both reasons apply, `job_active` is reported first. See [Deleting Tasks](../01-Jobs/05-Delete%20a%20Job.md).
 
 ### Other 409 Reasons
 
-The following reasons were added on November 24 and 25, 2026 (previously, the `details` for these 409 errors were `{}`). See [Completing Missing Rules](../../ops/planning/api-reorg/20261124-规矩漏网补齐.md) and [Finishing the Rules](../../ops/planning/api-reorg/20261125-规矩尾巴补完.md). Starting November 25, 2026, all 409 errors include a `reason`. This also applies to 409 errors from internal model execution interfaces (e.g., `job_not_active`, `model_connection_changed`, `operation_content_changed`, `job_paused`, `unit_budget_exceeded`).  Internal interfaces are only called by Python pipelines, and they treat all 409 errors as "requiring manual intervention."
+The following reasons were added on November 24 and 25, 2026 (previously, the `details` for these 409 errors were `{}`). See [Completing Missing Rules](../../ops/planning/api-reorg/20261124-fill-in-missed-rules.md) and [Finishing the Rules](../../ops/planning/api-reorg/20261125-Finish%20Up%20the%20Remaining%20Rules.md). Starting November 25, 2026, all 409 errors include a `reason`. This also applies to 409 errors from internal model execution interfaces (e.g., `job_not_active`, `model_connection_changed`, `operation_content_changed`, `job_paused`, `unit_budget_exceeded`).  Internal interfaces are only called by Python pipelines, and they treat all 409 errors as "requiring manual intervention."
 
 | `reason` | When | Interface |
 |---|---|---|
@@ -229,11 +229,11 @@ For errors returned by `POST|GET /documents/{document_id}/metadata-suggestions` 
 | `title_changed` | 409 | `DOCUMENT_TITLE_CHANGED` | The book title is locked by the user, or the source is no longer the filename. |
 | `revision_conflict` | 409 | `DOCUMENT_REVISION_CONFLICT` | The `expected_document_updated_at` is outdated. |
 
-The top-level code `OCR_JOB_NOT_FOUND` is also used when reusing OCR jobs for job creation (in that case, it includes a top-level `reason` and `can_fallback_to_ocr`). Therefore, the `error.code` for the metadata interface has been changed to `DOCUMENT_METADATA_JOB_NOT_FOUND`, while the `error.details.reason` for both sides is `job_not_found`. See [Metadata Suggestions](../13-书库/03-元数据建议.md) for details on interface usage.
+The top-level code `OCR_JOB_NOT_FOUND` is also used when reusing OCR jobs for job creation (in that case, it includes a top-level `reason` and `can_fallback_to_ocr`). Therefore, the `error.code` for the metadata interface has been changed to `DOCUMENT_METADATA_JOB_NOT_FOUND`, while the `error.details.reason` for both sides is `job_not_found`. See [Metadata Suggestions](../13-Library/03-Metadata%20Suggestions.md) for details on interface usage.
 
 ### Not Yet Ready (404)
 
-Following the rules established on October 19, 2026 (see [Rules and Cleanup](../../ops/planning/api-reorg/20261019-任务接口规矩和删留.md), item 2), all interfaces follow this pattern:
+Following the rules established on October 19, 2026 (see [Rules and Cleanup](../../ops/planning/api-reorg/20261019-task-interface-rules-and-removals.md), item 2), all interfaces follow this pattern:
 
 - **The task (or book) does not exist:** A standard `404` error is returned, with `error.details` containing `{}` and a message indicating "job not found: ..." (for books, the message is "document not found: ..."). The `GET /documents/{document_id}/usage` endpoint also returns `404` if the book does not exist (previously returned `200` with all values set to zero); if a book exists but there is no associated task, the endpoint returns `200` with an empty summary.
 - **Original files and reports:** The task exists, but the requested files or reports have not yet been generated. A `404` error is returned with `error.details.reason = "not_ready"`, with a message indicating `<name> not ready` (where `<name>` is the missing file or report, e.g., `translated.pdf not ready`, `all.zip not ready`, `refine report not ready`). The request will succeed if the task continues to run and this step is completed.
@@ -256,7 +256,7 @@ Clients should look at the `reason` to distinguish between "task not found" and 
 
 | Interface | When not ready |
 |---|---|
-| `GET /jobs/{job_id}/files/output/{name}`, `files/pages/{page}.jpg`, `files/internal/{name}` | `404` + `not_ready`. See [Download Overview](../07-产物下载/01-下载总览.md#通用约定) for `<name>`. `all.zip` previously returned a `409`. |
+| `GET /jobs/{job_id}/files/output/{name}`, `files/pages/{page}.jpg`, `files/internal/{name}` | `404` + `not_ready`. See [Download Overview](../07-Artifact%20Downloads/01-Download%20Overview.md#通用约定) for `<name>`. `all.zip` previously returned a `409`. |
 | `GET /jobs/{job_id}/reader/markdown` | `404` + `not_ready` (`markdown not ready`) |
 | `GET /jobs/{job_id}/reports/translation`, `translation-qa`, `layout-fit`, `refine` | `404` + `not_ready` (`translation report not ready`, etc.) |
 | `GET /jobs/{job_id}/translations/{item_id}`, `…/revisions`, `PATCH …/translations/{item_id}`, `POST …/replay` | No translation manifest: `404` + `not_ready` (`translation manifest not ready`). If the manifest exists but the entries do not, a standard `404` is returned. |
@@ -308,7 +308,7 @@ A `PUT` request that changes the `kind` of credential results in a `400` error (
 
 ### Service Not Ready (503)
 
-If `GET /ready` indicates that the service is not ready, an HTTP `503` is returned, with `code: 50300`, `message: "not ready"`, `error.code = "SERVICE_UNAVAILABLE"`, and `error.details.reasons` listing the reasons (e.g., `db_unavailable`, `jobsd_not_healthy`). The AI service was removed on November 3, 2026, so `ai_service_not_healthy` will no longer appear. The `data` field still contains the full readiness view. Before October 22, 2026, a 503 error had `code: 0` and `message: "ok"`. Check the HTTP status code to determine readiness. See [Health Checks, Ports, and CORS](05-健康检查与跨域.md#健康和就绪) for field details.
+If `GET /ready` indicates that the service is not ready, an HTTP `503` is returned, with `code: 50300`, `message: "not ready"`, `error.code = "SERVICE_UNAVAILABLE"`, and `error.details.reasons` listing the reasons (e.g., `db_unavailable`, `jobsd_not_healthy`). The AI service was removed on November 3, 2026, so `ai_service_not_healthy` will no longer appear. The `data` field still contains the full readiness view. Before October 22, 2026, a 503 error had `code: 0` and `message: "ok"`. Check the HTTP status code to determine readiness. See [Health Checks, Ports, and CORS](05-Health%20Checks%20and%20CORS.md#健康和就绪) for field details.
 
 ### Disk Full (503 `insufficient_storage`)
 
@@ -330,7 +330,7 @@ When restoring a database backup (`POST /backups/{id}/restore`), from the point 
 
 Starting October 22, 2026 (previously, the `details` field was `{}`):
 
-See [Database Backups](../10-备份/01-数据库备份.md) and [Multi-Device Synchronization](../09-同步/01-多设备同步.md).
+See [Database Backups](../10-Backups/01-Database%20Backups.md) and [Multi-Device Synchronization](../09-Sync/01-Multi-Device%20Sync.md).
 
 | `reason` | When | API Endpoint |
 |---|---|---|
@@ -347,4 +347,4 @@ See [Database Backups](../10-备份/01-数据库备份.md) and [Multi-Device Syn
 |---|---|---|
 | `glossary_changed` | The `expected_updated_at` value provided in the `PUT` request does not match the actual `updated_at` value of the glossary: the glossary has been modified elsewhere (e.g., in another window, via the command line, or through synchronization) after being read. Re-read the glossary and then make the change; if you do not provide `expected_updated_at`, the request will still overwrite the existing data. Added October 22, 2026. | `PUT /glossaries/{glossary_id}` |
 
-If `translation.glossary_id` points to a non-existent or disabled glossary during task creation, a `400` error is returned (indicating an incorrect request; previously, a non-existent glossary resulted in a `404` error). If the glossary cannot be retrieved (e.g., the database is locked, or the glossary entry is corrupted), a `500` error is returned, instead of a `404` or an empty glossary response. See [Glossaries](../04-翻译/03-术语表.md).
+If `translation.glossary_id` points to a non-existent or disabled glossary during task creation, a `400` error is returned (indicating an incorrect request; previously, a non-existent glossary resulted in a `404` error). If the glossary cannot be retrieved (e.g., the database is locked, or the glossary entry is corrupted), a `500` error is returned, instead of a `404` or an empty glossary response. See [Glossaries](../04-Translation/03-Glossaries.md).

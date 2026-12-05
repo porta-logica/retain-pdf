@@ -1,4 +1,4 @@
-> English translation of [docs/reference/LLM_api/DeepSeek/Tool Calls.md](../../../../../../docs/reference/LLM_api/DeepSeek/Tool Calls.md). The Chinese original is authoritative.
+> English translation of [docs/reference/LLM_api/DeepSeek/Tool Calls.md](../../../../../../docs/reference/LLM_api/DeepSeek/Tool%20Calls.md). The Chinese original is authoritative.
 
 Tool Calls let the model call external tools to extend its own capabilities.
 

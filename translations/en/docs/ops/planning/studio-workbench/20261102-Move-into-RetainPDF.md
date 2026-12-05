@@ -2,11 +2,11 @@
 
 # Moving the Studio to RetainPDF
 
-2026-11-02. Following up on [Linking Books and Notes](./20261101-书和笔记接在一起.md): Instead of "don't move, keep both sides running and sync with messages," we're moving it.
+2026-11-02. Following up on [Linking Books and Notes](20261101-Connect-Books-and-Notes.md): Instead of "don't move, keep both sides running and sync with messages," we're moving it.
 
 ## Why
 
-Even with the syncing, users still found it clunky: Every click on an external PDF link reloaded the entire page (we had already implemented [local page navigation for the same book](../frontend-migration/20261102-同一本书原地翻页.md)), and excerpts, reading progress, and AI features all required handshakes and messages.  The user said, "We have to do this; it's the core!"  We're integrating the reader directly into the Studio as a component, eliminating the nested page structure.  This means no more handshakes, no more reloads, and a single data source for books and notes.
+Even with the syncing, users still found it clunky: Every click on an external PDF link reloaded the entire page (we had already implemented [local page navigation for the same book](../frontend-migration/20261102-Turn%20Pages%20In%20Place%20in%20the%20Same%20Book.md)), and excerpts, reading progress, and AI features all required handshakes and messages.  The user said, "We have to do this; it's the core!"  We're integrating the reader directly into the Studio as a component, eliminating the nested page structure.  This means no more handshakes, no more reloads, and a single data source for books and notes.
 
 ## User Requirements
 
@@ -41,4 +41,4 @@ Even with the syncing, users still found it clunky: Every click on an external P
 
 *   The CI system does not yet run Studio's tests (requires submodules, pnpm, and Playwright for the browser). This will be added before step 2.
 *   The user's version of `Studio.app` is still pointing to the old `notes-studio`: After the merge, the necessary dependencies will be installed in the new location, the `notes-folder` will be configured in `.studio-local.json`, and `build.sh` will be run again. The user will restart. The original `notes-studio` repository will not be modified further.
-*   Whether the web and Docker versions include notes and the RetainPDF address for accessing from other devices: These details are still being determined and will be finalized before step 4 (see the section on [Linking Books and Notes](./20261101-书和笔记接在一起.md)).
+*   Whether the web and Docker versions include notes and the RetainPDF address for accessing from other devices: These details are still being determined and will be finalized before step 4 (see the section on [Linking Books and Notes](20261101-Connect-Books-and-Notes.md)).

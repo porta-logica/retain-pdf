@@ -2,7 +2,7 @@
 
 # Task Details and Events
 
-> The endpoints have been reorganized into 8 categories (new endpoints such as `/jobs/{job_id}/progress/events`, `/jobs/{job_id}/reports/failure`, and `/jobs/{job_id}/actions/resume`). The corresponding old endpoints have been removed as of 2026-10-18 (returning a 404). This document has been updated to use the new endpoints.  See [Task API Classification](../../api/01-任务/04-任务接口分类.md) for a comparison of old and new endpoints, and [API Directory](../../api/00-接口目录.md) for a complete list of endpoints.
+> The endpoints have been reorganized into 8 categories (new endpoints such as `/jobs/{job_id}/progress/events`, `/jobs/{job_id}/reports/failure`, and `/jobs/{job_id}/actions/resume`). The corresponding old endpoints have been removed as of 2026-10-18 (returning a 404). This document has been updated to use the new endpoints.  See [Task API Classification](../../api/01-Jobs/04-Job%20Endpoint%20Categories.md) for a comparison of old and new endpoints, and [API Directory](../../api/00-API%20Index.md) for a complete list of endpoints.
 
 This document explains how to read task execution information.
 
@@ -242,7 +242,7 @@ Return Fields:
 - `reuses_artifacts`
 - `reruns_stages`
 - `reason`
-- `reason_code` (The machine-readable version of `reason`. It is `null` when a resume is possible. See [Error Conventions](../../api/00-约定/02-认证与错误.md#任务操作的-409-原因) for possible values.)
+- `reason_code` (The machine-readable version of `reason`. It is `null` when a resume is possible. See [Error Conventions](../../api/00-Conventions/02-Authentication%20and%20Errors.md#任务操作的-409-原因) for possible values.)
 
 Current Rules:
 

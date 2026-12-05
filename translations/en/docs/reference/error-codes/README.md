@@ -5,14 +5,14 @@
 This document lists the error codes provided by various OCR and translation model service providers (captured on 2026-11-23). Each entry includes the meaning, user-facing message, how RetainPDF currently handles the error, and whether the official explanation aligns with our understanding. This information is used to provide more specific error messages to users when a task fails, instead of the generic message "Task failed, but the root cause is not yet identified."
 
 - **Data Source:** [`backend/packages/retainpdf-providers/error-codes/`](../../../../../backend/packages/retainpdf-providers/error-codes). Each provider has its own file, organized into `ocr/` and `llm/` directories. The structure is defined by the contract [`provider-error-codes.v1`](../../../../../contracts/provider-error-codes.v1.schema.json).
-- **API Endpoint:** `GET /api/v1/providers/error-codes` (see [Service Provider Error Codes API](../../api/08-调试诊断/03-服务商错误码.md)). The API allows filtering by `kind`, `provider`, `code`, and `http_status`.
+- **API Endpoint:** `GET /api/v1/providers/error-codes` (see [Service Provider Error Codes API](../../api/08-Debugging%20and%20Diagnostics/03-Provider%20Error%20Codes.md)). The API allows filtering by `kind`, `provider`, `code`, and `http_status`.
 - **Data Generation:** The entire directory is generated from the data using the following command: `UPDATE_ERROR_CODES=1 cargo test -p retainpdf-api --lib provider_error_codes`.
 - **Meaning and Messages:** The meanings and user-facing messages are paraphrased from the original documentation and are not direct copies. The original documentation can be found in the links provided for each entry.
-- **Reconciliation:** The process of organizing and verifying each error code is documented in the issue tracker [Error Code Summary (2026-11-23)](../../ops/planning/error-codes/20261123-错误码汇总.md).
+- **Reconciliation:** The process of organizing and verifying each error code is documented in the issue tracker [Error Code Summary (2026-11-23)](../../ops/planning/error-codes/20261123-Error%20Code%20Summary.md).
 
 ## How to Find a Specific Error Message
 
-When a task fails (`GET /api/v1/jobs/{job_id}/reports/failure`, the `failure` section of job details and lists, see [Failure Structure](../../api/08-调试诊断/01-失败结构.md) for field descriptions), the `upstream` field contains `{provider, http_status, code}`. The `provider` field identifies the service provider.
+When a task fails (`GET /api/v1/jobs/{job_id}/reports/failure`, the `failure` section of job details and lists, see [Failure Structure](../../api/08-Debugging%20and%20Diagnostics/01-Failure%20Structure.md) for field descriptions), the `upstream` field contains `{provider, http_status, code}`. The `provider` field identifies the service provider.
 
 1. **With `upstream`:** Use `GET /api/v1/providers/error-codes?provider=<upstream.provider>&code=<upstream.code>`. If no match is found, try using `http_status=<upstream.http_status>`. Retrieve the `user_hint_zh` from the matching entry. This applies to translation (direct connection, agent, Rust model executor) and OCR (Paddle, MinerU, GLM-OCR) errors. For `provider` values of `custom`, the error is from a third-party relay service, and you can only provide a general message based on the HTTP status code and error category.
 2. **Without `upstream` (No Response from Service Provider: Connection Error, Timeout, or Local Error):** For OCR errors, the `provider` field represents the service provider (e.g., `paddle`, `mineru`, `glm_ocr`). If `provider_code` has a value, use the method described above. For `open.bigmodel.cn`, `glm_ocr` is used for OCR, and `zhipu` is used for translation.
@@ -21,7 +21,7 @@ When a task fails (`GET /api/v1/jobs/{job_id}/reports/failure`, the `failure` se
 
 ## Categories
 
-Each error code is assigned to a specific category (`category`). These categories map to RetainPDF's failure codes ([Failure Code Table](./retainpdf/失败码.md)). The first word is the main name, and the second word is an alternative spelling. The actual mapping to a specific failure code is determined by the "How RetainPDF Handles It" section for each entry.
+Each error code is assigned to a specific category (`category`). These categories map to RetainPDF's failure codes ([Failure Code Table](retainpdf/Error%20Codes.md)). The first word is the main name, and the second word is an alternative spelling. The actual mapping to a specific failure code is determined by the "How RetainPDF Handles It" section for each entry.
 
 | Category | Name | Description | Retryable | Corresponding Failure Code | User Hint | Notes |
 |---|---|---|---|---|---|---|
@@ -56,7 +56,7 @@ Each error code is assigned to a specific category (`category`). These categorie
 | 阿里云百炼 (千问 / DashScope) | `qwen` | Translation Model Provider | 46 | 0 / 0 / 0 | [llm/qwen.md](./llm/qwen.md) |
 | OpenCode Go | `opencode` | Translation Model Provider | 8 | 0 / 0 / 1 | [llm/opencode.md](./llm/opencode.md) |
 
-Two additional documents: [PaddleOCR Error Codes](../ocr/PaddleOCR/错误码.md) and [DeepSeek Error Codes](../LLM_api/DeepSeek/错误码.md).
+Two additional documents: [PaddleOCR Error Codes](../ocr/PaddleOCR/Error%20Codes.md) and [DeepSeek Error Codes](../LLM_api/DeepSeek/Error%20Codes.md).
 
 ## Gap Summary
 
@@ -67,4 +67,4 @@ This section lists the high and medium priority entries with gaps (`retainpdf_ha
 
 ## Our Own Failure Codes
 
-See [RetainPDF Failure Codes](./retainpdf/失败码.md). This document describes the origin, user-facing message, retry status, and corresponding upstream categories for each `failure_code`.
+See [RetainPDF Failure Codes](retainpdf/Error%20Codes.md). This document describes the origin, user-facing message, retry status, and corresponding upstream categories for each `failure_code`.

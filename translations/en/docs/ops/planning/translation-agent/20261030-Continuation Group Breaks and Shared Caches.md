@@ -2,7 +2,7 @@
 
 # Handling Breakpoints and Request Caching (2026-10-30)
 
-[Three Errors Found During Paper Testing](./20261030-论文实跑三处错误.md) After fixing the errors, the user re-tested the translation and pointed out a problem on page 1, section `p001-b0018`, stating that "there seems to be a major bug in how the text is split across pages."
+[Three Errors Found During Paper Testing](20261030-Three%20Errors%20from%20Running%20a%20Paper%20through%20the%20System.md) After fixing the errors, the user re-tested the translation and pointed out a problem on page 1, section `p001-b0018`, stating that "there seems to be a major bug in how the text is split across pages."
 
 ## Breakpoints
 

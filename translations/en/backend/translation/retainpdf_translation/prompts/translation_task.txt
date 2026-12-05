@@ -1,4 +1,4 @@
-> English translation of [backend/translation/retainpdf_translation/prompts/translation_task.txt](../../../../../backend/translation/retainpdf_translation/prompts/translation_task.txt). The Chinese original is authoritative.
+> English translation of [backend/translation/retainpdf_translation/prompts/translation_task.txt](../../../../../../backend/translation/retainpdf_translation/prompts/translation_task.txt). The Chinese original is authoritative.
 
 Please translate each `source_text` into `{target_language_name}`, following the system rules. Prioritize natural and academic phrasing, and avoid simply translating the original word order.
 If an item contains a mix of explanatory text and literal elements, only translate the explanatory text; preserve the literal elements verbatim.

@@ -2,7 +2,7 @@
 
 # Step 0: The Rust Model Executor Receives Images
 
-2026-11-25. This step, shared by both lines (as described in [the arrangement of the two lines](./20261125-用户定：表格和目录的agent翻译与排版.md)), is the one that wasn't implemented in the [table agent solution](../table-translation/20261123-表格agent独立成包.md) (G3) or in the section about [model requests with images](../layout-agent/20261122-模型请求带图.md).
+2026-11-25. This step, shared by both lines (as described in [the arrangement of the two lines](20261125-User-Decision-Agent-Translation-and-Layout-for-Tables-and-TOCs.md)), is the one that wasn't implemented in the [table agent solution](../table-translation/20261123-Package-Table-Agent-Separately.md) (G3) or in the section about [model requests with images](../layout-agent/20261122-Include-Images-in-Model-Requests.md).
 
 ## What was done:
 

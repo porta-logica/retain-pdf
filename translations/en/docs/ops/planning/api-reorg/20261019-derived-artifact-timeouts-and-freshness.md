@@ -3,9 +3,9 @@
 # Timeouts and Freshness of Generated Artifacts
 
 2026-10-19, branch `fix/derived-artifact-timeouts`. This fixes issues detailed in:
-[Audit of Correctness and State Consistency](./20261019-正确性与状态一致性审计.md)
+[Audit of Correctness and State Consistency](20261019-correctness-and-state-consistency-audit.md)
 Specifically, sections 8 and 9 of:
-[3. Disk Products and Cache](./20261019-正确性与状态一致性审计明细/3-磁盘产物与缓存.md), and the Rust portion of section 7.
+[3. Disk Products and Cache](20261019-correctness-and-state-consistency-audit-details/3-disk-artifacts-and-cache.md), and the Rust portion of section 7.
 
 ## Problem
 

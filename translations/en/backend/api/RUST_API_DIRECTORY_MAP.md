@@ -234,7 +234,7 @@ This section was deleted along with the RetainPDF's own AI service on 2026-11-03
 - **Quick Checks:**
   Use this section when modifying the execution order of stages, concurrency slots, process control, or runtime synchronization.
 - **Detailed Boundaries:**
-  [`../../docs/core/rust_api/12-job_runner Boundaries.md`](../../../../docs/core/rust_api/12-job_runner 边界.md)
+  [`../../docs/core/rust_api/12-job_runner Boundaries.md`](../../docs/core/rust_api/12-job_runner%20Boundary.md)
 - **Current Directory Map:**
   - `mod.rs`
     Runner facade, common dependencies, external exports.  `ProcessRuntimeDeps` is used only by the orchestrator, and `JobPersistDeps` defines the persistence resource boundaries for leaf helpers.

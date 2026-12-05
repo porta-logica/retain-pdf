@@ -3,8 +3,8 @@
 # Database Recovery: Post-Restore Reconciliation and Auto-Resumption Limits
 
 Branch: `fix/recover-after-restore-and-crash-loop`.  Corresponds to detailed consistency audits for:
-[3-Disk Products and Cache #6](./20261019-正确性与状态一致性审计明细/3-磁盘产物与缓存.md) and
-[1-Task State Machine #10](./20261019-正确性与状态一致性审计明细/1-任务状态机.md).
+[3-Disk Products and Cache #6](20261019-correctness-and-state-consistency-audit-details/3-disk-artifacts-and-cache.md) and
+[1-Task State Machine #10](20261019-correctness-and-state-consistency-audit-details/1-task-state-machine.md).
 
 ## Problem
 

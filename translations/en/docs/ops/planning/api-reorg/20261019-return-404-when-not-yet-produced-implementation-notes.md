@@ -4,8 +4,8 @@
 
 > Date: 2026-10-19
 > Branch: `fix/not-ready-404`
-> Source of Rules: [Rules and Conventions for Task Interfaces](./20261019-任务接口规矩和删留.md) item 2; Source of Issue: [Task Interface Audit](./20261018-任务接口审计.md) section 2, item 2 (details C3, D2).
-> Location of Update: [`docs/api/00-约定/02-认证与错误.md`](../../../api/00-约定/02-认证与错误.md#还没产出404)
+> Source of Rules: [Rules and Conventions for Task Interfaces](20261019-task-interface-rules-and-removals.md) item 2; Source of Issue: [Task Interface Audit](20261018-task-interface-audit.md) section 2, item 2 (details C3, D2).
+> Location of Update: [`docs/api/00-约定/02-认证与错误.md`](../../../api/00-Conventions/02-Authentication%20and%20Errors.md#还没产出404)
 
 ## Implementation
 

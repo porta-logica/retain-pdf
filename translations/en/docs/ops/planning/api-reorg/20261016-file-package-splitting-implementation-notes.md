@@ -4,8 +4,8 @@
 
 > Date: 2026-10-16
 > Branch: `refactor/crate-files` (following `main` at 96fd7f2d, with the previous 6 extraction branches merged and pushed)
-> Approach: Based on the "template for extracting a domain package" in the [Glossary Extraction Implementation Log](./20261016-术语表拆包实现记录.md);
-> Order: See the [Platform Extraction Implementation Log](./20261016-平台拆包实现记录.md), this is the fourth file.
+> Approach: Based on the "template for extracting a domain package" in the [Glossary Extraction Implementation Log](20261016-glossary-package-splitting-implementation-notes.md);
+> Order: See the [Platform Extraction Implementation Log](20261016-platform-package-splitting-implementation-notes.md), this is the fourth file.
 
 ## What was done
 
@@ -73,4 +73,4 @@ Note: Violations written after the `#[cfg(test)]` attribute are not considered. 
 
 ## Next Steps
 
-Following the order, the next domain to be extracted is AI (ai). After extracting AI, the next domain is Tasks (jobs). Before extracting Tasks, pause and evaluate the costs and benefits of extraction versus not extracting. Also, determine which package the Task domain should belong to (see [Entrance Domain Extraction Implementation Log](./20261016-入口拆包实现记录.md)).
+Following the order, the next domain to be extracted is AI (ai). After extracting AI, the next domain is Tasks (jobs). Before extracting Tasks, pause and evaluate the costs and benefits of extraction versus not extracting. Also, determine which package the Task domain should belong to (see [Entrance Domain Extraction Implementation Log](20261016-entry-point-package-splitting-implementation-notes.md)).

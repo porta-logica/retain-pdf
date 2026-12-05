@@ -2,7 +2,7 @@
 
 # Stage Events and Failure Protocol
 
-> Addresses have been reorganized into 8 categories (new addresses such as `/jobs/{job_id}/progress/events`, `/jobs/{job_id}/reports/failure`, `/jobs/{job_id}/actions/resume`), and the corresponding old addresses have been removed on 2026-10-18 (returning 404). This document has been updated to use the new addresses. See the mapping between old and new addresses in [Task Interface Classification](../../api/01-任务/04-任务接口分类.md). For a complete list of interfaces, see [Interface Directory](../../api/00-接口目录.md).
+> Addresses have been reorganized into 8 categories (new addresses such as `/jobs/{job_id}/progress/events`, `/jobs/{job_id}/reports/failure`, `/jobs/{job_id}/actions/resume`), and the corresponding old addresses have been removed on 2026-10-18 (returning 404). This document has been updated to use the new addresses. See the mapping between old and new addresses in [Task Interface Classification](../../api/01-Jobs/04-Job%20Endpoint%20Categories.md). For a complete list of interfaces, see [Interface Directory](../../api/00-API%20Index.md).
 
 This document defines the boundaries of stage events, progress events, and failure objects between the Rust API and the Python worker.
 
@@ -225,7 +225,7 @@ The `stage_snapshot.progress` in the details interface is the current snapshot:
 
 The frontend only reads the `stage_snapshot` of the details interface when refreshing the page to determine the current stage; the event stream is only used for history, debugging, and timelines, and is not used to select the current stage. `stage_detail` is only for text, and `stage` is only for the internal machine stage of the backend.
 
-`stage_snapshot.upstream_wait` (starting on 2026-11-23, optional): This will appear when the request is waiting for a service provider to limit the rate (429/529/503). It is taken from the `upstream_wait` in the payload of the selected main-line event (durable events have `upstream_wait` in `payload.observation.upstream_wait`). If it is null or not present, it will not appear. The worker will re-send a `stage_progress` event with the same progress as the previous one when the waiting starts and when all waiting ends (only the `message` is changed, and the `payload` has `upstream_wait` / `upstream_wait_transition`). Therefore, the selection rules and progress monotonicity are not affected. See [Query Task Details](../../api/01-任务/02-查询任务详情.md#服务商限流等待stage_snapshotupstream_wait) for details on the fields, and see `pipeline-stdout.v1` for the stdout protocol `stage_observation_event.upstream_wait`.
+`stage_snapshot.upstream_wait` (starting on 2026-11-23, optional): This will appear when the request is waiting for a service provider to limit the rate (429/529/503). It is taken from the `upstream_wait` in the payload of the selected main-line event (durable events have `upstream_wait` in `payload.observation.upstream_wait`). If it is null or not present, it will not appear. The worker will re-send a `stage_progress` event with the same progress as the previous one when the waiting starts and when all waiting ends (only the `message` is changed, and the `payload` has `upstream_wait` / `upstream_wait_transition`). Therefore, the selection rules and progress monotonicity are not affected. See [Query Task Details](../../api/01-Jobs/02-Get%20Job%20Details.md#服务商限流等待stage_snapshotupstream_wait) for details on the fields, and see `pipeline-stdout.v1` for the stdout protocol `stage_observation_event.upstream_wait`.
 
 ## 7. Progress Monotonicity
 

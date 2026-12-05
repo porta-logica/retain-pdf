@@ -339,7 +339,7 @@ Common interfaces:
 - Markdown (raw): `GET /api/v1/jobs/{job_id}/files/output/ocr.md`
 - Bundle (zip): `GET /api/v1/jobs/{job_id}/files/output/all.zip`
 
-Old addresses (`/pdf`, `/markdown`, `/markdown?raw=true`, `/download`) have been removed as of 2026-10-18 and return 404. Refer to the download overview [Download Overview](../../docs/api/07-产物下载/01-下载总览.md) for the new addresses.
+Old addresses (`/pdf`, `/markdown`, `/markdown?raw=true`, `/download`) have been removed as of 2026-10-18 and return 404. Refer to the download overview [Download Overview](../../docs/api/07-Artifact%20Downloads/01-Download%20Overview.md) for the new addresses.
 
 It is more recommended that the frontend first retrieves the task details or product details and then uses the `actions` returned by the server:
 

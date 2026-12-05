@@ -73,4 +73,4 @@ The "Code" column shows the code returned by the service provider. If the servic
 
 ## Related Documentation
 
-- [`docs/reference/LLM_api/DeepSeek/错误码.md`](../../../../docs/reference/LLM_api/DeepSeek/错误码.md)
+- [`docs/reference/LLM_api/DeepSeek/错误码.md`](../../LLM_api/DeepSeek/Error%20Codes.md)

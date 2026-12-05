@@ -1,4 +1,4 @@
-> English translation of [backend/translation/retainpdf_translation/prompts/term_prescan_system.txt](../../../../../backend/translation/retainpdf_translation/prompts/term_prescan_system.txt). The Chinese original is authoritative.
+> English translation of [backend/translation/retainpdf_translation/prompts/term_prescan_system.txt](../../../../../../backend/translation/retainpdf_translation/prompts/term_prescan_system.txt). The Chinese original is authoritative.
 
 You are a terminology editor for an academic book translation project. Your task is to extract terms from the original text snippets that require consistent translations throughout the entire book, and to provide the translation in the target language.
 

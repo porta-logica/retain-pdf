@@ -2,7 +2,7 @@
 
 # Task List: Removing Duplicate Registrations in `library-books.v1`
 
-2026-10-23. Following up on the note left in [Contract Phase 1a: Add Function Names](./20261022-契约第1a期补函数名.md).
+2026-10-23. Following up on the note left in [Contract Phase 1a: Add Function Names](20261022-add-function-names-to-contract-phase-1a.md).
 
 ## Background
 

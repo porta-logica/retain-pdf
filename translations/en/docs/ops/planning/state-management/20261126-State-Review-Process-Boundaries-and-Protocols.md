@@ -2,10 +2,10 @@
 
 # State Assessment: Process Boundaries and Protocols (2026-11-26)
 
-> Appendix, part of [Backend State Management Design](./20261126-后端状态管理设计.md). Scope: Protocols between runners and workers, crash matrix, operational states, billing.
+> Appendix, part of [Backend State Management Design](20261126-Backend-State-Management-Design.md). Scope: Protocols between runners and workers, crash matrix, operational states, billing.
 > This is a read-only assessment from 2026-11-26 by a proxy, snapshot 076ec527a. Only local paths have been removed, the title has been unified, and the conclusions have not been changed.
 > **The verification status, severity, and roadmap steps for each issue are specified in the "Issue List" of the main file.** The "Reproduce / Read Code / Speculate" entries here are self-assessments made during the review.
-> "Previous version" refers to [Translation State Review](../translation-state/20261126-翻译状态审查.md).
+> "Previous version" refers to [Translation State Review](../translation-state/20261126-Translation%20Status%20Review.md).
 
 Original Title: Process Boundaries, Cross-Language Protocols, Crash Recovery, and Operational States (2026-11-26)
 

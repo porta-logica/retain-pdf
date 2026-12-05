@@ -4,7 +4,7 @@
 
 > Date: 2026-10-16
 > Branch: `refactor/crate-glossaries` (following `refactor/api-base`)
-> Plan: Step 7 of Section 6 in the [Modular Monolith Decomposition Plan](./20261015-模块化单体拆包规划.md); The order decided on 2026-10-16 was to start with the glossary as a pilot project.
+> Plan: Step 7 of Section 6 in the [Modular Monolith Decomposition Plan](20261015-modular-monolith-package-splitting-plan.md); The order decided on 2026-10-16 was to start with the glossary as a pilot project.
 
 ## Why Start with the Glossary?
 

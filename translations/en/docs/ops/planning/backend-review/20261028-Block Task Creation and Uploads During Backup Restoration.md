@@ -2,7 +2,7 @@
 
 # No task creation or uploads during backup restoration (2026-10-28)
 
-[Request to decouple backup restoration and synchronization](../api-reorg/20261022-备份恢复和同步脱离请求.md) - "Not done" - The first item: " 'Restoring' indicator, task creation entry returns 409."
+[Request to decouple backup restoration and synchronization](../api-reorg/20261022-backup-restore-and-sync-outside-the-request.md) - "Not done" - The first item: " 'Restoring' indicator, task creation entry returns 409."
 User requested this to be implemented on 2026-10-28.
 
 ## Problem

@@ -7,7 +7,7 @@
 > - Follows up on `refactor/core-views-by-domain`;
 > - Includes `fix/sse-progress-stream-buffering`:  The test for real-time streaming has been updated to use the new address.
 >
-> Process: [Old Address Usage Report](./20261017-旧地址用量报表.md)
+> Process: [Old Address Usage Report](20261017-old-URL-usage-report.md)
 
 ## Decision
 
@@ -62,7 +62,7 @@ For functions that shared processing logic with the new addresses, only the regi
   - `cover_url` and `thumbnail_url` for tasks and bookshelves are set to null;
   - `source.url` in `/files` is left blank, and `ready` is set to false.
 
-  Tasks with original text are registered as books (see [Task with Original Text Registered as Book](./20261017-任务原文登记成书.md)), but this only applies to tasks that do not have the original text file. Frontend confirmation:
+  Tasks with original text are registered as books (see [Task with Original Text Registered as Book](20261017-register-task-original-text-as-a-book.md)), but this only applies to tasks that do not have the original text file. Frontend confirmation:
   - The cover only uses the address provided by the backend; if no address is available, a placeholder image is displayed;
   - If there is no address for the original text, it is treated as if there is no original text.
 - **Error Message:** The error message for `/translate/bundle` with `workflow=ocr` previously directed users to `/ocr/jobs`; this has been changed to point to `/uploads` + `/jobs`.

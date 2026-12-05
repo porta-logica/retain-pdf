@@ -4,7 +4,7 @@
 
 A book (document) is a PDF with a stable identity: it is de-duplicated based on the SHA256 hash of its original content. Regardless of how many times a PDF is uploaded or translated, it will always have the same `document_id`. A job is a record of a processing event associated with a book. The backend is the single source of truth for books, PDFs, artifacts, and covers. The frontend does not store actual files locally and only returns views and links from read-only interfaces.
 
-See the API directory [API Directory · Books](../00-API-Directory/14-Books.md) for a list of available endpoints. Fields are defined by the contract [`library-documents.v1.schema.json`](../../../../../contracts/library-documents.v1.schema.json) (as of 2026-10-22, the TypeScript type is `@retainpdf/contracts/library-documents`; the `api_tests::library_documents_contract` in Rust fixes the actual set of keys returned). See [Frontend Integration Guide: Library Data Layer](../../core/frontend/library-api.md) for instructions on how to integrate with the frontend (for book details and collection pages).
+See the API directory [API Directory · Books](../00-API%20Index/14-Books.md) for a list of available endpoints. Fields are defined by the contract [`library-documents.v1.schema.json`](../../../../../contracts/library-documents.v1.schema.json) (as of 2026-10-22, the TypeScript type is `@retainpdf/contracts/library-documents`; the `api_tests::library_documents_contract` in Rust fixes the actual set of keys returned). See [Frontend Integration Guide: Library Data Layer](../../core/frontend/library-api.md) for instructions on how to integrate with the frontend (for book details and collection pages).
 
 ## Book List
 
@@ -27,7 +27,7 @@ Response:
 - `total` is the total number of books after applying the filters (`reading_status`, `collection_id`, `tag_id`, `q`) and before pagination. Books without any upload records are not included in the count.
 - `reading_status`: `unread`, `reading`, or `done`.
 - `q` searches only the book's **title and original filename** (a match on either will be considered a hit; ASCII is case-insensitive; `%` and `_` are treated literally; an empty string is treated as no search term).
-  Use `GET /search` to search the full text (see [Collections, Tags, and Search](02-Collections-Tags-and-Search.md#full-text-search)).
+  Use `GET /search` to search the full text (see [Collections, Tags, and Search](02-Collections,%20Tags,%20and%20Search.md#full-text-search)).
 - **Using `job_id` performs a direct lookup, not pagination**: It finds the book associated with the given job ID (including historical jobs). Other filters and `offset` are ignored. The response will contain at most one result. If a match is found, `total` will be 1; otherwise, `total` will be 0. `limit` is still validated, and `limit` and `offset` are returned in the response. `has_more` is always `false`.
   Do not use this endpoint to reverse-lookup `active_job_id`.
 
@@ -38,12 +38,12 @@ The fields are the same for a list item and `GET /documents/{document_id}`:
 | Field | Description |
 |---|---|
 | `document_id` | The SHA256 hash (hex) of the original content; it is stable and immutable. |
-| `title`, `title_source`, `title_locked` | The book's title, the source of the title (`filename`, `user`, `ocr`, or `pdf_metadata`), and whether the title is locked by the user. See [Metadata Recommendations](03-Metadata-Recommendations.md) for details. |
+| `title`, `title_source`, `title_locked` | The book's title, the source of the title (`filename`, `user`, `ocr`, or `pdf_metadata`), and whether the title is locked by the user. See [Metadata Recommendations](03-Metadata%20Suggestions.md) for details. |
 | `source_filename`, `page_count`, `bytes` | The original filename, the number of pages, and the file size in bytes. |
 | `active_job_id` | The job ID associated with the book's card: prioritizes running jobs, then the best-succeeded job, and finally the most recently submitted job. **Do not use this for the reader; use the `job_id` provided by `/reading`**. |
 | `reading_status` | `unread`, `reading`, or `done`. |
 | `added_at`, `updated_at` | The timestamps when the book was added and last updated. |
-| `source_pdf_url`, `cover_url`, `thumbnail_url` | The URLs for the book's file ( `/documents/{document_id}/files/…` ). See [Download Overview](../07-Artifact-Downloads/01-Download-Overview.md#book-files) for details. These fields are not included if they are empty. |
+| `source_pdf_url`, `cover_url`, `thumbnail_url` | The URLs for the book's file ( `/documents/{document_id}/files/…` ). See [Download Overview](../07-Artifact%20Downloads/01-Download%20Overview.md#book-files) for details. These fields are not included if they are empty. |
 | `has_translation` | Indicates whether there is at least one successful translation task (i.e., a task that is not purely OCR-based), allowing for side-by-side reading. This is independent of `active_job_id`: even if a translation is in progress or has failed, the old translation may still be available. Only the task table is checked; there is no guarantee that the PDF is still on disk. Use `/reading` to determine what is actually readable. |
 | `tags` | The book's tags, an array of objects with the format `[{tag_id, name, color}]`, sorted by name. If no tags are present, the array is `[]` (as of 2026-11-21). |
 | `active_version_id` | This field is a legacy field from AI-rewritten documents that have been deleted. It will no longer appear after 2026-11-21 and should not be used. |
@@ -62,7 +62,7 @@ DELETE /api/v1/documents/{document_id}?force=true
 - `DELETE` deletes the entire book: all tasks (including `-ocr` sub-tasks), uploads, the original file, and the book record. The query string only accepts `force`; a misspelling will return a `400` error (previously treated as a non-forced delete).
   If there are any pending or running tasks, a `409` error is returned with `error.details.reason = "job_active"` unless `force=true` is included. If `force=true` is included, the tasks are first canceled before the book is deleted. Dependencies in other books may also result in a `409 job_has_dependents` error. See [Authentication and Errors · 409 Reasons for Deletion](../00-Conventions/02-Authentication-and-Errors.md#deletion-409-reasons) for a list of possible reasons.
   The response includes `{deleted, document_id, removed_jobs, removed_paths}`; `removed_paths` contains the server paths and is only used for debugging.
-- To delete only a single task and keep the book, use `DELETE /jobs/{job_id}` (see [Deleting a Task](../01-Tasks/05-Deleting-a-Task.md)).
+- To delete only a single task and keep the book, use `DELETE /jobs/{job_id}` (see [Deleting a Task](../01-Jobs/05-Delete%20a%20Job.md)).
 - Uploading the same PDF again will not create a new book. Do not assume that "upload successful = new entry in the list".
 
 If a book does not exist, a standard `404` error (`document not found: …`) is returned. If the book record exists but cannot be read from the database, a `500` error is returned (not treated as a non-existent book).
@@ -80,7 +80,7 @@ Response: `{items, invocation_summary, total, limit, offset, has_more}`. `items`
 - Only `limit` (default: 20, range: 1 to 500, values outside this range return a `400` error) and `offset` are recognized. Other parameters will return a `400` error.
 - `total` is the total number of tasks (COUNT(*)). `has_more` is determined by checking if `offset + page size` is less than `total` (as of 2026-10-22; rows that could not be read will be skipped in the list, which may lead to an inaccurate `has_more` value on the last page).
 - Each item includes `attempt` (starting from 1), `retry_count`, and `last_retry_at`. Do not infer the number of attempts or the time elapsed from the event count.
-- To batch-query the **active states** (status, progress, stage) of tasks for a book, use `GET /jobs?job_ids=a,b&limit=n&include_live_stage=true` (where `n` ≤ 500, split into batches if necessary; see [Task List](../01-Tasks/03-Task-List.md)). The display name is read from `display_name`, and the stage and progress are read from `stage_snapshot`.
+- To batch-query the **active states** (status, progress, stage) of tasks for a book, use `GET /jobs?job_ids=a,b&limit=n&include_live_stage=true` (where `n` ≤ 500, split into batches if necessary; see [Task List](../01-Jobs/03-Job%20List.md)). The display name is read from `display_name`, and the stage and progress are read from `stage_snapshot`.
 
 `GET /documents/{document_id}/agent-versions` (Agent rewrite history) was removed along with RetainPDF's own AI on 2026-11-03.
 
@@ -91,7 +91,7 @@ POST /api/v1/documents/{document_id}/translate
 POST /api/v1/documents/{document_id}/ocr
 ```
 
-The request body is the same `CreateJobInput` used by `POST /jobs`. The response is a `JobSubmissionView`. The original file is provided by the book's upload. `/translate` can reuse existing OCR results. Rules (fields that cause a `400` error if they contradict the entry point, validation for reuse of OCR, and `runtime.job_id` cannot be sent) are described in [Creating a Task](../01-Tasks/01-Creating-a-Task.md). A `402 PAGE_QUOTA_EXCEEDED` error is returned if the user exceeds their page quota in multi-user mode.
+The request body is the same `CreateJobInput` used by `POST /jobs`. The response is a `JobSubmissionView`. The original file is provided by the book's upload. `/translate` can reuse existing OCR results. Rules (fields that cause a `400` error if they contradict the entry point, validation for reuse of OCR, and `runtime.job_id` cannot be sent) are described in [Creating a Task](../01-Jobs/01-Create%20a%20Job.md). A `402 PAGE_QUOTA_EXCEEDED` error is returned if the user exceeds their page quota in multi-user mode.
 
 ## Reading Entry and Translation Coverage
 
@@ -134,7 +134,7 @@ All three endpoints return a `TranslationVersionsView`: `{document_id, current_v
 
 ## Book Files
 
-The original file, cover image, thumbnail, and original page previews are available at `/documents/{document_id}/files/…`. See [Download Overview · Book Files](../07-Artifact-Downloads/01-Download-Overview.md#book-files) for details.
+The original file, cover image, thumbnail, and original page previews are available at `/documents/{document_id}/files/…`. See [Download Overview · Book Files](../07-Artifact%20Downloads/01-Download%20Overview.md#book-files) for details.
 The `cover_url` and `thumbnail_url` in the task list and details already point to the book's URLs. If the book ID cannot be found, `null` is returned, and a local placeholder cover image is used.
 
 ## Deleted Bookshelves

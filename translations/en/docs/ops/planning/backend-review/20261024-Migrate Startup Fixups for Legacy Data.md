@@ -2,7 +2,7 @@
 
 # Startup Data Correction Modified to Migration
 
-> 2026-10-24, Addressing the issue related to database package bypass logging in M6 (part) and M11, as part of the [Server-Side Engineering Review](./20261024-服务端工程审查.md).
+> 2026-10-24, Addressing the issue related to database package bypass logging in M6 (part) and M11, as part of the [Server-Side Engineering Review](20261024-Backend%20Engineering%20Review.md).
 > Branch: `fix/db-startup-cleanup` (following `fix/auth-key-baseline`).
 
 ## What was done

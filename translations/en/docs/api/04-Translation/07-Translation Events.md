@@ -47,7 +47,7 @@ GET /api/v1/jobs/{job_id}/progress/events
 
 ## Service Provider Rate Limiting and Retries
 
-When a translation request is rate-limited by the service provider (429 / 529 / 503), the event stream will include a pair of "start waiting / finished waiting" progress events. The task details `stage_snapshot.upstream_wait` will appear during the waiting period. All four request paths report this: regular translation (using the shared request layer `request_chat_content`), the Anthropic protocol request for the translation agent, the OpenAI protocol agent (also using the shared request layer), and the Rust model executor (`RETAIN_MODEL_EXECUTOR_*`).  See the description in [Event Overview](../02-进度事件/01-事件总览.md#服务商限流等待事件2026-11-23).
+When a translation request is rate-limited by the service provider (429 / 529 / 503), the event stream will include a pair of "start waiting / finished waiting" progress events. The task details `stage_snapshot.upstream_wait` will appear during the waiting period. All four request paths report this: regular translation (using the shared request layer `request_chat_content`), the Anthropic protocol request for the translation agent, the OpenAI protocol agent (also using the shared request layer), and the Rust model executor (`RETAIN_MODEL_EXECUTOR_*`).  See the description in [Event Overview](../02-Progress%20Events/01-Event%20Overview.md#服务商限流等待事件2026-11-23).
 
 ## Checkpoints Not Reusable, Translated Pages Discarded (2026-11-26)
 

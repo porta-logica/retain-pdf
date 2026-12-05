@@ -2,7 +2,7 @@
 
 # Moving Studio Out, Bringing RetainPDF Components In
 
-2026-11-06.  Reversing "[Moving Studio into RetainPDF](./20261102-搬进RetainPDF.md)": Instead of putting Studio inside RetainPDF, we're moving Studio to its own repository, and bringing the RetainPDF reader and library components into Studio. The direction of "making the reader a component and removing the iframe and handshake" remains the same, but the roles are reversed.
+2026-11-06.  Reversing "[Moving Studio into RetainPDF](20261102-Move-into-RetainPDF.md)": Instead of putting Studio inside RetainPDF, we're moving Studio to its own repository, and bringing the RetainPDF reader and library components into Studio. The direction of "making the reader a component and removing the iframe and handshake" remains the same, but the roles are reversed.
 
 ## User's Proposal
 
@@ -26,7 +26,7 @@
 
 ## To Be Decided
 
-- **Desktop Version:** As mentioned in step 4 of "[Moving Studio into RetainPDF](./20261102-搬进RetainPDF.md)", a RetainPDF Electron desktop version might be created. Whether the desktop version will be part of Studio or a separate project will be decided later.
+- **Desktop Version:** As mentioned in step 4 of "[Moving Studio into RetainPDF](20261102-Move-into-RetainPDF.md)", a RetainPDF Electron desktop version might be created. Whether the desktop version will be part of Studio or a separate project will be decided later.
 - After moving Studio out, the Studio-specific rules (pushing, `CLAUDE.md`) in the new repository will apply. The Studio-related sections in the current repository's `CLAUDE.md` file will be removed.
 
 ## Responsibilities

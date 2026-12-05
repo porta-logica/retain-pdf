@@ -4,7 +4,7 @@
 
 The frontend team has requested that the translation agent be displayed in the "progress" panel of the book details page (original request: "Yes, you need to implement this on the backend"). The frontend requires both features to be implemented, with only additions and no modifications. Specifically, translation jobs should include the translation engine used, and the agent should generate events according to the `editorial.v1` format, providing a read-only interface for the frontend to incrementally fetch data and replay the entire history.
 
-The format of the editorial visualization and events was not yet defined in the document [Editorial Visualization and Event Format](./20261030-编辑部可视化和事件格式.md). This document finalizes the origin and placement of these events.
+The format of the editorial visualization and events was not yet defined in the document [Editorial Visualization and Event Format](20261030-Editorial%20Visualization%20and%20Event%20Format.md). This document finalizes the origin and placement of these events.
 
 ## Decisions Made
 

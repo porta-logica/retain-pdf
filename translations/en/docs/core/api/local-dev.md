@@ -48,7 +48,7 @@ Local key sources:
 - If the environment variable is not set, it reads from `backend/api/auth.local.json` (which can be changed with `RUST_API_ROOT`).
 - The development starter script explicitly sets the key. If `RUST_API_KEYS` is not provided, it uses a default key for loopback connections.
 
-The AI-specific key `RUST_API_AGENT_KEYS` (comma-separated, optional) is read only from environment variables and not from `auth.local.json`. It is used only for interfaces listed in the registry with the `agent` tag (see [Authentication and Errors](../../api/00-约定/02-认证与错误.md#ai-专用密钥2026-11-25)).
+The AI-specific key `RUST_API_AGENT_KEYS` (comma-separated, optional) is read only from environment variables and not from `auth.local.json`. It is used only for interfaces listed in the registry with the `agent` tag (see [Authentication and Errors](../../api/00-Conventions/02-Authentication%20and%20Errors.md#ai-专用密钥2026-11-25)).
 
 `RUST_API_SIMPLE_PORT` and `RUST_API_MAX_RUNNING_JOBS` also take precedence from environment variables and are not overridden by local files.  Corrupted local files will still prevent startup, and configuration errors are not silently ignored.
 

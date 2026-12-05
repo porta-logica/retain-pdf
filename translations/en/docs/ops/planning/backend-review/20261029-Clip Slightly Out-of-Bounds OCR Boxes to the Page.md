@@ -2,7 +2,7 @@
 
 # Adjust OCR bounding boxes that slightly exceed page margins to fit within the page (2026-10-29)
 
-The first issue identified in the synthetic example within the [OCR normalization snapshot guard](./20261029-OCR归一化快照守卫.md) has been flagged for user intervention.
+The first issue identified in the synthetic example within the [OCR normalization snapshot guard](20261029-OCR%20Normalization%20Snapshot%20Guard.md) has been flagged for user intervention.
 
 ## Issue
 

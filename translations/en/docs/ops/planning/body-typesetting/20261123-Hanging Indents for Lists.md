@@ -2,7 +2,7 @@
 
 # List Hanging Indentation
 
-2026-11-23. This task, listed under "Structure" in the detailed checklist (level 4), addresses the issue of "lists and sub-topics not having hanging indentation," and follows up on the previous task [combining lists and paragraphs within the same block](./20261123-列表和同一框里的几段合成一块排.md).
+2026-11-23. This task, listed under "Structure" in the detailed checklist (level 4), addresses the issue of "lists and sub-topics not having hanging indentation," and follows up on the previous task [combining lists and paragraphs within the same block](20261123-Typeset%20Lists%20and%20Paragraphs%20in%20the%20Same%20Box%20as%20a%20Single%20Block.md).
 
 ## Phenomenon and Original Book
 

@@ -2,7 +2,7 @@
 
 # Collection Workspace: ID Validation, 404 Handling, POST for New Addresses, and Cleanup of Deleted Collections
 
-Branch: `fix/collection-workspace-path`. This addresses issues related to [book repository interface auditing](./20261019-书库接口审计.md), specifically sections 1 (point 1) and 2 (detail A6), as well as removing the line "collection agent workspace" from the documentation. Additionally, it fixes the remaining half of the issue described in detail 2 #7 of the [correctness and consistency auditing document](./20261019-正确性与状态一致性审计.md) (where a collection workspace was linked to a partially completed process). Only the backend was modified; the frontend requires a change to one request method, as detailed in [handoff documentation](../../../core/frontend/backend-changes-handoff.md).
+Branch: `fix/collection-workspace-path`. This addresses issues related to [book repository interface auditing](20261019-library-interface-audit.md), specifically sections 1 (point 1) and 2 (detail A6), as well as removing the line "collection agent workspace" from the documentation. Additionally, it fixes the remaining half of the issue described in detail 2 #7 of the [correctness and consistency auditing document](20261019-correctness-and-state-consistency-audit.md) (where a collection workspace was linked to a partially completed process). Only the backend was modified; the frontend requires a change to one request method, as detailed in [handoff documentation](../../../core/frontend/backend-changes-handoff.md).
 
 ## Issues
 

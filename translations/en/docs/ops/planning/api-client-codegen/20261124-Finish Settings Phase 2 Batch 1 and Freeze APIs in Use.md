@@ -4,8 +4,8 @@
 
 **Branch:** `feat/contracts-settings`
 
-[Frontend Cleanup, Batch 2](./20261028-第2期前端收拾.md) outlines the order for the second batch of settings-related features: Glossary → Credentials → Providers and Fonts → Synchronization → Backup → AI Runtime Configuration.
-The Glossary was completed on 2026-10-29 ([Glossary Contract](./20261029-设置类第2批-术语表契约.md). This will complete the remaining items; the two AI runtime configuration interfaces will be removed along with RetainPDF's AI, as they are no longer needed.  Additionally, interfaces currently used by the frontend but without corresponding contracts will be frozen into a list, with only reductions allowed in the future.
+[Frontend Cleanup, Batch 2](20261028-Phase%202%20Frontend%20Cleanup.md) outlines the order for the second batch of settings-related features: Glossary → Credentials → Providers and Fonts → Synchronization → Backup → AI Runtime Configuration.
+The Glossary was completed on 2026-10-29 ([Glossary Contract](20261029-Settings%20Phase%202%20Batch%201%20-%20Glossary%20Contract.md). This will complete the remaining items; the two AI runtime configuration interfaces will be removed along with RetainPDF's AI, as they are no longer needed.  Additionally, interfaces currently used by the frontend but without corresponding contracts will be frozen into a list, with only reductions allowed in the future.
 
 ## 1. Audit: Frontend Interfaces Without Contracts
 

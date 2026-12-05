@@ -2,13 +2,13 @@
 
 ## Failure Structures
 
-> Addresses have been reorganized into 8 categories (new addresses are `/jobs/{job_id}/reports/failure`). The corresponding old addresses have been removed on 2026-10-18 (returning 404). See [Task Interface Classification](../01-任务/04-任务接口分类.md) for a mapping of old and new addresses.
+> Addresses have been reorganized into 8 categories (new addresses are `/jobs/{job_id}/reports/failure`). The corresponding old addresses have been removed on 2026-10-18 (returning 404). See [Task Interface Classification](../01-Jobs/04-Job%20Endpoint%20Categories.md) for a mapping of old and new addresses.
 
 When a task fails, prioritize retrieving the `failure` and diagnostics endpoints of the job details.
 
-See [Service Provider Error Codes](../../reference/error-codes/README.md) for the mapping between each service provider's error codes (meaning, user-facing messages, and how we handle them) and the `failure_code` used here (one file per provider; all failure codes are listed in [RetainPDF Failure Codes](../../reference/error-codes/retainpdf/失败码.md)). The endpoint for service provider error codes is available at [Service Provider Error Code Endpoint](./03-服务商错误码.md).
+See [Service Provider Error Codes](../../reference/error-codes/README.md) for the mapping between each service provider's error codes (meaning, user-facing messages, and how we handle them) and the `failure_code` used here (one file per provider; all failure codes are listed in [RetainPDF Failure Codes](../../reference/error-codes/retainpdf/Error%20Codes.md)). The endpoint for service provider error codes is available at [Service Provider Error Code Endpoint](03-Provider%20Error%20Codes.md).
 
-User-encountered error codes are listed in [Error Code Summary](../../ops/planning/error-codes/20261123-错误码汇总.md).
+User-encountered error codes are listed in [Error Code Summary](../../ops/planning/error-codes/20261123-Error%20Code%20Summary.md).
 
 ## Task Diagnostics
 
@@ -46,7 +46,7 @@ Summary Endpoint: This endpoint returns a `200` status code even for tasks that 
 | `retryable`, `resume_available` | Whether a direct retry is likely to succeed, and whether resuming is possible |
 | `render_diagnostics` | Optional. Only present when render diagnostics are available in `artifacts/pipeline_summary.json` (e.g., `typst_cover_fallback_pages`, `typst_cover_fallback_items`: which pages/sections used Typst fallback when physical deletion failed). This is for operational diagnostics and does not indicate task failure, nor is it a failure classification field. |
 | `translation_request_recovery` | Optional. The status of the translation request log (same field in the task details). See "Automatic Resumption After Restart" below. |
-| `ocr_ambiguity` | Description of OCR results if the results are uncertain; otherwise, `null`. See [OCR Result Uncertainty](../06-阶段操作/03-续跑取消与OCR歧义.md#ocr-请求结果不确定) for how to handle this. |
+| `ocr_ambiguity` | Description of OCR results if the results are uncertain; otherwise, `null`. See [OCR Result Uncertainty](../06-Stage%20Operations/03-Resume,%20Cancel,%20and%20OCR%20Ambiguity.md#ocr-请求结果不确定) for how to handle this. |
 | `upstream` | Optional. Information about the upstream service provider (see below). |
 
 ## `failure` in Task Details
@@ -54,7 +54,7 @@ Summary Endpoint: This endpoint returns a `200` status code even for tasks that 
 The `failure` field (`JobFailureInfo`) in the task details represents the formal failure object and is only available after the task enters a structured failure classification. The main fields include:
 `failed_stage`, `failure_code`, `failure_category`, `provider`, `provider_stage`, `provider_code`, `summary`, `root_cause`,
 `retryable`, `upstream_host`, `suggestion`, `last_log_line`, `raw_excerpt`, `resume_from`, `recovery_hint`, and `upstream` (optional, added on 2026-11-23).
-Additionally, the fields `raw_error_excerpt` and `raw_diagnostic` (including traceback, anonymized) are included for debugging purposes. The old fields `stage`, `category`, and `code` are still present for backward compatibility, but new code should use `failed_stage`, `failure_category`, and `failure_code`. The `failure_diagnostic` field in the task details is a compatibility projection for older clients and is derived from the `failure` field when available. The task list only includes a simplified version (see [Task List](../01-任务/03-任务列表.md)).
+Additionally, the fields `raw_error_excerpt` and `raw_diagnostic` (including traceback, anonymized) are included for debugging purposes. The old fields `stage`, `category`, and `code` are still present for backward compatibility, but new code should use `failed_stage`, `failure_category`, and `failure_code`. The `failure_diagnostic` field in the task details is a compatibility projection for older clients and is derived from the `failure` field when available. The task list only includes a simplified version (see [Task List](../01-Jobs/03-Job%20List.md)).
 
 ## Failure Field Example
 

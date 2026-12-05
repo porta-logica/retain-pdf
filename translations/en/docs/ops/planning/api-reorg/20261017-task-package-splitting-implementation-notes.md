@@ -4,8 +4,8 @@
 
 > Date: 2026-10-17
 > Branch: `refactor/crate-jobs` (following `main` ba4c2b7d)
-> Approach: The "template for decomposing a domain package" in the [Glossary Decomposition Implementation Log](./20261016-术语表拆包实现记录.md);
-> Preparation for architecture checks is documented in the [Task Decomposition Preparation Implementation Log](./20261016-拆任务准备实现记录.md); The decision on which package each task belongs to is documented in the [Decision on Assigning Tasks to Task Packages](./20261016-建任务归任务包的决定.md).
+> Approach: The "template for decomposing a domain package" in the [Glossary Decomposition Implementation Log](20261016-glossary-package-splitting-implementation-notes.md);
+> Preparation for architecture checks is documented in the [Task Decomposition Preparation Implementation Log](20261016-task-package-splitting-preparation-implementation-notes.md); The decision on which package each task belongs to is documented in the [Decision on Assigning Tasks to Task Packages](20261016-decision-to-put-task-creation-in-task-package.md).
 
 ## What was done
 

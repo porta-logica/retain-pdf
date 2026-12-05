@@ -2,7 +2,7 @@
 
 # Library Item Refactoring - Step 5a
 
-2026-11-21. This document describes the actual implementation of Step 5a of the Library Item Model ([./20261121-书库条目模型.md](20261121-书库条目模型.md)) (branch `refactor/db-library-items`, migration v36) and highlights the differences between the actual implementation and the design specifications.
+2026-11-21. This document describes the actual implementation of Step 5a of the Library Item Model ([./20261121-书库条目模型.md](20261121-Library%20Entry%20Model.md)) (branch `refactor/db-library-items`, migration v36) and highlights the differences between the actual implementation and the design specifications.
 
 ## Decisions Made (Questions Asked Before Starting)
 
@@ -16,7 +16,7 @@
 *   The `documents.active_version_id` column (left over from AI-generated document modifications and currently empty in the live database) was removed.  It was originally an optional field in the contract that only appeared if the value was present, but it is now permanently absent.
 *   The API remains unchanged: a book is read from the `library_documents` view (which combines file information with the item's bibliographic information).  The `updated_at` timestamp is determined by the more recent timestamp from either the item or the file.
 *   The `collection_documents` table (which stores members of a collection and currently points to files) is not modified in this step.  This will be relaxed in Step 5b to allow it to point to any item.
-*   **Synchronization:** The item type remains `document`, the key remains the same, but the root table is changed to `library_items`. The format is upgraded to version 6. Books with the old structure (e.g., packages sent from other devices, or the last synchronized content remembered on this device) are rewritten using the new structure, and the field timestamps are updated. When writing changes to other devices, the `item_files` table is overwritten based on the primary key, without first deleting the existing rows.  Deleting rows first would inadvertently delete local translations linked to the file.  Changes to the granularity of merging are documented in the [Multi-Device Synchronization](../../../api/09-同步/01-多设备同步.md) document, format 6.
+*   **Synchronization:** The item type remains `document`, the key remains the same, but the root table is changed to `library_items`. The format is upgraded to version 6. Books with the old structure (e.g., packages sent from other devices, or the last synchronized content remembered on this device) are rewritten using the new structure, and the field timestamps are updated. When writing changes to other devices, the `item_files` table is overwritten based on the primary key, without first deleting the existing rows.  Deleting rows first would inadvertently delete local translations linked to the file.  Changes to the granularity of merging are documented in the [Multi-Device Synchronization](../../../api/09-Sync/01-Multi-Device%20Sync.md) document, format 6.
 *   Items 3 and 4 from the "to be determined" section in the design document: the `uploads` table (which stores upload records) is not modified in this step (the same file can be uploaded multiple times, the library list, the source PDF, and deleting a book all use the content hash to find the upload).  The lack of synchronization for translation versions is intentional (as stated in the introduction to the v30 migration), and the choice of which translation version to use is also not synchronized.
 
 ## Verification

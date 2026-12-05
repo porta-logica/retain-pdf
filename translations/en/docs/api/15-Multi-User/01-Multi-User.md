@@ -8,7 +8,7 @@ The commercial version (multi-user website) was discontinued on 2026-10-16, and 
 
 This is only effective in multi-user mode. The single-machine mode and `X-API-Key` (internal services) are not subject to these restrictions.
 
-For each interface, the specific access permissions are documented in the backend interface registration table. The "Who can use" column in the [interface directory](../00-接口目录.md) is authoritative (`public` / `signed` / `admin` / `closed`; interfaces not listed are considered closed). Below is a resource overview.
+For each interface, the specific access permissions are documented in the backend interface registration table. The "Who can use" column in the [interface directory](../00-API%20Index.md) is authoritative (`public` / `signed` / `admin` / `closed`; interfaces not listed are considered closed). Below is a resource overview.
 
 - **Resources accessible to website accounts only:** `account`, `auth`, `collections`, `documents`, `fonts`, `glossaries`, `jobs`, `search`, `uploads`, `usage` (all under `/api/v1/`); the `library` feature was removed on 2026-10-22. Also, `GET /api/v1/providers/ocr` and `GET /api/v1/providers/error-codes`.
   Interfaces not listed here are **disabled** for website accounts (returning a 404, indicating that the interface does not exist). Newly added interfaces are also disabled by default.

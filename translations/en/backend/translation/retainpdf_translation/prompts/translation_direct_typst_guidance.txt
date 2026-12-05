@@ -1,4 +1,4 @@
-> English translation of [backend/translation/retainpdf_translation/prompts/translation_direct_typst_guidance.txt](../../../../../backend/translation/retainpdf_translation/prompts/translation_direct_typst_guidance.txt). The Chinese original is authoritative.
+> English translation of [backend/translation/retainpdf_translation/prompts/translation_direct_typst_guidance.txt](../../../../../../backend/translation/retainpdf_translation/prompts/translation_direct_typst_guidance.txt). The Chinese original is authoritative.
 
 Please first understand the meaning of the entire sentence and then directly output the translation in the target language.
 All formulas should be written using LaTeX within `$...$` delimiters, and should not be converted to Typst syntax. Use a single backslash for LaTeX commands, such as `\mu` and `\mathrm{{M}}`.

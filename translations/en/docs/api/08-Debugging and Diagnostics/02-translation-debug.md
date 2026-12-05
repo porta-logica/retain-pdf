@@ -2,11 +2,11 @@
 
 # Translation Debug API
 
-> Addresses have been organized into 8 categories (new addresses are `/jobs/{job_id}/translations`). The corresponding old addresses have been removed on 2026-10-18 (returning 404). See [Task Interface Classification](../01-任务/04-任务接口分类.md) for a comparison of old and new addresses.
+> Addresses have been organized into 8 categories (new addresses are `/jobs/{job_id}/translations`). The corresponding old addresses have been removed on 2026-10-18 (returning 404). See [Task Interface Classification](../01-Jobs/04-Job%20Endpoint%20Categories.md) for a comparison of old and new addresses.
 
 These APIs are used to troubleshoot missing translations, incorrect output, model errors, and replay translations, as well as to manually edit translations (using `PATCH`) and view revision history.
 Contract: [`translation-revisions.v1`](../../../../../contracts/translation-revisions.v1.schema.json) (list, single item, re-translation, rewrite, revision history).
-Translation diagnosis, quality control, refinement, and formatting reports can be found in [Translation Report](06-翻译报告.md).
+Translation diagnosis, quality control, refinement, and formatting reports can be found in [Translation Report](06-Translation%20Reports.md).
 
 ```http
 GET   /api/v1/jobs/{job_id}/translations
@@ -21,7 +21,7 @@ These endpoints are read-only and only access the data within the specific job. 
 ## Not Found, Missing
 
 - Job not found: Returns a standard `404` with an empty `error.details` object.
-- Translation manifest missing (not yet completed):  For single items, revision history, rewrites (`PATCH`), and re-translations (`replay`), returns `404` with `reason: "not_ready"`, indicating that the `translation manifest` is not yet ready (see [Error Conventions](../00-约定/02-认证与错误.md#404-not_ready_manifest]). For the list endpoint, returns `200` with an empty list.
+- Translation manifest missing (not yet completed):  For single items, revision history, rewrites (`PATCH`), and re-translations (`replay`), returns `404` with `reason: "not_ready"`, indicating that the `translation manifest` is not yet ready (see [Error Conventions](../00-Conventions/02-Authentication%20and%20Errors.md#404-not_ready_manifest]). For the list endpoint, returns `200` with an empty list.
 - Manifest exists, but item does not exist: Returns a standard `404` (`translation item not found: ...`) without a `reason`.
 - Invalid item ID (only letters, numbers, `-`, `_`, `:`, and `.` are allowed, maximum 128 characters): Returns `400`.
 
@@ -41,7 +41,7 @@ Query parameters (returning `400` for other parameters):
 - `limit`: Default is 20, range is 1-500. Returns `400` for values outside this range.
 - `offset`
 
-The response includes `items`, `total`, `limit`, `offset`, and `has_more`. See [Pagination](../00-约定/03-分页.md) for details. Each item in the list has the following keys:
+The response includes `items`, `total`, `limit`, `offset`, and `has_more`. See [Pagination](../00-Conventions/03-Pagination.md) for details. Each item in the list has the following keys:
 
 ```json
 {

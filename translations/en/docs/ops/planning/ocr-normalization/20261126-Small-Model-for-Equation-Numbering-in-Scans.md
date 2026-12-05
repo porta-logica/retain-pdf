@@ -2,7 +2,7 @@
 
 # In-line Formula Numbering: OCR Crop of Small Model Screenshots
 
-2026-11-26. Branch `feat/formula-number-ocr-crop`, following up on [In-line Formula Numbering](./20261126-行间公式编号.md).  The three sources (number block, LaTeX `\tag`, and original text layer) from the previous step are rarely applicable to scanned documents: GLM doesn't have number blocks, `\tag` is used infrequently, and scanned documents often lack a text layer – in the two scanned documents on this machine, only 18 out of 2008 formulas were assigned numbers.
+2026-11-26. Branch `feat/formula-number-ocr-crop`, following up on [In-line Formula Numbering](20261126-Inline-Equation-Numbering.md).  The three sources (number block, LaTeX `\tag`, and original text layer) from the previous step are rarely applicable to scanned documents: GLM doesn't have number blocks, `\tag` is used infrequently, and scanned documents often lack a text layer – in the two scanned documents on this machine, only 18 out of 2008 formulas were assigned numbers.
 
 User feedback (2026-11-26): When there is no text layer, use **a small model that can run on the CPU** to perform screenshot recognition of formula numbers, and **make it a formal feature**.
 

@@ -2,7 +2,7 @@
 
 # Translation Agent, Version 2: Section-Based Translation, Separating Translation and Formatting
 
-2026-11-19. Following up on [Initial Translation Methods for Humanities Texts](./20261119-人文书初译写法.md) and [Two-Round Review Process for Humanities Texts](./20261119-人文书审校分两轮.md).
+2026-11-19. Following up on [Initial Translation Methods for Humanities Texts](20261119-First-Pass%20Translation%20for%20Humanities%20Books.md) and [Two-Round Review Process for Humanities Texts](20261119-Two-Round%20Review%20for%20Humanities%20Books.md).
 
 ## Motivation
 

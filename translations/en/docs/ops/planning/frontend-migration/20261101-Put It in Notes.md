@@ -3,7 +3,7 @@
 # Inside Notes (Studio): Embedding Mode and "Add to Notes"
 
 2026-11-01. For backend handoff details, see [backend-changes-handoff](../../../core/frontend/backend-changes-handoff.md).  "Talking to it when placed inside Notes (Studio)".
-See the solution at [Combining Books and Notes](../studio-workbench/20261101-书和笔记接在一起.md).  Message format: `contracts/studio-bridge.v1.schema.json`.
+See the solution at [Combining Books and Notes](../studio-workbench/20261101-Connect-Books-and-Notes.md).  Message format: `contracts/studio-bridge.v1.schema.json`.
 
 ## What was done
 

@@ -4,7 +4,7 @@
 
 > Date: 2026-10-16
 > Branch: `refactor/crate-accounts` (following `refactor/crate-providers`)
-> Approach: Following the "template for decomposing a domain package" described in the [Record of Terminology Table Decomposition Implementation](./20261016-术语表拆包实现记录.md); the account domain is the second to be decomposed, according to the order outlined in the [Record of Platform Decomposition Implementation](./20261016-平台拆包实现记录.md).
+> Approach: Following the "template for decomposing a domain package" described in the [Record of Terminology Table Decomposition Implementation](20261016-glossary-package-splitting-implementation-notes.md); the account domain is the second to be decomposed, according to the order outlined in the [Record of Platform Decomposition Implementation](20261016-platform-package-splitting-implementation-notes.md).
 
 ## What was done
 

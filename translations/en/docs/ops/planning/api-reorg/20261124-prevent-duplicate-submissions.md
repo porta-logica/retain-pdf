@@ -45,7 +45,7 @@ Follow the IETF draft `draft-ietf-httpapi-idempotency-key-header`.
 
 ### Why not use 422 for 409
 
-The draft suggests returning a 422 error when the key and request are the same but the request is not idempotent. The project is standardizing 422 errors to 400/409 ("400 for request errors, 409 for state conflicts" - see [Authentication and Errors](../../../api/00-约定/02-认证与错误.md#400-和-409-的分工)). A conflict, such as "this key has already been used by another request," is a server-side state conflict with the current request and should return a 409 error, using the `reason` field to distinguish it. The draft recommends returning a 409 error for requests that are already in flight.
+The draft suggests returning a 422 error when the key and request are the same but the request is not idempotent. The project is standardizing 422 errors to 400/409 ("400 for request errors, 409 for state conflicts" - see [Authentication and Errors](../../../api/00-Conventions/02-Authentication%20and%20Errors.md#400-和-409-的分工)). A conflict, such as "this key has already been used by another request," is a server-side state conflict with the current request and should return a 409 error, using the `reason` field to distinguish it. The draft recommends returning a 409 error for requests that are already in flight.
 
 ## Relationship between the two solutions
 

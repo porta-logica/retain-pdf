@@ -1,4 +1,4 @@
-> English translation of [backend/packages/retainpdf2doc/assets/fonts/GUST-FONT-LICENSE.txt](../../../../../backend/packages/retainpdf2doc/assets/fonts/GUST-FONT-LICENSE.txt). The Chinese original is authoritative.
+> English translation of [backend/packages/retainpdf2doc/assets/fonts/GUST-FONT-LICENSE.txt](../../../../../../../backend/packages/retainpdf2doc/assets/fonts/GUST-FONT-LICENSE.txt). The Chinese original is authoritative.
 
 % This is a preliminary version (2006-09-30), subject to acceptance from
 % the LaTeX Project Team and other feedback, of the GUST Font License.

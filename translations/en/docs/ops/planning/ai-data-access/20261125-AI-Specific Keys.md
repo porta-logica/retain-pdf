@@ -4,7 +4,7 @@
 
 > Date: 2026-11-25
 > Branch: `feat/agent-key`
-> Reason: Step 3 of "[How can the AI access the book data?](./20261124-AI怎么拿到书的数据.md)".  The "Simultaneous Correction" section regarding security prerequisites is finalized: the AI-specific key is just an extra layer on the desktop version.  The truly useful part will be the personal token for the web version in the future.  We'll implement it first, and `retainpdf mcp` will use it.
+> Reason: Step 3 of "[How can the AI access the book data?](20261124-How%20AI%20Accesses%20Book%20Data.md)".  The "Simultaneous Correction" section regarding security prerequisites is finalized: the AI-specific key is just an extra layer on the desktop version.  The truly useful part will be the personal token for the web version in the future.  We'll implement it first, and `retainpdf mcp` will use it.
 
 ## Implementation
 

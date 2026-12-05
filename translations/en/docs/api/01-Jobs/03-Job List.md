@@ -42,7 +42,7 @@ Unknown query parameters are currently ignored and will be changed to return a 4
 
 ## Response Highlights
 
-The `data` section contains: `items`, `invocation_summary`, and the pagination fields `limit` (the actual upper limit of items), `offset`, and `has_more` (whether there are more pages). See [Pagination](../00-约定/03-分页.md) for pagination rules. The frontend should use `has_more` to determine if there is a next page, rather than assuming there is a next page based on whether the current page has reached the `limit`.
+The `data` section contains: `items`, `invocation_summary`, and the pagination fields `limit` (the actual upper limit of items), `offset`, and `has_more` (whether there are more pages). See [Pagination](../00-Conventions/03-Pagination.md) for pagination rules. The frontend should use `has_more` to determine if there is a next page, rather than assuming there is a next page based on whether the current page has reached the `limit`.
 
 `invocation_summary` provides a count of worker invocation methods for this page: `stage_spec_count` and `unknown_count`.
 
@@ -54,7 +54,7 @@ The list items are stable projections for library cards, and the frontend should
 - `trace_id`
 - `completion_note`: Additional notes for completed tasks (e.g., "N content blocks retained original text and were not translated"); normally null.
 - `stage_snapshot`: The current stage (includes `display_stage`, `stage`, `substage`, `lane`, `stage_detail`, `progress`, and `upstream_wait` when rate limiting is in effect); null for completed tasks. When `include_live_stage=false`, a stored summary is used.
-- `background_snapshots`, `stages`: Same as in [Task Details](02-查询任务详情.md)
+- `background_snapshots`, `stages`: Same as in [Task Details](02-Get%20Job%20Details.md)
 - `page_count`
 - `source_file_name`
 - `cover_url`
@@ -66,7 +66,7 @@ The list items are stable projections for library cards, and the frontend should
 - `created_at`, `updated_at`
 - `detail_path`, `detail_url`: Relative/absolute URL to the task details
 - `source_artifact_job_id`: The ID of the task whose artifacts (OCR / translation) were reused; null if not reused. By following this ID, you can find the task that actually holds the translation, without having to check the details of each task.
-- `failure`: Only present for failed tasks; the entire key is omitted for successful and in-progress tasks (not null). This is a simplified version: `category`, `stage`, `retryable`, `summary` are required; `failure_code` (same as `failure.failure_code` in task details; used to differentiate different descriptions within the same `category`, e.g., `auth` has `auth_failed`, `upstream_model_unavailable`, `upstream_region_unsupported`; added on 2026-11-24; omitted if not present for older tasks), `root_cause`, `suggestion`, `provider`, `upstream` (the provider's response `{provider, http_status, code}` – added on 2026-11-23, see [Failure Structure](../08-调试诊断/01-失败结构.md)) are also omitted if not present; no traceback is included; for complete error information, read the `failure` section in the task details. The shape is defined in the contract [`job-status.v1.schema.json`](../../../../../contracts/job-status.v1.schema.json) as `#/definitions/JobFailureBriefView` (currently also present in `library-books.v1.schema.json` for frontend contract testing). The list items for `GET /documents/{document_id}/jobs` are the same as this.
+- `failure`: Only present for failed tasks; the entire key is omitted for successful and in-progress tasks (not null). This is a simplified version: `category`, `stage`, `retryable`, `summary` are required; `failure_code` (same as `failure.failure_code` in task details; used to differentiate different descriptions within the same `category`, e.g., `auth` has `auth_failed`, `upstream_model_unavailable`, `upstream_region_unsupported`; added on 2026-11-24; omitted if not present for older tasks), `root_cause`, `suggestion`, `provider`, `upstream` (the provider's response `{provider, http_status, code}` – added on 2026-11-23, see [Failure Structure](../08-Debugging%20and%20Diagnostics/01-Failure%20Structure.md)) are also omitted if not present; no traceback is included; for complete error information, read the `failure` section in the task details. The shape is defined in the contract [`job-status.v1.schema.json`](../../../../../contracts/job-status.v1.schema.json) as `#/definitions/JobFailureBriefView` (currently also present in `library-books.v1.schema.json` for frontend contract testing). The list items for `GET /documents/{document_id}/jobs` are the same as this.
 
 ### List Item Example
 

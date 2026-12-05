@@ -3,7 +3,7 @@
 ```text
 # RetainPDF Failure Codes
 
-When a task fails, the `failure_code` within the `failure` object (accessible via `GET /api/v1/jobs/{job_id}/reports/failure`, also found in the task details) can take on the values listed below. Refer to the [Error Code Index](../README.md) for more information. The fields within the failure structure are described in [Failure Structure](../../../api/08-调试诊断/01-失败结构.md).
+When a task fails, the `failure_code` within the `failure` object (accessible via `GET /api/v1/jobs/{job_id}/reports/failure`, also found in the task details) can take on the values listed below. Refer to the [Error Code Index](../README.md) for more information. The fields within the failure structure are described in [Failure Structure](../../../api/08-Debugging%20and%20Diagnostics/01-Failure%20Structure.md).
 
 The classification of failures originates from two sources:
 

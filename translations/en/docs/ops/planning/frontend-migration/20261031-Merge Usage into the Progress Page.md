@@ -3,7 +3,7 @@
 # Reduce Text and Enhance "Progress" Page
 
 2026-10-31. User: "I think the progress page could have less text and more icons. Also, the content from the "Usage" tab should be moved to the "Progress" section."
-Following this, [Redesign the Progress Page](./20261031-进度页改版.md).
+Following this, [Redesign the Progress Page](20261031-Redesign%20the%20Progress%20Page.md).
 
 ## Usage
 

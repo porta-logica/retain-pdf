@@ -4,7 +4,7 @@
 
 > Date: 2026-10-16
 > Branch: `refactor/package-rename` (following `refactor/job-questions`)
-> Plan: Section 3 "Naming" and Section 6, step 6.5 of the document [Modular Monolith Decomposition Plan](./20261015-模块化单体拆包规划.md)
+> Plan: Section 3 "Naming" and Section 6, step 6.5 of the document [Modular Monolith Decomposition Plan](20261015-modular-monolith-package-splitting-plan.md)
 
 ## What was done
 

@@ -4,7 +4,7 @@
 
 > Date: 2026-11-25
 > Branch: `fix/api-rule-tail`
-> Reason: To complete the remaining three items from the previous rule fix ("missing rules") [Rule Fixes Missing](./20261124-规矩漏网补齐.md). User: "Let's address the remaining 'tail-end' issues from the previous rule update first. The frontend team will handle the frontend-specific parts."
+> Reason: To complete the remaining three items from the previous rule fix ("missing rules") [Rule Fixes Missing](20261124-fill-in-missed-rules.md). User: "Let's address the remaining 'tail-end' issues from the previous rule update first. The frontend team will handle the frontend-specific parts."
 
 ## 1. Adding `reason` to all remaining 409 errors
 

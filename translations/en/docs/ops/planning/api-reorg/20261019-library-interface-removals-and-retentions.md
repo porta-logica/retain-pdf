@@ -3,7 +3,7 @@
 # Deletion and Retention of Library Interface APIs
 
 > Date: 2026-10-19
-> Reason: Section 3 of the [Library Interface Audit](./20261019-书库接口审计.md) requires user input.
+> Reason: Section 3 of the [Library Interface Audit](20261019-library-interface-audit.md) requires user input.
 
 On 2026-10-19, the user made the following decisions based on the audit recommendations for all four items:
 

@@ -4,8 +4,8 @@
 
 > Date: 2026-10-22
 > Branch: `fix/ocr-server-owned-options`
-> Source: [Settings and Platform Interface Audit](./20261022-设置与平台接口审计.md) Section 1, Section 3, item 5;
-> Details: [A. Service Providers, Keys, and Usage](./20261022-设置与平台接口审计明细/A-服务商密钥与用量.md) Items 2 and 12.
+> Source: [Settings and Platform Interface Audit](20261022-settings-and-platform-interface-audit.md) Section 1, Section 3, item 5;
+> Details: [A. Service Providers, Keys, and Usage](20261022-settings-and-platform-interface-audit-details/A-provider-keys-and-usage.md) Items 2 and 12.
 
 ## Problem
 

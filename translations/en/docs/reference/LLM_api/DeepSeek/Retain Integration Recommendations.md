@@ -49,8 +49,8 @@ The files under `tests/fixtures/golden-jobs/**` are historical task snapshots, a
 
 ## 4. Related Documentation
 
-- [Models & Pricing](../../../../../../docs/reference/LLM_api/DeepSeek/模型 & 价格.md)
+- [Models & Pricing](Models%20&%20Pricing.md)
 - [JSON Output](./JSON_output.md)
-- [Tool Calls](../../../../../../docs/reference/LLM_api/DeepSeek/Tool Calls.md)
-- [Error Codes](./错误码.md)
-- [Token Usage Calculation](../../../../../../docs/reference/LLM_api/DeepSeek/Token 用量计算.md)
+- [Tool Calls](Tool%20Calls.md)
+- [Error Codes](Error%20Codes.md)
+- [Token Usage Calculation](Token%20Usage%20Calculation.md)

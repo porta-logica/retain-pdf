@@ -2,8 +2,8 @@
 
 # PDF-Centric Approach: Asking Questions on the Text, Answering on a Whiteboard, and Taking Notes Continuously
 
-2026-11-25, Design Draft, Not Started. **Replaces** the [Learning Tabs Integration into Reader](./20261125-学习页签接进阅读器.md) and
-[Learning Area Interface](./20261125-学习区界面.md) (those two will remain unchanged according to the established process, this document will be the reference).
+2026-11-25, Design Draft, Not Started. **Replaces** the [Learning Tabs Integration into Reader](20261125-Integrate-Learning-Tab-into-Reader.md) and
+[Learning Area Interface](20261125-Learning-Area-UI.md) (those two will remain unchanged according to the established process, this document will be the reference).
 
 ## User Feedback (2026-11-25)
 

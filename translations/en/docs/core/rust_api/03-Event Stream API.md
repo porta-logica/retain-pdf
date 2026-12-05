@@ -6,9 +6,9 @@ This is a compatibility entry point for older links. The second event protocol i
 
 There are now two ways to access the event stream:
 
-- For frontend and third-party integrations: See [02-任务详情与事件.md](./02-任务详情与事件.md)
+- For frontend and third-party integrations: See [02-任务详情与事件.md](02-Job%20Details%20and%20Events.md)
 - For cursor v2, preservation, and migration: See [事件 v2](../api/event-feed-v2.md)
-- For the internal Rust/Python protocol: See [11-阶段事件与失败协议.md](./11-%E9%98%B6%E6%AE%B5%E4%BA%8B%E4%BB%B6%E4%B8%8E%E5%A4%B1%E8%B4%A5%E5%8D%8F%E8%AE%AE.md)
+- For the internal Rust/Python protocol: See [11-阶段事件与失败协议.md](11-Stage%20Events%20and%20Failure%20Protocol.md)
 
 ## API Endpoint
 

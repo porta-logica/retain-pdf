@@ -38,7 +38,7 @@ The `remote_command` plugin is used to integrate new remote OCR services without
 }
 ```
 
-The `command` and `raw_provider` can only be defined by the server: it only recognizes the default values in the configuration and environment variables. If `ocr.options` in the task request contains values, an error (400) will occur (`ocr.options.command is server-owned; ...`, October 22, 2026, see [local-command plugin](./04-local-command插件.md)).
+The `command` and `raw_provider` can only be defined by the server: it only recognizes the default values in the configuration and environment variables. If `ocr.options` in the task request contains values, an error (400) will occur (`ocr.options.command is server-owned; ...`, October 22, 2026, see [local-command plugin](04-Local%20Command%20Plugin.md)).
 
 Options that include `env` in the configuration are also, by default, only configurable by the server. To allow clients to specify these values, write `"client_settable": true` within the option (this is not valid for `command` and `raw_provider`).
 

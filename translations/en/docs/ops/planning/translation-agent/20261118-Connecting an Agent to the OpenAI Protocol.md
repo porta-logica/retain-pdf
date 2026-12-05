@@ -35,7 +35,7 @@ The 'agent' package remains unchanged. The `PROMPT_VERSION`, check rules, and br
 
 - The shared request layer only returns text and cannot provide the `finish_reason`. This means the agent is unaware when a response is truncated by length (with Anthropic, the last block is considered not submitted and re-translated). The agent's validation (length ratio, paired `$`, and markers) provides a fallback for partially translated text. The `max_tokens` field is also not sent (nor is it sent with legacy translations). Service providers with lower default limits (e.g., 4K for DeepSeek) may truncate a full page.
 - The request cache key is a hash of the Anthropic request body, which includes the model name but not the address. This means that for the same model name used with two different service providers, the cache is shared (which is already the case with Anthropic).
-- "Thinking": Based on testing, the "thinking" formula is preserved as is with Anthropic (97.1% vs. 88.1%, see [Returning plain text for initial translation](./20261031-初译交回纯文本.md)). With the OpenAI protocol, and with "auto" mode, the behavior is similar to the legacy approach, which often disables "thinking." To improve quality, the "thinking" depth can be adjusted in the settings to "low."
+- "Thinking": Based on testing, the "thinking" formula is preserved as is with Anthropic (97.1% vs. 88.1%, see [Returning plain text for initial translation](20261031-Return%20the%20Initial%20Translation%20as%20Plain%20Text.md)). With the OpenAI protocol, and with "auto" mode, the behavior is similar to the legacy approach, which often disables "thinking." To improve quality, the "thinking" depth can be adjusted in the settings to "low."
 
 ## Testing
 

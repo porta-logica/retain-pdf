@@ -4,7 +4,7 @@
 
 > Date: 2026-10-18
 > Branch: `refactor/drop-ocr-only-scope`
-> Reason: As mentioned in [the note about removing the old address](./20261018-删掉旧地址.md), after removing the `/ocr/jobs` endpoint, this parameter is always false.
+> Reason: As mentioned in [the note about removing the old address](20261018-remove-old-URLs.md), after removing the `/ocr/jobs` endpoint, this parameter is always false.
 
 ## Decision
 

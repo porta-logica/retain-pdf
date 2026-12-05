@@ -18,7 +18,7 @@ For this specific instance, there were only 59 requests, with approximately 600,
 
 ## Decision
 
-- Re-add the `GET /jobs/:job_id/reports/usage` endpoint (formerly `getJobUsage`), which was removed on 2026-11-14 [Second Batch of Deleted Endpoints](./20261114-第二批删接口.md).
+- Re-add the `GET /jobs/:job_id/reports/usage` endpoint (formerly `getJobUsage`), which was removed on 2026-11-14 [Second Batch of Deleted Endpoints](20261114-second-batch-of-interface-removals.md).
   The functionality will be the same as before (using `load_supported_job` to determine the usage, the library remains unchanged, and the directory is still accessible), and the response will include the additional cost fields. The `scope` in the contract will be updated to include `job`.
 - Use this endpoint for the progress page (for a single task). The total usage for the entire book will remain in the overview section, clearly labeled as "Total for the entire book." The frontend changes required are documented in [Backend Changes Handover](../../../core/frontend/backend-changes-handoff.md).
 - The reason for removing this endpoint previously was "no calling party" – the interface only displayed usage for the book and the overall usage. Now that there is a real calling party (the individual task progress page), re-adding it does not violate the principles of the previous decision.

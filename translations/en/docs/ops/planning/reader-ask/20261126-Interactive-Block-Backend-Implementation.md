@@ -2,7 +2,7 @@
 
 # Backend Implementation of Interactive Blocks in Responses (Layered Prompts and Two Tools)
 
-2026-11-26, branch `feat/ask-openui`. This document outlines the backend implementation of interactive blocks in responses, aligning with the frontend specifications detailed in [Interactive Blocks (OpenUI) and Layered Prompts](./20261126-互动块分层提示词.md). It explains the design choices and rationale behind the implementation. The user has requested three specific changes (communicated through the frontend): always enable the feature, remove Image and YouTube components from the component library (leaving HtmlView), and have the layered prompts designed and implemented on the backend. The usage of the interface can be found in the "Interactive Blocks in Responses" section of [Asking Questions on the Reading Page](../../../api/16-AI/01-阅读页提问.md).
+2026-11-26, branch `feat/ask-openui`. This document outlines the backend implementation of interactive blocks in responses, aligning with the frontend specifications detailed in [Interactive Blocks (OpenUI) and Layered Prompts](20261126-Interactive-Block-Layered-Prompts.md). It explains the design choices and rationale behind the implementation. The user has requested three specific changes (communicated through the frontend): always enable the feature, remove Image and YouTube components from the component library (leaving HtmlView), and have the layered prompts designed and implemented on the backend. The usage of the interface can be found in the "Interactive Blocks in Responses" section of [Asking Questions on the Reading Page](../../../api/16-AI/01-Ask%20Questions%20on%20the%20Reading%20Page.md).
 
 ## Layering
 

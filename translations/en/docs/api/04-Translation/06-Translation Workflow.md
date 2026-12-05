@@ -48,4 +48,4 @@ When the translation engine is an agent, books classified as humanities and soci
 The entire draft is given to the model at once, and then divided back into sections based on the paragraph numbers. Each section is then compared to the original text to verify the meaning. For other formats such as academic papers and textbooks, the translation is still done page by page (first edition). The server has an environment variable:
 When `RETAIN_AGENT_STRUCTURE=page` is set, even humanities books are translated page by page. Switching the structure will restart the translation process for the same task (without reusing the breakpoints from the other structure).
 The interface, output, and editorial events remain unchanged. When translating by section, the `page_started` events will come in sequence for each section, and there will be only one `translate_call` and a pair of review events for each section.
-See the proposal [Translating by Section](../../ops/planning/translation-agent/20261119-按节翻译.md).
+See the proposal [Translating by Section](../../ops/planning/translation-agent/20261119-Translate%20by%20Section.md).

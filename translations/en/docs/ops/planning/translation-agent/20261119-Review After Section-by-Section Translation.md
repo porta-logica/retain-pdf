@@ -2,7 +2,7 @@
 
 # Post-translation Review: Review each section for meaning, without reading the entire Chinese text.
 
-2026-11-19. Following up on [Section-by-section translation](./20261119-按节翻译.md) (the second version will not be reviewed).
+2026-11-19. Following up on [Section-by-section translation](20261119-Translate%20by%20Section.md) (the second version will not be reviewed).
 
 ## Experiment
 

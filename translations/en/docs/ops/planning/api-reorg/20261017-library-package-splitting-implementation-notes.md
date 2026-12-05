@@ -4,8 +4,8 @@
 
 > Date: 2026-10-17
 > Branch: `refactor/crate-library` (following `main` at 87c8320a)
-> Approach: "Template for extracting a domain package," as described in the [record of term table extraction implementation](./20261016-术语表拆包实现记录.md);
-> Previous step: See [record of task domain extraction implementation](./20261017-任务拆包实现记录.md)
+> Approach: "Template for extracting a domain package," as described in the [record of term table extraction implementation](20261016-glossary-package-splitting-implementation-notes.md);
+> Previous step: See [record of task domain extraction implementation](20261017-task-package-splitting-implementation-notes.md)
 
 ## What was done
 

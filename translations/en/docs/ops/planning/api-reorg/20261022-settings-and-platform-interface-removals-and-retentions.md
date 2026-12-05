@@ -3,7 +3,7 @@
 # Configuration and Platform Interface Deletion/Modification
 
 > Date: 2026-10-22
-> Reason: Based on the findings of the "[Configuration and Platform Interface Audit](./20261022-设置与平台接口审计.md)" (Section 3), user input was required.
+> Reason: Based on the findings of the "[Configuration and Platform Interface Audit](20261022-settings-and-platform-interface-audit.md)" (Section 3), user input was required.
 
 On 2026-10-22, the user confirmed the following four changes based on the audit recommendations:
 

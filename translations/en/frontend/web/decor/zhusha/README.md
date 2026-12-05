@@ -16,7 +16,7 @@ This theme design is based on the user's provided mockup: a light yellow paper b
 The theme will be functional even before all assets are ready; it will just lack the background image and character.
 
 For more information:
-* Theme Customization: [Complete Theme Customization](../../../../docs/ops/planning/theme-customization/20261124-主题完全可自定义.md)
+* Theme Customization: [Complete Theme Customization](../../../../docs/ops/planning/theme-customization/20261124-Fully-Customizable-Themes.md)
 * Decor Pack Implementation: [Decor Pack Contract](../../../../docs/core/frontend/theme-system/DECOR_PACKS.md)
 * Example: [Mo Jia](../mojia/ASSETS.md)
 

@@ -2,7 +2,7 @@
 
 # Product List and Download
 
-> File interfaces have been unified to `/jobs/{job_id}/files/…` and `/documents/{document_id}/files/…`; the old addresses such as `/artifacts`, `/artifacts-manifest`, and `/pdf` were removed on 2026-10-18 (returning 404). This document has been updated to reflect the new addresses. See the [Download Overview](../../api/07-产物下载/01-下载总览.md) for a comparison of the old and new addresses. The complete list of interfaces is available in the [Interface Directory](../../api/00-接口目录.md).
+> File interfaces have been unified to `/jobs/{job_id}/files/…` and `/documents/{document_id}/files/…`; the old addresses such as `/artifacts`, `/artifacts-manifest`, and `/pdf` were removed on 2026-10-18 (returning 404). This document has been updated to reflect the new addresses. See the [Download Overview](../../api/07-Artifact%20Downloads/01-Download%20Overview.md) for a comparison of the old and new addresses. The complete list of interfaces is available in the [Interface Directory](../../api/00-API%20Index.md).
 
 Let's start with the boundaries:
 
@@ -18,7 +18,7 @@ This document primarily focuses on the last two:
 
 The responsibilities of the Rust side for the first two are described in:
 
-- [10-Rust Side Artifact Boundary.md](../../../../../docs/core/rust_api/10-Rust 侧 Artifact Boundary.md)
+- [10-Rust Side Artifact Boundary.md](10-Rust%20Artifact%20Boundary.md)
 
 ## 1. Why a Product List is Necessary
 
@@ -51,7 +51,7 @@ It lists the files for this task in three groups: `output`, `pages`, and `intern
 - `updated_at`
 - `stage`
 
-It also includes `source` (the original PDF, for document files), `attempt`, and `pages.url_template`. See the [Download Overview](../../api/07-产物下载/01-下载总览.md) for details on the fields.
+It also includes `source` (the original PDF, for document files), `attempt`, and `pages.url_template`. See the [Download Overview](../../api/07-Artifact%20Downloads/01-Download%20Overview.md) for details on the fields.
 
 The frontend should primarily use:
 
@@ -140,7 +140,7 @@ However, note that:
 
 ## 6. Relationship to Old Interfaces
 
-The old `/pdf`, `/markdown`, `/normalized-document`, and `/artifacts*` interfaces were removed on 2026-10-18. They have been replaced with `/jobs/{job_id}/files/…`. See the [Download Overview](../../api/07-产物下载/01-下载总览.md) for a comparison of the old and new addresses.
+The old `/pdf`, `/markdown`, `/normalized-document`, and `/artifacts*` interfaces were removed on 2026-10-18. They have been replaced with `/jobs/{job_id}/files/…`. See the [Download Overview](../../api/07-Artifact%20Downloads/01-Download%20Overview.md) for a comparison of the old and new addresses.
 
 The current relationship is:
 

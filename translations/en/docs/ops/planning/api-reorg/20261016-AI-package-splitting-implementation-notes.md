@@ -4,8 +4,8 @@
 
 > Date: 2026-10-16
 > Branch: `refactor/crate-ai` (following `refactor/crate-files`)
-> Approach: Based on the "template for extracting a domain package" in the [Glossary Extraction Record](./20261016-术语表拆包实现记录.md); AI is the fifth item in the list.
-> Sequence: See the [Platform Extraction Record](./20261016-平台拆包实现记录.md) for the order.
+> Approach: Based on the "template for extracting a domain package" in the [Glossary Extraction Record](20261016-glossary-package-splitting-implementation-notes.md); AI is the fifth item in the list.
+> Sequence: See the [Platform Extraction Record](20261016-platform-package-splitting-implementation-notes.md) for the order.
 
 ## What was done
 
@@ -78,5 +78,5 @@ After the changes:
 
 ## Next Steps
 
-After extracting the AI domain, the `services` directory still contains tasks (jobs) and the library. The "tasks" are the largest, and it's not yet decided which package they should belong to (see [Entry Package Extraction Record](./20261016-入口拆包实现记录.md)).
+After extracting the AI domain, the `services` directory still contains tasks (jobs) and the library. The "tasks" are the largest, and it's not yet decided which package they should belong to (see [Entry Package Extraction Record](20261016-entry-point-package-splitting-implementation-notes.md)).
 Ideally, before extracting "tasks," we should pause, weigh the costs and benefits of extraction versus not extracting, and then decide.

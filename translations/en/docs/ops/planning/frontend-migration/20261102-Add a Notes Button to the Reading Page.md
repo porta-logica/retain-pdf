@@ -2,8 +2,8 @@
 
 # "Notes" Button on the Reading Page (when used within the Notes Studio)
 
-2026-11-02. Following up on [placing it within notes](./20261101-放在笔记里.md). Backend handover details can be found at [backend-changes-handoff](../../../core/frontend/backend-changes-handoff.md).
-"Triggering notes from the reading page" - the proposed solution is described in [Reading Page Notes Trigger](../studio-workbench/20261101-阅读页唤出笔记.md). The contract `contracts/studio-bridge.v1.schema.json` is only being added to, not modified.
+2026-11-02. Following up on [placing it within notes](20261101-Put%20It%20in%20Notes.md). Backend handover details can be found at [backend-changes-handoff](../../../core/frontend/backend-changes-handoff.md).
+"Triggering notes from the reading page" - the proposed solution is described in [Reading Page Notes Trigger](../studio-workbench/20261101-Open-Notes-from-Reader.md). The contract `contracts/studio-bridge.v1.schema.json` is only being added to, not modified.
 
 ## What was done
 

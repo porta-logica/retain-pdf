@@ -4,8 +4,8 @@
 
 > Date: 2026-10-16
 > Branch: `refactor/crate-providers` (following `refactor/crate-platform`)
-> Approach: Following the "domain package extraction template" outlined in the [Glossary Domain Extraction Record](./20261016-术语表拆包实现记录.md);
-> Order: See [Platform Domain Extraction Record](./20261016-平台拆包实现记录.md); the service provider domain should be extracted first.
+> Approach: Following the "domain package extraction template" outlined in the [Glossary Domain Extraction Record](20261016-glossary-package-splitting-implementation-notes.md);
+> Order: See [Platform Domain Extraction Record](20261016-platform-package-splitting-implementation-notes.md); the service provider domain should be extracted first.
 
 ## What was done
 

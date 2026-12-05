@@ -3,16 +3,16 @@
 # User Requirements: Both tables and catalogs will be handled by agents, with agent-based layout.
 
 2026-11-25. User: "I think we need two separate components: 1. An agent for translating tables and catalogs. 2. An agent for laying out tables and catalogs." After reviewing the proposed plan below, the user said, "Okay, proceed as planned."
-The original plan for the table component ( [Table agent as a separate package](../table-translation/20261123-表格agent独立成包.md), G1-G6) remains the same. This document integrates the table and catalog components into two separate development lines and defines their order.
+The original plan for the table component ( [Table agent as a separate package](../table-translation/20261123-Package-Table-Agent-Separately.md), G1-G6) remains the same. This document integrates the table and catalog components into two separate development lines and defines their order.
 
 ## Current Status
 
 | | Translation | Layout |
 |---|---|---|
 | Tables | The table agent is now a separate package (G1). It only processes text, achieving 98.9% accuracy in Haiku translation and 100% accuracy for numbers. Tables with unreliable structures are skipped entirely. | Rule-based engine for rearrangement (`rpr-table.js`). The layout is applied after the translation. The agent does not process images, and cells that have not been translated will have superscripts and subscripts. |
-| Catalogs | [Step 1](./20261125-目录页拆条目第一步.md): Rule-based extraction of entries from the text layer, with each entry passed to a standard translation service. | Two entries are placed on the same line as the page number. Font size is determined by the engine (smaller than the original text, and not consistent across entries). |
+| Catalogs | [Step 1](20261125-First-Step-Splitting-TOC-Page-Entries.md): Rule-based extraction of entries from the text layer, with each entry passed to a standard translation service. | Two entries are placed on the same line as the page number. Font size is determined by the engine (smaller than the original text, and not consistent across entries). |
 
-Both development lines are currently blocked by the same issue: **The Rust model execution engine only accepts text input.** (The option to include images in the request, as mentioned in [Model requests with images](../layout-agent/20261122-模型请求带图.md), has not been implemented).
+Both development lines are currently blocked by the same issue: **The Rust model execution engine only accepts text input.** (The option to include images in the request, as mentioned in [Model requests with images](../layout-agent/20261122-Include-Images-in-Model-Requests.md), has not been implemented).
 Most tasks in the UI that use the execution engine cannot handle images.
 
 ## Plan

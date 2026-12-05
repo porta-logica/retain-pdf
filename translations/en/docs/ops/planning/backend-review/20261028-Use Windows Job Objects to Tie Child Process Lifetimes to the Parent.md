@@ -2,7 +2,7 @@
 
 # Ensuring Child Processes Follow Suit on Windows Using Job Objects (2026-10-28)
 
-This section covers the second half of the server-side engineering review (the first half can be found in [Using Process Groups to Manage Child Processes](./20261024-派生产物的生成进程用进程包来杀.md)).
+This section covers the second half of the server-side engineering review (the first half can be found in [Using Process Groups to Manage Child Processes](20261024-Kill%20Derived%20Artifact%20Generation%20Processes%20as%20a%20Process%20Group.md)).
 
 The `configure_child_process` function in `retainpdf-proc` is currently an empty function on Windows. The entire process tree is terminated using `taskkill /T`. While this works for normal exits, it doesn't handle situations where the process is forcefully terminated (e.g., by the Task Manager, desktop shell crash, power outage). In such cases, the child processes (grandchildren) like pipeline workers, rendering components, and AI services, remain active, consuming CPU resources and writing to the task directory. User requested this functionality on 2026-10-28.
 

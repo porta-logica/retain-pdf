@@ -2,7 +2,7 @@
 
 # Periodic Reclamation of Derived Caches
 
-Second half of M4 (the first half is [Disk Space Lower Limit](./20261024-磁盘剩余空间下限.md)). Review of the original text can be found in [Backend Engineering Review](./20261024-服务端工程审查.md), M4.
+Second half of M4 (the first half is [Disk Space Lower Limit](20261024-Minimum%20Free%20Disk%20Space.md)). Review of the original text can be found in [Backend Engineering Review](20261024-Backend%20Engineering%20Review.md), M4.
 
 ## Agreed-upon Strategy (User Choice)
 

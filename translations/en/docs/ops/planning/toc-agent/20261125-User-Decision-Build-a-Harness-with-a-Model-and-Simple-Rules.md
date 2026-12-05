@@ -3,7 +3,7 @@
 # User Requirements: Separate Structure, Model with Simple Rules, Build Harness First
 
 > Date: 2026-11-25
-> Previous: Section 5 of the "[Catalog Agent Solution](./20261125-目录agent方案.md)" document, focusing on four key aspects.
+> Previous: Section 5 of the "[Catalog Agent Solution](20261125-TOC-Agent-Plan.md)" document, focusing on four key aspects.
 
 ## User Requirements
 

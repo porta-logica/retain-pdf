@@ -4,17 +4,17 @@
 
 > Date: 2026-10-16
 > Branch: `refactor/api-categories`
-> Plan: Section 2 (9 categories) and Section 6 (code organization) of [Task and File Interface Organization](./20261015-任务与文件接口整理.md)
+> Plan: Section 2 (9 categories) and Section 6 (code organization) of [Task and File Interface Organization](20261015-Organize%20Job%20and%20File%20APIs.md)
 
 ## Why this step is necessary
 
-In the table of steps in the [Module Decoupling Plan](./20261015-模块化单体拆包规划.md), only the "files" category was listed in step 3.
+In the table of steps in the [Module Decoupling Plan](20261015-modular-monolith-package-splitting-plan.md), only the "files" category was listed in step 3.
 The other 8 categories (actions, progress, reports, reading, translations, AI; tasks and data were already categorized) were not included in the list.
 On 2026-10-16, a user inquired about this, and it was added as step 4.5.
 
 ## What was done
 
-**New Endpoints:** A total of 29 endpoints (27 paths) were created. The list is in [Task Interface Categories](../../../api/01-任务/04-任务接口分类.md).
+**New Endpoints:** A total of 29 endpoints (27 paths) were created. The list is in [Task Interface Categories](../../../api/01-Jobs/04-Job%20Endpoint%20Categories.md).
 - Each new endpoint points to the same processing function as its old endpoint, returning the same result.
 - The old endpoints were not removed.
 - The interface list snapshot `routes.txt` increased by 29 lines: `166 paths, 194 endpoints` → `193 paths, 223 endpoints`.

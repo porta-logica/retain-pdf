@@ -6,7 +6,7 @@
 
 ## Problem
 
-Two seemingly reasonable rules, when combined, create a vulnerability. Previous documentation ([local network exposure and placeholder keys](./20261024-局域网暴露与占位key.md), [single-machine origin and host verification](../api-reorg/20261022-单机来源和主机校验.md)) didn't address this interaction:
+Two seemingly reasonable rules, when combined, create a vulnerability. Previous documentation ([local network exposure and placeholder keys](20261024-LAN%20Exposure%20and%20Placeholder%20Keys.md), [single-machine origin and host verification](../api-reorg/20261022-single-machine-origin-and-host-validation.md)) didn't address this interaction:
 
 1. The NGINX web container forwards requests without the `X-API-Key` header by adding a backend key (`nginx.conf.template`, `server_name _`, `Host` is forwarded as is).
 2. The backend, listening on `0.0.0.0` (`delivery/docker/app.env`), only checks the `Host` header if it's configured with `RUST_API_ALLOWED_HOSTS` (`retainpdf-core/src/config/origin_policy.rs`'s `allows_host`).

@@ -2,7 +2,7 @@
 
 # Integrating GLM-OCR
 
-2026-10-31, Step 3 of integrating GLM-OCR (previous steps: [Adapter](./20261031-GLM-OCR适配器.md), [Calling Layer](./20261031-GLM-OCR调用层.md)).
+2026-10-31, Step 3 of integrating GLM-OCR (previous steps: [Adapter](20261031-GLM-OCR-Adapter.md), [Calling Layer](20261031-GLM-OCR-Call-Layer.md)).
 
 ## Decisions
 

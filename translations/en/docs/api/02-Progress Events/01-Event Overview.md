@@ -2,7 +2,7 @@
 
 # Overview of Events
 
-> The endpoint address has been reorganized into 8 categories (new address: `/jobs/{job_id}/progress/events`). The corresponding old addresses will be removed on 2026-10-18 (returning a 404). See [Task Interface Classification](../01-任务/04-任务接口分类.md) for a mapping of old and new addresses.
+> The endpoint address has been reorganized into 8 categories (new address: `/jobs/{job_id}/progress/events`). The corresponding old addresses will be removed on 2026-10-18 (returning a 404). See [Task Interface Classification](../01-Jobs/04-Job%20Endpoint%20Categories.md) for a mapping of old and new addresses.
 
 ## Endpoint
 
@@ -10,7 +10,7 @@
 GET /api/v1/jobs/{job_id}/progress/events
 ```
 
-This event stream displays the task history and granular progress. **The current stage and progress are based on the task details and the `stage_snapshot` in the list; do not infer the current stage from the events** (see [Querying Task Details](../01-任务/02-查询任务详情.md)). This endpoint is also used for OCR-only tasks. The schema is defined in `contracts/job-events.v2.schema.json`.
+This event stream displays the task history and granular progress. **The current stage and progress are based on the task details and the `stage_snapshot` in the list; do not infer the current stage from the events** (see [Querying Task Details](../01-Jobs/02-Get%20Job%20Details.md)). This endpoint is also used for OCR-only tasks. The schema is defined in `contracts/job-events.v2.schema.json`.
 
 Starting November 24, 2026, this document combines sections 6, "Events," from `docs/core/api/index.md` and the "Job Events" section from `backend/api/docs/api-spec/runtime-and-events.md`. Information on how events are stored, merged from various sources, and reconstructed can be found in [Event Cursor v2 Design](../../core/api/event-feed-v2.md).
 
@@ -63,7 +63,7 @@ Based on `backend/packages/retainpdf-core/src/models/view.rs`'s `JobEventRecord`
 - `job_id`, `seq`, `ts`, `created_at`, `level`. `seq` represents the delivery position within this task and is used for sorting. If `seq` is not available, `created_at` is used.
 - `display_stage`: The user-facing stage (e.g., "ocr", "translation", "render"). This key is **not present** if the stage cannot be determined (the event will not contain "done").
 - `stage`: The internal backend stage (e.g., "ocr_processing", "translating", "rendering"), used for diagnostics. Do not use this directly as the UI stage.
-- `substage`: A machine-readable sub-stage (see [display_stage and lane](02-display-stage与lane.md)).
+- `substage`: A machine-readable sub-stage (see [display_stage and lane](02-display-stage%20and%20lane.md)).
 - `lane`: `main`, `background` (for rendering pre-warm), `artifact` (artifact publishing), `diagnostic` (diagnostics, failure classification). Only `main` is recognized for the main state.
 - `event_type`: A normalized type, including only "progress" (originally "stage_progress", "stage_transition"), "artifact" ("artifact_published"), "terminal" ("job_terminal"), "error" ("failure_classified", or level is "error"), and "diagnostic" (everything else).
 - `raw_event_type`: The original type written by the worker (e.g., "stage_transition", "artifact_published"). For new code, use `event_type` instead of the deprecated `event` alias.
@@ -93,7 +93,7 @@ Based on `backend/packages/retainpdf-core/src/models/view.rs`'s `JobEventRecord`
 
 When a request is rate-limited (429), overloaded (529), or temporarily unavailable (503) by the service provider, two `event_type=progress` events are added (only added, not modified) to the event stream:
 
-- Start waiting: `payload.observation.upstream_wait` contains the waiting information (fields are described in [Querying Task Details](../01-任务/02-查询任务详情.md#服务商限流等待stage_snapshotupstream_wait]), `payload.observation.upstream_wait_transition = "started"`, and the `message` is something like "Service provider rate limit, waiting (deepseek HTTP 429, will retry in approximately 30 seconds)".
+- Start waiting: `payload.observation.upstream_wait` contains the waiting information (fields are described in [Querying Task Details](../01-Jobs/02-Get%20Job%20Details.md#服务商限流等待stage_snapshotupstream_wait]), `payload.observation.upstream_wait_transition = "started"`, and the `message` is something like "Service provider rate limit, waiting (deepseek HTTP 429, will retry in approximately 30 seconds)".
 - End waiting: `upstream_wait = null`, `upstream_wait_transition = "ended"`, and the `message` is "Service provider rate limit wait ended, continuing the request".
 
 Both events preserve the current stage's most recent progress: `stage`, `substage`, `progress`, and `stage_detail` remain the same, and the progress will not regress. Only one pair of events exists for multiple requests waiting in the same stage. During the waiting period, other progress events will also include `upstream_wait` in their `payload.observation`. To determine if a task is currently waiting, read the `stage_snapshot.upstream_wait` field in the task details; do not attempt to reconstruct this information from the event stream.

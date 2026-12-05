@@ -14,7 +14,7 @@ backend/translation/retainpdf_translation/
 
 The `backend/pipeline/retainpdf_pipeline/translate/` directory contains only the worker shell (`__main__.py`, `entrypoints/`, `translation_stage.py`): Rust is still started using `python -m retainpdf_pipeline.translate --spec ...`, the shell reads the spec, creates the job directory, and then calls the `retainpdf_translation.public` module. The translation package only depends on `retainpdf_base` and `retainpdf_math`, and does not import the pipeline. Translation tests are still located in `backend/pipeline/devtools/tests/translation`.
 
-Starting November 20, 2026, the translation package will be split into a base package and two engines ([proposal](../../ops/planning/translation-package/20261120-翻译包拆成底座和两个引擎.md)):
+Starting November 20, 2026, the translation package will be split into a base package and two engines ([proposal](../../ops/planning/translation-package/20261120-Split%20the%20Translation%20Package%20into%20a%20Base%20Layer%20and%20Two%20Engines.md)):
 
 | Package | Directory | Responsibilities |
 |---|---|---|

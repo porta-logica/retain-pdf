@@ -39,12 +39,12 @@ OCR retries are handled in `backend/pipeline/retainpdf_pipeline/ocr/retry.py` (P
 
 ### 1.2 Existing Failure Codes (`failure_code`)
 
-The complete table (source, `summary`, retry status, resume point, which upstream categories it falls under, and whether it has appeared in an issue) has been moved to [RetainPDF Error Codes](../../../reference/error-codes/retainpdf/失败码.md), which is generated from data. Key points:
+The complete table (source, `summary`, retry status, resume point, which upstream categories it falls under, and whether it has appeared in an issue) has been moved to [RetainPDF Error Codes](../../../reference/error-codes/retainpdf/Error%20Codes.md), which is generated from data. Key points:
 - Many upstream errors fall under the generic `python_unhandled_exception` / `unknown` categories ("Task failed, but the root cause is not yet identified") (#18 #38 #44 #84 #132 #7).
 - The suggestion text for `auth_failed` is hardcoded as "Check MinerU Token...", without differentiating between providers. Issue #81 shows a misclassification.
 - Rate limiting has different naming conventions (Python: `upstream_rate_limited`, Rust: `rate_limited`), but both are registered in the resume directory.
 
-HTTP errors (400/401/404/409/500, `error.details.reason`) for our own API are documented in [Authentication and Errors](../../../api/00-约定/02-认证与错误.md).
+HTTP errors (400/401/404/409/500, `error.details.reason`) for our own API are documented in [Authentication and Errors](../../../api/00-Conventions/02-Authentication%20and%20Errors.md).
 The following two errors have appeared in issues:
 
 | User-facing message | Meaning | Issue | Status |

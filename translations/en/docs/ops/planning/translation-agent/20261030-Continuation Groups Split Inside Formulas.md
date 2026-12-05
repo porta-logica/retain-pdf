@@ -2,7 +2,7 @@
 
 # Splitting Issues in the Joining Group (2026-10-30)
 
-After merging the changes related to breakpoints and shared caches ([Joining Group Breakpoints and Shared Cache](./20261030-接续组断点和共用缓存.md)), users retried, and both parts of the group on page 5 that spans across pages (`p005-b0032` → `p006-b0005`) were returned to the original text. Three issues are intertwined:
+After merging the changes related to breakpoints and shared caches ([Joining Group Breakpoints and Shared Cache](20261030-Continuation%20Group%20Breaks%20and%20Shared%20Caches.md)), users retried, and both parts of the group on page 5 that spans across pages (`p005-b0032` → `p006-b0005`) were returned to the original text. Three issues are intertwined:
 
 1. **The splitting logic incorrectly cuts into the formula.** In the previous version, the program would re-split if the ratio of "breakpoint to original text" was too large.  The `breaks.split_by_ratio` function had a flaw: it would directly split at the ratio position even if there was no suitable place to split nearby in a long formula. This was only used when the model was given fewer breakpoints, which rarely happened. This version uses it more often, leading to problems: the first part ended with `$ \Delta\mathbf{g}_{l+1}=\mathbf`, and both parts were incorrectly identified as containing unmatched `$`. The code has been modified to search for the nearest suitable splitting point on either side, prioritizing avoiding splitting within a formula, footnote marker, or inline code.
 

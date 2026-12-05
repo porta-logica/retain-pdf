@@ -2,7 +2,7 @@
 
 # Learning Tab: Integrating a Learning System into a PDF Reader
 
-2026-11-25, Design draft, not started.  Connects to [Whiteboard Explanation Panel](./20261125-白板讲解板.md).
+2026-11-25, Design draft, not started.  Connects to [Whiteboard Explanation Panel](20261125-Whiteboard-Explainer.md).
 
 ## Decisions Made (User 2026-11-25)
 

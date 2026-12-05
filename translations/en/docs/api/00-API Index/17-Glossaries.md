@@ -5,7 +5,7 @@
 <!-- Generated from the API registration table (backend/api/src/app/endpoints.rs) by backend/api/src/api_tests/route_manifest.rs.  Do not modify manually:
      UPDATE_ROUTES=1 cargo test -p retainpdf-api --lib route_manifest -->
 
-7 APIs.  Belongs to the [API Directory](../00-API Directory.md); see that section for the possible values for "Who can use it," "Responsible party," and "Currently in use."  The prefix `/api/v1` has been omitted from the addresses.
+7 APIs.  Belongs to the [API Directory](../00-API%20Index.md); see that section for the possible values for "Who can use it," "Responsible party," and "Currently in use."  The prefix `/api/v1` has been omitted from the addresses.
 
 | Method | Address | Who can use it | Responsible party | Currently in use | Description | Old Address | Handler Function |
 |---|---|---|---|---|---|---|---|

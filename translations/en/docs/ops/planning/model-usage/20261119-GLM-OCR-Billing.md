@@ -2,7 +2,7 @@
 
 # GLM-OCR: Tracking Usage and Estimating Costs
 
-2026-11-19. Following up on [Usage Cost Estimation](./20261119-用量估算花费.md).
+2026-11-19. Following up on [Usage Cost Estimation](20261119-Usage-Cost-Estimates.md).
 
 ## Background
 

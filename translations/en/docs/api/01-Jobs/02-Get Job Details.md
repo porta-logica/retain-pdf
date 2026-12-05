@@ -79,19 +79,19 @@ Field Descriptions:
 | `timestamps` | `created_at`, `updated_at`, `started_at`, `finished_at`, `duration_seconds` |
 | `links` | `self_*`, `artifacts_*`, and `artifacts_manifest_*` (all point to `/jobs/{job_id}/files`), `events_*`, `cancel_*`, `*_path` is a relative path, and `*_url` is an absolute URL. |
 | `actions` | Button links: `open_job`, `open_artifacts`, `cancel`, `download_pdf`, `open_markdown`, `open_markdown_raw`, `download_bundle`, `resume` (resumes the `actions/resume` endpoint; the old alias `rerun` and its URL were removed on 2026-11-25). Each is in the format `{enabled, method, path, url}`. |
-| `artifacts` | Links and readiness status for deliverables: `pdf_ready`, `markdown_ready`, `bundle_ready`, `pdf_url`, `markdown_url`, `markdown_images_base_url`, `bundle_url`, `normalized_document_url`, `normalization_report_url`, and the objects `pdf`, `markdown`, `bundle`, `normalized_document`, and `normalization_report` (containing `ready`, `path`, `url`, `content_type`, `file_name`, and `size_bytes`). Address rules are described in [Download Overview](../07-产物下载/01-下载总览.md). |
+| `artifacts` | Links and readiness status for deliverables: `pdf_ready`, `markdown_ready`, `bundle_ready`, `pdf_url`, `markdown_url`, `markdown_images_base_url`, `bundle_url`, `normalized_document_url`, `normalization_report_url`, and the objects `pdf`, `markdown`, `bundle`, `normalized_document`, and `normalization_report` (containing `ready`, `path`, `url`, `content_type`, `file_name`, and `size_bytes`). Address rules are described in [Download Overview](../07-Artifact%20Downloads/01-Download%20Overview.md). |
 | `artifacts_display` | A list of deliverables for direct display in the UI: `key`, `label`, `ready`, `kind`, `file_name`, `size_bytes`, `download_url` (which is `null` if not ready). |
 | `book_summary` | Summary of the book: `title`, `authors`, `page_count`, `source_language`, `target_language`, `source_file_name`, `cover_url`, `thumbnail_url`, `file_size_bytes`, `document_id` (the book ID; the original and cover image are located under `/documents/{document_id}/files/`). This field is `null` if the book cannot be found, and `cover_url` and `thumbnail_url` are also `null`. |
 | `contracts` | Stage boundary deliverable readiness checks (see below). |
 | `ocr_provider_diagnostics` | OCR provider diagnostics (last known classification errors, HTTP status codes, error codes, etc.). This field is `null` if no errors have occurred. |
 | `runtime` | Runtime projection (e.g., retry timeline). |
-| `failure` | The formal failure object (see [Failure Structure](../08-调试诊断/01-失败结构.md). This field is `null` if no failure has occurred. |
+| `failure` | The formal failure object (see [Failure Structure](../08-Debugging%20and%20Diagnostics/01-Failure%20Structure.md). This field is `null` if no failure has occurred. |
 | `failure_diagnostic` | A compatibility projection for older clients. This field is derived from `failure` if the `failure` field is present; new code should read `failure` directly. |
 | `error` | The original error message (sanitized). |
 | `normalization_summary` | A lightweight summary from `document.v1.report.json`: `provider`, `detected_provider`, `provider_was_explicit`, `pages_seen`, `blocks_seen`, `document_defaults`, `page_defaults`, `block_defaults`, `schema`, `schema_version`, `page_count`, `block_count`. For the full report, download `artifacts.normalization_report`. |
 | `glossary_summary` | Information about the glossary used for this task and the number of entries ( `enabled`, `glossary_id`, `glossary_name`, `entry_count`, `resource_entry_count`, `inline_entry_count`, `overridden_entry_count`, `source_hit_entry_count`, `target_hit_entry_count`, `unused_entry_count`, `unapplied_source_hit_entry_count`). This is read from `translation-manifest.json` and is `null` if no glossary is used; it is also `null` for tasks that only re-render. This represents a snapshot of glossary usage for the task, not the glossary itself. |
 | `invocation` | How the worker was invoked: `stage`, `input_protocol` (currently always `stage_spec`), `stage_spec_schema_version` (e.g., `translate.stage.v1`). |
-| `translation_request_recovery` | Status of the translation request journal (`status`, `journal_ready`, `unresolved_dispatches`, `active_ambiguous_request_keys`, `historical_ambiguous_request_keys`, `requires_confirmation`, `supported_retry_policies`, `detail`). If `requires_confirmation` is `true`, you must include `ambiguous_request_policy=accept_duplicate_risk` when retrying the translation (see [Stage Retry](../06-阶段操作/02-retry-stage.md). |
+| `translation_request_recovery` | Status of the translation request journal (`status`, `journal_ready`, `unresolved_dispatches`, `active_ambiguous_request_keys`, `historical_ambiguous_request_keys`, `requires_confirmation`, `supported_retry_policies`, `detail`). If `requires_confirmation` is `true`, you must include `ambiguous_request_policy=accept_duplicate_risk` when retrying the translation (see [Stage Retry](../06-Stage%20Operations/02-retry-stage.md). |
 | `log_tail` | The last few lines of the log (sanitized). |
 
 ### Stage Readiness Checks: `contracts`
@@ -113,7 +113,7 @@ Each deliverable item has the following fields: `artifact_key`, `required`, `rea
 - `stage_detail` is displayed for informational purposes only and should not be used for decision-making.
 - The current stage is determined by the `stage_snapshot` in the details view or the list view, not by replaying events from the event stream (`progress/events`).
 - After a page refresh, do not rely solely on replaying events; use the initial snapshot to restore the state.
-- The availability of buttons is determined by `actions.*.enabled`, `artifacts.*.ready`, and `artifacts_display[].ready`. The available stage operations are determined by the `[GET /jobs/{job_id}/actions](../06-阶段操作/01-stage-actions.md)` endpoint.
+- The availability of buttons is determined by `actions.*.enabled`, `artifacts.*.ready`, and `artifacts_display[].ready`. The available stage operations are determined by the `[GET /jobs/{job_id}/actions](../06-Stage%20Operations/01-stage-actions.md)` endpoint.
 
 ## Upstream Wait: `stage_snapshot.upstream_wait`
 

@@ -4,7 +4,7 @@
 
 > Date: 2026-10-17
 > Branch: `refactor/rename-retainpdf` (following `main` at 14dd5547)
-> Changes: [Record of package renaming implementation](./20261016-包改名实现记录.md) which defines `retain-pdf-*`
+> Changes: [Record of package renaming implementation](20261016-package-renaming-implementation-notes.md) which defines `retain-pdf-*`
 
 ## Decision
 

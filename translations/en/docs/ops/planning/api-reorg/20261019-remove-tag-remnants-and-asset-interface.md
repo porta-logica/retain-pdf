@@ -4,7 +4,7 @@
 
 > Date: 2026-10-19
 > Branch: `chore/drop-tags-and-assets`
-> Reason: [Library API Audit](./20261019-书库接口审计.md) A2, B11, B12; The user defined "remove all" in the second and third lines of the [Library API Deletion](./20261019-书库接口删留.md) section.
+> Reason: [Library API Audit](20261019-library-interface-audit.md) A2, B11, B12; The user defined "remove all" in the second and third lines of the [Library API Deletion](20261019-library-interface-removals-and-retentions.md) section.
 
 ## I. Removing Tag Residues
 
@@ -23,7 +23,7 @@ There are no snapshot tests for the description and schema of the AI tool, so th
 
 The frontend has already been refactored in `refactor/drop-document-tags` (the book list only sends `limit`, `offset`, `reading_status`, `collection_id`, and `q`; PATCH only sends `title` and `reading_status`). See the latest section of [Frontend Handoff](../../../core/frontend/backend-changes-handoff.md).
 
-**Step not yet completed:** After the frontend and AI stop sending these fields, add `deny_unknown_fields` to `ListDocumentsQuery` and `PatchDocumentInput` to reject unknown fields (400, according to the rules in [Rejecting Unknown Fields in Request Bodies 400](./20261019-任务接口规矩和删留.md)). This will not be done this time, but will be done separately after both branches are merged into `main`.
+**Step not yet completed:** After the frontend and AI stop sending these fields, add `deny_unknown_fields` to `ListDocumentsQuery` and `PatchDocumentInput` to reject unknown fields (400, according to the rules in [Rejecting Unknown Fields in Request Bodies 400](20261019-task-interface-rules-and-removals.md)). This will not be done this time, but will be done separately after both branches are merged into `main`.
 
 ## II. Deleting `POST /api/v1/assets` and `GET /api/v1/assets/:asset_id`
 

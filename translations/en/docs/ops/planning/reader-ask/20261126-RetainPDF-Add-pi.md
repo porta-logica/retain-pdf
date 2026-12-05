@@ -2,9 +2,9 @@
 
 ## RetainPDF + pi: Using pi as a Second Built-in Agent
 
-2026-11-26, branch `feat/pi-agent`. Following the second part of the [ACP official registration form](./20261126-ACP官方登记表.md), "Using pi as our own agent":
+2026-11-26, branch `feat/pi-agent`. Following the second part of the [ACP official registration form](20261126-ACP-Official-Registry.md), "Using pi as our own agent":
 User set it to **do** on 2026-11-26, initially using the pi-acp wrapper script (step 2 in the plan) without replacing the built-in Python agent.
-See [docs/api/16-AI/01-阅读页提问.md](../../../api/16-AI/01-阅读页提问.md) for usage of the interface, specifically the "RetainPDF + pi" section.
+See [docs/api/16-AI/01-阅读页提问.md](../../../api/16-AI/01-Ask%20Questions%20on%20the%20Reading%20Page.md) for usage of the interface, specifically the "RetainPDF + pi" section.
 
 ## What has been done
 
@@ -78,7 +78,7 @@ What is not locked down (known):
 
 ## Actual testing (with a real model, compared to the built-in Python agent)
 
-On 2026-11-26. Start a temporary backend (this branch's `rust_api`, port 41150, temporary data directory: the database is copied with `sqlite3 .backup`, only one task is copied - and compared to the [built-in agent reading](./20261125-自带agent读书.md) for the same 70-page paper; your own API key; does not touch the developer's development stack on port 41000),
+On 2026-11-26. Start a temporary backend (this branch's `rust_api`, port 41150, temporary data directory: the database is copied with `sqlite3 .backup`, only one task is copied - and compared to the [built-in agent reading](20261125-Read-with-Built-in-Agent.md) for the same 70-page paper; your own API key; does not touch the developer's development stack on port 41000),
 Store the keys for claude-haiku-5-5 and qwen3.8-flash in the temporary credential store, **connect to `retainpdf` and `retainpdf-pi` through the backend ACP bridge (WebSocket)**,
 The handshake parameters are the same as the frontend (`model`, `base_url`, `api_protocol`, `thinking=low`, `credential_ref`, `job_id`). Locally, pi 1.1.0, pi-acp 0.0.35.
 Each question starts a new session, waits 1 second after `session/new` and then asks; questions with text include the source in the format of the frontend's `anchorPromptBlocks`. Delete the temporary data directory after running.

@@ -5,7 +5,7 @@
 > Date: 2026-10-18
 > Branch: `docs/jobs-api-audit` (Documentation only, no code changes)
 > Scope: 40 endpoints under `/jobs`, plus `POST /uploads`, `POST /translate/bundle`, and `GET /documents/:id/jobs`
-> Details (for each item, including location, current status, suggestion, and impact on frontend): [A: Task Creation and Management](./20261018-任务接口审计明细/A-任务本身与建任务.md), [B: Operations and Progress](./20261018-任务接口审计明细/B-操作与进度.md), [C: Files, Reading, Data, and AI Content](./20261018-任务接口审计明细/C-文件阅读数据AI.md), [D: Reports and Translations](./20261018-任务接口审计明细/D-报告与译文.md)
+> Details (for each item, including location, current status, suggestion, and impact on frontend): [A: Task Creation and Management](20261018-task-interface-audit-details/A-task-creation-and-task-itself.md), [B: Operations and Progress](20261018-task-interface-audit-details/B-operations-and-progress.md), [C: Files, Reading, Data, and AI Content](20261018-task-interface-audit-details/C-file-reading-data-AI.md), [D: Reports and Translations](20261018-task-interface-audit-details/D-reports-and-translations.md)
 
 ## How to Proceed
 

@@ -3,7 +3,7 @@
 # Task and File Interface Organization Plan (Draft)
 
 > Date: 2026-10-15
-> Related: [Modular Monolith Decomposition Plan](./20261015-模块化单体拆包规划.md)
+> Related: [Modular Monolith Decomposition Plan](20261015-modular-monolith-package-splitting-plan.md)
 > Status: **Plan Finalized** (All undecided items from Section 7 finalized on 2026-10-15). The file export (Section 3) has been implemented and can be found in the `refactor/api-files` branch; all other types of interfaces have not been modified.
 > Correction (Implemented on 2026-10-15): The cover, thumbnail, and preview images are generated as JPEGs, and the file names use the `.jpg` extension, not `.png`.
 > Scope: The 50 interfaces under `/jobs`, the file interfaces for books (documents), and their old aliases (`/ocr/jobs/*`, `/library/books/:id/cover|thumbnail`). Other interfaces are listed in the appendix at the end of this document and will be organized in the next iteration.

@@ -2,7 +2,7 @@
 
 # Faster Loading of Large Books: Page Loading Without Waiting for All Data Blocks
 
-2026-11-03. Following [Improvements to the Reading Page: Addressing the Most Painful Issues](./20261103-阅读页先修最烦的几处.md).
+2026-11-03. Following [Improvements to the Reading Page: Addressing the Most Painful Issues](20261103-Fix%20the%20Most%20Annoying%20Issues%20on%20the%20Reading%20Page%20First.md).
 
 ## Measured Performance
 

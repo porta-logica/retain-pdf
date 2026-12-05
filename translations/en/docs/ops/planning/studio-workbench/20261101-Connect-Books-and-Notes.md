@@ -2,7 +2,7 @@
 
 # Connecting Books and Notes (2026-11-01)
 
-Following up on [the idea from 2026-10-27](./20261027-笔记知识库翻译一体化设想.md). We discussed several things and made some decisions, took the first step, and outlined the approach for the second step.
+Following up on [the idea from 2026-10-27](20261027-Integrated-Translation-for-Notes-and-Knowledge-Base-Concept.md). We discussed several things and made some decisions, took the first step, and outlined the approach for the second step.
 
 ## Decisions Made:
 

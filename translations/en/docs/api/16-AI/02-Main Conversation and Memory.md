@@ -11,7 +11,7 @@ Design and phasing: [Main conversation, side conversations and memory](../../../
 - Everything is wrapped in `{code, message, data}`; unknown fields in the request body or query parameters give `400`.
 - **Disabled in multi-user mode** (website accounts get `404`): global conversations and memories have no ownership column. Single-machine use works as usual.
 - Not synced to other devices; included in backups along with the database.
-- The v39 per-book Q&A records ([Reading page questions](./01-阅读页提问.md), "Q&A records") are **kept read-only** and not migrated; the new frontend no longer writes to them.
+- The v39 per-book Q&A records ([Reading page questions](01-Ask%20Questions%20on%20the%20Reading%20Page.md), "Q&A records") are **kept read-only** and not migrated; the new frontend no longer writes to them.
 
 ## Endpoints
 

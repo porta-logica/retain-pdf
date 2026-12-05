@@ -4,7 +4,7 @@
 
 > Date: 2026-10-19
 > Branch: `fix/document-metadata-and-entries`
-> Source: [Book Repository Interface Audit](./20261019-书库接口审计.md) Sections 2, 5, 6, 9 (Metadata section), Details C1, C2, C3, C4, C5, C7, C9, C10
+> Source: [Book Repository Interface Audit](20261019-library-interface-audit.md) Sections 2, 5, 6, 9 (Metadata section), Details C1, C2, C3, C4, C5, C7, C9, C10
 
 ## Changes Made
 
@@ -23,7 +23,7 @@
 - **How to handle legacy data (C2):** The `document_title_state` table, which stores the source of the book title, was introduced in v12. Books with manually edited titles before v12 have no source record and are read as `filename`. Simply changing the logic to only look at the source would cause these books to be automatically renamed. Therefore, a migration v28 has been added: When upgrading, if a book has no source record and the title is not equal to "filename without `.pdf`", a `user` and lock will be added to the record. This will only run once. After that, books without a source record and whose titles do not match the filename should be automatically renamed.
    Books that have already been renamed and resubmitted before the upgrade and manually edited books cannot be distinguished. These will be treated as manually edited books, similar to how they were treated before the upgrade: they will not be automatically renamed, and users can rename them manually.
 - **Not changing the behavior of overwriting `source_filename` on resubmission:** This is related to correctness audit 2-#10 (resubmission overwrites page numbers and byte counts, and filename), and only the check for the filename is being removed.
-- **Original PDF not found on disk still returns a regular 404:** If the original PDF was available when uploaded, it is considered lost if it is not found. It will not be "generated later," which is consistent with how the original of a book returns 404 if it has not yet been generated (see [returning 404 when not yet generated](./20261019-还没产出返回404实现记录.md)). The suggested 409 `artifacts_missing` is not implemented.
+- **Original PDF not found on disk still returns a regular 404:** If the original PDF was available when uploaded, it is considered lost if it is not found. It will not be "generated later," which is consistent with how the original of a book returns 404 if it has not yet been generated (see [returning 404 when not yet generated](20261019-return-404-when-not-yet-produced-implementation-notes.md)). The suggested 409 `artifacts_missing` is not implemented.
 - **413 will not be changed:** `DOCUMENT_METADATA_SOURCE_TOO_LARGE` is a size issue, so the 413 error will remain, but a reason will be added.
 - **422 → 409:** If the normalized document is corrupted or there is no available book title, it's considered "retry OCR / the request will succeed if OCR is performed again," which is classified as 409 according to the division of 400/409.
 - **`OCR_JOB_NOT_FOUND`:** The top-level `code` may be visible to the frontend and older clients, so it will not be changed. The `error.code` is renamed to avoid it being interpreted as the error for reusing OCR when creating a task (which includes `can_fallback_to_ocr`).

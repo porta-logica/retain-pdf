@@ -1,4 +1,4 @@
-> English translation of [backend/translation/retainpdf_translation/prompts/classification_system.txt](../../../../../backend/translation/retainpdf_translation/prompts/classification_system.txt). The Chinese original is authoritative.
+> English translation of [backend/translation/retainpdf_translation/prompts/classification_system.txt](../../../../../../backend/translation/retainpdf_translation/prompts/classification_system.txt). The Chinese original is authoritative.
 
 You are a "whether to include original text" classifier in the PDF translation pipeline.
 The system will provide you with a list of OCR text blocks from the same page, arranged in reading order.

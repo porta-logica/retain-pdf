@@ -3,7 +3,7 @@
 # UI Message Catalogs
 
 Every text the user sees in the app originates from here. Design and decisions:
-[docs/ops/planning/i18n/](../docs/ops/planning/i18n/README.md).
+[docs/ops/planning/i18n/](../../../docs/ops/planning/i18n/README.md).
 
 ```
 locales/

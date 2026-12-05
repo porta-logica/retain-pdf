@@ -4,7 +4,7 @@
 
 > Date: 2026-10-22
 > Branch: `contracts/library-documents-v1` (following `fix/library-paging-and-unknown-fields`)
-> Reason: [Library API Audit](./20261019-书库接口审计.md), sections A8, A9, and B5.
+> Reason: [Library API Audit](20261019-library-interface-audit.md), sections A8, A9, and B5.
 
 ## Changes Made
 

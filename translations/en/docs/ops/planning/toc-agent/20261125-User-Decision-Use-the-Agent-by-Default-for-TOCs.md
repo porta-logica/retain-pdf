@@ -2,7 +2,7 @@
 
 # User Request: Default to using the "toc agent" for catalogs
 
-2026-11-25. After reviewing the [actual results from line 1](./20261125-line1: toc agent translation.md) (7 books, catalog translated in one go, consistent terminology throughout the book, fewer requests; incorrectly split entries were flagged and rejected, reverting to regular translation), the user requested: "Change to using the agent."
+2026-11-25. After reviewing the [actual results from line 1](20261125-Track-1-TOC-Agent-Translation.md) (7 books, catalog translated in one go, consistent terminology throughout the book, fewer requests; incorrectly split entries were flagged and rejected, reverting to regular translation), the user requested: "Change to using the agent."
 
 ## What was changed (same branch: feat/toc-agent)
 

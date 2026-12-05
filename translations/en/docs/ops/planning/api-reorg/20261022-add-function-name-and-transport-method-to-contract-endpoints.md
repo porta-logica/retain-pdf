@@ -6,7 +6,7 @@
 
 **Branch:** `contracts/client-names-phase0`
 
-**Approach:**  Leveraging the frontend's [function for generating frontend request functions from contracts](../api-client-codegen/20261022-从契约生成前端请求函数.md) (Section 3.1, Section 6).  This document focuses on the backend changes and consistency checks.
+**Approach:**  Leveraging the frontend's [function for generating frontend request functions from contracts](../api-client-codegen/20261022-Generate%20Frontend%20Request%20Functions%20from%20Contracts.md) (Section 3.1, Section 6).  This document focuses on the backend changes and consistency checks.
 
 ## Changes Made
 

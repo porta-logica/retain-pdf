@@ -2,7 +2,7 @@
 
 # Title Size Relative to Body Text (2026-11-22)
 
-From the list of typesetting details ( [20261122-排版细节清单](./20261122-排版细节清单.md) ), item 3 under "Font Size Relationships": Sub-section titles are smaller than the body text after scaling.
+From the list of typesetting details ( [20261122-排版细节清单](20261122-Typesetting%20Details%20Checklist.md) ), item 3 under "Font Size Relationships": Sub-section titles are smaller than the body text after scaling.
 On the same day, I also verified the remaining items under "Left and Right Alignment Stretches Kerning Too Much" (Level 1), see the end of this document.
 
 ## Problem

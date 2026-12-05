@@ -3,7 +3,7 @@
 # retainpdf-translation-classic
 
 A standard translation engine (`import retainpdf_translation_classic`), separated from the `retainpdf-translation` translation package on 2026-11-20.
-(The rationale for splitting the translation package into a base and two engines is described in [this document](../../docs/ops/planning/translation-package/20261120-翻译包拆成底座和两个引擎.md)).
+(The rationale for splitting the translation package into a base and two engines is described in [this document](../../docs/ops/planning/translation-package/20261120-Split%20the%20Translation%20Package%20into%20a%20Base%20Layer%20and%20Two%20Engines.md)).
 This engine is used when the task's `translation.engine` is set to `legacy` (default).
 
 - Responsibilities: Batch processing in chunks (`workflow/book_flow.py`, `workflow/batching/`, `workflow/scheduling/`, `llm/shared/orchestration/`),

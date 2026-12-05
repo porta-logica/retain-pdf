@@ -2,9 +2,9 @@
 
 # Rule Correction for Splitting Entries (for books with a table of contents)
 
-2026-11-25. [First step for splitting table of contents entries](./20261125-目录页拆条目第一步.md) has only been adjusted for one book (`20261125022856-16ddda`);
-[Measurement from line 1](./20261125-线1：目录agent翻译.md) revealed that two books were split incorrectly (the table of contents agent flagged them, but they were returned to regular translation, and the splitting itself was incorrect).
-This time, we're using the 13 books identified in [Initial Assessment](./20261125-D0摸底.md) as a regression set, examining the text layer of each book, and adjusting the rules in `ocr/document_schema/toc_pages.py`.
+2026-11-25. [First step for splitting table of contents entries](20261125-First-Step-Splitting-TOC-Page-Entries.md) has only been adjusted for one book (`20261125022856-16ddda`);
+[Measurement from line 1](20261125-Track-1-TOC-Agent-Translation.md) revealed that two books were split incorrectly (the table of contents agent flagged them, but they were returned to regular translation, and the splitting itself was incorrect).
+This time, we're using the 13 books identified in [Initial Assessment](20261125-D0-Initial-Assessment.md) as a regression set, examining the text layer of each book, and adjusting the rules in `ocr/document_schema/toc_pages.py`.
 We are only recording the quantity and formatting, not the book title or the text within the book.
 
 ## What went wrong

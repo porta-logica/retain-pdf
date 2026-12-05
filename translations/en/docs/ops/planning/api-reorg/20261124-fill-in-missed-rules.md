@@ -4,7 +4,7 @@
 
 > Date: 2026-11-24
 > Branch: `fix/api-rule-gaps`
-> Cause: Based on the four rules defined for task APIs and the actions taken to remove or retain certain data (see [Task API Rules and Data Management](20261019-任务接口规矩和删留.md)), several inconsistencies were identified during audits. This change focuses on addressing these gaps, adding functionality where missing, and leaving existing functionality unchanged.
+> Cause: Based on the four rules defined for task APIs and the actions taken to remove or retain certain data (see [Task API Rules and Data Management](20261019-task-interface-rules-and-removals.md)), several inconsistencies were identified during audits. This change focuses on addressing these gaps, adding functionality where missing, and leaving existing functionality unchanged.
 
 ## Changes Made
 
@@ -16,7 +16,7 @@
 | `GET /jobs/{job_id}/files/internal/{name}` - Registered artifact is a directory (`retainpdf-jobs/src/files/downloads/files.rs`) | 409, `details` is `{}` | 409 + `artifact_is_directory`.  The `internal/` paths that are now exposed are files, which is the normal case. This is a fallback for exceptional situations. |
 | `retry-stage stage=translation` - Restoring OCR sub-task artifacts for failed books, CAS failure during write back (`retainpdf-jobs/src/actions/streamed_ocr_artifacts.rs`) | 409, `details` is `{}` | Same two types of responses as a retry:  "job_active" if the task is already queued or running; "stale_resolution" if the task is in a terminal state but not the one that was read. Uses the existing two values, which the frontend `ACTION_CONFLICT_MESSAGES` already recognizes. |
 
-The reasons for these errors are documented in the [Authentication and Errors](../../../api/00-约定/02-认证与错误.md) section (two lines added to the task operation table, and a new section "Other 409 Reasons" added).
+The reasons for these errors are documented in the [Authentication and Errors](../../../api/00-Conventions/02-Authentication%20and%20Errors.md) section (two lines added to the task operation table, and a new section "Other 409 Reasons" added).
 
 The following 409 errors, which are outside the scope of this audit and were not addressed in this change (to be addressed later), still return `{}` in the `details` field: `job_loading` for old tasks, the event source in `progress/event_feed/files.rs` is not a file, the specified `job_id` when creating a task already exists (`submit.rs`), several places in the model request interface (`model_requests_api.rs`), and tag name conflicts (`library/src/tags.rs`).
 

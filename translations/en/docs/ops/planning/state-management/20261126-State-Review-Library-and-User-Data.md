@@ -2,15 +2,15 @@
 
 # State Analysis: Book Repository and User Data (2026-11-26)
 
-> Appendix, belonging to [Backend State Management Design](./20261126-后端状态管理设计.md). Scope: Book repository entries, translation versions, question records, glossary, credentials, backups, and synchronization.
+> Appendix, belonging to [Backend State Management Design](20261126-Backend-State-Management-Design.md). Scope: Book repository entries, translation versions, question records, glossary, credentials, backups, and synchronization.
 > The original text is a read-only analysis from a proxy agent on 2026-11-26, snapshot 076ec527a. Only the local paths have been removed and the titles standardized; the conclusions remain unchanged.
 > **The verification status, severity, and which step in the roadmap each issue belongs to are determined by the "Issue List" in the main file.** The "Reproduce / Read Code / Guess" entries in this document are self-assessments made during the analysis.
 > Issue 1 in this document (deleting books without upload records during startup) has been fixed: the local main branch 223267ee8 has been changed to only count and not delete. The original description is preserved below.
-> "Previous version" refers to [Translation Status Review](../translation-state/20261126-翻译状态审查.md).
+> "Previous version" refers to [Translation Status Review](../translation-state/20261126-Translation%20Status%20Review.md).
 
 Original title: User Data State Analysis: Book Repository, Reading, Question Answering, Glossary, Credentials, Settings, Accounts, Backup (2026-11-26)
 
-Read-only review, snapshot `retain-pdf-audit` @ 076ec527a. Following the translation status review ([Translation Status Review](../translation-state/20261126-翻译状态审查.md)),
+Read-only review, snapshot `retain-pdf-audit` @ 076ec527a. Following the translation status review ([Translation Status Review](../translation-state/20261126-Translation%20Status%20Review.md)),
 items mentioned there (block state, breakpoints, fingerprints, Windows disk writing) will not be repeated. The evidence level remains the same: **Reproduce / Read Code / Guess**.
 
 The following paths omit the prefix: `db/` = `database/retainpdf-db/src/db/`, `lib/` = `backend/packages/retainpdf-library/src/`,

@@ -4,7 +4,7 @@
 
 > Date: 2026-10-16
 > Branch: `refactor/jobs-crate-prep` (following `main` a34ae46e)
-> Reason: Both tasks and the library need to be separated. User request received on 2026-10-16. The architecture check contains over 100 instances where the paths `services/jobs` and `services/library` are directly written. If a single instance is missed when moving code, the rule will silently fail to check anything. Therefore, the process will be done in two steps: first, only the checks will be modified without moving any code; then, the code will be moved.  The decision of which package each task belongs to is detailed in [Decision on Assigning Tasks to Task Packages](./20261016-建任务归任务包的决定.md)
+> Reason: Both tasks and the library need to be separated. User request received on 2026-10-16. The architecture check contains over 100 instances where the paths `services/jobs` and `services/library` are directly written. If a single instance is missed when moving code, the rule will silently fail to check anything. Therefore, the process will be done in two steps: first, only the checks will be modified without moving any code; then, the code will be moved.  The decision of which package each task belongs to is detailed in [Decision on Assigning Tasks to Task Packages](20261016-decision-to-put-task-creation-in-task-package.md)
 
 ## What was done
 

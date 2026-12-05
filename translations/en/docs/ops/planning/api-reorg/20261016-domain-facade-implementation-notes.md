@@ -4,7 +4,7 @@
 
 > Date: 2026-10-16
 > Branch: `refactor/api-facades`
-> Plan: [Modular Monolith Decomposition Plan](./20261015-模块化单体拆包规划.md) Section 3 (9 packages), and the second part of Section 6, Step 5: "Only one facade per domain."
+> Plan: [Modular Monolith Decomposition Plan](20261015-modular-monolith-package-splitting-plan.md) Section 3 (9 packages), and the second part of Section 6, Step 5: "Only one facade per domain."
 
 ## Previous State
 

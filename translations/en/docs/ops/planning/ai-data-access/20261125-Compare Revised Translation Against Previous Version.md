@@ -4,7 +4,7 @@
 
 > Date: 2026-11-25
 > Branch: `feat/revision-expected-text`
-> Reason: [How does the AI obtain the book data?](./20261124-AI怎么拿到书的数据.md) Step 3: Add `PATCH` with `expected_translated_text`. The server compares the old translation.
+> Reason: [How does the AI obtain the book data?](20261124-How%20AI%20Accesses%20Book%20Data.md) Step 3: Add `PATCH` with `expected_translated_text`. The server compares the old translation.
 > Remove the competition window between the agent's "read-then-write" process. User started working on this on 2026-11-25.
 
 ## Why not use the existing `expected_generation`?

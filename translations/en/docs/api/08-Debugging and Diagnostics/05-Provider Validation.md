@@ -8,8 +8,8 @@ Starting November 24, 2026, this section merges content from `docs/core/api/inde
 
 | API Endpoint | Description |
 |---|---|
-| `GET /api/v1/providers/ocr` | List of OCR service providers (unpaginated). See [OCR Provider List](../03-OCR/01-provider-list.md) |
-| `GET /api/v1/providers/error-codes` | Directory of service provider error codes (updated November 23, 2026). See [Service Provider Error Codes](03-service-provider-error-codes.md) |
+| `GET /api/v1/providers/ocr` | List of OCR service providers (unpaginated). See [OCR Provider List](../03-OCR/01-Provider%20List.md) |
+| `GET /api/v1/providers/error-codes` | Directory of service provider error codes (updated November 23, 2026). See [Service Provider Error Codes](03-Provider%20Error%20Codes.md) |
 | `POST /api/v1/providers/mineru/validate-token` | Validate MinerU token |
 | `POST /api/v1/providers/paddle/validate-token` | Validate Paddle token |
 | `POST /api/v1/providers/deepseek/validate-token` | Validate DeepSeek translation API key (the request body can include `base_url`, `model`, and `api_protocol`, using the same endpoint name as before). |
@@ -195,6 +195,6 @@ Separate the validation interface from the client used for running actual tasks 
 
 These interfaces are "pre-validation checks". If authentication problems still occur during runtime, the failure diagnosis process will continue to identify the cause (e.g., MinerU `A0202` invalid Token, `A0211` Token expired). These interfaces provide early detection and prevention, while runtime failure diagnosis provides a fallback for identifying the cause.
 
-A separate directory contains the upstream error codes for each provider (meaning, user-facing messages, how we handle them in runtime, and whether the official documentation matches). This directory is located at `GET /api/v1/providers/error-codes` (2026-11-23, signed, contract `provider-error-codes.v1`), see [Provider Error Codes Interface](03-服务商错误码.md) and [Provider Error Codes](../../reference/error-codes/README.md). The validation interface previously reported all 429 errors as "Available (currently rate-limited)"; starting 2026-11-23, they are separated by business code (section 3.1).  Missing gaps for the same issue in the translation side are also documented in that directory.
+A separate directory contains the upstream error codes for each provider (meaning, user-facing messages, how we handle them in runtime, and whether the official documentation matches). This directory is located at `GET /api/v1/providers/error-codes` (2026-11-23, signed, contract `provider-error-codes.v1`), see [Provider Error Codes Interface](03-Provider%20Error%20Codes.md) and [Provider Error Codes](../../reference/error-codes/README.md). The validation interface previously reported all 429 errors as "Available (currently rate-limited)"; starting 2026-11-23, they are separated by business code (section 3.1).  Missing gaps for the same issue in the translation side are also documented in that directory.
 
-See [Provider Probing and Usage](../../ops/planning/api-reorg/20261022-服务商探测与用量.md) for solutions and trade-offs.
+See [Provider Probing and Usage](../../ops/planning/api-reorg/20261022-provider-probing-and-usage.md) for solutions and trade-offs.

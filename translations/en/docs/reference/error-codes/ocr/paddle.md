@@ -45,4 +45,4 @@
 
 ## Related Documentation
 
-- [`docs/reference/ocr/PaddleOCR/错误码.md`](../../../../docs/reference/ocr/PaddleOCR/错误码.md)
+- [`docs/reference/ocr/PaddleOCR/错误码.md`](../../ocr/PaddleOCR/Error%20Codes.md)

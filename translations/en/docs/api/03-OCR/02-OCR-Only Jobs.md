@@ -3,7 +3,7 @@
 # OCR-Only Tasks
 
 > The `/ocr/jobs/…` endpoints have been removed (returning 404) as of 2026-10-18. OCR-only tasks now use the same `/jobs` endpoint as other tasks, but with `workflow` set to `ocr`.
-> See the mapping of the 8 types of endpoints under `/jobs/{job_id}` in [Task Interface Classification](../01-任务/04-任务接口分类.md).  See the complete list of endpoints in [API Directory](../00-接口目录.md).
+> See the mapping of the 8 types of endpoints under `/jobs/{job_id}` in [Task Interface Classification](../01-Jobs/04-Job%20Endpoint%20Categories.md).  See the complete list of endpoints in [API Directory](../00-API%20Index.md).
 
 ## Creation
 

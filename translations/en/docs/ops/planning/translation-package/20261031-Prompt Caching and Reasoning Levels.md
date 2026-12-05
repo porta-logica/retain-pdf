@@ -2,7 +2,7 @@
 
 # Prompt Caching and Thinking Levels
 
-2026-10-31, following up on [Speeding up Basic Translation](./20261031-普通翻译提速.md). After researching four Sonnet proxy agents (open-source PDF translation, Anthropic API, our internal time costs, and long-tail latency with commercial products), the user concluded: "Caching is important, and do everything else as I've instructed."
+2026-10-31, following up on [Speeding up Basic Translation](20261031-Speeding%20Up%20Standard%20Translation.md). After researching four Sonnet proxy agents (open-source PDF translation, Anthropic API, our internal time costs, and long-tail latency with commercial products), the user concluded: "Caching is important, and do everything else as I've instructed."
 
 ## Findings
 

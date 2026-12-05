@@ -3,10 +3,10 @@
 # Rust API Specification (Entry Point Moved)
 
 As of November 24, 2026, the API documentation is located at `docs/api/`. This location will no longer contain API content.
-(The decision can be found at [API Documentation to use docs/api](../../docs/ops/planning/api-reorg/20261124-接口文档以docs-api为准.md)):
+(The decision can be found at [API Documentation to use docs/api](../../docs/ops/planning/api-reorg/20261124-use-docs-api-as-source-of-truth-for-interface-documentation.md)):
 
 - **External API Usage** (envelope, authentication, error codes, request and response formats for each API): [docs/api/](../../docs/api/README.md).
-  A complete list of APIs can be found in [API Directory](../../docs/api/00-接口目录.md) (generated from the endpoint registration table `src/app/endpoints.rs` and the routing tables).
+  A complete list of APIs can be found in [API Directory](../../docs/api/00-API%20Index.md) (generated from the endpoint registration table `src/app/endpoints.rs` and the routing tables).
 - **Internal Design** (Rust/Python division of labor, configuration, storage, events, implementation notes): [docs/core/api/](../../docs/core/api/README.md).
 - The previously domain-specific `docs/api-spec/*.md` files have been cleared, leaving only a [README](docs/api-spec/README.md).
 

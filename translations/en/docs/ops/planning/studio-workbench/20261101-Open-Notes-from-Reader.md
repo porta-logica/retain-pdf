@@ -2,7 +2,7 @@
 
 # Notes from the Reading Page (2026-11-01)
 
-Following up on [combining books and notes](./20261101-书和笔记接在一起.md). The user wants to be able to directly access notes from the reading page, allowing them to read and take notes simultaneously.  The current workflow of "extract -> notes -> return to the original text" is inefficient.
+Following up on [combining books and notes](20261101-Connect-Books-and-Notes.md). The user wants to be able to directly access notes from the reading page, allowing them to read and take notes simultaneously.  The current workflow of "extract -> notes -> return to the original text" is inefficient.
 
 ## Decisions Made
 

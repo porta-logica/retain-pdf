@@ -2,7 +2,7 @@
 
 # Database Redesign: Overall Plan
 
-2026-11-20. User: "I feel like the database needs a major overhaul because it's too messy and disorganized right now." The previous cleanup efforts ([Database Cleanup](../database-cleanup/20261120-数据库整理.md): deleting obsolete tables, slimming down the database, taking snapshots of table structures) were just for cleaning up. This is a complete redesign.
+2026-11-20. User: "I feel like the database needs a major overhaul because it's too messy and disorganized right now." The previous cleanup efforts ([Database Cleanup](../database-cleanup/20261120-Database%20Cleanup.md): deleting obsolete tables, slimming down the database, taking snapshots of table structures) were just for cleaning up. This is a complete redesign.
 
 ## User Requirements
 

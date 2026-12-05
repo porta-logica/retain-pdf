@@ -70,18 +70,18 @@ Task Execution:
 
 OCR Providers:
 
-- Upload limits: `RUST_API_MINERU_MAX_BYTES` (`209715200`), `RUST_API_MINERU_MAX_PAGES` (`600`), `RUST_API_PADDLE_MAX_BYTES` (`104857600`), `RUST_API_PADDLE_MAX_PAGES` (`999`). External descriptions are in [Limits](../../api/00-约定/04-限制.md).
+- Upload limits: `RUST_API_MINERU_MAX_BYTES` (`209715200`), `RUST_API_MINERU_MAX_PAGES` (`600`), `RUST_API_PADDLE_MAX_BYTES` (`104857600`), `RUST_API_PADDLE_MAX_PAGES` (`999`). External descriptions are in [Limits](../../api/00-Conventions/04-Limits.md).
 - MinerU: `RUST_API_MINERU_BASE_URL` (`https://mineru.net`), `…_REQUEST_TIMEOUT_SECS`, `…_UPLOAD_TIMEOUT_SECS`, `…_DOWNLOAD_TIMEOUT_SECS`, `…_POLL_RETRY_LIMIT`, `…_POLL_RETRY_BASE_DELAY_SECS`, `…_POLL_RETRY_MAX_DELAY_SECS`, `…_BUNDLE_DOWNLOAD_RETRY_LIMIT`, `…_BUNDLE_DOWNLOAD_BASE_DELAY_SECS`, `…_BUNDLE_READY_RETRY_LIMIT`, `…_BUNDLE_READY_BASE_DELAY_SECS`, `…_BUNDLE_READY_TIMEOUT_CAP_SECS`, `…_BUNDLE_RETRY_MAX_DELAY_SECS`, `…_WAITING_FILE_GRACE_SECS`.
 - Paddle: `RUST_API_PADDLE_BASE_URL` (`https://paddleocr.aistudio-app.com`), `…_REQUEST_TIMEOUT_SECS`, `…_DOWNLOAD_TIMEOUT_SECS`, `…_REQUEST_RETRY_ATTEMPTS`, `…_REQUEST_RETRY_BASE_DELAY_MILLIS`, `…_MAX_INPUT_IMAGES`. `RETAIN_PADDLE_DEFAULT_MODEL` is a shared default model override for both Rust and Python. `RUST_API_PADDLE_DEFAULT_MODEL` is a compatibility alias for the former.
 - Provider list: `RETAIN_OCR_PROVIDER_CONFIG` (shared by Rust and Python, default `backend/config/ocr_providers.json`); `RUST_API_OCR_PROVIDER_CONFIG` is a compatibility alias if the former is not set.
 - DeepSeek: `RUST_API_DEEPSEEK_BASE_URL` (`https://api.deepseek.com/v1`), `RUST_API_DEEPSEEK_BALANCE_URL` (`https://api.deepseek.com/user/balance`).
-- Key verification: `RUST_API_PROVIDER_PROBE_TIMEOUT_SECS` (`20`, formerly `RUST_API_DEEPSEEK_PROBE_TIMEOUT_SECS`), `RUST_API_ALLOW_PRIVATE_PROVIDER_URLS`. External description is in [Provider Verification](../../api/08-调试诊断/05-服务商校验.md).
+- Key verification: `RUST_API_PROVIDER_PROBE_TIMEOUT_SECS` (`20`, formerly `RUST_API_DEEPSEEK_PROBE_TIMEOUT_SECS`), `RUST_API_ALLOW_PRIVATE_PROVIDER_URLS`. External description is in [Provider Verification](../../api/08-Debugging%20and%20Diagnostics/05-Provider%20Validation.md).
 
 Logging flags `RUST_LOG_FORMAT` and `RUST_API_ACCESS_LOG` are read by `rust_api` itself (not in the `retainpdf-core` configuration), see [Local Development and Configuration](local-dev.md).
 
 ## Upload Handling
 
-External behavior (fields, returns, status codes) are described in [Create Task](../../api/01-任务/01-创建任务.md#上传). Internally:
+External behavior (fields, returns, status codes) are described in [Create Task](../../api/01-Jobs/01-Create%20a%20Job.md#上传). Internally:
 
 - PDF parsing, hashing, file storage, and database writes run on a blocking thread, not occupying the async execution thread.
 - Parsing and Python-based repair have separate capacity limits, managed by a single application-level `UploadService`. This service shares its resources with the main port, the secondary port, separate upload endpoints, and OCR submission endpoints. The repair process (including repairing and then parsing) does not consume a normal parsing quota. The waiting time for both the parsing and repair processes shares a bounded queue; each stage has a time limit. If the queue is full or the timeout is reached, a 503 error is returned.
@@ -113,17 +113,17 @@ The translation worker invokes the upstream model through the Rust executor:
 
 These endpoints, in addition to the `X-API-Key` header, require an `Authorization: Bearer <capability token>`. The token is 64 hexadecimal characters long, bound to a specific job, and issued by the job runtime when the worker starts. The API key of the application is never used as a capability token. There is no interface for issuing tokens: `POST /api/v1/internal/model/jobs/:job_id/capability` is not called and is deprecated. This endpoint is closed to external users.
 
-The token is checked before parsing the request body. If an invalid token is provided, a `401` error is returned without revealing any information about the request body. When a valid token is provided, errors in the request body are handled according to the standard parsing rules (see [Response Format](../../api/00-约定/01-响应格式.md#request-body-parsing)). The response is a raw JSON object (`ModelOperation`), and errors return a standard error format. Timeouts are described in [Limits](../../api/00-约定/04-限制.md#timeouts).
+The token is checked before parsing the request body. If an invalid token is provided, a `401` error is returned without revealing any information about the request body. When a valid token is provided, errors in the request body are handled according to the standard parsing rules (see [Response Format](../../api/00-Conventions/01-Response%20Format.md#request-body-parsing)). The response is a raw JSON object (`ModelOperation`), and errors return a standard error format. Timeouts are described in [Limits](../../api/00-Conventions/04-Limits.md#timeouts).
 
 Messages can include images (starting 2026-11-25): The `content` field can still be a string; when including images, it's a list of OpenAI Chat fragments: `{"type":"text","text":…}` and `{"type":"image_url","image_url":{"url":"data:image/png;base64,…","detail"?:"auto|low|high"}}`. The executor only calls `/chat/completions` and forwards the data.  The rules are: images can only be in the `user` message; only data URLs (png / jpeg / webp / gif, not URLs) are accepted; a maximum of 4 images are allowed per request, with a maximum size of 4 MB per image; the total text size is still limited to 512 KB. The request body limit for this endpoint is `large_body` (24 MB), while the other endpoints have a 2 MB limit. The serialized request for text-only requests is the same as before, and the fingerprint of the request is already stored. Only the fingerprint of the request is stored in the database, not the message content (including images). The Python side's `request_chat_content` checks this before passing it to the executor (`model_wire.executor_accepts_images`), rejects image URLs, system images, and requests with more than 4 images, and returns an error.
 
 ## Metrics Counting
 
-The counters in `/metrics` and the data in `<data_root>/diagnostics/route_usage.json` (`app/route_usage.rs`) are the same: the data starts from the `since` timestamp and is not lost on restart. The file includes `route_stats` (for each key: `status`, `latency_ms` with buckets `le_50`/`le_200`/`le_1000`/`le_5000`/`gt_5000`, `latency_us_sum`, `streaming`), and the `routes` section remains unchanged. The external description is in [Metrics](../../api/08-调试诊断/04-运维指标.md).
+The counters in `/metrics` and the data in `<data_root>/diagnostics/route_usage.json` (`app/route_usage.rs`) are the same: the data starts from the `since` timestamp and is not lost on restart. The file includes `route_stats` (for each key: `status`, `latency_ms` with buckets `le_50`/`le_200`/`le_1000`/`le_5000`/`gt_5000`, `latency_us_sum`, `streaming`), and the `routes` section remains unchanged. The external description is in [Metrics](../../api/08-Debugging%20and%20Diagnostics/04-Operational%20Metrics.md).
 
 ## Client Requirements (in Progress)
 
-The external view is in [In Progress](../../api/02-进度事件/04-实时译文.md).
+The external view is in [In Progress](../../api/02-Progress%20Events/04-Live%20Translation.md).
 
 - **Page Snapshot Interface:** This interface first selects the most recently submitted `translate` pipeline unit for the current page, and then reads the immutable snapshot with the original SHA-256 value equal to the `page_hash` from the `.translation-checkpoints/generation-*` directory. Failing to read this snapshot will result in the translation page file being overwritten.
 - **Order Matters:** The order is intentional: first, write the page snapshot atomically; then, submit the pipeline unit and event; next, send an SSE notification; finally, the client reads the authoritative page. This prevents clients from seeing translations that appear briefly and then disappear due to disconnections or service restarts.
@@ -147,13 +147,13 @@ ReaderLiveTranslationPort.loadPage(jobId, pageIdx)
 ReaderLiveTranslationPort.streamEvents(jobId, cursor)
 ```
 
-The host is responsible for authentication, HTTP/SSE transport, mocking, and converting the online contract into the reader's own DTO. Reusable reader packages should not depend on the API client, should not read the RetainPDF product agreements, and should not branch on the backend's message text.  See the [Reading Interface](../../api/12-阅读/01-阅读接口.md) for details.
+The host is responsible for authentication, HTTP/SSE transport, mocking, and converting the online contract into the reader's own DTO. Reusable reader packages should not depend on the API client, should not read the RetainPDF product agreements, and should not branch on the backend's message text.  See the [Reading Interface](../../api/12-Reading/01-Reading%20API.md) for details.
 
 ## Backup, Restore, and Synchronization
 
 - **Background Tasks:** Database recovery, manual/automatic backups, and a single synchronization cycle are all performed in `tokio::spawn` tasks that run independently of requests. These tasks hold the service lock, the "synchronization pause" guard, and the `running` flag (the drop guard resets the flag). HTTP handler functions only wait for the results, so client disconnections will not release the lock while the background task is still running (2026-10-22).
 - **Restore Process:** The restore process first checks for backups, then creates a "before-restore" safety backup. It prepares a copy for unpacking within a single transaction (upgrading the schema, resetting synchronization accounting, clearing expired PIDs), then checks `restore_blockers` again, and finally uses a single SQLite online backup to bring the copy online. If any of these steps fail, the active library is not touched. The result of the last restore is kept in memory, which is available at `GET /backups` as `last_restore`.
-- **Synchronization APIs:** `GET /backups` and `GET`/`PUT /sync` read and write to SQLite in blocking threads. `PUT /sync` first validates the entire input and then writes it in a single transaction. `POST /sync/test` uses a lightweight WebDAV client (10-second request timeout, no retries, uses a regular PUT for probing files), with an overall 60-second timeout. See [Database Backup](../../api/10-备份/01-数据库备份.md) and [Multi-Device Synchronization](../../api/09-同步/01-多设备同步.md) for more information.
+- **Synchronization APIs:** `GET /backups` and `GET`/`PUT /sync` read and write to SQLite in blocking threads. `PUT /sync` first validates the entire input and then writes it in a single transaction. `POST /sync/test` uses a lightweight WebDAV client (10-second request timeout, no retries, uses a regular PUT for probing files), with an overall 60-second timeout. See [Database Backup](../../api/10-Backups/01-Database%20Backups.md) and [Multi-Device Synchronization](../../api/09-Sync/01-Multi-Device%20Sync.md) for more information.
 
 ## Protocol Name
 

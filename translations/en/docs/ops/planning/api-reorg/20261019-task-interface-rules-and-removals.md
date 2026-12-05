@@ -3,7 +3,7 @@
 # Rules and Deprecations for Task APIs
 
 > Date: 2026-10-19
-> Reason: Section 2 and Section 5 of the [Task API Audit](./20261018-任务接口审计.md) require user confirmation.
+> Reason: Section 2 and Section 5 of the [Task API Audit](20261018-task-interface-audit.md) require user confirmation.
 
 ## Rules
 

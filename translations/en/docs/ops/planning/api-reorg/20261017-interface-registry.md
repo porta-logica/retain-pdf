@@ -4,7 +4,7 @@
 
 > Date: 2026-10-17
 > Branch: `refactor/endpoint-registry` (following `refactor/stored-artifact-exit`)
-> Plan: Section 4, items 1 & 2, and step 8 of the document "[Modular Monolith Decomposition Plan](./20261015-模块化单体拆包规划.md)".
+> Plan: Section 4, items 1 & 2, and step 8 of the document "[Modular Monolith Decomposition Plan](20261015-modular-monolith-package-splitting-plan.md)".
 
 ## Decision
 

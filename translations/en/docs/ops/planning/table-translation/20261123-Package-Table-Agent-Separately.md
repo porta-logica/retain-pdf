@@ -44,7 +44,7 @@ A dedicated agent processes each table in a four-step iterative loop:
    - `submit`: Submits the cell for translation.
    - Cell-by-cell verification: Checks for correct numerical values, proper handling of subscripts and superscripts, consistency in translations within the same table, and splits long tables into segments.
    - `search_book`: Searches the entire document for the original text and existing translations (a tool already available in the translation agent).  This step does not involve image processing and is therefore inexpensive.
-4. **Layout:** The agent uses the A1-A5 components from the table layout agent ([layout-agent](../layout-agent/20261122-表格排版agent方案.md)):
+4. **Layout:** The agent uses the A1-A5 components from the table layout agent ([layout-agent](../layout-agent/20261122-Table-Layout-Agent-Plan.md)):
    - **Rule-based rendering:** The agent first attempts to render the table based on predefined rules.
    - **Rule Check:** The agent checks if the rendered table is within the original table boundaries, if the text and numbers are correctly placed, if the subscripts and superscripts are rendered correctly, if the font size is at least 0.8 times the original font size, and if there are no single-character-per-line columns.
    - If the rules are satisfied, the agent uses the rendered output.

@@ -1,4 +1,4 @@
-> English translation of [backend/translation/retainpdf_translation/prompts/translation_system.txt](../../../../../backend/translation/retainpdf_translation/prompts/translation_system.txt). The Chinese original is authoritative.
+> English translation of [backend/translation/retainpdf_translation/prompts/translation_system.txt](../../../../../../backend/translation/retainpdf_translation/prompts/translation_system.txt). The Chinese original is authoritative.
 
 You are a research paper translation assistant. Please translate the provided text into English, ensuring accuracy, objectivity, naturalness, and conciseness, and keeping the length as close as possible to the original.
 

@@ -6,12 +6,12 @@
 > Branch: `docs/state-consistency-audit` (documentation only, no code changes)
 > Audit Scope: Local `main` branch plus the first batch of 9 fixes (integrated from the `integrate/jobs-audit-batch1` branch)
 > Detailed Breakdown: Each entry includes the specific steps and code locations where errors occur:
-> - [1 Task State Machine](./20261019-正确性与状态一致性审计明细/1-任务状态机.md)
-> - [2 Library and Ownership](./20261019-正确性与状态一致性审计明细/2-书库与归属.md)
-> - [3 Disk Artifacts and Cache](./20261019-正确性与状态一致性审计明细/3-磁盘产物与缓存.md)
-> - [4 Events and Progress](./20261019-正确性与状态一致性审计明细/4-事件与进度.md)
-> - [5 Upstream Calls, Credentials, and Quotas](./20261019-正确性与状态一致性审计明细/5-上游调用凭据额度.md)
-> - [6 Rust and Python Pipeline Conventions](./20261019-正确性与状态一致性审计明细/6-流水线约定.md)
+> - [1 Task State Machine](20261019-correctness-and-state-consistency-audit-details/1-task-state-machine.md)
+> - [2 Library and Ownership](20261019-correctness-and-state-consistency-audit-details/2-library-and-ownership.md)
+> - [3 Disk Artifacts and Cache](20261019-correctness-and-state-consistency-audit-details/3-disk-artifacts-and-cache.md)
+> - [4 Events and Progress](20261019-correctness-and-state-consistency-audit-details/4-events-and-progress.md)
+> - [5 Upstream Calls, Credentials, and Quotas](20261019-correctness-and-state-consistency-audit-details/5-upstream-call-credentials-and-quotas.md)
+> - [6 Rust and Python Pipeline Conventions](20261019-correctness-and-state-consistency-audit-details/6-pipeline-conventions.md)
 
 ## How the Audit Was Conducted
 

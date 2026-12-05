@@ -34,7 +34,7 @@ Verification:
 
 ## Example Issues Found (Not Yet Fixed)
 
-1. ~~**Blocks extending beyond the page edge by one or two points, causing the entire document validation to fail and the task to fail directly.**~~: Fixed (in `fix/ocr-page-overflow-clamp`, see [Clamp OCR bounding boxes slightly exceeding the page edge back into the page](./20261029-OCR框略微超出页边时夹回页内.md)).
+1. ~~**Blocks extending beyond the page edge by one or two points, causing the entire document validation to fail and the task to fail directly.**~~: Fixed (in `fix/ocr-page-overflow-clamp`, see [Clamp OCR bounding boxes slightly exceeding the page edge back into the page](20261029-Clip%20Slightly%20Out-of-Bounds%20OCR%20Boxes%20to%20the%20Page.md)).
 2. The same vertical text is translated as body text by MinerU and as "unknown" and not translated by Paddle (the decision of whether to translate or not is a direct consequence of the adapter).
 3. Spaces are used to concatenate Chinese fragments and lines: "定态薛定谔方 程".
 4. Leading and trailing spaces are removed from code lines, and the indentation is lost.

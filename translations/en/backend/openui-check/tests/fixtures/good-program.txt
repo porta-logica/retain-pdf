@@ -1,4 +1,4 @@
-> English translation of [backend/openui-check/tests/fixtures/good-program.txt](../../../../../backend/openui-check/tests/fixtures/good-program.txt). The Chinese original is authoritative.
+> English translation of [backend/openui-check/tests/fixtures/good-program.txt](../../../../../../backend/openui-check/tests/fixtures/good-program.txt). The Chinese original is authoritative.
 
 ```
 root = Column([title, formula, slider, chart, last], 3)

@@ -4,7 +4,7 @@
 
 > Date: 2026-10-22
 > Branch: `fix/credentials-no-plaintext`
-> Source: [Settings and Platform Interface Audit](./20261022-设置与平台接口审计.md) Section 1, detailed in [A](./20261022-设置与平台接口审计明细/A-服务商密钥与用量.md) items 1, 6, 7, 8 (credentials section), and 10, and [C](./20261022-设置与平台接口审计明细/C-备份同步上传与内部.md) items 11 and 12; User decision documented in [Decision Log](./20261022-设置与平台接口删留.md) (keeping 5 credential interfaces, disallowing `kind` modification via `PUT`, deleting the `capability` functionality).
+> Source: [Settings and Platform Interface Audit](20261022-settings-and-platform-interface-audit.md) Section 1, detailed in [A](20261022-settings-and-platform-interface-audit-details/A-provider-keys-and-usage.md) items 1, 6, 7, 8 (credentials section), and 10, and [C](20261022-settings-and-platform-interface-audit-details/C-backup-sync-upload-and-internal.md) items 11 and 12; User decision documented in [Decision Log](20261022-settings-and-platform-interface-removals-and-retentions.md) (keeping 5 credential interfaces, disallowing `kind` modification via `PUT`, deleting the `capability` functionality).
 
 ## Changes Made
 

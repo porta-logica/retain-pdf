@@ -3,7 +3,7 @@
 # Book Folder
 
 Export the book collection to Markdown format and place it in the `<data directory>/books/` directory. This allows AI (Claude Code, Codex, Gemini CLI, etc.) to directly open, read, and grep the files.
-See the interface list at [Interface Directory · Book](../00-interface-directory/14-book.md). See the planning directory `docs/ops/planning/ai-data-access/` ("How AI can access book data") for the overall plan and subsequent steps.
+See the interface list at [Interface Directory · Book](../00-API%20Index/14-Books.md). See the planning directory `docs/ops/planning/ai-data-access/` ("How AI can access book data") for the overall plan and subsequent steps.
 
 This folder is **derived**: You can delete and re-export it at any time. It is not synchronized or backed up; each device generates its own copy. The files within this folder are read-only; any changes will be overwritten during the next export.
 
@@ -75,7 +75,7 @@ books/
 
 ### Which Version to Read
 
-The same rules apply as for the reading entry point [`GET /documents/{id}/reading`](01-book-and-document.md): The current translation version of the book is displayed. If no version has been selected, the latest version is automatically displayed (page by page). For multiple-range translations, the merged result is displayed. For pages that have not been translated and for books with no available translation, the original text is displayed from the most recent successful OCR task.
+The same rules apply as for the reading entry point [`GET /documents/{id}/reading`](01-Books%20and%20Documents.md): The current translation version of the book is displayed. If no version has been selected, the latest version is automatically displayed (page by page). For multiple-range translations, the merged result is displayed. For pages that have not been translated and for books with no available translation, the original text is displayed from the most recent successful OCR task.
 
 ### Main Text
 

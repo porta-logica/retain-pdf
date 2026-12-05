@@ -8,4 +8,4 @@ File names should follow the format `YYYYMMDD-Topic.md`. New decisions should be
 
 | Date       | Document                        | Content                                                                                                                                                                                             |
 |------------|---------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 2026-11-22 | [Local Network Sharing](./20261122-局域网共享.md) | Why not create an iOS app and instead opt for this approach; dedicated local network gateway, access codes and cookies, key placeholders, management interfaces not exposed on the local network, settings panel; security boundaries. |
+| 2026-11-22 | [Local Network Sharing](20261122-LAN%20Sharing.md) | Why not create an iOS app and instead opt for this approach; dedicated local network gateway, access codes and cookies, key placeholders, management interfaces not exposed on the local network, settings panel; security boundaries. |

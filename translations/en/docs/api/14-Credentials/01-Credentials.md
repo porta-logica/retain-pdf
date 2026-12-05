@@ -4,7 +4,7 @@
 
 Service provider keys (e.g., API keys for translation models, tokens for OCR services) are stored in a backend credential vault. Clients reference these keys using an opaque identifier, `credential_ref`. **Keys are read-only:** No plaintext or recoverable encoded values are returned in any response.
 
-See the [Credentials section of the API documentation](../00-接口目录/03-凭据.md) for a list of available endpoints (available only to administrators in a multi-user environment). The schema for credentials is defined in [`credentials.v1.schema.json`](../../../../../contracts/credentials.v1.schema.json). Implementation details for storage and locking are described in [Internal design of the library and credentials](../../core/api/library-internals.md#凭据库).
+See the [Credentials section of the API documentation](../00-API%20Index/03-Credentials.md) for a list of available endpoints (available only to administrators in a multi-user environment). The schema for credentials is defined in [`credentials.v1.schema.json`](../../../../../contracts/credentials.v1.schema.json). Implementation details for storage and locking are described in [Internal design of the library and credentials](../../core/api/library-internals.md#凭据库).
 
 ## API Endpoints
 
@@ -76,7 +76,7 @@ Returns `{credential, revision}`. `expected_revision` (optional) is used for opt
 - Validation during task creation: Invalid format returns `400 CREDENTIAL_REF_INVALID`, non-existent returns `404 CREDENTIAL_REF_NOT_FOUND`, incorrect `kind` returns `400 CREDENTIAL_KIND_MISMATCH`, incorrect OCR provider returns `400 CREDENTIAL_PROVIDER_MISMATCH`, and inability to read the credential vault returns `500 CREDENTIAL_VAULT_UNAVAILABLE`.
 - Requests that reuse existing OCR products (without performing a full OCR operation) do not require an OCR credential. Inline OCR keys are ignored in these cases.
 - The `request_payload` in task details, events, and diagnostics contains only sanitized requests: inline key fields are always empty strings. The presence of configured keys can be determined by checking the `*_configured` flags (`translation.api_key_configured`, `ocr.mineru_token_configured`, `ocr.paddle_token_configured`). The `credential_ref` itself is not a secret and is returned as is.
-- `GET /providers/ocr`: Each provider's `credential` field describes how to provide credentials: `credential_kind`, `reference_field` (`credential_ref`), `legacy_inline_field` (for compatibility with older inline field names; the `field` attribute is deprecated), `env`, and `required_for`. Providers that do not require credentials have `credential: null`. Do not guess the credential field name based on the provider name; see [OCR Provider List](../03-OCR/01-provider列表.md).
+- `GET /providers/ocr`: Each provider's `credential` field describes how to provide credentials: `credential_kind`, `reference_field` (`credential_ref`), `legacy_inline_field` (for compatibility with older inline field names; the `field` attribute is deprecated), `env`, and `required_for`. Providers that do not require credentials have `credential: null`. Do not guess the credential field name based on the provider name; see [OCR Provider List](../03-OCR/01-Provider%20List.md).
 - Overrides for retries can switch between an inline key and a `credential_ref`. The inline key that is replaced will be discarded before being committed.
 
 ## Inline Keys during Task Creation
@@ -108,7 +108,7 @@ Explicitly updating a managed credential with `PUT` converts it to a user-manage
 | `CREDENTIAL_VAULT_REVISION_CONFLICT` | 409 | Vault-level `expected_revision` is outdated (older client format) |
 | `CREDENTIAL_VAULT_UNAVAILABLE` | 500 | Unable to securely read and validate the credential vault |
 
-- The three `409` errors include a lowercase `error.details.reason` (`credential_in_use`, `credential_revision_conflict`, `credential_vault_revision_conflict`, added on 2026-10-22), see [Authentication and Errors · Reasons for 409 errors for credentials](../00-约定/02-认证与错误.md#凭据的-409-原因). The `details` field is empty for other credential errors.
+- The three `409` errors include a lowercase `error.details.reason` (`credential_in_use`, `credential_revision_conflict`, `credential_vault_revision_conflict`, added on 2026-10-22), see [Authentication and Errors · Reasons for 409 errors for credentials](../00-Conventions/02-Authentication%20and%20Errors.md#凭据的-409-原因). The `details` field is empty for other credential errors.
 - The top-level `code` and `message` fields are for compatibility. New clients should use `error.code`:
 
 ```json

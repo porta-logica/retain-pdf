@@ -2,7 +2,7 @@
 
 # "Progress" Page HUD: Streamlined Design, Information Moved to the Workflow
 
-2026-10-31. After viewing the [Progress Page HUD](./20261031-进度页HUD.md), the user commented: "The cards are too large. Also, there's not enough information on the workflow, and it's all gone."
+2026-10-31. After viewing the [Progress Page HUD](20261031-Progress%20Page%20HUD.md), the user commented: "The cards are too large. Also, there's not enough information on the workflow, and it's all gone."
 
 ## Changes Made
 

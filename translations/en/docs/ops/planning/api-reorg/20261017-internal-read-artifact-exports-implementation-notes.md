@@ -4,7 +4,7 @@
 
 > Date: 2026-10-17
 > Branch: `refactor/stored-artifact-exit` (following `main` at 63502203)
-> Reason: [File Export Implementation Record](./20261015-文件出口实现记录.md) - Item 2: "Not yet done" - Refactor the 12 files on the frozen list to use the new export mechanism.
+> Reason: [File Export Implementation Record](20261015-File%20Export%20Implementation%20Notes.md) - Item 2: "Not yet done" - Refactor the 12 files on the frozen list to use the new export mechanism.
 
 ## What was done
 

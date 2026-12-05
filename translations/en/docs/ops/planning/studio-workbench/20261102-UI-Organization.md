@@ -2,7 +2,7 @@
 
 # Studio Interface Optimization: No Clutter, No Redundancy, Consistent Naming
 
-2026-11-02. Continuing from [Rooted in Notes](./20261102-以笔记为根.md).
+2026-11-02. Continuing from [Rooted in Notes](20261102-Notes-as-the-Foundation.md).
 
 ## The Problem
 

@@ -2,7 +2,7 @@
 
 # Killing Processes Responsible for Output Generation with Process Packages
 
-This is a part of the server-side engineering review L8 (see [Server-Side Engineering Review](./20261024-服务端工程审查.md)).
+This is a part of the server-side engineering review L8 (see [Server-Side Engineering Review](20261024-Backend%20Engineering%20Review.md)).
 
 ## Before
 

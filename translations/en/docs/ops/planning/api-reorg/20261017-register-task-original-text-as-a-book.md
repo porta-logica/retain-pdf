@@ -9,7 +9,7 @@
 ## Decision
 
 User decided on 2026-10-17: Follow the recommended approach and **assign book IDs to tasks that do not have them**, rather than creating a separate address for retrieving the original document based on the task.
-The original document is a file associated with a book (see Section 3.2 of [Task and File Interface Organization](./20261015-任务与文件接口整理.md)). After assigning book IDs:
+The original document is a file associated with a book (see Section 3.2 of [Task and File Interface Organization](20261015-Organize%20Job%20and%20File%20APIs.md)). After assigning book IDs:
 - All tasks will access their original documents through the book's address: `/documents/{book_id}/files/source.pdf`.
 - The old address for retrieving the original document based on the task will be removed in a later iteration.
 

@@ -2,7 +2,7 @@
 
 # Translation Agent Integration with Production (2026-10-30)
 
-User: "Continue, integrate with the production environment." The translation agent performs similarly to the existing DeepSeek process on real documents, with a higher rate of term usage (see [Real Document Testing](./20261030-真实文档实测.md)). The next step is to enable real tasks to use it. Both the old and new systems will coexist, and users can choose which one to use, with the old system being the default, which can be switched back to at any time.
+User: "Continue, integrate with the production environment." The translation agent performs similarly to the existing DeepSeek process on real documents, with a higher rate of term usage (see [Real Document Testing](20261030-Testing%20on%20Real%20Documents.md)). The next step is to enable real tasks to use it. Both the old and new systems will coexist, and users can choose which one to use, with the old system being the default, which can be switched back to at any time.
 
 ## Current Translation Stage (Verified)
 

@@ -2,7 +2,7 @@
 
 # Studio: Opening a different section of the same book – navigating to the next page
 
-2026-11-02.  Modifying the "navigate to the entire reading page" feature, which was previously [placed in the notes](./20261101-放在笔记里.md). The contract `contracts/studio-bridge.v1.schema.json` remains unchanged; no changes are needed for Studio.
+2026-11-02.  Modifying the "navigate to the entire reading page" feature, which was previously [placed in the notes](20261101-Put%20It%20in%20Notes.md). The contract `contracts/studio-bridge.v1.schema.json` remains unchanged; no changes are needed for Studio.
 
 ## Why
 

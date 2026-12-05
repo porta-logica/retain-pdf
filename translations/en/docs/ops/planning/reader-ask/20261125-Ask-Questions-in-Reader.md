@@ -7,7 +7,7 @@ The entry point and how to display the answers were chosen by the user: **right-
 
 Relationship to previous decisions:
 - "On selection, display a floating bar/ask the AI" - This was removed on 10-05 and 10-25, and is **not being implemented** this time: When text is selected, nothing appears; to ask a question, use the right-click menu or press '?'.
-- Following the decision made on 11-25 to use a "right-click → 'Ask here'" option ([using PDF as the main focus](../learning-system/20261125-以PDF为主体的提问白板笔记.md)), this will be implemented.
+- Following the decision made on 11-25 to use a "right-click → 'Ask here'" option ([using PDF as the main focus](../learning-system/20261125-PDF-Centered-Questioning-Whiteboard-Notes.md)), this will be implemented.
 - The answers will initially appear in a floating window, not on the whiteboard.
 - The backend's own AI was removed (temporarily) on 11-03. This is the first part being added back, and it does not conflict with the [AI data access using the MCP](../ai-data-access/README.md) method.
 - The MCP method allows external agents to read and write to the book, while this approach allows direct querying from the reading page.

@@ -2,7 +2,7 @@
 
 # Backend API Inventory Report
 
-> Note: This is a historical inventory report as of 2026-09-11. The old URLs mentioned in the report (e.g., `/ocr/jobs`) were all removed on 2026-10-18. Please refer to the [API Directory](../../docs/api/00-接口目录.md) for the current APIs.
+> Note: This is a historical inventory report as of 2026-09-11. The old URLs mentioned in the report (e.g., `/ocr/jobs`) were all removed on 2026-10-18. Please refer to the [API Directory](../../docs/api/00-API%20Index.md) for the current APIs.
 
 > Generated on 2026-09-11. See the "Limitations of this report" section at the end of the document for the methodology and limitations.
 > Step 1: Investigation only, no code changes. Step 2: Proposal for removal.

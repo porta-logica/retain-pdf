@@ -4,7 +4,7 @@
 
 > Date: 2026-10-18
 > Branch: `refactor/core-views-by-domain` (following `main` at 197042be)
-> Plan: Section 5, Item 5, "Shared Return Types" of the [Modular Monolith Decomposition Plan](./20261015-模块化单体拆包规划.md)
+> Plan: Section 5, Item 5, "Shared Return Types" of the [Modular Monolith Decomposition Plan](20261015-modular-monolith-package-splitting-plan.md)
 
 ## Decision
 

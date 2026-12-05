@@ -2,7 +2,7 @@
 
 # Rooted in Notes: Opening Books Beside Notes
 
-2026-11-02. Following up on [Moving to RetainPDF](./20261102-搬进RetainPDF.md).
+2026-11-02. Following up on [Moving to RetainPDF](20261102-Move-into-RetainPDF.md).
 
 ## Why
 

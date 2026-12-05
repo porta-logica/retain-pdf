@@ -4,7 +4,7 @@
 
 > Date: 2026-11-24
 > Branch: `fix/api-error-format`
-> Cause: Addressing two remaining issues from [补齐遗漏的规则](./20261124-规矩漏网补齐.md), as requested by users:
+> Cause: Addressing two remaining issues from [补齐遗漏的规则](20261124-fill-in-missed-rules.md), as requested by users:
 > 1. Rule 13:  Currently, some API endpoints return 422 for request body errors (e.g., incorrect type or missing fields), while others return 400. This will be unified to return 400.
 > 2. Rule 12:  The top-level `code` field in error responses is sometimes a number and sometimes a string.
 > The existing behavior will not be changed; instead, the documentation will be updated to clearly explain how to use the API.
@@ -57,7 +57,7 @@ A `git grep` search of the `frontend/` directory did not reveal any locations wh
 
 ## Rule 12: Type of Top-Level `code`
 
-The existing behavior will not be changed. The documentation ( [Response Format](../../../api/00-约定/01-响应格式.md#顶层-code-的类型) ) clarifies:
+The existing behavior will not be changed. The documentation ( [Response Format](../../../api/00-Conventions/01-Response%20Format.md#顶层-code-的类型) ) clarifies:
 
 *   Clients should make branching decisions based on the `error.code` and `error.details.reason`, not the top-level `code`. They should not branch based on whether the top-level `code` is a number or a string.
 *   For any new errors added, the top-level `code` should always be a number (in the format of "HTTP status code × 100"). The list of string top-level `code` values will only be reduced, not expanded.

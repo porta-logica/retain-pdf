@@ -2,7 +2,7 @@
 
 # Informing Studio about the current reading position
 
-2026-11-02.  Following [the "Reading Page Notes" button](./20261102-阅读页笔记按钮.md).  The `ReadingMessage` from the `contracts/studio-bridge.v1.schema.json` contract (added by the backend in the `feat/studio-bridge-reading` feature branch – added, not modified), is passed on as described in [backend-changes-handoff](../../../core/frontend/backend-changes-handoff.md) to "tell Studio what page it's currently reading."
+2026-11-02.  Following [the "Reading Page Notes" button](20261102-Add%20a%20Notes%20Button%20to%20the%20Reading%20Page.md).  The `ReadingMessage` from the `contracts/studio-bridge.v1.schema.json` contract (added by the backend in the `feat/studio-bridge-reading` feature branch – added, not modified), is passed on as described in [backend-changes-handoff](../../../core/frontend/backend-changes-handoff.md) to "tell Studio what page it's currently reading."
 
 ## Why
 

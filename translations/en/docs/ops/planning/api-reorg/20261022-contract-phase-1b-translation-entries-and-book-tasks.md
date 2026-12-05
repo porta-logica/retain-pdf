@@ -2,7 +2,7 @@
 
 # Contract Phase 1b: Translation Items and Document Tasks
 
-2026-10-22, branch `contracts/phase1b-translations-documents`. Following up on [Contract Phase 1a: Function Name Completion](./20261022-契约第1a期补函数名.md),
+2026-10-22, branch `contracts/phase1b-translations-documents`. Following up on [Contract Phase 1a: Function Name Completion](20261022-add-function-names-to-contract-phase-1a.md),
 the list consists of 3 translation item entries and 3 document tasks from section 3 (1b) of the "Frontend Phase 1 API Specification". The tasks related to job actions and reports will be handled in another branch (creating new contracts for `job-actions` and `job-reports`) and are not included here.
 The API behavior and the three API snapshots have not been changed.
 

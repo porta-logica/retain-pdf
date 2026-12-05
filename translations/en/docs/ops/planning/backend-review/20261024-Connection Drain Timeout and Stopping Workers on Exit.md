@@ -2,7 +2,7 @@
 
 # Connection Limits and Worker Shutdown on Shutdown
 
-2026-10-24. Addressing the M3 review of the [backend engineering specifications](./20261024-服务端工程审查.md). Branch: `fix/shutdown-drain-timeout`, built on top of `fix/disk-space-guard`.
+2026-10-24. Addressing the M3 review of the [backend engineering specifications](20261024-Backend%20Engineering%20Review.md). Branch: `fix/shutdown-drain-timeout`, built on top of `fix/disk-space-guard`.
 
 ## Problem
 

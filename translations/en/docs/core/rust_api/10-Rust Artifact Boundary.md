@@ -1,4 +1,4 @@
-> English translation of [docs/core/rust_api/10-Rust 侧 Artifact Boundary.md](../../../../../docs/core/rust_api/10-Rust 侧 Artifact Boundary.md). The Chinese original is authoritative.
+> English translation of [docs/core/rust_api/10-Rust 侧 Artifact Boundary.md](../../../../../docs/core/rust_api/10-Rust%20侧%20Artifact%20Boundary.md). The Chinese original is authoritative.
 
 # Rust-Side Artifact Boundary
 

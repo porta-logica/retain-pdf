@@ -4,7 +4,7 @@
 
 Starting November 24, 2026. Creating jobs, resuming execution, and retrying operations will all create chargeable tasks (involving OCR and translation models). Double-clicking a button or resending a request after a network timeout will not create a second task.
 
-The backend has two layers of protection. See [Preventing Duplicate Submissions](../../ops/planning/api-reorg/20261124-防重复提交.md) for details on the approaches and trade-offs.
+The backend has two layers of protection. See [Preventing Duplicate Submissions](../../ops/planning/api-reorg/20261124-prevent-duplicate-submissions.md) for details on the approaches and trade-offs.
 
 ## 1. Duplicate Detection for Resumes and Retries (No Changes Required for Calling Code)
 

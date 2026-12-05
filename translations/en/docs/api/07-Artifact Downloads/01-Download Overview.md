@@ -7,19 +7,19 @@ All files are located at two address types: **job files** `/jobs/{job_id}/files/
 All old file addresses were permanently removed on 2026-10-18 (returning a `404` error). This page includes a reference table for mapping old to new URLs to assist with updating existing code.
 
 The rationale behind these changes and the complete mapping of old to new URLs can be found at
-[Task and File Interface Reorganization](../../ops/planning/api-reorg/20261015-任务与文件接口整理.md).
+[Task and File Interface Reorganization](../../ops/planning/api-reorg/20261015-Organize%20Job%20and%20File%20APIs.md).
 Status codes, content types, download filenames, and caching headers are documented in `backend/api/docs/file-responses.txt`.
 
 File links returned in task details, book details, document lists, and Markdown views (e.g., `pdf_url`, `markdown.raw_url`, `bundle_url`,
 `cover_url`, `source_pdf_url`, and resource URLs in product lists) have been updated to these new addresses as of 2026-10-17.
 To initiate a default download (including a bundled archive, original PDF, and intermediate products), append `?download=1` to the URL.
 Links in product lists and product manifests (e.g., `manifest_path`/`manifest_url`, `links.artifacts_*`, `links.artifacts_manifest_*`, `actions.open_artifacts`)
-have also been changed to `/jobs/{id}/files` (see [Migrating Product Manifest Links to File Manifests](../../ops/planning/api-reorg/20261017-产物清单链接换成文件清单.md).
+have also been changed to `/jobs/{id}/files` (see [Migrating Product Manifest Links to File Manifests](../../ops/planning/api-reorg/20261017-change-artifact-manifest-links-to-file-list.md).
 When the book ID is known, the `source_pdf` entry in the product manifest will be `/documents/{doc}/files/source.pdf?download=1`.
 If the book ID is not known, the following fields will be set to `null`: `cover_url` and `thumbnail_url`, the `source.url` field in `/files` will be an empty string, and `ready` will be `false`
 (as of 2026-10-18; only tasks with original files will be registered as books, and this only occurs when the original file is missing from the task).
 The field names have not changed; only the values have. The structure returned by `/files` is different from the now-deleted `/artifacts` and `/artifacts-manifest` endpoints, so code that parses these links must be updated to use the `/files` structure.
-A detailed mapping of each field is available at [Mapping Old Links to New Addresses](../../ops/planning/api-reorg/20261017-返回链接换新地址清单.md).
+A detailed mapping of each field is available at [Mapping Old Links to New Addresses](../../ops/planning/api-reorg/20261017-replace-return-links-with-new-URL-list.md).
 
 ## General Conventions
 
@@ -52,7 +52,7 @@ A detailed mapping of each field is available at [Mapping Old Links to New Addre
   The `all.zip` archive is only provided for successful tasks. Previously, if the task failed, a `409 job is not finished successfully` error was returned. This has been changed to the above `404` + `not_ready` error, consistent with other files, as of 2026-10-19.
 - During a "local re-run" (re-rendering or re-processing), the `translated.pdf` file will also have the `not_ready` status described above. If the re-run fails (e.g., due to a failure or cancellation), the previous PDF will be restored, and it will still be available for download.
 - Clients only check the `error.details.reason` field to determine whether a "task is missing" or "not ready" without parsing the error message text. The rules are documented at
-  [Error Conventions](../00-约定/02-认证与错误.md#还没产出404).
+  [Error Conventions](../00-Conventions/02-Authentication%20and%20Errors.md#还没产出404).
 
 ## Job Files
 
@@ -111,7 +111,7 @@ Content-Length: 65536
 Content-Type: application/pdf
 ```
 
-When making cross-origin requests (from sources listed in [Allowed Origins](../00-约定/05-健康检查与跨域.md#单机模式的来源和主机)), all response headers are exposed, including `Accept-Ranges`,
+When making cross-origin requests (from sources listed in [Allowed Origins](../00-Conventions/05-Health%20Checks%20and%20CORS.md#单机模式的来源和主机)), all response headers are exposed, including `Accept-Ranges`,
 `Content-Range`, `Content-Length`, `Content-Disposition`, `ETag`, and `X-Job-Id`.
 
 The frontend can first request a preview image of the first page to enable fast loading, and then load the PDF.js library in the background.

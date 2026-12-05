@@ -4,8 +4,8 @@
 
 > Date: 2026-10-22
 > Branch: `fix/library-paging-and-unknown-fields`
-> Triggered by: [Library API Audit](./20261019-书库接口审计.md) Section 2, Details A4, A7, A10, C7, C8, B14
-> Rules: [Rules and guidelines for task interfaces](./20261019-任务接口规矩和删留.md) Sections 3 and 4, [Pagination Agreement](../../../api/00-约定/03-分页.md)
+> Triggered by: [Library API Audit](20261019-library-interface-audit.md) Section 2, Details A4, A7, A10, C7, C8, B14
+> Rules: [Rules and guidelines for task interfaces](20261019-task-interface-rules-and-removals.md) Sections 3 and 4, [Pagination Agreement](../../../api/00-Conventions/03-Pagination.md)
 
 ## Changes Made
 

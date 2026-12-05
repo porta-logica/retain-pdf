@@ -2,7 +2,7 @@
 
 # OCR: Processing Pages and Streaming Results
 
-2026-11-01. Following up on [Parallel submission of Paddle chunks](./20261101-Paddle按片并行.md). User: "Okay, I'll proceed as you suggested."
+2026-11-01. Following up on [Parallel submission of Paddle chunks](20261101-Parallelize%20Paddle%20by%20Chunk.md). User: "Okay, I'll proceed as you suggested."
 
 ## Problem
 

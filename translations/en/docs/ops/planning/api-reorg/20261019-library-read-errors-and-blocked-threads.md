@@ -4,7 +4,7 @@
 
 > Date: 2026-10-19
 > Branch: `fix/library-lookup-errors`
-> Source: [Library Interface Audit](./20261019-书库接口审计.md) Section 1, paragraphs 3, 9 (delete the latter part), 10; Section 2, "Return 200 with zero usage when the book does not exist"; Details: A3, A5, A12, B4, B7, B13, C6
+> Source: [Library Interface Audit](20261019-library-interface-audit.md) Section 1, paragraphs 3, 9 (delete the latter part), 10; Section 2, "Return 200 with zero usage when the book does not exist"; Details: A3, A5, A12, B4, B7, B13, C6
 
 ## Changes Made
 

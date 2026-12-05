@@ -2,7 +2,7 @@
 
 # Reducing Memory Usage When Counting Pages (2026-10-28)
 
-[Uploaded data written to disk](./20261024-上传边收边写到磁盘.md) - Leftover note: "lopdf parses the entire document into memory, and the memory budget is based on the file size."
+[Uploaded data written to disk](20261024-Stream%20Uploads%20to%20Disk.md) - Leftover note: "lopdf parses the entire document into memory, and the memory budget is based on the file size."
 
 ## Problem
 

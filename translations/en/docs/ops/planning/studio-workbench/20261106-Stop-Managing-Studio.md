@@ -2,7 +2,7 @@
 
 # No Longer Maintaining Studio, Focusing on RetainPDF
 
-2026-11-06. Following the decision to "[move Studio out and bring RetainPDF into Studio](./20261106-Studio拿出去.md)", the notes-studio component has been removed from the local environment, and the Mac application has been renamed to Studio.app (as decided during a Studio discussion).
+2026-11-06. Following the decision to "[move Studio out and bring RetainPDF into Studio](20261106-Move-Studio-Out.md)", the notes-studio component has been removed from the local environment, and the Mac application has been renamed to Studio.app (as decided during a Studio discussion).
 
 ## User Decisions
 

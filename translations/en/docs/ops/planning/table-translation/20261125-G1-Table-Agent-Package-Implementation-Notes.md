@@ -4,7 +4,7 @@
 
 > Date: 2026-11-25
 > Branch: `feat/table-agent-package`
-> Plan: Section G1 of the plan to "Separate the table agent into an independent package" ([Plan to separate the table agent into an independent package](./20261123-表格agent独立成包.md)). User: "Table functionality can continue" (2026-11-25).
+> Plan: Section G1 of the plan to "Separate the table agent into an independent package" ([Plan to separate the table agent into an independent package](20261123-Package-Table-Agent-Separately.md)). User: "Table functionality can continue" (2026-11-25).
 
 ## What was done
 

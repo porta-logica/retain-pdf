@@ -12,7 +12,7 @@
 
 ## Previous Approach
 
-[Rooted in Notes](./20261102-以笔记为根.md)  In the previous iteration, only the "open book next to the note" option was modified: The book opens next to the note with a tag, and excerpts are added to this note.
+[Rooted in Notes](20261102-Notes-as-the-Foundation.md)  In the previous iteration, only the "open book next to the note" option was modified: The book opens next to the note with a tag, and excerpts are added to this note.
 
 The approach of reading an entire page from the "library" was not changed, and remains the default: On the reading page, clicking "Notes" or "Extract to Notes" creates or finds a page for that book under "Reading Notes" (page property `retainpdf: {document, job}`), opens it next to the reading page, and the excerpt is placed on that page.  One book, one note page – which is exactly what the user described as "defaulting to recording within a specific note page."
 
@@ -39,4 +39,4 @@ The approach of reading an entire page from the "library" was not changed, and r
 
 ## Right Sidebar Initially Remains Open
 
-In the Studio session, the user answered the question left by the [Interface Organization](./20261102-界面整理.md) document: "Leave it open initially." When opening a book next to a note, the right sidebar (AI) remains open; it does not automatically collapse. When reading an entire page from the library and a note is open next to it, the sidebar collapses, which is a feature that existed previously, and the user did not mention it. The Studio session mentioned "automatically collapsing the left page tree when space is limited," but the user did not comment on this, so no changes were made.
+In the Studio session, the user answered the question left by the [Interface Organization](20261102-UI-Organization.md) document: "Leave it open initially." When opening a book next to a note, the right sidebar (AI) remains open; it does not automatically collapse. When reading an entire page from the library and a note is open next to it, the sidebar collapses, which is a feature that existed previously, and the user did not mention it. The Studio session mentioned "automatically collapsing the left page tree when space is limited," but the user did not comment on this, so no changes were made.

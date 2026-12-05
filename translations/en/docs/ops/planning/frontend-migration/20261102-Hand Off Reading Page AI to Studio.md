@@ -2,7 +2,7 @@
 
 # "AI" Feature on the Reading Page: Handed Over to Studio (ask-ai)
 
-2026-11-02. Following this, [tell Studio what you're reading](./20261102-告诉Studio读到哪.md). The `AskAiMessage` contract, located in `contracts/studio-bridge.v1.schema.json` (added in the backend feature branch `feat/studio-bridge-ask-ai`, added but not modified), is now handled as described in [backend-changes-handoff](../../../core/frontend/backend-changes-handoff.md). This "AI" feature on the reading page now opens Studio's AI.
+2026-11-02. Following this, [tell Studio what you're reading](20261102-Tell%20Studio%20Where%20Reading%20Left%20Off.md). The `AskAiMessage` contract, located in `contracts/studio-bridge.v1.schema.json` (added in the backend feature branch `feat/studio-bridge-ask-ai`, added but not modified), is now handled as described in [backend-changes-handoff](../../../core/frontend/backend-changes-handoff.md). This "AI" feature on the reading page now opens Studio's AI.
 
 ## Why
 

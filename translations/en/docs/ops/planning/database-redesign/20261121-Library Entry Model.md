@@ -2,7 +2,7 @@
 
 # Library Item Model
 
-2026-11-21. Following up on [Overall Design of the Database System](20261120-数据库重做总体设计.md). Users have requested the addition of **notes, bibliography management (like Zotero), and highlighting**. They also want the ability to install **plugin features** (see [Installable Plugin Architecture](../plugin-architecture/20261121-能装的功能插件.md) for details) and are asking if the database should be structured as "a main table + multiple tables".
+2026-11-21. Following up on [Overall Design of the Database System](20261120-Overall%20Database%20Redesign%20Plan.md). Users have requested the addition of **notes, bibliography management (like Zotero), and highlighting**. They also want the ability to install **plugin features** (see [Installable Plugin Architecture](../plugin-architecture/20261121-Installable-Feature-Plugins.md) for details) and are asking if the database should be structured as "a main table + multiple tables".
 
 ## User Requirements
 

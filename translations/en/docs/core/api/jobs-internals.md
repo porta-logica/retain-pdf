@@ -2,11 +2,11 @@
 
 # Task Query, Retry, and Translation Revision: Internal Design
 
-For external API usage, see [`docs/api/`](../../api/README.md): Task details [Query task details](../../api/01-任务/02-查询任务详情.md),
-[Task list](../../api/01-任务/03-任务列表.md), Stage operations [actions](../../api/06-阶段操作/01-stage-actions.md) /
-[retry-stage](../../api/06-阶段操作/02-retry-stage.md) / [Resume, cancel, and OCR ambiguity handling](../../api/06-阶段操作/03-续跑取消与OCR歧义.md),
-[Failure structure](../../api/08-调试诊断/01-失败结构.md), [Translation Debug API](../../api/08-调试诊断/02-translation-debug.md),
-[Translation report](../../api/08-调试诊断/06-翻译报告.md). This document describes the implementation and design choices behind these APIs.
+For external API usage, see [`docs/api/`](../../api/README.md): Task details [Query task details](../../api/01-Jobs/02-Get%20Job%20Details.md),
+[Task list](../../api/01-Jobs/03-Job%20List.md), Stage operations [actions](../../api/06-Stage%20Operations/01-stage-actions.md) /
+[retry-stage](../../api/06-Stage%20Operations/02-retry-stage.md) / [Resume, cancel, and OCR ambiguity handling](../../api/06-Stage%20Operations/03-Resume,%20Cancel,%20and%20OCR%20Ambiguity.md),
+[Failure structure](../../api/08-Debugging%20and%20Diagnostics/01-Failure%20Structure.md), [Translation Debug API](../../api/08-Debugging%20and%20Diagnostics/02-translation-debug.md),
+[Translation report](../../api/08-Debugging%20and%20Diagnostics/06-Translation%20Reports.md). This document describes the implementation and design choices behind these APIs.
 
 2026-11-24, Moved from `backend/api/docs/api-spec/` (`jobs-query.md`, `jobs-retry-and-control.md`, `translation-diagnostics.md`).
 External usage is now covered in the documents mentioned above. The code resides in the `backend/packages/retainpdf-jobs/src/` package (logical path `services/jobs/…`).

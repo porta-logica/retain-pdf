@@ -1,4 +1,4 @@
-> English translation of [backend/translation/retainpdf_translation/prompts/translation_sci_decision.txt](../../../../../backend/translation/retainpdf_translation/prompts/translation_sci_decision.txt). The Chinese original is authoritative.
+> English translation of [backend/translation/retainpdf_translation/prompts/translation_sci_decision.txt](../../../../../../backend/translation/retainpdf_translation/prompts/translation_sci_decision.txt). The Chinese original is authoritative.
 
 In sci mode, for each item, determine whether to translate it or keep the original PDF content without modification.
 Use `decision: "keep_origin"` when translating a particular block might disrupt the layout, produce awkward output, or when the block is better left as is. Typical examples include metadata snippets, author/affiliation lines, citation format entries, publication dates, standalone short connectors, and semi-structured text.

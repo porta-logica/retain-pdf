@@ -2,7 +2,7 @@
 
 # Translation Agent, Version 1: Terminology Memory, Context Packs, Ledger, and Long Samples (2026-10-30)
 
-This document outlines the first version of the translation agent, building upon the architecture described in the "[Multi-Role, Multi-Turn Translation and Memory System](20261029-多角色多轮翻译与记忆系统.md)" document. User 10-30 initiated development after the keyword "合" (meaning "OK" or "agreed") was used.
+This document outlines the first version of the translation agent, building upon the architecture described in the "[Multi-Role, Multi-Turn Translation and Memory System](20261029-Multi-Role-Multiround-Translation-and-Memory-System.md)" document. User 10-30 initiated development after the keyword "合" (meaning "OK" or "agreed") was used.
 
 ## Functionality
 

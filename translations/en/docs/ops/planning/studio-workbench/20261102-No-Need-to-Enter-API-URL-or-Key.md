@@ -2,7 +2,7 @@
 
 # Studio No Longer Requires Entering RetainPDF Interface Address and Key
 
-2026-11-02. Following up on [Rooted in Notes](./20261102-以笔记为根.md).
+2026-11-02. Following up on [Rooted in Notes](20261102-Notes-as-the-Foundation.md).
 
 ## Why
 

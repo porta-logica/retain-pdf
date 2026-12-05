@@ -103,7 +103,7 @@ For multipart requests, the file fields are parsed byte by byte. The `Content-Le
 
 Unregistered `/api/...` endpoints return a `404` error (`code: 40400`, `error.code: NOT_FOUND`, `message: "route not found"`). Registered endpoints used with the wrong method first go through the authentication process; if authentication fails, an authentication error is returned. If authentication succeeds, a `405` error is returned (`code: 40500`, `error.code: METHOD_NOT_ALLOWED`, `message: "method not allowed"`), along with the `Allow` header provided by the framework.
 
-Job failures (`status=failed`) are not HTTP errors. The reason for the failure is in the structured failure information in the job details (see [Failure Structure](../08-Debugging and Diagnostics/01-Failure-Structure.md) for more details).
+Job failures (`status=failed`) are not HTTP errors. The reason for the failure is in the structured failure information in the job details (see [Failure Structure](../08-Debugging%20and%20Diagnostics/01-Failure%20Structure.md) for more details).
 
 The three internal endpoints (`/api/v1/internal/model/…`) return raw JSON without the `{code, message, data}` wrapper when successful. They still return the standard error wrapper for errors.
 
@@ -121,6 +121,6 @@ The following endpoints directly return file streams without using a JSON wrappe
 - `GET /api/v1/documents/{document_id}/files/{name}` (original PDF, cover image, thumbnail)
 - `GET /api/v1/documents/{document_id}/files/pages/{page}.jpg`
 
-The old endpoints (`/jobs/{job_id}/pdf`, `/pdf/side-by-side`, `/cover`, `/thumbnail`, `/preview/pages/{page}`, `/markdown?raw=true`, `/markdown/images/{path}`, `/download`, `/artifacts/{artifact_key}`) were removed on 2026-10-18; see [Download Overview](../07-Product-Downloads/01-Download-Overview.md) for a comparison.
+The old endpoints (`/jobs/{job_id}/pdf`, `/pdf/side-by-side`, `/cover`, `/thumbnail`, `/preview/pages/{page}`, `/markdown?raw=true`, `/markdown/images/{path}`, `/download`, `/artifacts/{artifact_key}`) were removed on 2026-10-18; see [Download Overview](../07-Artifact%20Downloads/01-Download%20Overview.md) for a comparison.
 
 When downloading files, the client should rely on the HTTP status code and `Content-Type` and not attempt to parse the response as JSON.

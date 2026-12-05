@@ -2,10 +2,10 @@
 
 ## Status Breakdown: Translation Pipeline (2026-11-26)
 
-> Appendix: Part of [Backend State Management Design](./20261126-后端状态管理设计.md). Scope: Python side: Block records, breakpoints, ancillary files for model output, reading priority.
+> Appendix: Part of [Backend State Management Design](20261126-Backend-State-Management-Design.md). Scope: Python side: Block records, breakpoints, ancillary files for model output, reading priority.
 > The original text is a read-only breakdown of the proxy from 2026-11-26, snapshot 076ec527a; only the local paths were removed and the title was unified, and the conclusions were not changed.
 > **The verification status, severity of each issue, and which step in the roadmap it belongs to are based on the "Issue List" in the main file.** The "repro/read code/guess" in this article are self-assessments made during the analysis.
-> "Previous version" in this article refers to [Translation State Review](../translation-state/20261126-翻译状态审查.md).
+> "Previous version" in this article refers to [Translation State Review](../translation-state/20261126-Translation%20Status%20Review.md).
 
 Original Title: Translation Pipeline Status Map (Python Side)
 

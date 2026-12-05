@@ -4,8 +4,8 @@
 
 > Date: 2026-10-22
 > Branch: `fix/glossaries-rerun-and-put`
-> Source: [Settings and Platform Interface Audit](./20261022-设置与平台接口审计.md) Glossary entries in Section 1 (items 8, 9, 10, 12), Section 2 (Glossary section), and Section 3 (items 1-4);
-> Details: [B-Glossary](./20261022-设置与平台接口审计明细/B-术语表.md) - All 11 entries. User decisions are documented in [Settings and Platform Interface Delete/Retain](./20261022-设置与平台接口删留.md)
+> Source: [Settings and Platform Interface Audit](20261022-settings-and-platform-interface-audit.md) Glossary entries in Section 1 (items 8, 9, 10, 12), Section 2 (Glossary section), and Section 3 (items 1-4);
+> Details: [B-Glossary](20261022-settings-and-platform-interface-audit-details/B-glossary.md) - All 11 entries. User decisions are documented in [Settings and Platform Interface Delete/Retain](20261022-settings-and-platform-interface-removals-and-retentions.md)
 
 ## Changes Made
 

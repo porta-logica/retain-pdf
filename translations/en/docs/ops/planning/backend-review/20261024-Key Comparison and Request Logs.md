@@ -2,7 +2,7 @@
 
 # Key Comparison and Request Logging
 
-> 2026-10-24, Addressing part of the [Backend Engineering Review](./20261024-服务端工程审查.md). Branch: `fix/auth-key-baseline` (following `fix/sync-path-confinement`).
+> 2026-10-24, Addressing part of the [Backend Engineering Review](20261024-Backend%20Engineering%20Review.md). Branch: `fix/auth-key-baseline` (following `fix/sync-path-confinement`).
 
 ## What was done
 

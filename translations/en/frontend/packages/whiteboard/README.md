@@ -5,7 +5,7 @@
 This package provides two components: a **freeform whiteboard** (`Board`, for users to write, add cards, and use Markdown for formulas: `$…$`) and a **scripted explanation player** (`Whiteboard`, where AI generates step-by-step explanations).
 
 The whiteboard component for learning systems: The Teaching Agent generates a JSON explanation script, and the whiteboard renders it step-by-step. See the design documentation at
-[Whiteboard Explanation Player](../../../docs/ops/planning/learning-system/20261125-白板讲解板.md).
+[Whiteboard Explanation Player](../../../docs/ops/planning/learning-system/20261125-Whiteboard-Explainer.md).
 
 ```tsx
 import { Whiteboard } from "@retainpdf/whiteboard";

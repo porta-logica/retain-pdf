@@ -2,7 +2,7 @@
 
 # Reverted to original font size layout, temporarily disabled
 
-2026-11-23.  The second item in the list [merging lists and paragraphs within the same box](./20261123-列表和同一框里的几段合成一块排.md) was implemented. However, a user reported that the formatting of a JACS paper became worse, so it was temporarily disabled.
+2026-11-23.  The second item in the list [merging lists and paragraphs within the same box](20261123-Typeset%20Lists%20and%20Paragraphs%20in%20the%20Same%20Box%20as%20a%20Single%20Block.md) was implemented. However, a user reported that the formatting of a JACS paper became worse, so it was temporarily disabled.
 
 ## What went wrong?
 

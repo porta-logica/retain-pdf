@@ -20,7 +20,7 @@ Currently, we have a problem: the same functionality is duplicated in multiple p
 | Failure Classification | 4-6 categories | The Rust fallback category is missing `billing`; rate limiting is written as `rate_limited` (Python uses `upstream_rate_limited`). |
 | Rendering Engine | ~18 files | Default value `rpr_fit`; Python functions use the default parameter `"typst"`. |
 
-A complete list of extension points can be found in the [Extension Point Inventory](./20261112-扩展点盘点.md).
+A complete list of extension points can be found in the [Extension Point Inventory](20261112-Extension-Point-Inventory.md).
 
 ## 2. Learning from DeepSeek Harness (and what not to)
 

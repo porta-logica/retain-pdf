@@ -3,8 +3,8 @@
 # Decision: Keeping Task Creation within the Task Package
 
 > Date: 2026-10-16
-> Modified: Section 3 of the "[Modular Monolith Decomposition Plan](./20261015-模块化单体拆包规划.md)" regarding the package structure.
-> Reason: "Task creation was not moved into the entry package" in the "[Implementation Record for Entry Package Decomposition](./20261016-入口拆包实现记录.md)".
+> Modified: Section 3 of the "[Modular Monolith Decomposition Plan](20261015-modular-monolith-package-splitting-plan.md)" regarding the package structure.
+> Reason: "Task creation was not moved into the entry package" in the "[Implementation Record for Entry Package Decomposition](20261016-entry-point-package-splitting-implementation-notes.md)".
 
 ## Decision
 

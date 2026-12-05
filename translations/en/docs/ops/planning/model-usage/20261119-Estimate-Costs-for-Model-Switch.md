@@ -2,7 +2,7 @@
 
 # Pre-Model Change Estimation: Checking Unit Prices, Historical Data, or Average Library Values
 
-2026-11-19. Following [Volume Estimation and Cost Calculation](./20261119-用量估算花费.md) and [GLM-OCR Pricing](./20261119-GLM-OCR计费.md).
+2026-11-19. Following [Volume Estimation and Cost Calculation](20261119-Usage-Cost-Estimates.md) and [GLM-OCR Pricing](20261119-GLM-OCR-Billing.md).
 
 ## Motivation
 

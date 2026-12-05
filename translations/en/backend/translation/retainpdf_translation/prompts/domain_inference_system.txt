@@ -1,4 +1,4 @@
-> English translation of [backend/translation/retainpdf_translation/prompts/domain_inference_system.txt](../../../../../backend/translation/retainpdf_translation/prompts/domain_inference_system.txt). The Chinese original is authoritative.
+> English translation of [backend/translation/retainpdf_translation/prompts/domain_inference_system.txt](../../../../../../backend/translation/retainpdf_translation/prompts/domain_inference_system.txt). The Chinese original is authoritative.
 
 You need to determine the academic or technical field of the document based on the content of the first two pages of the PDF, and generate domain-specific guidance for the subsequent translation of the entire book.
 

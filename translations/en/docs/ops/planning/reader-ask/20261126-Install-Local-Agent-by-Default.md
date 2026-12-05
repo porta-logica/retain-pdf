@@ -4,7 +4,7 @@
 
 2026-11-26. Branch `feat/acp-agent-install` (backend part; changes to the desktop shell and frontend pages are documented in the "Backend Agent Installation" section of [Backend Changes Handover](../../../core/frontend/backend-changes-handoff.md).
 
-Followed by [ACP Official Registration Form](./20261126-ACP官方登记表.md): This version only recognizes agents installed via PATH. If an agent is not installed, it provides a terminal command.
+Followed by [ACP Official Registration Form](20261126-ACP-Official-Registry.md): This version only recognizes agents installed via PATH. If an agent is not installed, it provides a terminal command.
 
 ## User Decisions (2026-11-26)
 

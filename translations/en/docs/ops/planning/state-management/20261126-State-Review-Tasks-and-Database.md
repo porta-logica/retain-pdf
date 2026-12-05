@@ -2,10 +2,10 @@
 
 ## State Overview: Tasks and Database (2026-11-26)
 
-> Appendix, belongs to [Backend State Management Design](./20261126-后端状态管理设计.md). Scope: Rust side: Task lifecycle, `jobs` rows, and `pipeline_*` tables, events, lineage, reconciliation startup.
+> Appendix, belongs to [Backend State Management Design](20261126-Backend-State-Management-Design.md). Scope: Rust side: Task lifecycle, `jobs` rows, and `pipeline_*` tables, events, lineage, reconciliation startup.
 > The original text is a read-only review of a sub-agent's code as of 2026-11-26, snapshot 076ec527a; only the local path has been removed and the title unified; the conclusions have not been changed.
 > **The verification status, severity, and which step in the roadmap each issue belongs to should be based on the "Issue List" in the main file**; the "Reproduce / Read Code / Infer" in this article is a self-assessment made during the review.
-> "The previous version" refers to [Translation State Review](../translation-state/20261126-翻译状态审查.md).
+> "The previous version" refers to [Translation State Review](../translation-state/20261126-Translation%20Status%20Review.md).
 
 Original Title: State Map of Task Lifecycle and Database (Rust)
 

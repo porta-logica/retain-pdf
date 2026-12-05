@@ -4,7 +4,7 @@
 
 > Date: 2026-11-25
 > Branch: `chore/drop-rerun-alias`
-> Reason: User "continuing work on the API section." This is the only remaining old address listed in the API documentation; [Task API rules and retention](./20261019-任务接口规矩和删留.md).
+> Reason: User "continuing work on the API section." This is the only remaining old address listed in the API documentation; [Task API rules and retention](20261019-task-interface-rules-and-removals.md).
 > The plan was to remove it after the frontend was updated to read "resume" instead.
 
 ## Verification

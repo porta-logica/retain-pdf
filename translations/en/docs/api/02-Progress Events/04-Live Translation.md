@@ -10,7 +10,7 @@ GET /api/v1/jobs/{job_id}/progress/pages/{page}
 GET /api/v1/jobs/{job_id}/progress/stream?after_seq={seq}
 ```
 
-All requests require the `X-API-Key` header. The old endpoints (e.g., `/live-events`) were removed on 2026-10-18; see [Task API Classification](../01-Tasks/04-Task API Classification.md) for a comparison.
+All requests require the `X-API-Key` header. The old endpoints (e.g., `/live-events`) were removed on 2026-10-18; see [Task API Classification](../01-Jobs/04-Job%20Endpoint%20Categories.md) for a comparison.
 
 ## Layout: `progress/layout`
 
@@ -68,7 +68,7 @@ This is a Server-Sent Events (SSE) endpoint (`text/event-stream`). The response 
 
   Clients that do not recognize the `error` event should treat the stream as closed and reconnect.
 - Authentication is still performed using the request header. The browser's native `EventSource` cannot include the `X-API-Key` header, so you need to use a streaming `fetch` request that can include headers.
-- When a translated block is modified (using `PATCH /jobs/{job_id}/translations/{item_id}`, see [Translation Debug API](../08-Debugging and Diagnostics/02-Translation Debug.md]), the same event is sent after the modified page is registered, regardless of whether the task is successful, fails, or is cancelled. The `attempt` remains the same, but the `generation` increments; the client displaying the page should re-fetch it. Any uncommitted modifications will be registered when the layout for the page is requested while the task is not in a queued or running state.
+- When a translated block is modified (using `PATCH /jobs/{job_id}/translations/{item_id}`, see [Translation Debug API](../08-Debugging%20and%20Diagnostics/02-translation-debug.md), the same event is sent after the modified page is registered, regardless of whether the task is successful, fails, or is cancelled. The `attempt` remains the same, but the `generation` increments; the client displaying the page should re-fetch it. Any uncommitted modifications will be registered when the layout for the page is requested while the task is not in a queued or running state.
 
 Client-side handling of each `translation_units_committed` event:
 

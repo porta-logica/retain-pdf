@@ -2,7 +2,7 @@
 
 # Legacy Column Handling, Mandatory Pre-Upgrade Backup
 
-M6: The remaining two items (the previous one is described in [Migrating Old Data Correction at Startup](./20261024-启动时的旧数据修正改成迁移.md)).  Review the original text in [Server-Side Engineering Review](./20261024-服务端工程审查.md) M6.
+M6: The remaining two items (the previous one is described in [Migrating Old Data Correction at Startup](20261024-Migrate%20Startup%20Fixups%20for%20Legacy%20Data.md)).  Review the original text in [Server-Side Engineering Review](20261024-Backend%20Engineering%20Review.md) M6.
 
 ## Legacy Columns
 

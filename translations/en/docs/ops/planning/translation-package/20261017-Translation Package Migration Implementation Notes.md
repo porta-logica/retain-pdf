@@ -2,9 +2,9 @@
 
 # Translation Package Refactoring: Implementation Log (Step 2)
 
-Branch: `refactor/translation-pkg`. According to step 2 of the [Translation Package Refactoring Plan](./20261017-翻译拆包规划.md), this step involves moving the entire translation library into a separate package.
+Branch: `refactor/translation-pkg`. According to step 2 of the [Translation Package Refactoring Plan](20261017-Translation%20Package%20Modularization%20Plan.md), this step involves moving the entire translation library into a separate package.
 
-Following step 1 ([Decoupling the Base Package and Dependencies](./20261017-底座包与断依赖实现记录.md)), the translation library no longer imports the pipeline. This step is purely a code refactoring and package relocation.
+Following step 1 ([Decoupling the Base Package and Dependencies](20261017-Base%20Package%20and%20Dependency-Decoupling%20Implementation%20Notes.md)), the translation library no longer imports the pipeline. This step is purely a code refactoring and package relocation.
 
 User determined on 2026-10-17: **The translation tests will remain in their original location** (`backend/pipeline/devtools/tests/translation`), as they are dependent on the `devtools` environment, including the fix scripts, `promptfoo`, single-block replay, and `conftest.py`. A desktop package build will be run before the merge (can only be triggered by pushing to `main`, see below).
 

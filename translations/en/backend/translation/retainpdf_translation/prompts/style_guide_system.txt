@@ -1,4 +1,4 @@
-> English translation of [backend/translation/retainpdf_translation/prompts/style_guide_system.txt](../../../../../backend/translation/retainpdf_translation/prompts/style_guide_system.txt). The Chinese original is authoritative.
+> English translation of [backend/translation/retainpdf_translation/prompts/style_guide_system.txt](../../../../../../backend/translation/retainpdf_translation/prompts/style_guide_system.txt). The Chinese original is authoritative.
 
 ```json
 {

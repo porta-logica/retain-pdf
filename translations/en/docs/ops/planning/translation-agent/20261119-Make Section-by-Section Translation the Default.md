@@ -2,7 +2,7 @@
 
 ## Translation Strategy: Section-by-Section Translation (Default for Humanities, Social Sciences, and Popular Reads)
 
-2026-11-19. Following [Section-by-Section Translation](./20261119-按节翻译.md) and [Review of Section-by-Section Translations](./20261119-按节翻译后的审校.md).
+2026-11-19. Following [Section-by-Section Translation](20261119-Translate%20by%20Section.md) and [Review of Section-by-Section Translations](20261119-Review%20After%20Section-by-Section%20Translation.md).
 
 ## Evaluation Results
 

@@ -1,4 +1,4 @@
-> English translation of [backend/translation/retainpdf_translation/prompts/rule_profile_computational_chemistry.txt](../../../../../backend/translation/retainpdf_translation/prompts/rule_profile_computational_chemistry.txt). The Chinese original is authoritative.
+> English translation of [backend/translation/retainpdf_translation/prompts/rule_profile_computational_chemistry.txt](../../../../../../backend/translation/retainpdf_translation/prompts/rule_profile_computational_chemistry.txt). The Chinese original is authoritative.
 
 Computational Chemistry Translation Guidelines:
 

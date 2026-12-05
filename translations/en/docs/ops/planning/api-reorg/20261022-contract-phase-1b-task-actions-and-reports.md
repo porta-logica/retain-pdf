@@ -2,7 +2,7 @@
 
 # Contract Phase 1b: Job Actions and Reports
 
-2026-10-22, branch `contracts/phase1b-job-actions-reports`. Following up on [Contract Phase 1a: Function Name Completion](./20261022-契约第1a期补函数名.md), the checklist consists of 10 items from the frontend "Phase 1 Interface List" section 3 (1b), representing job actions and reports. These items are not defined in the contract but are called by the frontend. The corresponding translation entries and documents from the same phase ( `translation-revisions.v1`, `library-documents.v1`) are in a separate branch. The interface behavior and three interface snapshots remain unchanged.
+2026-10-22, branch `contracts/phase1b-job-actions-reports`. Following up on [Contract Phase 1a: Function Name Completion](20261022-add-function-names-to-contract-phase-1a.md), the checklist consists of 10 items from the frontend "Phase 1 Interface List" section 3 (1b), representing job actions and reports. These items are not defined in the contract but are called by the frontend. The corresponding translation entries and documents from the same phase ( `translation-revisions.v1`, `library-documents.v1`) are in a separate branch. The interface behavior and three interface snapshots remain unchanged.
 
 ## What was done
 

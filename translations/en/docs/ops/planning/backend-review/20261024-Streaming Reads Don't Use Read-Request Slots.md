@@ -2,7 +2,7 @@
 
 # Optimization of Read Request Slots for Live Streaming Progress Updates
 
-2026-10-24. Addressing the most critical issue identified during the [Backend Engineering Review](./20261024-服务端工程审查.md). Branch: `fix/live-stream-own-slots`, built on top of `fix/shutdown-drain-timeout`.
+2026-10-24. Addressing the most critical issue identified during the [Backend Engineering Review](20261024-Backend%20Engineering%20Review.md). Branch: `fix/live-stream-own-slots`, built on top of `fix/shutdown-drain-timeout`.
 
 ## Problem
 
@@ -12,7 +12,7 @@ The live streaming progress update endpoint (`GET /jobs/:id/progress/stream`) ch
 
 - **Migrate the polling for progress updates (initial query and subsequent checks) to the `run_state_blocking` thread pool (blocking thread pool), which will no longer consume those 2 slots.** The trade-off is that multiple tabs for the same job and cursor will no longer be merged into a single query.  However, this results in small queries every 750ms on a single machine, which is not a significant issue.
 - **Do not implement a global request timeout (`TimeoutLayer`):**  Validating a single entry can take up to 20 seconds (model and provider validation, reading the full normalized documentation for book metadata).  A blanket timeout would disrupt legitimate requests.  Hanging situations are rare in single-machine deployments.  If necessary, timeouts can be added on a per-interface basis.
-- **Do not proactively close the stream when a job reaches its final state:**  The browser's EventSource automatically reconnects when disconnected.  Closing the connection on the server causes it to reconnect repeatedly, creating a loop.  Instead, we should agree on an end-of-stream event with the frontend.  A fallback mechanism is in place to limit the number of connections during shutdowns [shutdown connection limits](./20261024-停机等连接的上限和退出时停worker.md).
+- **Do not proactively close the stream when a job reaches its final state:**  The browser's EventSource automatically reconnects when disconnected.  Closing the connection on the server causes it to reconnect repeatedly, creating a loop.  Instead, we should agree on an end-of-stream event with the frontend.  A fallback mechanism is in place to limit the number of connections during shutdowns [shutdown connection limits](20261024-Connection%20Drain%20Timeout%20and%20Stopping%20Workers%20on%20Exit.md).
 - **Not implemented:**  Instead of polling, the runner would send a completion event internally, eliminating the need for polling (the runner in remote mode is already in the `jobs` service and requires polling as a fallback).
 
 ## Testing

@@ -83,9 +83,9 @@ Response (the suggestion is first saved to the database and then returned; it ca
 Errors are returned in a structured format. The top-level `code` is a string code, and `error.details.reason` is a lowercase, stable reason (as of 2026-10-19). The response is branched based on the `reason`, and the `message` field should not be parsed.
 A `404` error (without a `reason`) is returned if the book does not exist or if the original PDF is not found on the disk.
 
-All possible reasons (`field_unsupported`, `job_not_found`, `job_mismatch`, `source_not_ready`, `source_invalid`, `title_candidate_not_found`, `source_too_large`, `suggestion_not_found`, `title_changed`, `revision_conflict`), their corresponding HTTP status codes, and the top-level codes are listed in the [Authentication and Errors · Reasons for Book Metadata Suggestions](../00-约定/02-认证与错误.md#书的元数据建议的原因).
+All possible reasons (`field_unsupported`, `job_not_found`, `job_mismatch`, `source_not_ready`, `source_invalid`, `title_candidate_not_found`, `source_too_large`, `suggestion_not_found`, `title_changed`, `revision_conflict`), their corresponding HTTP status codes, and the top-level codes are listed in the [Authentication and Errors · Reasons for Book Metadata Suggestions](../00-Conventions/02-Authentication%20and%20Errors.md#书的元数据建议的原因).
 Key points:
 
-- The previous two `422` errors (normalized document corrupted, no available book title) were changed to `409` (a problem state) because the same request can succeed after the normalized document is processed or a different task is used. ([400 and 409 division](../00-约定/02-认证与错误.md#400-和-409-的分工)).
+- The previous two `422` errors (normalized document corrupted, no available book title) were changed to `409` (a problem state) because the same request can succeed after the normalized document is processed or a different task is used. ([400 and 409 division](../00-Conventions/02-Authentication%20and%20Errors.md#400-和-409-的分工)).
 - A normalized document larger than 256 MB results in a `413 source_too_large` error.
 - For a specific `job_id` that does not exist, the top-level `code` is still `OCR_JOB_NOT_FOUND` for compatibility with older clients, but the `error.code` is `DOCUMENT_METADATA_JOB_NOT_FOUND` (which is different from the top-level `OCR_JOB_NOT_FOUND` used when creating an OCR task); both have the `reason` of `job_not_found`.

@@ -68,6 +68,6 @@ Each event includes `v` (`editorial.v1`), `ts` (Unix timestamp with milliseconds
 | `run_stopped` | `reason` (quota_exhausted / auth_failed / rate_limited / model_unavailable / region_unsupported; the last two were added in 2026-11-23: model unavailable, region unsupported), can be resumed |
 | `run_done` | `pages`, `glossary_version`, `tickets` |
 
-The complete set of possible values for `genre`, `name_policy`, and `codes` can be found in [Editorial Visualization and Event Format](../../ops/planning/translation-agent/20261030-编辑部可视化和事件格式.md).
+The complete set of possible values for `genre`, `name_policy`, and `codes` can be found in [Editorial Visualization and Event Format](../../ops/planning/translation-agent/20261030-Editorial%20Visualization%20and%20Event%20Format.md).
 
 The event file is located in the task directory at `translated/agent/run/events.jsonl` and is written by the translation agent's scheduler (`DocumentRun`).

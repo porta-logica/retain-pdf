@@ -4,7 +4,7 @@
 
 **Date:** 2026-11-12
 
-The number of cells in the table data from [T0: Initial Assessment](./20261112-T0摸底.md) was underestimated. The `table_survey.py` script only extracted the first section of the table's HTML. When tables contained formulas, the OCR process would split the HTML into multiple sections (alternating text and formula sections), and the subsequent sections were discarded. This was discovered during the evaluation set creation (out of 55 tables from two OCR engines, 47 were truncated by GLM-OCR and 51 were truncated by PaddleOCR).  The script has now been modified to extract the entire `text` block of the table (with formulas formatted as `$…$`), and testing has been added.
+The number of cells in the table data from [T0: Initial Assessment](20261112-T0-Initial-Assessment.md) was underestimated. The `table_survey.py` script only extracted the first section of the table's HTML. When tables contained formulas, the OCR process would split the HTML into multiple sections (alternating text and formula sections), and the subsequent sections were discarded. This was discovered during the evaluation set creation (out of 55 tables from two OCR engines, 47 were truncated by GLM-OCR and 51 were truncated by PaddleOCR).  The script has now been modified to extract the entire `text` block of the table (with formulas formatted as `$…$`), and testing has been added.
 
 The results after rerunning the script (with the table source, number of pages, continuation pages, and rotation remaining unchanged):
 

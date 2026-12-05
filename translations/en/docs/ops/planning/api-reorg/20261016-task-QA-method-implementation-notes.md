@@ -4,7 +4,7 @@
 
 > Date: 2026-10-16
 > Branch: `refactor/job-questions`
-> Plan: Section 5, item 4 and Section 6, step 6 of [Modular Monolith Decomposition Plan](./20261015-模块化单体拆包规划.md): "Implement the 'question' method for task structure," and add checks to prevent regressions.
+> Plan: Section 5, item 4 and Section 6, step 6 of [Modular Monolith Decomposition Plan](20261015-modular-monolith-package-splitting-plan.md): "Implement the 'question' method for task structure," and add checks to prevent regressions.
 
 ## Previous State
 

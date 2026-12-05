@@ -2,7 +2,7 @@
 
 # Backup, Restore, and Sync Detachment Request
 
-2026-10-22, branch `fix/backup-sync-detached`.  This fixes items 3, 4, 5, and 7 (in `sync/test`) and 12 (backup and synchronization) and the backup synchronization section of item 2 in [Settings and Platform Interface Audit](./20261022-设置与平台接口审计.md).  The details are in [C Backup, Synchronization, Upload, and Internal](./20261022-设置与平台接口审计明细/C-备份同步上传与内部.md), items 1-9 and item 13, specifically the backup and synchronization sections.
+2026-10-22, branch `fix/backup-sync-detached`.  This fixes items 3, 4, 5, and 7 (in `sync/test`) and 12 (backup and synchronization) and the backup synchronization section of item 2 in [Settings and Platform Interface Audit](20261022-settings-and-platform-interface-audit.md).  The details are in [C Backup, Synchronization, Upload, and Internal](20261022-settings-and-platform-interface-audit-details/C-backup-sync-upload-and-internal.md), items 1-9 and item 13, specifically the backup and synchronization sections.
 
 ## What was done
 

@@ -30,7 +30,7 @@ The solution involves three agents (file-priority, tool-priority, and implementa
 - **Anchors:** `<!-- p012-b0034 job=<ID of the actual task for this page> -->`. Page numbers use the page number of the corresponding task (same rules as the full-text index `blocks_fts`).
   Virtual tasks for merged reading (`merged-…`) have modified page numbers and are read-only, so you cannot only write "book ID + item_id". Do not write the generation number (which is shared across the entire task), as writing it into the anchor will require rewriting the entire chapter.
 - **Citations** are in the format "book ID + task + item_id + a short excerpt of the original text". When re-recognized, the block number may change, so the original text is used to find it.
-- Location: `data_root/books`, derived from the database, **not synchronized or backed up**, and generated independently on each device (the selected translation version is inherently specific to the local machine; see [Multi-Device Synchronization](../../../api/09-同步/01-多设备同步.md)).
+- Location: `data_root/books`, derived from the database, **not synchronized or backed up**, and generated independently on each device (the selected translation version is inherently specific to the local machine; see [Multi-Device Synchronization](../../../api/09-Sync/01-Multi-Device%20Sync.md)).
 
 ### When to Rewrite
 

@@ -2,7 +2,7 @@
 
 # Derived Cache Default Retention Period: 14 Days
 
-2026-11-02 User Defined. This change modifies the section "Default value of 0 does not clear" in the document "[2026-10-24 Periodic Cleanup of Derived Cache](./20261024-派生缓存的定期回收.md)".
+2026-11-02 User Defined. This change modifies the section "Default value of 0 does not clear" in the document "[2026-10-24 Periodic Cleanup of Derived Cache](20261024-Periodic%20Cleanup%20of%20Derived%20Caches.md)".
 
 ## Reason for the Change
 

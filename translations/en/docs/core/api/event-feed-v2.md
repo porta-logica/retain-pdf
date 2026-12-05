@@ -2,7 +2,7 @@
 
 # Job Events v2
 
-> Internal design. External request parameters, return fields, and cursor usage are described in the [Event Overview](../../api/02-进度事件/01-事件总览.md) (refer to it for the definitive information);
+> Internal design. External request parameters, return fields, and cursor usage are described in the [Event Overview](../../api/02-Progress%20Events/01-Event%20Overview.md) (refer to it for the definitive information);
 > This document details the design changes for this upgrade: storage, source merging, recovery, retention, and acceptance.
 
 This is a coordinated, breaking upgrade of `GET /api/v1/jobs/:id/progress/events`

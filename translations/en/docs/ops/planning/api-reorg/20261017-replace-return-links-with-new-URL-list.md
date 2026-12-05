@@ -3,9 +3,9 @@
 # Link Replacement for New Address List
 
 > Date: 2026-10-17
-> Reason: Due to item 1 of the "[File Export Implementation Log](./20261015-文件出口实现记录.md)" which stated "Not yet implemented"; the frontend team confirmed on 2026-10-17 that "we can replace the return links."
+> Reason: Due to item 1 of the "[File Export Implementation Log](20261015-File%20Export%20Implementation%20Notes.md)" which stated "Not yet implemented"; the frontend team confirmed on 2026-10-17 that "we can replace the return links."
 > (The frontend will no longer derive Word and side-by-side versions from `pdf_url`, and will recognize both old and new link formats). User consent obtained.
-> New addresses can be found in sections 2 and 3 of the "[Task and File Interface Organization](./20261015-任务与文件接口整理.md)" document.
+> New addresses can be found in sections 2 and 3 of the "[Task and File Interface Organization](20261015-Organize%20Job%20and%20File%20APIs.md)" document.
 
 The links included in the JSON responses returned by the backend will be updated from the old addresses to the new addresses. **The old addresses will still work; we will not delete any of them:**
 - Old links that are already stored (e.g., in frontend caches, image URLs in AI conversation logs) will continue to work.

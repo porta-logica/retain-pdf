@@ -2,11 +2,11 @@
 
 ## Reading Page Questioning: Self-provided Agent for Independent Reading
 
-2026-11-25 (verified on 11-26), branch `feat/ask-agent-tools`. Following [Step 2: Self-provided Agent](./20261125-第2步：自带agent.md):
+2026-11-25 (verified on 11-26), branch `feat/ask-agent-tools`. Following [Step 2: Self-provided Agent](20261125-Step-2-Built-in-Agent.md):
 
 Previously, the context of the book was entirely reliant on the frontend, which provided it in the prompt (position, selected text, original text and translation of that section). This limited the ability to answer questions about other sections, chapters, or the entire book.
 
-See the usage of the API at [docs/api/16-AI/01-阅读页提问.md](../../../api/16-AI/01-阅读页提问.md) under "Self-provided Agent for Reading".
+See the usage of the API at [docs/api/16-AI/01-阅读页提问.md](../../../api/16-AI/01-Ask%20Questions%20on%20the%20Reading%20Page.md) under "Self-provided Agent for Reading".
 
 ## User Specifications (through multiple rounds of interaction)
 

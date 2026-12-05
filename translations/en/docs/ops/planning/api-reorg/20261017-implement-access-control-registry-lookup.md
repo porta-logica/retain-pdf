@@ -4,7 +4,7 @@
 
 > Date: 2026-10-17
 > Branch: `refactor/access-from-registry` (following `refactor/endpoint-registry`)
-> Approach: Second branch of the [Interface Registry](./20261017-接口登记表.md)
+> Approach: Second branch of the [Interface Registry](20261017-interface-registry.md)
 
 ## What was done
 

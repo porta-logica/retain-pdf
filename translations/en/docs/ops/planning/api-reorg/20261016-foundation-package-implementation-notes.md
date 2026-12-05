@@ -4,7 +4,7 @@
 
 > Date: 2026-10-16
 > Branch: `refactor/api-base`
-> Plan: Section 5, Item 2 ("Moving the 'job loading' functionality to a lower layer") and preparation before Section 6, Step 7 of the [Modular Monolith Decomposition Plan](./20261015-模块化单体拆包规划.md)
+> Plan: Section 5, Item 2 ("Moving the 'job loading' functionality to a lower layer") and preparation before Section 6, Step 7 of the [Modular Monolith Decomposition Plan](20261015-modular-monolith-package-splitting-plan.md)
 
 ## Why
 

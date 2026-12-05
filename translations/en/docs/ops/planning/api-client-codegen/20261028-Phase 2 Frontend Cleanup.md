@@ -4,7 +4,7 @@
 
 **Date:** 2026-10-28
 
-**Scope:** Only changes within the `frontend/` directory.  Corresponds to section 6 of the [API Specification (Issue 1)](20261022-第1期接口清单.md) and the remaining manual requests from Issue 1.
+**Scope:** Only changes within the `frontend/` directory.  Corresponds to section 6 of the [API Specification (Issue 1)](20261022-Phase%201%20API%20List.md) and the remaining manual requests from Issue 1.
 
 ## 1. What was done in this issue (branch `refactor/api-client-phase2`)
 

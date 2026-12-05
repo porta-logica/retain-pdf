@@ -4,8 +4,8 @@
 
 > Date: 2026-11-25
 > Branch: `feat/table-agent-structure` (local branch; local main hasn't been pushed, no PR created yet)
-> Solution: [Making the table agent an independent package](./20261123-表格agent独立成包.md) Section 3, paragraph 2, section 6 (G4), section 8 (risks);
-> [Two-track approach](../toc-agent/20261125-用户定：表格和目录的agent翻译与排版.md) The "defining structure" part of line 1 regarding tables. The layout loop for G4 is not included in this iteration.
+> Solution: [Making the table agent an independent package](20261123-Package-Table-Agent-Separately.md) Section 3, paragraph 2, section 6 (G4), section 8 (risks);
+> [Two-track approach](../toc-agent/20261125-User-Decision-Agent-Translation-and-Layout-for-Tables-and-TOCs.md) The "defining structure" part of line 1 regarding tables. The layout loop for G4 is not included in this iteration.
 
 ## What was done
 

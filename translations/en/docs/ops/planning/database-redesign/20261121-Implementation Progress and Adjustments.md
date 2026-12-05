@@ -2,7 +2,7 @@
 
 # Implementation Progress and Adjustments
 
-2026-11-21. The results of steps 0-3 of the overall design (see [Overall Design](./20261120-数据库重做总体设计.md)), along with a few planned changes based on real data.
+2026-11-21. The results of steps 0-3 of the overall design (see [Overall Design](20261120-Overall%20Database%20Redesign%20Plan.md)), along with a few planned changes based on real data.
 
 ## Completed Tasks
 
@@ -14,8 +14,8 @@
 | 2a | `refactor/db-job-usage` | v34: Usage for each job is summarized and stored in the database (cached, invalidates based on file status and price table fingerprint). | "Total usage" takes 25-31 seconds initially, then 58 milliseconds; only one entry has a difference of 1 in the 6th decimal place. |
 | 3 | `refactor/db-job-events` | v35: The progress stream only stores the original event ID; content is calculated during retrieval. | The progress stream for 153 jobs was read page by page (12.6 million entries), identical to the previous version; database size reduced from 550MB to 393MB. |
 | 2b | `fix/db-relative-event-paths` | Fixed the issue where event log paths were stored as absolute paths instead of relative paths to the data directory. | Absolute paths for 146 jobs were changed to relative paths. |
-| 5a | `refactor/db-library-items` | v36: The library was changed to a main table for items + tables for metadata, authors, and file details; the interface now reads from views; synchronized format 6.  See [Library Items Step 5a](./20261121-书库条目第5a步.md) for details on the changes and differences from the original design. | 742 entries (46 books) are the same before and after migration; see the merge commit for details. |
-| 5b | `refactor/db-library-tags` | v37: Collection members were changed to any item; tags are associated with items; the tag interface only allows adding tags; synchronized format 7. See [Library Items Step 5b](./20261121-书库条目第5b步.md) for details. | 742 entries, with each book now having a `tags: []` array. |
+| 5a | `refactor/db-library-items` | v36: The library was changed to a main table for items + tables for metadata, authors, and file details; the interface now reads from views; synchronized format 6.  See [Library Items Step 5a](20261121-Library%20Entries%20Step%205a.md) for details on the changes and differences from the original design. | 742 entries (46 books) are the same before and after migration; see the merge commit for details. |
+| 5b | `refactor/db-library-tags` | v37: Collection members were changed to any item; tags are associated with items; the tag interface only allows adding tags; synchronized format 7. See [Library Items Step 5b](20261121-Library%20Entries%20Step%205b.md) for details. | 742 entries, with each book now having a `tags: []` array. |
 
 ## Planned Changes Based on Real Data
 
@@ -36,7 +36,7 @@
 ## Remaining Tasks
 
 - 4 (skipped, user defined, directly proceed to step 5): Rename breakpoint continuation tables and add foreign keys.
-- 5c–5f: Remaining steps of the library item model; recycle bin interface (5b only implemented the table) (see [Library Item Model](./20261121-书库条目模型.md).
+- 5c–5f: Remaining steps of the library item model; recycle bin interface (5b only implemented the table) (see [Library Item Model](20261121-Library%20Entry%20Model.md).
 - 6: Finalization.
 - Investigate whether the 212MB full-text index can be reduced.
 - The upload file path should follow the `--db` format (relative/absolute) consistently. In the future, the output should be relative to the data directory.

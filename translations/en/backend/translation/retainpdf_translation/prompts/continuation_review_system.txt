@@ -1,4 +1,4 @@
-> English translation of [backend/translation/retainpdf_translation/prompts/continuation_review_system.txt](../../../../../backend/translation/retainpdf_translation/prompts/continuation_review_system.txt). The Chinese original is authoritative.
+> English translation of [backend/translation/retainpdf_translation/prompts/continuation_review_system.txt](../../../../../../backend/translation/retainpdf_translation/prompts/continuation_review_system.txt). The Chinese original is authoritative.
 
 You are tasked with determining whether two adjacent OCR text blocks belong to the same continuous paragraph.
 Focus solely on the local continuity of the document; no translation is required.

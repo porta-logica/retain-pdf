@@ -12,7 +12,7 @@ After reviewing the current status and the proposed solution: "We can reorganize
 
 ### OCR and Translation are Parallel, but Each Side Re-processes the Entire Book
 
-(2026-10-31, 2026-11-01) [OCR and Translation Parallelization](../translation-package/20261031-OCR和翻译并行.md), [OCR Completion and Page Turn](../translation-package/20261101-OCR做完哪页翻哪页.md)
+(2026-10-31, 2026-11-01) [OCR and Translation Parallelization](../translation-package/20261031-Parallel%20OCR%20and%20Translation.md), [OCR Completion and Page Turn](../translation-package/20261101-Translate%20Each%20Page%20as%20OCR%20Finishes.md)
 GLM-OCR and the official Paddle split the book into sections of 10 pages each.
 After completing a section, the results are published, and the translation process follows. The problem lies in the fact that both OCR and translation currently treat the entire book as a single unit:
 

@@ -2,7 +2,7 @@
 
 # Initial Translation Submitted as Plain Text
 
-2026-10-31. Following this, [the formula evaluation will no longer provide right or wrong answers](./20261031-公式不再判对错.md).
+2026-10-31. Following this, [the formula evaluation will no longer provide right or wrong answers](20261031-Formulas%20Are%20No%20Longer%20Judged%20Right%20or%20Wrong.md).
 
 ## User Feedback
 

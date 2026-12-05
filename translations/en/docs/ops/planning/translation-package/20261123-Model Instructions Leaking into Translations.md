@@ -31,4 +31,4 @@ The `retainpdf_translation/llm/validation/self_correction.py` script already ide
 ## Items Not to Be Implemented
 
 -   Translating page headers sometimes, but not others: This is because the OCR system is misinterpreting some page headers as titles (Electromagnetism, page 74). User: "Let's just leave the page headers as they are."
--   Original text's use of italics and boldface: User: "This cannot be resolved." Not implemented (in-line boldface is handled separately, see [In-line Boldface, Deferral](../body-typesetting/20261123-行内粗体暂缓.md)).
+-   Original text's use of italics and boldface: User: "This cannot be resolved." Not implemented (in-line boldface is handled separately, see [In-line Boldface, Deferral](../body-typesetting/20261123-Defer%20Inline%20Bold.md)).

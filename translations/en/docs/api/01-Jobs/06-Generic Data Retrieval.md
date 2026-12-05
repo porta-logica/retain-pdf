@@ -16,7 +16,7 @@ GET /api/v1/jobs/{job_id}/data/{dataset}
   - `<field>=value[,value...]`:  Performs an equality filter.  Commas act as "OR" operators, and only fields registered as filterable can be used.
   - `group_by=field`:  Counts records by field. `sort=field` / `sort=-field`: Sorts the results.
   - `offset`, `limit` (1..=1000, default 200, values outside this range return 400).  The response includes a `has_more` flag.  When using `group_by`, `offset` and `limit` are applied after grouping.
-    The number of groups is in `group_total`, and `total` still represents the number of rows after filtering (see [Pagination](../00-约定/03-分页.md)).
+    The number of groups is in `group_total`, and `total` still represents the number of rows after filtering (see [Pagination](../00-Conventions/03-Pagination.md)).
 - Each record includes a unified `item_id` (three digits), `reader_item_id` (four digits, used for navigation to the reading page), and `page` (starting from 1).
 - If a file does not exist, `available=false` is returned, but no error is raised (this also applies when the task does not yet have an output directory).  Datasets that are not registered return a 404 error. Fields that are not registered or cannot be filtered return a 400 error.
 

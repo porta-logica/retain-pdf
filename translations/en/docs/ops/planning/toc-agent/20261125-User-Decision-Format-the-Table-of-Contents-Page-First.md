@@ -3,7 +3,7 @@
 # User Story: Prioritize Table of Contents Layout
 
 > Date: 2026-11-25
-> Previous: [User Story: Build a Harness with Models and Simple Rules](./20261125-User Story: Build a Harness with Models and Simple Rules.md), D0 Baseline, D1 Harness (branch `feat/toc-agent-harness`, not merged).
+> Previous: [User Story: Build a Harness with Models and Simple Rules](20261125-User-Decision-Build-a-Harness-with-a-Model-and-Simple-Rules.md), D0 Baseline, D1 Harness (branch `feat/toc-agent-harness`, not merged).
 
 ## User Feedback
 
