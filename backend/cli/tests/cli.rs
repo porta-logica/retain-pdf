@@ -31,6 +31,7 @@ impl Sandbox {
             .env("RETAINPDF_HOME", self.home())
             .env_remove("RETAINPDF_TRANSLATION_API_KEY")
             .env_remove("RETAINPDF_DATA_DIR")
+            .env_remove("RETAINPDF_AGENT_KEY")
             .output()
             .unwrap()
     }
@@ -178,4 +179,338 @@ fn compact_backs_up_first_drops_one_jobs_events_and_needs_yes_in_scripts() {
     assert!(done["bytes_after"].as_u64().unwrap() > 0);
     let list = sb.json(&["backup", "list"]);
     assert_eq!(list[0]["id"], done["backup"]);
+}
+
+// ---- 交翻译、管任务（2026-11-30）：假后端在本机端口上按地址回预先放好的答复 ----
+
+struct FakeBackend {
+    base: String,
+    requests: std::sync::Arc<std::sync::Mutex<Vec<(String, String, Vec<u8>)>>>,
+    /// 每个请求的请求头（原样，小写比较用）。
+    heads: std::sync::Arc<std::sync::Mutex<Vec<String>>>,
+}
+
+fn read_request(stream: &mut std::net::TcpStream) -> Option<(String, String, Vec<u8>, String)> {
+    use std::io::Read;
+    let mut buffer = Vec::new();
+    let mut chunk = [0u8; 8192];
+    let header_end = loop {
+        let read = stream.read(&mut chunk).ok()?;
+        if read == 0 {
+            return None;
+        }
+        buffer.extend_from_slice(&chunk[..read]);
+        if let Some(end) = buffer.windows(4).position(|window| window == b"\r\n\r\n") {
+            break end + 4;
+        }
+    };
+    let head = String::from_utf8_lossy(&buffer[..header_end]).to_string();
+    let mut first = head.lines().next().unwrap_or("").split_whitespace();
+    let (method, path) = (first.next().unwrap_or("").to_string(), first.next().unwrap_or("").to_string());
+    let length = head
+        .lines()
+        .find_map(|line| line.to_ascii_lowercase().strip_prefix("content-length:").map(|v| v.trim().parse::<usize>().unwrap_or(0)))
+        .unwrap_or(0);
+    let mut body = buffer[header_end..].to_vec();
+    while body.len() < length {
+        let read = stream.read(&mut chunk).ok()?;
+        if read == 0 {
+            break;
+        }
+        body.extend_from_slice(&chunk[..read]);
+    }
+    Some((method, path, body, head))
+}
+
+impl FakeBackend {
+    /// `route(method, path, 第几次请求这个地址)` → (状态码, Content-Type, 正文)。
+    fn start(route: impl Fn(&str, &str, usize) -> (u16, &'static str, Vec<u8>) + Send + 'static) -> Self {
+        use std::io::Write;
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let base = format!("http://{}", listener.local_addr().unwrap());
+        let requests = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+        let heads = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+        let seen = requests.clone();
+        let seen_heads = heads.clone();
+        std::thread::spawn(move || {
+            let mut counts = std::collections::HashMap::<String, usize>::new();
+            for stream in listener.incoming() {
+                let Ok(mut stream) = stream else { continue };
+                let Some((method, path, body, head)) = read_request(&mut stream) else { continue };
+                seen_heads.lock().unwrap().push(head.to_ascii_lowercase());
+                let count = counts.entry(format!("{method} {path}")).or_insert(0);
+                *count += 1;
+                let (status, kind, reply) = route(&method, &path, *count);
+                seen.lock().unwrap().push((method, path, body));
+                let head = format!(
+                    "HTTP/1.1 {status} X\r\nContent-Type: {kind}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
+                    reply.len()
+                );
+                let _ = stream.write_all(head.as_bytes());
+                let _ = stream.write_all(&reply);
+            }
+        });
+        Self { base, requests, heads }
+    }
+
+    fn requests(&self) -> Vec<(String, String, Vec<u8>)> {
+        self.requests.lock().unwrap().clone()
+    }
+}
+
+fn envelope(data: serde_json::Value) -> (u16, &'static str, Vec<u8>) {
+    (200, "application/json", serde_json::json!({"code": 0, "message": "ok", "data": data}).to_string().into_bytes())
+}
+
+fn not_found(message: &str) -> (u16, &'static str, Vec<u8>) {
+    let body = serde_json::json!({"code": 40400, "message": message, "error": {"code": "NOT_FOUND", "http_status": 404, "details": {}}});
+    (404, "application/json", body.to_string().into_bytes())
+}
+
+impl Sandbox {
+    /// 记下一个「正在运行」的后端（进程就是这个测试进程），指向假后端。
+    fn point_at(&self, backend: &FakeBackend) {
+        std::fs::create_dir_all(self.home().join("run")).unwrap();
+        let record = serde_json::json!({
+            "api_base": backend.base, "api_key": "local-key",
+            "data_dir": std::fs::canonicalize(self.data()).unwrap(), "pid": std::process::id(), "started_at": "t",
+        });
+        std::fs::write(self.home().join("run/backend.json"), record.to_string()).unwrap();
+    }
+}
+
+fn fake_jobs_backend() -> FakeBackend {
+    FakeBackend::start(|method, path, count| match (method, path) {
+        ("GET", "/health") => envelope(serde_json::json!({"status": "ok"})),
+        ("POST", "/api/v1/uploads") => envelope(serde_json::json!({"upload_id": "up-1", "document_id": "doc-1", "page_count": 12})),
+        ("POST", "/api/v1/documents/doc-1/translate") => envelope(serde_json::json!({"job_id": "job-1", "status": "queued"})),
+        ("GET", "/api/v1/jobs/job-1") if count == 1 => envelope(serde_json::json!({
+            "job_id": "job-1", "status": "running",
+            "stage_snapshot": {"display_stage": "translation", "stage_detail": "正在翻译第 1 / 2 批", "progress": {"percent": 50.0}},
+        })),
+        ("GET", "/api/v1/jobs/job-1") => envelope(serde_json::json!({"job_id": "job-1", "status": "succeeded", "stage_snapshot": null})),
+        ("GET", "/api/v1/jobs/job-1/files/output/translated.pdf?watermark=0") => (200, "application/pdf", b"%PDF-1.4 fake".to_vec()),
+        ("GET", "/api/v1/jobs/job-2") => envelope(serde_json::json!({"job_id": "job-2", "status": "running", "stage_snapshot": null})),
+        _ => not_found(&format!("job not found: {path}")),
+    })
+}
+
+#[test]
+fn translate_uploads_submits_with_the_configured_keys_waits_and_downloads() {
+    let sb = Sandbox::new();
+    let backend = fake_jobs_backend();
+    sb.point_at(&backend);
+    for (key, value) in [
+        ("translation.provider", "deepseek"),
+        ("providers.deepseek.api_key", "sk-test-0000"),
+        ("ocr.provider", "paddle"),
+        ("ocr.paddle_token", "pt-0000"),
+    ] {
+        assert!(sb.run(&["config", "set", key, value]).status.success());
+    }
+    let pdf = sb.root.join("paper.pdf");
+    std::fs::write(&pdf, b"%PDF-1.4\n").unwrap();
+    let out = sb.root.join("out");
+
+    let result = sb.json(&[
+        "translate", pdf.to_str().unwrap(), "--pages", "1-2", "--engine", "agent",
+        "--out", out.to_str().unwrap(), "--no-watermark", "--interval", "1", "--idempotency-key", "agent-try-1",
+    ]);
+    assert_eq!(result["job_id"], "job-1");
+    assert_eq!(result["document_id"], "doc-1");
+    assert_eq!(result["finished"], true);
+    assert_eq!(result["status"], "succeeded");
+    let saved = out.join("job-1-translated.pdf");
+    assert_eq!(std::fs::read(&saved).unwrap(), b"%PDF-1.4 fake");
+    assert_eq!(result["files"][0]["bytes"], 13);
+
+    let requests = backend.requests();
+    let upload = requests.iter().find(|(m, p, _)| m == "POST" && p == "/api/v1/uploads").expect("上传了");
+    assert!(String::from_utf8_lossy(&upload.2).contains("filename=\"paper.pdf\""));
+    let submit = requests.iter().find(|(m, p, _)| m == "POST" && p == "/api/v1/documents/doc-1/translate").expect("经书的入口建了任务");
+    let body: Value = serde_json::from_slice(&submit.2).unwrap();
+    assert!(body.get("source").is_none(), "书的入口不带 source：重跑时请求一样，钥匙才能重放");
+    assert!(backend.heads.lock().unwrap().iter().any(|head| head.contains("idempotency-key: agent-try-1")));
+    assert_eq!(body["translation"]["api_key"], "sk-test-0000");
+    assert_eq!(body["translation"]["engine"], "agent");
+    assert_eq!(body["translation"]["page_ranges"], serde_json::json!([1, 2]));
+    assert_eq!(body["ocr"]["paddle_token"], "pt-0000");
+    assert_eq!(body["ocr"]["page_ranges"], "1-2");
+}
+
+#[test]
+fn translate_without_a_key_stops_before_uploading() {
+    let sb = Sandbox::new();
+    let backend = fake_jobs_backend();
+    sb.point_at(&backend);
+    let pdf = sb.root.join("paper.pdf");
+    std::fs::write(&pdf, b"%PDF-1.4\n").unwrap();
+    let out = sb.run(&["translate", pdf.to_str().unwrap()]);
+    assert_eq!(out.status.code(), Some(1));
+    assert!(String::from_utf8_lossy(&out.stderr).contains("retainpdf setup"), "{}", String::from_utf8_lossy(&out.stderr));
+    assert!(backend.requests().iter().all(|(_, path, _)| path == "/health"), "没上传");
+}
+
+#[test]
+fn jobs_report_backend_error_codes_and_time_out_with_exit_code_3() {
+    let sb = Sandbox::new();
+    let backend = fake_jobs_backend();
+    sb.point_at(&backend);
+
+    let missing = sb.run(&["--json", "jobs", "show", "job-x"]);
+    assert_eq!(missing.status.code(), Some(1));
+    let report: Value = serde_json::from_slice(&missing.stderr).unwrap();
+    assert_eq!(report["code"], "NOT_FOUND");
+    assert_eq!(report["http_status"], 404);
+
+    let waiting = sb.run(&["--json", "jobs", "wait", "job-2", "--timeout", "1", "--interval", "1"]);
+    assert_eq!(waiting.status.code(), Some(3));
+    let view: Value = serde_json::from_slice(&waiting.stdout).unwrap();
+    assert_eq!(view["finished"], false);
+    assert_eq!(view["job"]["status"], "running");
+
+    assert!(sb.run(&["jobs", "show", "../x"]).status.code() == Some(1));
+}
+
+#[test]
+fn jobs_need_a_running_backend() {
+    let sb = Sandbox::new();
+    let out = sb.run(&["jobs", "list"]);
+    assert_eq!(out.status.code(), Some(1));
+    assert!(String::from_utf8_lossy(&out.stderr).contains("后端没开"));
+}
+
+#[test]
+fn books_and_notes_write_through_the_backend() {
+    let sb = Sandbox::new();
+    let book = "a".repeat(64);
+    let book_path = format!("/api/v1/documents/{book}");
+    let routes_book = book_path.clone();
+    let backend = FakeBackend::start(move |method, path, _| {
+        let notes = format!("{routes_book}/notes");
+        match (method, path) {
+            ("GET", "/health") => envelope(serde_json::json!({"status": "ok"})),
+            ("PATCH", p) if p == routes_book => envelope(serde_json::json!({"document_id": "x", "title": "新书名", "reading_status": "done"})),
+            ("POST", "/api/v1/tags") => envelope(serde_json::json!({"tag_id": "tag-1", "name": "物理"})),
+            ("PUT", p) if p == format!("{routes_book}/tags") => envelope(serde_json::json!({"tags": [{"tag_id": "tag-1", "name": "物理"}]})),
+            ("POST", p) if p == notes => envelope(serde_json::json!({"note_id": "note-1", "page": 3})),
+            ("PATCH", p) if p == format!("{notes}/note-1") => envelope(serde_json::json!({"note_id": "note-1"})),
+            ("DELETE", p) if p == format!("{notes}/note-1") => envelope(serde_json::json!({"note_id": "note-1", "deleted": true})),
+            _ => not_found(&format!("no route {method} {path}")),
+        }
+    });
+    sb.point_at(&backend);
+
+    assert_eq!(sb.json(&["books", "rename", &book, " 新书名 "])["title"], "新书名");
+    assert_eq!(sb.json(&["books", "mark", &book, "done"])["reading_status"], "done");
+    assert_eq!(sb.run(&["books", "mark", &book, "later"]).status.code(), Some(1));
+    assert_eq!(sb.json(&["books", "tag", &book, "物理"])["tags"][0]["name"], "物理");
+    assert_eq!(sb.json(&["notes", "add", &book, "这里的推导跳了一步", "--page", "3", "--item", "p003-b0002"])["note_id"], "note-1");
+    assert_eq!(sb.json(&["notes", "edit", &book, "note-1", "补上了"])["note_id"], "note-1");
+    assert_eq!(sb.json(&["notes", "rm", &book, "note-1"])["deleted"], true);
+    assert_eq!(sb.run(&["notes", "add", &book, "  ", "--page", "1"]).status.code(), Some(1), "空正文不发");
+
+    let requests = backend.requests();
+    let body = |method: &str, path: &str| -> Value {
+        let (_, _, body) = requests.iter().find(|(m, p, _)| m == method && p == path).unwrap_or_else(|| panic!("{method} {path}"));
+        serde_json::from_slice(body).unwrap()
+    };
+    assert_eq!(body("PATCH", &book_path)["title"], "新书名");
+    assert_eq!(body("POST", "/api/v1/tags"), serde_json::json!({"name": "物理"}));
+    assert_eq!(body("PUT", &format!("{book_path}/tags")), serde_json::json!({"tag_ids": ["tag-1"]}));
+    assert_eq!(
+        body("POST", &format!("{book_path}/notes")),
+        serde_json::json!({"pane": "source", "page": 3, "body": "这里的推导跳了一步", "item_id": "p003-b0002"})
+    );
+    assert_eq!(body("PATCH", &format!("{book_path}/notes/note-1")), serde_json::json!({"body": "补上了"}));
+}
+
+#[test]
+fn agent_flag_uses_the_issued_key_and_never_touches_the_data_directory() {
+    let sb = Sandbox::new();
+    let stderr = |out: &Output| String::from_utf8_lossy(&out.stderr).to_string();
+
+    // 后端没开：--agent 不直接改数据目录
+    let out = sb.run(&["--agent", "jobs", "list"]);
+    assert_eq!(out.status.code(), Some(1));
+    assert!(stderr(&out).contains("--agent 只经后端"), "{}", stderr(&out));
+    sb.library();
+    let out = sb.run(&["--agent", "backup", "create"]);
+    assert_eq!(out.status.code(), Some(1));
+    assert!(stderr(&out).contains("--agent"), "{}", stderr(&out));
+
+    let backend = FakeBackend::start(|method, path, _| match (method, path) {
+        ("GET", "/health") => envelope(serde_json::json!({"status": "ok"})),
+        ("GET", p) if p.starts_with("/api/v1/jobs") => envelope(serde_json::json!({"items": [], "total": 0})),
+        _ => not_found(&format!("no route {method} {path}")),
+    });
+    sb.point_at(&backend);
+
+    // 后端开着但还没发钥匙（旧后端）：调后端时说清楚；不调后端的照常
+    let out = sb.run(&["--agent", "jobs", "list"]);
+    assert_eq!(out.status.code(), Some(1));
+    assert!(stderr(&out).contains("还没有 AI 专用密钥"), "{}", stderr(&out));
+    assert_eq!(sb.json(&["--agent", "agent", "key", "path"])["exists"], false);
+
+    // 用户换（第一次就是生成）一把；AI 自己不能换
+    assert_eq!(sb.json(&["agent", "key", "rotate"])["rotated"], true);
+    let out = sb.run(&["--agent", "agent", "key", "rotate"]);
+    assert_eq!(out.status.code(), Some(1));
+    let shown = sb.json(&["agent", "key", "path"]);
+    assert_eq!(shown["exists"], true);
+    let key = std::fs::read_to_string(sb.data().join("auth/agent-key")).unwrap().trim().to_string();
+    assert!(key.starts_with("rpa_"));
+    assert!(!serde_json::to_string(&shown).unwrap().contains(&key), "不打印钥匙");
+
+    // --agent 用这把钥匙；不带用 backend.json 的主密钥
+    sb.json(&["--agent", "jobs", "list"]);
+    sb.json(&["jobs", "list"]);
+    let heads = backend.heads.lock().unwrap().clone();
+    let jobs: Vec<&String> = heads.iter().filter(|head| head.starts_with("get /api/v1/jobs")).collect();
+    assert_eq!(jobs.len(), 2, "{heads:?}");
+    assert!(jobs[0].contains(&format!("x-api-key: {}", key.to_ascii_lowercase())), "{}", jobs[0]);
+    assert!(jobs[1].contains("x-api-key: local-key"), "{}", jobs[1]);
+}
+
+#[test]
+fn held_agent_jobs_exit_with_4_and_only_the_user_approves_them() {
+    let sb = Sandbox::new();
+    let hold = serde_json::json!({"reason": "agent_daily_pages", "pages": 60, "limit": 100, "used_today": 60, "local_date": "2026-12-02"});
+    let held = hold.clone();
+    let backend = FakeBackend::start(move |method, path, _| match (method, path) {
+        ("GET", "/health") => envelope(serde_json::json!({"status": "ok"})),
+        ("POST", "/api/v1/uploads") => envelope(serde_json::json!({"upload_id": "up-1", "document_id": "doc-1", "page_count": 60})),
+        ("POST", "/api/v1/documents/doc-1/translate") => envelope(serde_json::json!({"job_id": "job-h", "status": "queued", "hold": held})),
+        ("GET", "/api/v1/jobs/job-h") => envelope(serde_json::json!({"job_id": "job-h", "status": "queued", "stage_snapshot": null, "hold": held})),
+        ("POST", "/api/v1/jobs/job-h/actions/approve") => envelope(serde_json::json!({"job_id": "job-h", "status": "queued"})),
+        _ => not_found(&format!("no route {method} {path}")),
+    });
+    sb.point_at(&backend);
+    for (key, value) in [("translation.provider", "deepseek"), ("providers.deepseek.api_key", "sk-test-0000"), ("ocr.provider", "paddle"), ("ocr.paddle_token", "pt-0000")] {
+        assert!(sb.run(&["config", "set", key, value]).status.success());
+    }
+    let pdf = sb.root.join("paper.pdf");
+    std::fs::write(&pdf, b"%PDF-1.4\n").unwrap();
+
+    // 交了、挂着：带 --wait 也不等，退出码 4，JSON 带 hold
+    let out = sb.run(&["--json", "translate", pdf.to_str().unwrap(), "--wait"]);
+    assert_eq!(out.status.code(), Some(4), "{}", String::from_utf8_lossy(&out.stderr));
+    let result: Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(result["job_id"], "job-h");
+    assert_eq!(result["hold"], hold);
+    assert!(!backend.requests().iter().any(|(m, p, _)| m == "GET" && p == "/api/v1/jobs/job-h"), "挂着的不轮询");
+
+    // 等挂着的任务：马上回 4；看详情说怎么同意
+    assert_eq!(sb.run(&["jobs", "wait", "job-h"]).status.code(), Some(4));
+    let shown = sb.run(&["jobs", "show", "job-h"]);
+    let shown = String::from_utf8_lossy(&shown.stdout);
+    assert!(shown.contains("超了每天 100 页的额度") && shown.contains("retainpdf jobs approve job-h"), "{shown}");
+
+    // 同意：AI 不行，用户可以
+    std::fs::create_dir_all(sb.data().join("auth")).unwrap();
+    std::fs::write(sb.data().join("auth/agent-key"), "rpa_test\n").unwrap();
+    assert_eq!(sb.run(&["--agent", "jobs", "approve", "job-h"]).status.code(), Some(1));
+    assert_eq!(sb.json(&["jobs", "approve", "job-h"])["job_id"], "job-h");
+    let approvals = backend.requests().iter().filter(|(m, p, _)| m == "POST" && p.ends_with("/actions/approve")).count();
+    assert_eq!(approvals, 1);
 }

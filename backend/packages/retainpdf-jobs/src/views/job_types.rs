@@ -55,6 +55,77 @@ pub struct ReaderRegionsView {
     pub items: Vec<ReaderRegionItemView>,
 }
 
+/// `GET /jobs/:id/reader/sentences`：每块原文的切句位置（2026-11-30）。给自带 agent、pi 在「材料先给」的上下文里标 `⟨n⟩`，
+/// 和控制树读书、查出处用同一套切句（只有后端一份）。
+#[derive(Debug, Serialize, Clone, PartialEq)]
+pub struct ReaderSentencesView {
+    /// 切句规则的版本（`sentences.v1`）。
+    pub version: String,
+    /// 块编号 → 每句在原文（`reader/regions` 的 `source.text` 去掉首尾空白）里的 `[start, end)`，按 Unicode 字符（码点）数；
+    /// 只列两句以上的块。
+    pub items: std::collections::BTreeMap<String, Vec<[usize; 2]>>,
+}
+
+/// `GET /jobs/:id/reader/citations?refs=p012-b0003%232,p013-b0001&v=sentences.v1` 的查询参数。
+#[derive(Debug, Deserialize, Clone)]
+#[serde(deny_unknown_fields)]
+pub struct ReaderCitationsQuery {
+    /// 逗号分隔的出处（`#` 要编码成 `%23`），最多 50 个。
+    pub refs: String,
+    /// 切句规则的版本，不写是当前的。
+    #[serde(default)]
+    pub v: Option<String>,
+}
+
+/// `GET /jobs/:id/reader/citations`：AI 回答里的出处（`[[p012-b0003#2]]`）查到的位置和字（2026-11-30）。
+#[derive(Debug, Serialize, Clone, PartialEq)]
+pub struct ReaderCitationsView {
+    /// 切句规则的版本（`sentences.v1`）。
+    pub version: String,
+    pub citations: Vec<ReaderCitationView>,
+}
+
+#[derive(Debug, Serialize, Clone, PartialEq)]
+pub struct ReaderCitationView {
+    /// 请求里的那一个，原样。
+    #[serde(rename = "ref")]
+    pub reference: String,
+    /// 段号不存在、句号超了、写法不对是 false，下面的字段都没有。
+    pub found: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub item_id: Option<String>,
+    /// 引的是第几句到第几句（从 1 起，含两端）；整段时是 `[1, 句数]`。
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sentences: Option<[usize; 2]>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sentence_count: Option<usize>,
+    /// 原文页（从 1 起）。
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub page: Option<i64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub block_bbox: Option<Vec<f64>>,
+    /// 这几句盖到的框（原文页上，PDF 点、左上角原点）。
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sentence_boxes: Option<Vec<Vec<f64>>>,
+    /// `line`：按行框；`line_estimate`：有的行只占一截、按字数比例截的；`block`：拿不到行，给整块的框。
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub box_precision: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_text: Option<String>,
+    /// 这几句在 `source_text` 里的范围 `[start, end)`，按 UTF-16 码元（JS 字符串下标）。
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_range: Option<[usize; 2]>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sentence_text: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub translated_text: Option<String>,
+    /// 译文按同一套规则切、句数和原文一样多时，对应那几句的范围（UTF-16）；对不齐是 null。
+    pub translated_range: Option<[usize; 2]>,
+    /// 译文页（从 1 起），没有译文时没有。
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub translated_page: Option<i64>,
+}
+
 #[derive(Debug, Serialize, Clone, PartialEq)]
 pub struct ReaderPageMetadataView {
     pub page: i64,
@@ -72,6 +143,70 @@ pub struct ReaderDocumentMetadataView {
 pub struct ReaderMetadataView {
     pub source: Option<ReaderDocumentMetadataView>,
     pub translated: Option<ReaderDocumentMetadataView>,
+}
+
+/// `GET /jobs/:id/reader/layout`：rpr_fit 引擎排的版面清单，阅读页的 HTML 页照它画（2026-11-28）。
+/// 没有版面时 `available: false`、`reason` 说为什么，能补排时 `generate` 给出补排的请求。
+#[derive(Debug, Serialize, Clone, PartialEq)]
+pub struct ReaderLayoutView {
+    pub available: bool,
+    /// `no_translated_pdf` | `not_engine_route` | `unsupported_render` | `merged_reading` | `not_kept`；有版面时 null。
+    pub reason: Option<String>,
+    /// 版面格式，现在是 `rpr_layout_v1`。
+    pub schema: Option<String>,
+    pub engine_version: Option<String>,
+    pub engine_commit: Option<String>,
+    pub page_count: usize,
+    /// 有版面的页，按原文页号（从 0 起）排；没有译文的页不在里面。
+    pub pages: Vec<ReaderLayoutPageEntryView>,
+    /// 底图：译文 PDF 的底（去掉原字的原文页），只含 `pages` 里这些页、按页号从小到大排。渲染源就是原件
+    /// （扫描件）时 null，用原文页做底。
+    pub background: Option<ReaderLayoutBackgroundView>,
+    /// 画字用的字体：和引擎画 PDF 用的同一份，只留这本书用到的字、转 woff2；主字体在前。版面里字簇的 `font`
+    /// 是这里的 `key`。后端没装 fontTools 时是空的。
+    pub fonts: Vec<ReaderLayoutFontView>,
+    /// 页文件里多出来的几项：`erase`（要抹掉的原字，有了它不用底图，原文页做底就行）、`tables`（表格）。
+    /// 2026-11-28 以前存的版面是空的：那时没有这两项，要照旧用底图、表格是原文。
+    pub features: Vec<String>,
+    /// 补排：照原样发这个请求（原地重新渲染，不调模型、不花钱），跑完版面就有了。补不了时 null。
+    pub generate: Option<ReaderLayoutGenerateView>,
+}
+
+#[derive(Debug, Serialize, Clone, PartialEq)]
+pub struct ReaderLayoutPageEntryView {
+    /// 原文页号，从 0 起。
+    pub index: u32,
+    pub width: f64,
+    pub height: f64,
+    /// 这页版面的指纹，取一页时的 ETag 也是它。
+    pub etag: String,
+    pub blocks: u32,
+    /// 这页有几张表格（页文件的 `tables`）。
+    pub tables: u32,
+    pub url: String,
+}
+
+#[derive(Debug, Serialize, Clone, PartialEq)]
+pub struct ReaderLayoutBackgroundView {
+    /// PDF，支持分段读。
+    pub url: String,
+    /// 底图第 n 页是原文第 `pages[n]` 页（从 0 起）。
+    pub pages: Vec<u32>,
+}
+
+#[derive(Debug, Serialize, Clone, PartialEq)]
+pub struct ReaderLayoutFontView {
+    pub key: String,
+    pub family: String,
+    pub weight: u32,
+    pub url: String,
+}
+
+#[derive(Debug, Serialize, Clone, PartialEq)]
+pub struct ReaderLayoutGenerateView {
+    pub method: String,
+    pub url: String,
+    pub body: serde_json::Value,
 }
 
 #[derive(Debug, Serialize)]
@@ -139,6 +274,9 @@ pub struct JobDetailView {
     pub invocation: Option<InvocationSummaryView>,
     pub translation_request_recovery: Option<TranslationRequestRecoveryView>,
     pub log_tail: Vec<String>,
+    /// AI 交的、超了额度挂着等用户同意（2026-12-02）；没挂着整个键不出现。
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hold: Option<crate::views::JobHoldView>,
 }
 
 #[derive(Debug, Serialize, Clone, PartialEq)]
@@ -633,6 +771,9 @@ pub struct JobListItemView {
     /// 失败时才有。成功/进行中的任务这个字段整个不出现。
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub failure: Option<JobFailureBriefView>,
+    /// AI 交的、超了额度挂着等用户同意（2026-12-02）；没挂着整个键不出现。
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hold: Option<crate::views::JobHoldView>,
 }
 
 /// 列表里那份**精简**失败信息。

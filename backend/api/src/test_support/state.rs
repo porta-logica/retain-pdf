@@ -47,6 +47,14 @@ pub(crate) fn assemble_app_state(config: Arc<AppConfig>) -> AppState {
         config,
         db,
         download_generation: Arc::default(),
+        reader_layout_backfill: Arc::default(),
+        control_sessions: crate::services::providers::ControlSessions::new(),
+        issued_agent_key: Arc::new(crate::config::IssuedAgentKey::disabled()),
+        // 测试不读开发者自己的 ~/.retainpdf
+        agent_limits: crate::app::AgentLimits::Fixed {
+            daily_pages: crate::app::DEFAULT_AGENT_DAILY_PAGES,
+            job_max_pages: crate::app::DEFAULT_AGENT_JOB_MAX_PAGES,
+        },
         query_execution: Arc::default(),
         canceled_jobs: Arc::new(RwLock::new(HashSet::new())),
         job_slots: Arc::new(Semaphore::new(1)),

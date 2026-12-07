@@ -1,7 +1,18 @@
 -- 现在每张表的完整样子：新建空库跑完 schema/base.sql、LEGACY_COLUMNS 和全部编号迁移以后的结果。
 -- 测试生成，不要手改：UPDATE_SCHEMA=1 cargo test -p retainpdf-db schema_snapshot
 -- 主键写成 PRIMARY KEY#n（复合主键里的第几列）；FTS5 自己的影子表不单列。
--- user_version 45
+-- user_version 49
+
+TABLE agent_submissions
+  job_id TEXT PRIMARY KEY#1
+  pages INTEGER NOT NULL
+  local_date TEXT NOT NULL
+  submitted_at TEXT NOT NULL
+  hold_reason TEXT
+  hold_detail TEXT
+  approved_at TEXT
+  INDEX agent_submissions_local_date: CREATE INDEX agent_submissions_local_date ON agent_submissions(local_date)
+  PRIMARY KEY (job_id)
 
 TABLE artifacts
   job_id TEXT PRIMARY KEY#1
@@ -47,6 +58,7 @@ TABLE ask_conversation_messages
   superseded_at TEXT
   edited_from TEXT
   session_id TEXT
+  extra_selections_json TEXT
   FOREIGN KEY (conversation_id) REFERENCES ask_conversations(conversation_id) ON UPDATE NO ACTION ON DELETE CASCADE
   FOREIGN KEY (document_id) REFERENCES item_files(file_id) ON UPDATE NO ACTION ON DELETE SET NULL
   FOREIGN KEY (side_conversation_id) REFERENCES ask_conversations(conversation_id) ON UPDATE NO ACTION ON DELETE SET NULL
@@ -121,6 +133,7 @@ TABLE ask_settings
   id INTEGER PRIMARY KEY#1
   memory_enabled INTEGER NOT NULL DEFAULT 1
   updated_at TEXT NOT NULL
+  confirm_agent_edits INTEGER NOT NULL DEFAULT 1
 
 TABLE ask_threads
   thread_id TEXT PRIMARY KEY#1
@@ -322,6 +335,28 @@ TABLE item_files
   TRIGGER sync_dirty_item_files_insert: CREATE TRIGGER sync_dirty_item_files_insert AFTER INSERT ON item_files WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('document', NEW.item_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
   TRIGGER sync_dirty_item_files_update: CREATE TRIGGER sync_dirty_item_files_update AFTER UPDATE ON item_files WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('document', NEW.item_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
 
+TABLE item_notes
+  item_id TEXT PRIMARY KEY#1
+  file_id TEXT NOT NULL
+  pane TEXT NOT NULL
+  page INTEGER NOT NULL
+  translation_version_id TEXT
+  block_id TEXT
+  point_x REAL
+  point_y REAL
+  quote_exact TEXT NOT NULL DEFAULT ''
+  body TEXT NOT NULL
+  source_conversation_id TEXT
+  source_message_id TEXT
+  FOREIGN KEY (file_id) REFERENCES item_files(file_id) ON UPDATE NO ACTION ON DELETE CASCADE
+  FOREIGN KEY (item_id) REFERENCES library_items(item_id) ON UPDATE NO ACTION ON DELETE CASCADE
+  FOREIGN KEY (source_conversation_id) REFERENCES ask_conversations(conversation_id) ON UPDATE NO ACTION ON DELETE SET NULL
+  FOREIGN KEY (source_message_id) REFERENCES ask_conversation_messages(message_id) ON UPDATE NO ACTION ON DELETE SET NULL
+  FOREIGN KEY (translation_version_id) REFERENCES translation_versions(version_id) ON UPDATE NO ACTION ON DELETE SET NULL
+  INDEX idx_item_notes_file: CREATE INDEX idx_item_notes_file ON item_notes(file_id, page, point_y)
+  PRIMARY KEY (item_id)
+  TRIGGER item_notes_remove_item: CREATE TRIGGER item_notes_remove_item AFTER DELETE ON item_notes BEGIN DELETE FROM library_items WHERE item_id = OLD.item_id AND item_type = 'note'; END
+
 TABLE item_references
   item_id TEXT PRIMARY KEY#1
   csl_type TEXT NOT NULL DEFAULT 'document'
@@ -522,6 +557,7 @@ TABLE jobs
   INDEX idx_jobs_updated_at: CREATE INDEX idx_jobs_updated_at ON jobs(updated_at DESC)
   INDEX idx_jobs_upload_id: CREATE INDEX idx_jobs_upload_id ON jobs(upload_id)
   PRIMARY KEY (job_id)
+  TRIGGER agent_submissions_follow_job_delete: CREATE TRIGGER agent_submissions_follow_job_delete AFTER DELETE ON jobs BEGIN DELETE FROM agent_submissions WHERE job_id = OLD.job_id; END
   TRIGGER jobs_inherit_owner: CREATE TRIGGER jobs_inherit_owner AFTER INSERT ON jobs BEGIN UPDATE jobs SET owner_user_id = COALESCE( (SELECT u.owner_user_id FROM uploads u WHERE u.upload_id = NEW.upload_id), (SELECT p.owner_user_id FROM jobs p WHERE p.job_id = CASE WHEN json_valid(NEW.request_json) THEN json_extract(NEW.request_json, '$.source.artifact_job_id') END AND p.job_id <> NEW.job_id), owner_user_id) WHERE job_id = NEW.job_id AND owner_user_id = 'local'; END
   TRIGGER jobs_page_charge_refund: CREATE TRIGGER jobs_page_charge_refund AFTER UPDATE OF status ON jobs WHEN NEW.status IN ('failed', 'canceled') BEGIN INSERT INTO page_ledger (user_id, delta, kind, job_id, note, created_at) SELECT user_id, pages, 'refund', job_id, NEW.status, strftime('%Y-%m-%dT%H:%M:%SZ', 'now') FROM job_page_charges WHERE job_id = NEW.job_id AND status = 'reserved'; UPDATE job_page_charges SET status = 'refunded', updated_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now') WHERE job_id = NEW.job_id AND status = 'reserved'; END
   TRIGGER jobs_page_charge_refund_on_delete: CREATE TRIGGER jobs_page_charge_refund_on_delete AFTER DELETE ON jobs BEGIN INSERT INTO page_ledger (user_id, delta, kind, job_id, note, created_at) SELECT user_id, pages, 'refund', job_id, 'deleted', strftime('%Y-%m-%dT%H:%M:%SZ', 'now') FROM job_page_charges WHERE job_id = OLD.job_id AND status = 'reserved'; UPDATE job_page_charges SET status = 'refunded', updated_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now') WHERE job_id = OLD.job_id AND status = 'reserved'; END
@@ -546,9 +582,9 @@ TABLE library_items
   INDEX idx_library_items_parent: CREATE INDEX idx_library_items_parent ON library_items(parent_item_id) WHERE parent_item_id IS NOT NULL
   PRIMARY KEY (item_id)
   TRIGGER library_items_inherit_owner: CREATE TRIGGER library_items_inherit_owner AFTER INSERT ON library_items BEGIN UPDATE library_items SET owner_user_id = COALESCE( (SELECT u.owner_user_id FROM uploads u WHERE u.content_hash = NEW.item_id ORDER BY u.uploaded_at LIMIT 1), owner_user_id ) WHERE item_id = NEW.item_id AND owner_user_id = 'local'; END
-  TRIGGER sync_dirty_library_items_delete: CREATE TRIGGER sync_dirty_library_items_delete AFTER DELETE ON library_items WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('document', OLD.item_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
-  TRIGGER sync_dirty_library_items_insert: CREATE TRIGGER sync_dirty_library_items_insert AFTER INSERT ON library_items WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('document', NEW.item_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
-  TRIGGER sync_dirty_library_items_update: CREATE TRIGGER sync_dirty_library_items_update AFTER UPDATE ON library_items WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('document', NEW.item_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
+  TRIGGER sync_dirty_library_items_delete: CREATE TRIGGER sync_dirty_library_items_delete AFTER DELETE ON library_items WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) AND OLD.item_type <> 'note' BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('document', OLD.item_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
+  TRIGGER sync_dirty_library_items_insert: CREATE TRIGGER sync_dirty_library_items_insert AFTER INSERT ON library_items WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) AND NEW.item_type <> 'note' BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('document', NEW.item_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
+  TRIGGER sync_dirty_library_items_update: CREATE TRIGGER sync_dirty_library_items_update AFTER UPDATE ON library_items WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) AND NEW.item_type <> 'note' BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('document', NEW.item_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
 
 TABLE model_operations
   job_id TEXT NOT NULL PRIMARY KEY#1

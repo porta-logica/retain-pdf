@@ -1,5 +1,6 @@
 pub mod ai;
 pub mod accounts;
+pub mod ai_control;
 pub mod ask_conversations;
 pub mod ask_threads;
 pub mod admin_invites;
@@ -19,6 +20,7 @@ pub mod job_helpers;
 pub mod jobs;
 pub mod library_data;
 pub mod metrics;
+pub mod notes;
 pub mod model_requests;
 pub mod providers;
 pub mod tags;

@@ -39,8 +39,19 @@ export type AskToolCall = {
     output: string;
     /** 「已记住」：自带 agent 的 remember 完成时 _meta.retainpdf.memory 给的那条记忆。 */
     memory?: AskMemoryNotice;
+    /** 改了什么（ACP 的 diff 内容）：后端控制树改译文时 path 是块编号，oldText、newText 是旧、新译文（2026-11-29）。 */
+    diffs?: AskEdit[];
   };
 };
+
+export type AskEdit = { path: string; oldText: string; newText: string };
+
+/** 工具调用内容里的 diff（没有是空的）。 */
+export function editsOf(content: readonly ToolCallContent[] | null | undefined): AskEdit[] {
+  return (content || []).flatMap((item) => (item.type === "diff"
+    ? [{ path: item.path, oldText: item.oldText ?? "", newText: item.newText }]
+    : []));
+}
 
 export type AskPart =
   | { type: "text"; text: string }
@@ -64,6 +75,11 @@ export type AskUsage = {
   reasoningTokens?: number;
   /** 实际用的模型（自带 agent 在 _meta.retainpdf.usage.model 里给）。 */
   model?: string;
+  /**
+   * 这一问的思考（自带 agent 在 _meta.retainpdf.usage.thinking 里给，后端 2026-11-27 feat/ask-thinking-levels）：
+   * 档位、有没有真的思考；notice 只在「档位是猜的、选了思考、正常答完却没收到思考内容」时有，照原样显示在回答底下。
+   */
+  thinking?: { level: string; thought: boolean; notice?: string };
 };
 
 export type AskTurn = {
@@ -162,6 +178,11 @@ export function usageFromMeta(meta: unknown): Partial<AskUsage> {
   if (cacheWrite !== undefined) out.cacheWriteTokens = cacheWrite;
   if (typeof usage.model === "string" && usage.model) out.model = usage.model;
   else if (claudeModel) out.model = claudeModel;
+  const thinking = usage.thinking as { level?: unknown; thought?: unknown; notice?: unknown } | undefined;
+  if (thinking && typeof thinking === "object" && typeof thinking.thought === "boolean") {
+    const notice = typeof thinking.notice === "string" ? thinking.notice.trim() : "";
+    out.thinking = { level: typeof thinking.level === "string" ? thinking.level : "", thought: thinking.thought, ...(notice ? { notice } : {}) };
+  }
   return out;
 }
 
@@ -204,6 +225,9 @@ export function applySessionUpdate(turn: AskTurn, update: SessionUpdate, now: nu
       const rawInput = update.rawInput !== undefined ? update.rawInput : previous?.args;
       const args = rawInput && typeof rawInput === "object" ? (rawInput as Record<string, unknown>) : {};
       const output = update.content != null ? contentText(update.content) : previous?.artifact.output || "";
+      // 改了什么：后来的 tool_call_update（completed / failed）不一定再带 diff，留着先前的。
+      const fresh = update.content != null ? editsOf(update.content) : [];
+      const diffs = fresh.length ? fresh : previous?.artifact.diffs;
       const finished = status === "completed" || status === "failed";
       const next: AskToolCall = {
         type: "tool-call",
@@ -221,6 +245,7 @@ export function applySessionUpdate(turn: AskTurn, update: SessionUpdate, now: nu
           locations: update.locations != null ? locationText(update.locations) : previous?.artifact.locations || [],
           output,
           ...withMemory(memoryFromMeta((update as { _meta?: unknown })._meta) ?? previous?.artifact.memory),
+          ...(diffs?.length ? { diffs } : {}),
         },
       };
       const parts = at >= 0 ? turn.parts.map((part, index) => (index === at ? next : part)) : [...closeOpenReasoning(turn.parts, wall), next];

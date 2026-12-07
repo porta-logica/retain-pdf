@@ -54,6 +54,7 @@
 - [阶段操作总览](06-阶段操作/01-stage-actions.md)：契约 `job-actions.v1`（能做哪些操作、续跑、取消、重试、OCR 歧义处理）
 - [阶段重试](06-阶段操作/02-retry-stage.md)
 - [续跑、取消与 OCR 歧义处理](06-阶段操作/03-续跑取消与OCR歧义.md)
+- [AI 交的任务：按页额度、挂起和同意](06-阶段操作/04-AI交的任务挂起和同意.md)（2026-12-02，`hold`、`POST …/actions/approve`）
 - [下载总览](07-产物下载/01-下载总览.md)
 - [失败结构](08-调试诊断/01-失败结构.md)：契约 `job-reports.v1`（失败原因、质量体检卡和清单、翻译诊断）
 - [Translation Debug API](08-调试诊断/02-translation-debug.md)
@@ -70,10 +71,12 @@
 - [元数据建议](13-书库/03-元数据建议.md)
 - [字体与运行资源](13-书库/04-字体与运行资源.md)
 - [书文件夹](13-书库/05-书文件夹.md)：`POST /book-folder/export`，把书库导出成给 AI 读的 Markdown（`<数据目录>/books/`）
+- [阅读页笔记](13-书库/06-阅读页笔记.md)：`/documents/{document_id}/notes` 按书列、建、改、删（进回收站），笔记钉在书页的一处；契约 `reader-notes.v1`（2026-11-29）
 - [凭据](14-凭据/01-凭据.md)：`/credentials`，契约 `credentials.v1`
 - [多用户模式](15-多用户/01-多用户.md)：网站账号能访问什么、页数额度、管理后台、平台设置（商业版已停，代码留着）
 - [阅读页提问](16-AI/01-阅读页提问.md)：`/ai/agents` 列 agent、`/ai/agents/{id}/acp` 的 ACP 桥（WebSocket），契约 `ai-agents.v1`；问答记录 `/documents/{document_id}/ask-threads`，契约 `ask-threads.v1`（2026-11-26 起只读保留）
 - [主对话和记忆](16-AI/02-主对话和记忆.md)：`/ai/ask-conversations` 全局主对话、副对话、只追加的消息（每条带书和结构化出处）、开新会话的上下文；`/ai/memories` 记忆；契约 `ask-conversations.v1`（2026-11-26）
+- [AI 控制树](16-AI/03-AI控制树.md)：`/ai/control/{tools,list,read,write,invoke}`，三类 agent 共用的工具（读书、记忆、改译文），要带 ACP 桥给的控制会话令牌；改译文默认经桥问用户（2026-11-29）
 - [服务商密钥校验的细节](08-调试诊断/05-服务商校验.md)：请求体、各家 `status` 取值；契约 `provider-probes.v1`
 - 登录状态 `GET /auth/session`：契约 `auth-session.v1`；上传 `POST /uploads` 的返回：契约 `uploads.v1`（2026-11-24）
 

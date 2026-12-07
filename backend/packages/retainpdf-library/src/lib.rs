@@ -5,6 +5,7 @@
 
 mod api;
 
+mod ai_control;
 mod ask_compactions;
 mod ask_conversations;
 mod ask_memories;
@@ -20,6 +21,7 @@ mod library_refresh;
 mod media;
 mod merge;
 mod metadata_suggestions;
+mod notes;
 mod ocr;
 mod reading;
 mod search;
@@ -41,6 +43,12 @@ pub use api::{
     document_translation_versions, patch_document_translation_version, set_document_translation_version,
     DocumentReadingQuery, PatchTranslationVersionInput, SetCurrentTranslationVersionInput,
     TranslationVersionView, TranslationVersionsQuery, TranslationVersionsView,
+};
+pub use ai_control::{
+    audit as audit_ai_control, control_invoke_view, control_list_view, control_read_view, control_revise_rejected,
+    control_revise_result, control_tools_view, control_write_view, ControlCaller, ControlImageView, ControlInvoke,
+    ControlInvokeInput, ControlPathInput, ControlResultView, ControlReviseRequest, ControlToolView, ControlToolsView,
+    ControlTurnInput, ControlWriteInput,
 };
 pub use ask_compactions::{create_ask_compaction_view, list_ask_compactions_view, AskSummarizer};
 pub use ask_conversations::{
@@ -73,6 +81,12 @@ pub use book_export::export_book_folder;
 pub use book_export::FolderRefreshReport;
 pub use library_refresh::{spawn_library_refresh, LibraryRefreshDeps, LibraryRefreshReport, LibraryRefresher};
 pub use media::{open_document_file, DocumentFile};
+pub use notes::{
+    create_note_view, delete_note_view, list_notes_view, patch_note_view, CreateNoteInput, NoteDeleteResultView, NoteListView,
+    NotePointInput, PatchNoteInput,
+};
+/// 笔记的记录就是接口返回的形状。
+pub use retainpdf_data::db::{NotePoint, NoteRecord};
 pub use tags::{create_tag_view, delete_tag_view, list_tags_view, patch_tag_view, set_document_tags_view};
 pub use views::{
     AskAnchorInput, AskMessageInput, AskPointInput, AskThreadDeleteResultView, AskThreadListView, AskThreadView,

@@ -1,0 +1,257 @@
+/* @retainpdf/ask 提问窗的样式：工具调用（../../src/window/blocks.tsx 的 ToolCard / 分组）和「在想…」。
+ * 由 ../ask.css 按固定顺序引入（2026-11-27 从一整份 ask.css 拆出）。 */
+
+/* 工具调用：一行一个（ask-blocks 的 ToolCard），点开看结果和参数。 */
+.ask-tool {
+  margin: 2px 0;
+  font-size: var(--ui-text-sm, 12px);
+}
+
+.ask-tool > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 3px 6px;
+  border-radius: var(--ui-radius-sm, 6px);
+  color: var(--muted);
+  list-style: none;
+  cursor: var(--cursor-pointer, pointer);
+}
+
+.ask-tool > summary::-webkit-details-marker { display: none; }
+
+.ask-tool > summary:hover {
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  color: var(--ink);
+}
+
+.ask-tool-icon { flex: none; }
+
+.ask-tool-title {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ask-tool-sum {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ask-tool-sum::before {
+  content: "· ";
+}
+
+.ask-tool-state {
+  display: inline-grid;
+  flex: none;
+  margin-left: auto;
+  place-items: center;
+}
+
+.ask-tool[data-status="completed"] .ask-tool-state { color: var(--success, var(--accent)); }
+
+.ask-tool[data-status="failed"] .ask-tool-state { color: var(--danger, var(--ink)); }
+
+.ask-tool-time {
+  flex: none;
+  font-size: var(--ui-text-2xs, 10px);
+  font-variant-numeric: tabular-nums;
+}
+
+.ask-tool-detail {
+  max-height: 16em;
+  margin: 2px 0 6px 25px;
+  overflow: auto;
+  padding: 6px 8px;
+  border-radius: var(--ui-radius-sm, 6px);
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+  color: var(--muted);
+  font-size: var(--ui-text-xs, 11px);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 工具分组的标题：几种工具的图标 + 一个的写标题 + 次数。 */
+.ask-toolgroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ask-toolgroup-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ask-toolgroup-count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 「在想」（Thread 的正在回答指示，window/blocks.tsx 的 Waiting，2026-11-29）：一步一步换字（连上 agent → 在想，换的时候往上浮）、
+ * 开着深度思考时一个按档位上色的小脑子（跟着呼吸）、跳的秒数、等久了的一句。 */
+.ask-waiting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 4px 8px;
+  color: var(--muted);
+  font-size: var(--ui-text-sm, 12px);
+}
+
+.ask-waiting-step {
+  animation: ask-waiting-step 260ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@keyframes ask-waiting-step {
+  from { opacity: 0; transform: translateY(4px); }
+}
+
+.ask-waiting-effort {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: var(--ui-text-xs, 11px);
+  font-weight: 600;
+}
+
+.ask-waiting-effort > svg {
+  animation: ask-waiting-breathe 1.6s ease-in-out infinite;
+}
+
+@keyframes ask-waiting-breathe {
+  0%, 100% { opacity: 0.55; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+.ask-waiting-time {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+
+.ask-waiting-hint {
+  animation: ask-waiting-step 260ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.ask-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--ui-radius-pill, 999px);
+  background: var(--accent);
+  animation: ask-pulse 1s ease-in-out infinite;
+}
+
+@keyframes ask-pulse {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-dot,
+  .ask-waiting-step,
+  .ask-waiting-hint,
+  .ask-waiting-effort > svg { animation: none; }
+}
+
+/* AI 改译文（window/edit-diff.tsx，2026-11-29）：确认卡片和工具卡片里的「原来 → 改成」。改掉的划掉、加上的标出来，颜色只用两个语义色淡淡一层。 */
+.ask-edit-confirm {
+  display: grid;
+  gap: 8px;
+  margin: 4px 0;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  border-radius: var(--ui-radius-md, 10px);
+  background: color-mix(in srgb, var(--accent) 5%, var(--paper));
+  animation: ask-edit-in 240ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@keyframes ask-edit-in {
+  from { opacity: 0; transform: translateY(4px); }
+}
+
+.ask-edit-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  font-size: var(--ui-text-sm, 12px);
+  font-weight: 600;
+}
+
+.ask-edit-diffs {
+  display: grid;
+  gap: 8px;
+}
+
+.ask-tool .ask-edit-diffs {
+  padding: 6px 10px 8px;
+}
+
+.ask-edit-diff {
+  display: grid;
+  gap: 3px;
+}
+
+.ask-edit-path {
+  color: var(--muted);
+  font-size: var(--ui-text-2xs, 10px);
+  font-variant-numeric: tabular-nums;
+}
+
+.ask-edit-line {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+  margin: 0;
+  font-size: var(--ui-text-sm, 12px);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.ask-edit-tag {
+  color: var(--muted);
+  font-size: var(--ui-text-2xs, 10px);
+  line-height: 1.9;
+}
+
+.ask-edit-line[data-side="old"] {
+  color: var(--muted);
+}
+
+.ask-edit-line del {
+  border-radius: var(--ui-radius-sm, 4px);
+  background: color-mix(in srgb, var(--danger) 14%, transparent);
+  color: var(--ink);
+  text-decoration-color: color-mix(in srgb, var(--danger) 70%, transparent);
+}
+
+.ask-edit-line ins {
+  border-radius: var(--ui-radius-sm, 4px);
+  background: color-mix(in srgb, var(--ok) 16%, transparent);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.ask-edit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-edit-confirm { animation: none; }
+}

@@ -14,6 +14,7 @@ import {
   getAskSettings,
   getMainAskConversation,
   listAskConversationMessages,
+  listAskConversations,
   listAskMemories,
   listDocumentAskMessages,
   supersedeAskConversationMessage,
@@ -49,6 +50,9 @@ export function createAskConversationsPort(connection: () => Promise<AskModelCon
     },
     reopen: (conversationId) => updateAskConversation(API_PREFIX, conversationId, { status: "open" }),
     archive: (conversationId) => updateAskConversation(API_PREFIX, conversationId, { status: "archived" }),
+    archived: async (documentId) => (await listAskConversations(API_PREFIX, { kind: "main", status: "archived", ...(documentId ? { document_id: documentId } : {}) })).conversations
+      .filter((record) => (record.document_id || "") === (documentId || ""))
+      .sort((a, b) => b.updated_at.localeCompare(a.updated_at)),
     compact: async (conversationId) => {
       const model = await connection();
       if (model) await createAskCompaction(API_PREFIX, conversationId, model);
@@ -60,7 +64,7 @@ export function createAskConversationsPort(connection: () => Promise<AskModelCon
   };
 }
 
-/** 记忆面板：列、加、改、删，「让 AI 使用记忆」开关（后端库里一行）。 */
+/** 记忆面板：列、加、改、删，「让 AI 使用记忆」「改译文前问我」两个开关（后端库里一行）。 */
 export const askMemoriesPort: ReaderAskMemoriesPort = {
   list: async (query) => (await listAskMemories(API_PREFIX, query)).memories || [],
   create: (input) => createAskMemory(API_PREFIX, input),
@@ -68,4 +72,5 @@ export const askMemoriesPort: ReaderAskMemoriesPort = {
   remove: (memoryId) => deleteAskMemory(API_PREFIX, memoryId),
   settings: () => getAskSettings(API_PREFIX),
   setEnabled: (enabled) => updateAskSettings(API_PREFIX, { memory_enabled: enabled }),
+  setConfirmEdits: (on) => updateAskSettings(API_PREFIX, { confirm_agent_edits: on }),
 };

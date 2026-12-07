@@ -1,10 +1,15 @@
+pub mod agent;
 pub mod backup;
 pub mod books;
 pub mod compact;
 pub mod config;
 pub mod db_snapshot;
 pub mod doctor;
+pub mod jobs;
 pub mod mcp;
+pub mod notes;
+pub mod serve;
 pub mod setup;
+pub mod shared;
 pub mod status;
 pub mod sync;

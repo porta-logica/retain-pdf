@@ -2,6 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
+import { readFileSync } from "node:fs";
 import { BUILTIN_AGENT_ID, PI_AGENT_ID, acpSocketUrl, withPiConversation, fromAnchorRecord, fromThreadRecord, toAnchorRecord, toReaderAgents } from "../../src/features/reader/domain/ask-port.ts";
 
 test("agent 列表：自带的缺模型配置或密钥引用时标成用不了、写明缺什么；本机 agent 照后端的 available / reason", () => {
@@ -90,4 +91,47 @@ test("RetainPDF + pi：握手带了对话编号就自己取前文（initialize �
   assert.equal(withPiConversation(session, PI_AGENT_ID, ""), session);
   assert.equal(withPiConversation(session, BUILTIN_AGENT_ID, "conv-1"), session, "自带 agent 自己报能力");
   assert.equal(withPiConversation(session, "claude-code", "conv-1"), session);
+});
+
+test("没选字时下一问带「第 N 页」（2026-11-29）：标签写页码，段字说停在哪页、哪栏和任务号；不放 _meta（书页上不画「?」）", async () => {
+  const { pageContext } = await import("../../../packages/reader/src/ask/ask-context.ts");
+  const context = pageContext(42, "translated", "job-1", "示例书");
+  assert.equal(context.label, "第 42 页");
+  assert.equal(context.page, 42);
+  assert.equal(context.meta, undefined);
+  assert.equal(context.quote, undefined, "没有引用：输入框上面只是一个页码标签，常问那一排不出");
+  assert.match(context.preamble, /《示例书》，现在停在第 42 页（译文栏）/);
+  assert.match(context.preamble, /RetainPDF 任务 job-1，第 42 页/);
+});
+
+test("又点了一处「提问」（2026-11-29 接回「换成这段 / 再加一段」）：同一处不问；那一行写第几页、选了几个字（没选字写这一块）", async () => {
+  const { sameSpot, offerLabel } = await import("../../../packages/reader/src/ask/use-reader-ask.tsx");
+  const anchor = { pane: "source", page: 5, itemId: "p5-b2", selection: "Ionic conductivity", sourceText: "", translatedText: "", section: "", point: null };
+  assert.equal(sameSpot(anchor, { ...anchor, point: { x: 0.1, y: 0.2 } }), true, "同一段再点：不问");
+  assert.equal(sameSpot(anchor, { ...anchor, page: 18 }), false);
+  assert.equal(sameSpot(anchor, { ...anchor, selection: "voltage fade" }), false);
+  assert.equal(offerLabel(anchor), "第 5 页 · 18 字");
+  assert.equal(offerLabel({ ...anchor, selection: "" }), "第 5 页 · 这一块");
+});
+
+test("本机 agent 连桥也带任务编号和对话编号（2026-11-29 后端 AI 控制树：桥给控制会话绑书）", () => {
+  const source = readFileSync(new URL("../../src/features/reader/domain/ask-port.ts", import.meta.url), "utf8");
+  const start = source.indexOf("if (!builtin) {");
+  const local = source.slice(start, source.indexOf("const connections = savedTranslationConnections();", start));
+  assert.match(local, /if \(jobId\) bound\.job_id = jobId;/);
+  assert.match(local, /if \(conversationId\) bound\.conversation_id = conversationId;/);
+  assert.match(local, /acpSocketUrl\(apiBase\(\), agentId, frontendApiKey\(\), bound\)/);
+  assert.equal(
+    acpSocketUrl("http://127.0.0.1:41000", "claude-code", "k", { job_id: "merged-a-b", conversation_id: "c1" }),
+    "ws://127.0.0.1:41000/api/v1/ai/agents/claude-code/acp?api_key=k&job_id=merged-a-b&conversation_id=c1",
+  );
+});
+
+test("「改译文前问我」开关（2026-11-29）：端口 PATCH confirm_agent_edits；面板只在后端回了这个键时画，点了存后端、失败退回", () => {
+  const port = readFileSync(new URL("../../src/features/reader/domain/ask-conversations-port.ts", import.meta.url), "utf8");
+  assert.match(port, /setConfirmEdits: \(on\) => updateAskSettings\(API_PREFIX, \{ confirm_agent_edits: on \}\)/);
+  const panel = readFileSync(new URL("../../../packages/reader/src/ask/ReaderMemoryPanel.tsx", import.meta.url), "utf8");
+  assert.match(panel, /typeof settings\.confirm_agent_edits === "boolean" \? settings\.confirm_agent_edits : null/);
+  assert.match(panel, /label="改译文前问我"/);
+  assert.match(panel, /port\.setConfirmEdits\?\.\(next\)\.then\(\(settings\) => setConfirmEdits\(settings\.confirm_agent_edits \?\? next\), \(\) => setConfirmEdits\(!next\)\)/);
 });

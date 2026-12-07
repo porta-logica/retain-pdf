@@ -6,7 +6,9 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { Quote, X } from "lucide-react";
 import { Button } from "@retainpdf/ui";
 
-import { PendingContextBar } from "./conversation.js";
+import { PendingStarters } from "./blocks.js";
+import { ContextOfferBar, PendingContextBar } from "./conversation.js";
+import { AskQuestions } from "./ask-question.js";
 
 /** 引用最多带多少字（超出截断加「…」）。 */
 export const QUOTE_LIMIT = 600;
@@ -122,13 +124,19 @@ export function AnswerQuoteBar(): ReactElement | null {
   );
 }
 
-/** 输入框上面的两条：引用的回答、书上的出处。 */
+/**
+ * 输入框上面：引用的回答、书上的出处（胶囊，放得下就并排一行，点开看的那段才占一整行），又选了一处的「换成 / 再加」，常问（一行，放不下横着滑）。
+ * 2026-11-29 收紧：以前四样一层层竖着叠，小窗里输入区能占掉半个窗口。
+ */
 export function ComposerBars(): ReactElement {
   return (
-    <>
+    <div className="ask-composer-bars">
+      <AskQuestions />
       <AnswerQuoteBar />
       <PendingContextBar />
-    </>
+      <ContextOfferBar />
+      <PendingStarters />
+    </div>
   );
 }
 

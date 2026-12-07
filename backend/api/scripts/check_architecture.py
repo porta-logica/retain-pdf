@@ -208,6 +208,15 @@ ROUTE_SERVICE_IMPORT_ALLOWLIST = {
     Path("src/routes/ask_conversations.rs"): (
         "crate::services::library",
     ),
+    # 阅读页笔记（2026-11-29，书库条目第 5c 步）
+    Path("src/routes/notes.rs"): (
+        "crate::services::library",
+    ),
+    # AI 控制树（2026-11-29）：节点在书库的 ai_control，控制会话在 providers 的 acp::control
+    Path("src/routes/ai_control.rs"): (
+        "crate::services::library",
+        "crate::services::providers",
+    ),
     Path("src/routes/uploads.rs"): (
         "crate::services::ingest",
     ),
@@ -488,6 +497,8 @@ def check_jobs_route_deps_dedup(errors: list[str]) -> None:
             "retry_stage_response",
             "resolve_ocr_ambiguity",
             "resolve_ocr_ambiguity_response",
+            # 同意 AI 交的、超了额度挂着的任务开跑（2026-12-02）：要发射任务，用完整门面。
+            "approve_job",
         },
         # 边翻边看的版面和单页读的是运行中的状态，要完整门面。
         Path("src/routes/jobs/progress"): {

@@ -8,6 +8,7 @@ import {
   ArrowDown,
   ArrowUp,
   BookOpen,
+  BarChart3,
   Check,
   Clock,
   Coins,
@@ -17,6 +18,7 @@ import {
   Gauge,
   Globe,
   HardDriveUpload,
+  Image as ImageIcon,
   Languages,
   Loader2,
   Pencil,
@@ -32,7 +34,12 @@ import {
 import { Button } from "@retainpdf/ui";
 
 import { turnFooterItems, type AskSubagent, type AskToolCall, type AskTurn, type FooterItem } from "../acp/parts.js";
+import type { AskContext } from "../contract.js";
 import { AskPageText } from "./AskPageLink.js";
+import { EditConfirm, EditDiff } from "./edit-diff.js";
+import { QuestionToolCard, toolQuestions } from "./question-tool.js";
+import { AskSendContext } from "./ask-send.js";
+import { AskConversationContext } from "./conversation.js";
 import { BrandIcon, brandFor } from "./BrandIcon.js";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/shadcn/popover.js";
 import type { PermissionStore } from "../acp/adapter.js";
@@ -83,6 +90,17 @@ export function ToolCard(props: ToolCallMessagePartProps): ReactElement {
   useSyncExternalStore(store?.subscribe ?? (() => () => {}), store?.snapshot ?? (() => 0));
   const pending = store?.get(props.toolCallId);
   const title = artifact.title || props.toolName;
+  // 改译文要用户点头（后端控制树经桥问，2026-11-29）：自己的卡片，画「原来 → 改成」。
+  if (pending && artifact.diffs?.length) {
+    return (
+      <EditConfirm
+        title={title}
+        edits={artifact.diffs}
+        options={pending.request.options}
+        onChoose={(optionId) => pending.resolve({ outcome: { outcome: "selected", optionId } })}
+      />
+    );
+  }
   if (pending) {
     const approval = {
       id: props.toolCallId,
@@ -110,7 +128,11 @@ export function ToolCard(props: ToolCallMessagePartProps): ReactElement {
   const Icon = toolIcon(artifact.kind || "", title);
   const status = artifact.status || "pending";
   const output = artifact.output || "";
-  const summary = output.split("\n").find((line) => line.trim()) || "";
+  // agent 自己的「问用户」工具（OpenCode question、Claude Code AskUserQuestion）：画成「AI 想问你」，点选项当下一句发。
+  const questions = toolQuestions((props as { args?: unknown }).args, props.argsText);
+  if (questions) return <QuestionToolCard questions={questions} output={output} />;
+  // 摘要取第一行有字的（工具回 JSON 时第一行只是「{」）。
+  const summary = output.split("\n").find((line) => /[\p{L}\p{N}]/u.test(line)) || "";
   const where = artifact.locations?.length ? artifact.locations.join("、") : "";
   const args = props.argsText && props.argsText !== "{}" ? props.argsText : "";
   const detail = [output, where, args].filter(Boolean).join("\n\n");
@@ -125,14 +147,14 @@ export function ToolCard(props: ToolCallMessagePartProps): ReactElement {
         </span>
         {seconds(timing) ? <span className="ask-tool-time">{seconds(timing)}</span> : null}
       </summary>
-      {detail ? <pre className="ask-tool-detail">{detail}</pre> : null}
+      {artifact.diffs?.length ? <EditDiff edits={artifact.diffs} /> : detail ? <pre className="ask-tool-detail">{detail}</pre> : null}
     </details>
   );
 }
 
 /** 工具分组的标题：用到的几种工具的图标、次数；正在跑的写它的标题。 */
 export function AskToolGroup({ group, children }: PropsWithChildren<{ group: ThreadGroupPart }>): ReactElement {
-  const parts = useAuiState((state) => state.message.parts) as readonly { type: string; artifact?: AskToolCall["artifact"]; toolName?: string }[];
+  const parts = useAuiState((state) => state.message.parts) as readonly { type: string; artifact?: AskToolCall["artifact"]; toolName?: string; args?: unknown; argsText?: string }[];
   const [open, setOpen] = useState(false);
   const tools = group.indices.map((index) => parts[index]).filter((part) => part?.type === "tool-call");
   const running = group.status.type === "running";
@@ -153,7 +175,8 @@ export function AskToolGroup({ group, children }: PropsWithChildren<{ group: Thr
     </span>
   );
   return (
-    <ToolGroupRoot variant="ghost" open={open || group.counts.requiresAction > 0} onOpenChange={setOpen}>
+    // 里面有 agent 问用户的问题：一直开着，问题不藏进「×N」里。
+    <ToolGroupRoot variant="ghost" open={open || group.counts.requiresAction > 0 || tools.some((part) => toolQuestions(part.args, part.argsText))} onOpenChange={setOpen}>
       <ToolGroupTrigger count={tools.length} active={running} label={label} />
       <ToolGroupContent>{children}</ToolGroupContent>
     </ToolGroupRoot>
@@ -184,23 +207,7 @@ export function SubagentBlock({ data }: DataMessagePartProps<AskSubagent>): Reac
   );
 }
 
-/** 第一段到之前等多久就补一句「还在等」（本机 agent 起进程、模型排队都可能慢），不说的话像卡住了。 */
-export const ASK_SLOW_HINT_MS = 10_000;
-
-/** Thread 的「正在回答」指示（还没有任何内容时它会画）：说一声在想；等久了再说一句。 */
-export function Waiting(): ReactElement {
-  const [slow, setSlow] = useState(false);
-  useEffect(() => {
-    const timer = window.setTimeout(() => setSlow(true), ASK_SLOW_HINT_MS);
-    return () => window.clearTimeout(timer);
-  }, []);
-  return (
-    <div className="ask-waiting" role="status">
-      <span className="ask-dot" aria-hidden />
-      {slow ? "还在等 agent 回应……" : "在想…"}
-    </div>
-  );
-}
+export { ASK_SLOW_HINT_MS, AskPhaseContext, Waiting } from "./waiting.js";
 
 /** 自带 agent 只认 png / jpeg / webp / gif，单张最好 4MB 以内（Anthropic 单张约 5MB 上限，一条 WebSocket 消息最大 32MB；后端 11-26 说的）。 */
 export const ASK_IMAGE_TYPES = "image/png,image/jpeg,image/webp,image/gif";
@@ -241,8 +248,9 @@ export function makeMessageFooter(agentName: () => string, Extra?: ComponentType
     return (
       <>
       <Popover>
-        <PopoverTrigger className="ask-icon ask-usage-trigger" aria-label="这一轮的用量" title={["用量", elapsed?.title].filter(Boolean).join(" · ")}>
-          {model ? <BrandIcon brand={brandFor(model.text, model.title)} size={13} title={model.title} /> : <Activity size={13} aria-hidden />}
+        <PopoverTrigger className="ask-icon ask-usage-trigger" aria-label="这一轮的用量" title={["用量", model?.title, elapsed?.title].filter(Boolean).join(" · ")}>
+          {/* 2026-11-28 收口回黑白：不再用模型厂商的彩色标志，一个灰的图标；哪个模型写在点开的小表里。 */}
+          <Activity size={13} aria-hidden />
         </PopoverTrigger>
         <PopoverContent align="start" side="top" className="ask-usage-panel">
           {items.map((item) => {
@@ -262,23 +270,74 @@ export function makeMessageFooter(agentName: () => string, Extra?: ComponentType
   };
 }
 
-/** 空白时：几个常问，点一下直接问。 */
-const STARTERS: { icon: IconType; text: string; prompt: string }[] = [
-  { icon: BookOpen, text: "讲讲这段", prompt: "用中文讲讲这一段在说什么。" },
-  { icon: Sigma, text: "式子怎么来的", prompt: "这里的式子是怎么推出来的？一步一步写。" },
-  { icon: Languages, text: "译文准不准", prompt: "对照原文看看这段译文准不准，哪里要改。" },
-];
+export type Starter = { icon: IconType; text: string; prompt: string };
+
+const PARAGRAPH: Starter = { icon: BookOpen, text: "讲讲这段", prompt: "用中文讲讲这一段在说什么。" };
+const DERIVE: Starter = { icon: Sigma, text: "式子怎么来的", prompt: "这里的式子是怎么推出来的？一步一步写。" };
+const CHECK_TRANSLATION: Starter = { icon: Languages, text: "译文准不准", prompt: "对照原文看看这段译文准不准，哪里要改。" };
+const PICTURE: Starter = { icon: ImageIcon, text: "图里是什么", prompt: "这张图里是什么？讲讲关键的地方。" };
+const PAGE: Starter = { icon: BookOpen, text: "讲讲这页", prompt: "用中文讲讲这一页在说什么。" };
+const PAGE_FIGURES: Starter = { icon: BarChart3, text: "这页的图表", prompt: "这一页的图、表各说明了什么？" };
+
+/**
+ * 常问按当时带的东西换（2026-11-29，以前写死三句）：输入框里有图（截了一块、带上这一页）先问图；带着一段字是讲讲、推式子，
+ * 有译文才问译文准不准（只看原文、没翻译的书不出）；只带着页码（没选字）问这一页。最多三个，一行放得下。
+ */
+export function startersFor(pending: AskContext | null, hasImage: boolean): Starter[] {
+  const quote = pending?.quote;
+  const text = Boolean(quote?.selection || quote?.source);
+  const list: Starter[] = [];
+  if (hasImage) list.push(PICTURE);
+  if (text || quote?.translated) {
+    list.push(PARAGRAPH, DERIVE);
+    if (text && quote?.translated) list.push(CHECK_TRANSLATION);
+  } else {
+    list.push(PAGE, PAGE_FIGURES);
+  }
+  return list.slice(0, 3);
+}
+
+function StarterButtons({ send, starters }: { send: (text: string) => void; starters: readonly Starter[] }): ReactElement {
+  return (
+    <>
+      {starters.map(({ icon: Icon, text, prompt }) => (
+        <Button key={text} className="ask-starter" title={prompt} onClick={() => send(prompt)}>
+          <Icon size={13} aria-hidden />
+          {text}
+        </Button>
+      ))}
+    </>
+  );
+}
+
+/**
+ * 输入框上面、出处下面的一排常问（2026-11-27）：带着书上的一处（刚右键「问这段」、窗口开着时新选了字）、输入框空着、没在答时才有，
+ * 点一下带这处直接问，问完出处清掉、这排跟着没了。对话一直延续（主对话），空白时的常问只在第一次看得到，所以挪到这里。
+ */
+export function PendingStarters(): ReactElement | null {
+  const { pending } = useContext(AskConversationContext);
+  const send = useContext(AskSendContext);
+  const empty = useAuiState((state) => !state.composer.text.trim());
+  const hasImage = useAuiState((state) => state.composer.attachments.some((attachment) => attachment.type === "image"));
+  const running = useAuiState((state) => state.thread.isRunning);
+  // 只带着页码（没选字，2026-11-29 起一直有）不出这一排：省地方，空对话时下面的欢迎处有。
+  const hasQuote = Boolean(pending?.quote);
+  if (!(hasQuote || hasImage) || !send || !empty || running) return null;
+  return (
+    <div className="ask-starters ask-pending-starters" role="group" aria-label="常问">
+      <StarterButtons send={send} starters={startersFor(pending, hasImage)} />
+    </div>
+  );
+}
 
 export function makeWelcome(send: (text: string) => void) {
-  return function Welcome(): ReactElement {
+  return function Welcome(): ReactElement | null {
+    // 带着出处时常问在输入框上面（PendingStarters），这里不再重复一排。
+    const { pending } = useContext(AskConversationContext);
+    if (pending?.quote) return null;
     return (
       <div className="ask-starters">
-        {STARTERS.map(({ icon: Icon, text, prompt }) => (
-          <Button key={text} className="ask-starter" title={prompt} onClick={() => send(prompt)}>
-            <Icon size={13} aria-hidden />
-            {text}
-          </Button>
-        ))}
+        <StarterButtons send={send} starters={startersFor(pending, false)} />
       </div>
     );
   };

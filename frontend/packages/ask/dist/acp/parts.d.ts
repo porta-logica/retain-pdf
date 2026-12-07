@@ -1,4 +1,4 @@
-import type { PlanEntry, SessionUpdate } from "@agentclientprotocol/sdk";
+import type { PlanEntry, SessionUpdate, ToolCallContent } from "@agentclientprotocol/sdk";
 import type { AskMemoryNotice } from "../contract.js";
 /** 部件的起止时刻（毫秒时间戳，assistant-ui 的 MessagePartTiming）：思考写「思考（N 秒）」、工具调用写用时都靠它。 */
 export type AskTiming = {
@@ -23,8 +23,17 @@ export type AskToolCall = {
         output: string;
         /** 「已记住」：自带 agent 的 remember 完成时 _meta.retainpdf.memory 给的那条记忆。 */
         memory?: AskMemoryNotice;
+        /** 改了什么（ACP 的 diff 内容）：后端控制树改译文时 path 是块编号，oldText、newText 是旧、新译文（2026-11-29）。 */
+        diffs?: AskEdit[];
     };
 };
+export type AskEdit = {
+    path: string;
+    oldText: string;
+    newText: string;
+};
+/** 工具调用内容里的 diff（没有是空的）。 */
+export declare function editsOf(content: readonly ToolCallContent[] | null | undefined): AskEdit[];
 export type AskPart = {
     type: "text";
     text: string;
@@ -65,6 +74,15 @@ export type AskUsage = {
     reasoningTokens?: number;
     /** 实际用的模型（自带 agent 在 _meta.retainpdf.usage.model 里给）。 */
     model?: string;
+    /**
+     * 这一问的思考（自带 agent 在 _meta.retainpdf.usage.thinking 里给，后端 2026-11-27 feat/ask-thinking-levels）：
+     * 档位、有没有真的思考；notice 只在「档位是猜的、选了思考、正常答完却没收到思考内容」时有，照原样显示在回答底下。
+     */
+    thinking?: {
+        level: string;
+        thought: boolean;
+        notice?: string;
+    };
 };
 export type AskTurn = {
     parts: AskPart[];

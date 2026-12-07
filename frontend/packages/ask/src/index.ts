@@ -5,10 +5,13 @@
 
 export type {
   AskAgent,
+  AskAnswerAction,
+  AskAttachTool,
   AskAgentCapabilities,
   AskConfigChoice,
   AskConfigOption,
   AskContext,
+  AskContextOffer,
   AskHandlers,
   AskMemoryNotice,
   AskMessage,
@@ -19,3 +22,5 @@ export type {
   AskSession,
   AskTurnRecord,
 } from "./contract.js";
+// 回答里的出处 [[段号#句号]]（2026-11-30）：宿主给 AskWindow 的 citations 用这两个类型。
+export type { AskCitation, AskCitations } from "./window/answer-citations.js";

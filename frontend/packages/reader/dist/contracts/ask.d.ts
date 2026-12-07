@@ -6,6 +6,8 @@ export type ReaderAskHandlers = AskHandlers;
 export type ReaderAskSession = AskSession;
 export type ReaderAskPort = {
     listAgents: () => Promise<ReaderAskAgent[]>;
+    /** 代装没装的本机 agent（后端 POST ai/agents/:id/install，2026-12-02 接上），装好回新列表。见 @retainpdf/ask 的 AskPort.installAgent。 */
+    installAgent?: (agentId: string) => Promise<ReaderAskAgent[]>;
     /** 开一个会话（session/new）。jobId 给 agent 拿书的数据（retainpdf mcp）用。 */
     /** config：用户选过的设置（模型、思考强度……），见 @retainpdf/ask 的 AskPort。 */
     /** conversationId：主对话或副对话的编号，自带 agent 握手带上（自己取前文、记忆出处记它）。 */
@@ -21,6 +23,52 @@ export type ReaderAskPort = {
     conversations?: ReaderAskConversationsPort | null;
     /** 记忆面板、「让 AI 使用记忆」开关。不给就没有记忆面板。 */
     memories?: ReaderAskMemoriesPort | null;
+    /** 用户的术语表：记忆面板里「这本书」的术语能加进去（2026-11-27）。不给就没有这个按钮。 */
+    glossaries?: ReaderAskGlossaryPort | null;
+    /** 阅读页笔记（2026-11-29 用户定存库）：钉在书页一处的 Markdown，AI 回答「存成笔记」、右键「在这里记一笔」。宿主不给就没有笔记。 */
+    notes?: ReaderNotesPort | null;
+    /** 回答里的出处 [[段号#句号]] 查到的那几句（2026-11-30，后端 reader/citations）。宿主不给就只画号、不能点。 */
+    citations?: ((jobId: string, refs: readonly string[]) => Promise<ReaderCitation[]>) | null;
+};
+/** 一处出处：段号、第几句到第几句、原文页上的框（PDF 点、左上角原点）、整段原文和译文里那几句的位置（JS 字符串下标）。查不到 found 是 false。 */
+export type ReaderCitation = {
+    ref: string;
+    found: boolean;
+    itemId?: string;
+    sentences?: [number, number];
+    sentenceCount?: number;
+    page?: number;
+    blockBox?: [number, number, number, number];
+    sentenceBoxes?: [number, number, number, number][];
+    /** line 按行框；line_estimate 有的行按字数比例截；block 只有整块的框。 */
+    boxPrecision?: "line" | "line_estimate" | "block";
+    sourceText?: string;
+    sourceRange?: [number, number];
+    translatedText?: string;
+    translatedRange?: [number, number] | null;
+    translatedPage?: number;
+};
+/** 用户自己的术语表（契约 glossaries.v1）：翻译时选了这张表才用上。 */
+export type ReaderAskGlossaryPort = {
+    list: () => Promise<{
+        id: string;
+        name: string;
+        entryCount: number;
+    }[]>;
+    /** 加一条；同一个原文（不分大小写）已经有了就换成这次的译法。into 给 id 是加进那张表，给 name 是新建一张。 */
+    addEntry: (into: {
+        id: string;
+    } | {
+        name: string;
+    }, entry: {
+        source: string;
+        target: string;
+        note?: string;
+    }) => Promise<{
+        id: string;
+        name: string;
+        replaced: boolean;
+    }>;
 };
 /** 记忆（用户层、书层）和「让 AI 使用记忆」总开关（存在后端库里，不在浏览器设置里）。类型就是契约 ask-conversations.v1 的。 */
 export type ReaderAskMemoriesPort = {
@@ -32,6 +80,8 @@ export type ReaderAskMemoriesPort = {
     remove: (memoryId: string) => Promise<AskMemoryRecord>;
     settings: () => Promise<AskSettingsRecord>;
     setEnabled: (enabled: boolean) => Promise<AskSettingsRecord>;
+    /** 「改译文前问我」（2026-11-29，后端 AI 控制树）：AI 改译文前先弹确认卡片。宿主不给就不画这个开关。 */
+    setConfirmEdits?: (on: boolean) => Promise<AskSettingsRecord>;
 };
 /** 主对话、副对话（后端库是正本）。类型就是契约 ask-conversations.v1 的。 */
 export type ReaderAskConversationsPort = {
@@ -57,6 +107,8 @@ export type ReaderAskConversationsPort = {
     reopen: (conversationId: string) => Promise<AskConversationRecord>;
     /** 归档主对话（之后再取主对话会建新的）。 */
     archive: (conversationId: string) => Promise<AskConversationRecord>;
+    /** 这本书归档了的主对话（新的在前；没有书是全局的那些）。不给就没有「以前的对话」。 */
+    archived?: (documentId: string) => Promise<AskConversationRecord[]>;
     /** 主对话太长了：让后端用设置里的模型压缩（没配模型不压）。失败不用管，下次再试。 */
     compact: (conversationId: string) => Promise<void>;
     /** 这本书上问过的地方（书页上的「?」）。 */
@@ -112,5 +164,52 @@ export type ReaderAskAnchor = {
         x: number;
         y: number;
     } | null;
+    /** 原文、译文只带了这一块的第 from–to 句（共 count 句；2026-12-02 提问只带那几句）。没有就是整块。 */
+    sentences?: {
+        from: number;
+        to: number;
+        count: number;
+    };
+};
+/** 笔记钉在书上哪儿：页、栏（译文时带版本）、块（可空）、页内的点（占整页的比例，可空）、选的字（可空）。 */
+export type ReaderNoteAnchor = {
+    page: number;
+    pane: "source" | "translated";
+    translationVersion?: string | null;
+    itemId?: string | null;
+    point?: {
+        x: number;
+        y: number;
+    } | null;
+    selectedText?: string;
+};
+/** 一条笔记：正文 Markdown；从 AI 回答存的带来源（对话、那一问的库里编号），自己记的没有。 */
+export type ReaderNote = {
+    id: string;
+    documentId: string;
+    anchor: ReaderNoteAnchor;
+    body: string;
+    source?: {
+        conversationId: string;
+        messageId: string;
+    } | null;
+    createdAt: string;
+    updatedAt: string;
+};
+/** 笔记存库（后端接口到了以前，网页只有演示模式给）。 */
+export type ReaderNotesPort = {
+    list: (documentId: string) => Promise<ReaderNote[]>;
+    create: (input: {
+        documentId: string;
+        anchor: ReaderNoteAnchor;
+        body: string;
+        source?: ReaderNote["source"];
+    }) => Promise<ReaderNote>;
+    update: (documentId: string, noteId: string, patch: {
+        body?: string;
+        anchor?: ReaderNoteAnchor;
+    }) => Promise<ReaderNote>;
+    /** 删掉（后端是进回收站）。 */
+    remove: (documentId: string, noteId: string) => Promise<void>;
 };
 //# sourceMappingURL=ask.d.ts.map

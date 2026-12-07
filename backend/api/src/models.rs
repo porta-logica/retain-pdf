@@ -19,6 +19,8 @@ pub mod api {
         job_ocr_markdown_path, job_translated_pdf_path,
     };
     pub use retainpdf_ingest::{UploadView, upload_to_response};
+    // 阅读页 HTML 页的版面目录里按名字取的文件（字体子集、公式 SVG）
+    pub use retainpdf_jobs::{ReaderLayoutAsset, READER_LAYOUT_BACKFILL_QUEUED, READER_LAYOUT_JOB_ACTIVE, READER_LAYOUT_NOT_KEPT};
     pub use retainpdf_jobs::{
         AmbiguousRequestPolicy, BookSummaryView, DeleteJobQuery, DocumentJobListView,
         EditorialEventListView, EditorialEventsQuery,
@@ -36,8 +38,9 @@ pub mod api {
         MarkdownImageView, NormalizationSummaryView,
         OcrAmbiguityReceiptFieldView, OcrAmbiguityResolutionKind, OcrAmbiguityResolutionRequest,
         OcrAmbiguityResolutionView, OcrAmbiguityView, OcrJobSummaryView, PagePreviewQuery,
-        ReaderDocumentMetadataView, ReaderMetadataView, ReaderPageMetadataView, ReaderRegionBoxView,
-        ReaderRegionItemView, ReaderRegionsView, RefineRetryRequest, RetryStageKind, RetryStageRequest,
+        ReaderDocumentMetadataView, ReaderLayoutBackgroundView, ReaderLayoutFontView, ReaderLayoutGenerateView,
+    ReaderLayoutPageEntryView, ReaderLayoutView, ReaderMetadataView, ReaderPageMetadataView, ReaderRegionBoxView,
+        ReaderCitationView, ReaderCitationsQuery, ReaderCitationsView, ReaderSentencesView, ReaderRegionItemView, ReaderRegionsView, RefineRetryRequest, RetryStageKind, RetryStageRequest,
         RetryStageSubmissionView, ReviseTranslationItemRequest, StageActionsView,
         StageRetryActionLinkView, StageRetryActionView, TranslationDebugIndexView,
         TranslationDebugItemView, TranslationDebugListItemView, TranslationDebugListView,
@@ -61,6 +64,7 @@ pub mod api {
         CreateTagInput, PatchTagInput, SetDocumentTagsInput, TagDeleteResultView, TagListView,
         AskAnchorInput, AskMessageInput, AskPointInput, AskThreadDeleteResultView, AskThreadListView, AskThreadView,
         CreateAskThreadInput, PatchAskThreadInput,
+        CreateNoteInput, NoteDeleteResultView, NoteListView, NotePoint, NotePointInput, NoteRecord, PatchNoteInput,
         AppendAskMessagesInput, AppendAskMessagesView, AskContextQuery, AskContextView, AskConversationDeleteResultView,
         AskConversationListView, AskConversationRecord, AskMemoryCreatedView, AskMemoryListView, AskMemoryRecord,
         AskMessagePageView, CloseAskConversationInput, CloseAskConversationView, CreateAskMemoryInput,

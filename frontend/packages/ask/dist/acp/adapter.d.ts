@@ -36,6 +36,7 @@ export declare function toAssistantParts(parts: readonly AskPart[]): ({
         locations: string[];
         output: string;
         memory?: import("../contract.js").AskMemoryNotice;
+        diffs?: import("./parts.js").AskEdit[];
     };
     args: never;
 })[];
@@ -78,6 +79,8 @@ type RunOptions = {
 };
 /** 用户贴的图（assistant-ui 的图片附件，data URL）→ ACP 的 image 内容块。不是 data URL 的不发。 */
 export declare function imageBlocks(message: RunOptions["messages"][number] | undefined): ContentBlock[];
+/** 这一问走到哪一步（等回答时的提示，2026-11-29）：connecting 在连 agent、开会话；asking 问出去了，还没回第一个字。 */
+export type AskPhase = "connecting" | "asking";
 /** assistant-ui 的 ChatModelAdapter：run 是 async generator，边收边吐当前这一轮的样子。 */
 export declare function createAcpChatAdapter(options: AcpChatOptions): {
     adapter: {
@@ -145,10 +148,17 @@ export declare function createAcpChatAdapter(options: AcpChatOptions): {
             };
         }, void, unknown>;
     };
+    /** 这一问走到哪一步（Waiting 用 useSyncExternalStore 读）。 */
+    phase: {
+        get: () => AskPhase;
+        subscribe: (listener: () => void) => () => any;
+    };
     /** 提前开会话（选了 agent 就开），好拿到模型、思考强度这些设置项。开不了不报错，发问时再说。 */
     prepare(): Promise<void>;
     /** 改一个设置项：会话开着就马上设；没开就等下次开会话（getDesiredConfig 里有）。 */
     setConfig(configId: string, value: string | boolean): Promise<boolean>;
+    /** 前文压缩过了（2026-12-02 长对话）：这个会话问过了的话，下一问关掉它、开新会话带压缩后的前文；正在答的这一轮不打断。 */
+    renew(): void;
     /** 答最近一轮的会话的 sessionId（agent 没给就没有）。 */
     sessionId: () => string;
     /** 最近答完的一轮：用的出处、会话、这一轮记下的记忆编号。 */

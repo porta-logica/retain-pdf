@@ -28,6 +28,7 @@
 import { anchorFromTexts, BookTools, makeBookTools, MAX_READ_PAGES, MAX_SEARCH_LIMIT, DEFAULT_SEARCH_LIMIT, splitPrompt, toolTitle } from "./book.ts";
 import type { ToolResult } from "./book.ts";
 import { CHECK_CALLS_PER_TURN, CHECK_TOOL, makeOpenUiTools, OPENUI_TOOL_SPECS, OPENUI_TOOLS, OpenUiTools, SPEC_CALLS_PER_TURN, SPEC_TOOL } from "./openui.ts";
+import { CONTROL_TOOL_SPECS, CONTROL_TOOLS, ControlClient, makeControlClient } from "./control.ts";
 import { historyText, makeMemoryTools, MEMORY_TOOL_SPECS, MEMORY_TOOLS, MemoryTools, REMEMBER_PER_TURN, REMEMBER_TOOL, SEARCH_PER_TURN, SEARCH_TOOL } from "./memory.ts";
 
 export const BOOK_TOOLS = ["read_pages", "search_book", "view_page"];
@@ -225,14 +226,20 @@ export function readEnv(env: NodeJS.ProcessEnv = process.env) {
   };
 }
 
-/** pi 的扩展入口。`book`、`openui`、`memory` 给了就用它们（测试），不然按环境变量建。 */
+/** pi 的扩展入口。`book`、`openui`、`memory`、`control` 给了就用它们（测试），不然按环境变量建。
+ * 有控制会话（2026-11-29 第二期，`control.ts`）：读书、记忆的工具都转给后端的控制树，另加四个控制工具；「材料先给」照旧是 `book` 的。 */
 export default function retainpdfBook(
   pi: any,
   book: BookTools | null = makeBookTools(readEnv()),
   openui: OpenUiTools | null = makeOpenUiTools(),
   memory: MemoryTools | null = makeMemoryTools(),
+  control: ControlClient | null = makeControlClient(),
 ): void {
-  const guard = new RoundGuard([...BOOK_TOOLS, ...(openui ? OPENUI_TOOLS : []), ...(memory ? MEMORY_TOOLS : [])]);
+  // 控制树读书的原文按句标号；附带的上下文也一样标，出处写法一致（2026-11-30）
+  if (control && book) book.useSentences();
+  const guard = new RoundGuard([
+    ...BOOK_TOOLS, ...(openui ? OPENUI_TOOLS : []), ...(memory ? MEMORY_TOOLS : []), ...(control ? CONTROL_TOOLS : []),
+  ]);
 
   // 锁：不管有没有书，只放行读书的三个工具（和互动块、记忆的两个）
   pi.on("tool_call", (event: { toolName: string }) => guard.check(event.toolName));
@@ -255,7 +262,7 @@ export default function retainpdfBook(
       pi.registerTool({
         ...spec,
         async execute(_toolCallId: string, params: Record<string, any>) {
-          return toPiResult(await memory.run(spec.name, params));
+          return toPiResult(control ? await control.call(spec.name, params, memory.page) : await memory.run(spec.name, params));
         },
       });
     }
@@ -267,7 +274,18 @@ export default function retainpdfBook(
         ...spec,
         prepareArguments: (raw: unknown) => prepareArguments(spec.name, raw),
         async execute(_toolCallId: string, params: Record<string, any>) {
-          return toPiResult(await book.run(spec.name, params));
+          return toPiResult(control ? await control.call(spec.name, params) : await book.run(spec.name, params));
+        },
+      });
+    }
+  }
+
+  if (control) {
+    for (const spec of CONTROL_TOOL_SPECS) {
+      pi.registerTool({
+        ...spec,
+        async execute(_toolCallId: string, params: Record<string, any>) {
+          return toPiResult(await control.call(spec.name, params));
         },
       });
     }
@@ -301,11 +319,21 @@ export default function retainpdfBook(
     return { action: "transform", text: `${parts.join("\n\n")}\n\n${event.text}`, images: [...(context?.images ?? []), ...(event.images ?? [])] };
   });
 
+  let controlOverview: string | null = null;
+  const bookOverview = async (): Promise<string | null> => {
+    if (control && controlOverview === null) {
+      const result = await control.call("control_read", { path: "/book/overview" });
+      if (!result.isError && result.text.trim()) controlOverview = result.text;
+    }
+    return controlOverview ?? (book ? await book.overview() : null);
+  };
+
   // 系统提示词加两节：这本书的页数和目录、RetainPDF 记下的关于用户和这本书的事（放最后）
   pi.on("before_agent_start", async (event: { systemPromptOptions?: { sections?: Record<string, string> } }) => {
     const sections = event.systemPromptOptions?.sections;
     if (!sections) return undefined;
-    const overview = book ? await book.overview() : null;
+    // 有控制会话时取控制树的 /book/overview（知道原文 PDF 共几页、识别过哪几页，2026-11-30）；取不到用本地拼的
+    const overview = book ? await bookOverview() : null;
     if (overview) sections.book = overview;
     const memoryText = String((await memory?.context())?.memory_text ?? "").trim();
     if (memoryText) sections.memory = memoryText;

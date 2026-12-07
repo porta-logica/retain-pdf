@@ -7,6 +7,8 @@ use rusqlite::Connection;
 
 #[path = "db/accounts.rs"]
 mod accounts;
+#[path = "db/agent_submissions.rs"]
+mod agent_submissions;
 #[path = "db/admin_users.rs"]
 mod admin_users;
 #[path = "db/invites.rs"]
@@ -27,6 +29,8 @@ mod ask_conversations;
 mod ask_memories;
 #[path = "db/ask_threads.rs"]
 mod ask_threads;
+#[path = "db/item_notes.rs"]
+mod item_notes;
 #[path = "db/backup.rs"]
 pub mod backup;
 #[path = "db/collections.rs"]
@@ -81,6 +85,7 @@ mod usage_cache;
 mod uploads;
 
 pub use accounts::{username_key, UserRecord, UsernameTaken};
+pub use agent_submissions::AgentSubmission;
 pub use admin_users::{OwnerJobRow, UserListPage, UserListQuery, UserListRow, UserSortKey, UserStats, UserStatusFilter};
 pub use invites::{InviteRecord, InviteUnavailable, InviteUser};
 pub use ownership::OwnedKind;
@@ -97,6 +102,7 @@ pub use ask_memories::{AskMemoryCreated, AskMemoryFilter, AskMemoryRecord, AskSe
 pub use ask_threads::{
     AskAnchorRecord, AskMessageRecord, AskPoint, AskThreadChanges, AskThreadCreated, AskThreadRecord, NewAskThread,
 };
+pub use item_notes::{NewNote, NoteChanges, NoteCreated, NotePoint, NoteRecord};
 pub use page_quota::{
     BillingSource, PageBalanceWouldGoNegative, PageChargeRecord, PageLedgerEntry, PageReservation,
 };

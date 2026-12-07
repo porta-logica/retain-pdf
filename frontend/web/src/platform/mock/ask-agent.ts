@@ -3,15 +3,26 @@
 // 真的 ACP 桥见 docs/ops/planning/reader-ask/；桥好了以后宿主换成 WebSocket 那个端口。
 
 import type { ContentBlock, SessionUpdate } from "@agentclientprotocol/sdk";
-import type { ReaderAskHandlers, ReaderAskPort, ReaderAskSession, ReaderAskThread, ReaderAskThreadsPort } from "@retainpdf/reader/contracts";
+import type { ReaderAskAgent, ReaderAskHandlers, ReaderAskPort, ReaderAskSession, ReaderAskThread, ReaderAskThreadsPort } from "@retainpdf/reader/contracts";
 
-import { mockAskConversations, mockAskMemories } from "./ask-conversations.js";
+import { mockAskConversations, mockAskGlossaries, mockAskMemories } from "./ask-conversations.js";
+import { mockReaderNotes } from "./reader-notes.js";
+import { mockReaderCitations } from "./reader-citations.js";
 
-const AGENTS = [
+const AGENTS: ReaderAskAgent[] = [
   { id: "retainpdf", name: "RetainPDF 自带模型", description: "用设置里配好的模型", available: true, acceptsImages: true },
   { id: "claude-code", name: "Claude Code", description: "本机的 Claude Code（ACP）", available: true },
   { id: "codex", name: "Codex", description: "本机的 Codex（ACP）", available: false, reason: "演示模式：没有装 codex-acp", install: "npm install -g @agentclientprotocol/codex-acp" },
+  // 2026-12-02：推荐的 OpenCode 没装、能代装；演示里点「装上」2 秒后就装好（只在这次打开里）。
+  { id: "opencode", name: "OpenCode", description: "本机的 OpenCode（ACP），自带免费模型", available: false, reason: "演示模式：还没装", recommended: true, tag: "免费模型", installable: true },
 ];
+let mockAgents: ReaderAskAgent[] = AGENTS;
+
+async function mockInstall(agentId: string): Promise<ReaderAskAgent[]> {
+  await new Promise((done) => setTimeout(done, 2000));
+  mockAgents = mockAgents.map((agent) => (agent.id === agentId ? { ...agent, available: true, reason: "", installable: false } : agent));
+  return mockAgents;
+}
 
 /** 演示回答里的互动块（OpenUI Lang）：拖滑块改迭代次数，看能量怎么收敛。测试里用组件库的解析器检查它没错（tests/ask/ask-openui.test.mjs）。 */
 export const MOCK_OPENUI_BLOCK = String.raw`root = Col([title, formula, slider, chart, last], 3)
@@ -32,6 +43,8 @@ const ANSWER = [
   "$\\hat J_b$ 是库仑算符，$\\hat K_b$ 是交换算符。\n\n",
   "1. 先猜一组轨道；\n2. 用它们算出 $\\hat f$；\n3. 解本征方程得到新轨道，重复直到自洽。\n\n",
   "书里第 2、3 页也用到这个近似（见 p. 4）。\n\n",
+  "出处精确到句：样例书开头说论文只用少数几种语言写成[[mock-live-p0-b1#1]]，后面讲了译文怎么和原文逐行对照[[mock-live-p0-b2#1-2]]；",
+  "整段的说法见[[mock-live-p1-b1]]。写错的出处照普通字显示：[[p999-b0001#3]]。\n\n",
   "拖一下看迭代几次能量就稳住：\n\n",
   ...("```openui-lang\n" + MOCK_OPENUI_BLOCK + "\n```\n").split(/(?<=\n)/),
 ];
@@ -60,8 +73,16 @@ function fakeConfig(agentId: string): FakeConfig {
       ],
     },
     {
-      id: "effort", name: "思考强度", category: "thought_level", type: "select", currentValue: "medium",
-      options: ["off", "low", "medium", "high", "max"].map((value) => ({ value, name: value })),
+      // 照自带 agent 报的样子：档位名英文（2026-11-27 用户：「思考不要用中文!」）、每档一句中文说明（后端 feat/ask-thinking-levels）。
+      id: "effort", name: "Thinking", category: "thought_level", type: "select", currentValue: "medium",
+      description: "想得越深答得越好，但慢一些、多花 token",
+      options: [
+        { value: "off", name: "Off", description: "直接答：最快、最省" },
+        { value: "low", name: "Low", description: "稍微想一下：快、省" },
+        { value: "medium", name: "Medium", description: "想一想再答：速度和花费居中" },
+        { value: "high", name: "High", description: "多想一会儿：慢一些、多花 token" },
+        { value: "max", name: "Max", description: "想到底：最慢、最费" },
+      ],
     },
   ];
   if (agentId === "claude-code") {
@@ -88,6 +109,41 @@ function openFakeSession(agentId: string, handlers: ReaderAskHandlers): ReaderAs
     async prompt(blocks) {
       const signal = { cancelled: false };
       current = signal;
+      // 演示 OpenCode 那样用自己的 question 工具问（ACP 下它当成用户关掉了，2026-11-30）：卡片画成「AI 想问你」，点选项当下一句发。
+      if (promptText(blocks).includes("选项问我")) {
+        const rawInput = { questions: [{ header: "想怎么解决", question: "这篇文章你说的「解决」具体指什么？", options: [{ label: "讲懂这篇文章", description: "讲清核心概念、公式和结论" }, { label: "总结要点", description: "提炼摘要、要点、方法框架" }] }] };
+        send({ sessionUpdate: "tool_call", toolCallId: "question-1", title: "question", kind: "other", status: "in_progress", rawInput });
+        send({ sessionUpdate: "tool_call_update", toolCallId: "question-1", status: "failed", content: [{ type: "content", content: { type: "text", text: "The user dismissed this question" } }] });
+        send({ sessionUpdate: "agent_message_chunk", content: { type: "text", text: "这篇文章我已经定位，正在确认你的具体需求。" } });
+        return { stopReason: "end_turn" };
+      }
+      // 演示 agent 反问（ACP elicitation/create 表单，2026-11-30）：问题里有「问问我」就先问想怎么看，答了照答案回一句。
+      if (promptText(blocks).includes("问问我") && handlers.onElicitation) {
+        const reply = await handlers.onElicitation({
+          sessionId: "mock",
+          mode: "form",
+          message: "这篇文章你想怎么看？",
+          requestedSchema: {
+            type: "object",
+            properties: {
+              q0: {
+                type: "string",
+                title: "想怎么解决",
+                description: "选一个，或者在「其他」里自己写",
+                oneOf: [
+                  { const: "讲懂这篇文章", title: "讲懂这篇文章", description: "讲清核心概念、公式和结论" },
+                  { const: "总结要点", title: "总结要点", description: "提炼摘要、要点、方法框架" },
+                ],
+              },
+            },
+            required: ["q0"],
+          },
+        });
+        const picked = reply.action === "accept" ? String((reply as { content?: Record<string, unknown> }).content?.q0 ?? "") : "";
+        const text = reply.action === "accept" ? `好的，按「${picked}」来。` : reply.action === "decline" ? "你没选，我先大概讲讲。" : "问题取消了。";
+        send({ sessionUpdate: "agent_message_chunk", content: { type: "text", text } });
+        return { stopReason: "end_turn" };
+      }
       const page = /第 (\d+) 页/.exec(promptText(blocks))?.[1] || "1";
       for (const piece of THOUGHT) {
         await wait(220, signal);
@@ -213,9 +269,13 @@ const mockThreads: ReaderAskThreadsPort = {
 };
 
 export const mockAskPort: ReaderAskPort = {
-  listAgents: async () => AGENTS,
+  listAgents: async () => mockAgents,
+  installAgent: mockInstall,
   openSession: async ({ agentId }, handlers) => openFakeSession(agentId, handlers),
   threads: mockThreads,
   conversations: mockAskConversations,
   memories: mockAskMemories,
+  glossaries: mockAskGlossaries,
+  notes: mockReaderNotes,
+  citations: mockReaderCitations,
 };

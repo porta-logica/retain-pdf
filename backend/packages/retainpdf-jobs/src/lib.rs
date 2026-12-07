@@ -42,6 +42,9 @@ pub use deps::{
     CommandJobsDeps, ControlDeps, JobSubmitDeps, QueryJobsDeps, ReplayDeps, SnapshotBuildDeps,
 };
 pub use facade::{build_jobs_facade, JobsFacade};
+// 阅读页 HTML 页的版面目录里按名字取的文件（字体子集、公式 SVG）。
+pub use reader::sentences::{number_sentences, sentence_texts, split_sentences, SENTENCES_VERSION};
+pub use reader::layout::{ReaderLayoutAsset, REASON_BACKFILL_QUEUED as READER_LAYOUT_BACKFILL_QUEUED, REASON_JOB_ACTIVE as READER_LAYOUT_JOB_ACTIVE, REASON_NOT_KEPT as READER_LAYOUT_NOT_KEPT};
 // 书的编号（先看上传记录，再查任务表），任务视图和书库视图拼封面地址都用它。
 pub use presentation::book_document_id;
 pub use files::{
@@ -57,6 +60,8 @@ pub use lifecycle::launcher::{JobLaunchDeps, VersionLink};
 pub use translations::user_edited_block_count;
 // 对外入口不许带 `runtime.job_id`：书库的建任务入口要在查书、查 OCR 之前先拒（先 400 再 404/409）。
 pub use lifecycle::creation::reject_client_job_id;
+// AI 交的任务按页额度（2026-12-02）
+pub use lifecycle::creation::{AgentQuota, HOLD_DAILY_PAGES, HOLD_JOB_MAX_PAGES, JOB_NOT_HELD};
 pub use lifecycle::managed_credential_gc::cleanup_deleted_job_credentials;
 pub use lifecycle::ocr_artifact_reuse::{reusable_ocr_coverage, validate_ocr_artifact_reuse};
 pub use lifecycle::validation::{
@@ -85,7 +90,7 @@ pub use views::{
     JobDeleteResultView, JobFailureDiagnosticView, JobFilesQuery, JobLinksView, JobListInvocationSummaryView,
     JobListItemView, JobListView, JobProgressView, JobResumePlanView,
     JobStageContractArtifactView, JobStageContractView, JobStageRuntimeView, JobStageSnapshotView, UpstreamWaitView,
-    JobStageStateView, JobStagesView, JobSubmissionView, JobTimestampsView,
+    JobHoldView, JobStageStateView, JobStagesView, JobSubmissionView, JobTimestampsView,
     LAST_REFINE_ESCALATED_LIMIT, LastRefineView, LayoutDocxQuery, ListDocumentJobsQuery,
     ListJobEventsQuery, ListJobEventsStart, ListJobsQuery, ListTranslationItemsQuery,
     LiveTranslationCommitEventView, LiveTranslationEventsQuery, LiveTranslationItemView,
@@ -94,8 +99,9 @@ pub use views::{
     MarkdownImageView, NormalizationSummaryView,
     OcrAmbiguityReceiptFieldView, OcrAmbiguityResolutionKind, OcrAmbiguityResolutionRequest,
     OcrAmbiguityResolutionView, OcrAmbiguityView, OcrJobSummaryView, PagePreviewQuery,
-    ReaderDocumentMetadataView, ReaderMetadataView, ReaderPageMetadataView, ReaderRegionBoxView,
-    ReaderRegionItemView, ReaderRegionsView, RefineRetryRequest, RetryStageKind, RetryStageRequest,
+    ReaderDocumentMetadataView, ReaderLayoutBackgroundView, ReaderLayoutFontView, ReaderLayoutGenerateView,
+    ReaderLayoutPageEntryView, ReaderLayoutView, ReaderMetadataView, ReaderPageMetadataView, ReaderRegionBoxView,
+    ReaderCitationView, ReaderCitationsQuery, ReaderCitationsView, ReaderSentencesView, ReaderRegionItemView, ReaderRegionsView, RefineRetryRequest, RetryStageKind, RetryStageRequest,
     RetryStageSubmissionView, ReviseTranslationItemRequest, StageActionsView,
     StageRetryActionLinkView, StageRetryActionView, TranslationDebugIndexView,
     TranslationDebugItemView, TranslationDebugListItemView, TranslationDebugListView,

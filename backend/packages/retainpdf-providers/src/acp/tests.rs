@@ -92,6 +92,21 @@ fn lists_builtin_and_installed_local_agents() {
 
 #[cfg(unix)]
 #[test]
+fn without_a_books_folder_agents_start_in_an_empty_directory_not_the_data_root() {
+    // 2026-12-02：以前退回整个数据目录，agent 一上来去翻 secrets/、db/
+    let root = temp_root("no-books");
+    std::fs::remove_dir(root.0.join("books")).unwrap();
+    fake_command(&root.0, "gemini");
+    let config = config(&root.0);
+    let (process, defaults) = prepare_agent(&config, "gemini", &local_headers(), &AcpConnectQuery::default(), None).unwrap();
+    let empty = root.0.join(EMPTY_WORKSPACE_DIR);
+    assert_eq!(process.cwd.as_deref(), Some(empty.as_path()));
+    assert_eq!(defaults.cwd.as_deref(), Some(empty.as_path()));
+    assert!(empty.is_dir() && std::fs::read_dir(&empty).unwrap().next().is_none());
+}
+
+#[cfg(unix)]
+#[test]
 fn local_agent_handshake_is_gated_and_gets_the_mcp_server() {
     let root = temp_root("local");
     fake_command(&root.0, "gemini");
@@ -154,6 +169,8 @@ fn builtin_agent_gets_the_model_config_and_key_through_its_environment() {
     assert_eq!(env[ASK_ENV_MODEL], "claude-haiku-5-5");
     assert_eq!(env[ASK_ENV_API_PROTOCOL], "anthropic");
     assert_eq!(env[ASK_ENV_THINKING], "low");
+    // 上次在提问窗里选的思考档位记在数据目录下（2026-11-27）
+    assert_eq!(PathBuf::from(&env[ASK_ENV_THINKING_FILE]), server.data_root.join(ASK_THINKING_FILE));
     assert_eq!(env[ASK_ENV_API_KEY], "synthetic-secret-value");
     // 没给书：不给读书的东西（和以前一样只靠 prompt 里的上下文）；后端地址和密钥照给（记忆工具用，2026-11-26），没给对话不给对话编号
     assert!(!env.contains_key(ASK_ENV_JOB_ID) && !env.contains_key(ASK_ENV_DOCUMENT_ID));
@@ -283,7 +300,9 @@ fn registry_agents_are_detected_on_path_with_their_fixed_args_and_env() {
     assert_eq!(&ids[..5], ["retainpdf", "retainpdf-pi", "pi-acp", "qwen-code", "factory-droid"], "{ids:?}");
     assert_eq!(agents[3].launch.as_deref(), Some("qwen --acp --experimental-skills"));
     let first_missing = agents.iter().skip(2).position(|agent| !agent.available).unwrap() + 2;
-    assert_eq!(agents[first_missing].id, "claude-code");
+    // 没装的按推荐顺序，OpenCode 排第一（2026-12-02）
+    assert_eq!(agents[first_missing].id, "opencode");
+    assert_eq!(agents[first_missing + 1].id, "claude-code");
     assert!(agents[first_missing..].iter().all(|agent| !agent.available));
 }
 

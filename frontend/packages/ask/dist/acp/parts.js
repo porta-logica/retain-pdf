@@ -7,6 +7,12 @@
 // - 速度：拿得到输出 token 就按 token 算，拿不到按字数估（标成「字/秒」）。
 //
 // 纯函数，不认识 React、不认识网络；测试在 frontend/web/tests/ask/。
+/** 工具调用内容里的 diff（没有是空的）。 */
+export function editsOf(content) {
+    return (content || []).flatMap((item) => (item.type === "diff"
+        ? [{ path: item.path, oldText: item.oldText ?? "", newText: item.newText }]
+        : []));
+}
 export function emptyTurn(now) {
     return { parts: [], usage: {}, startedAt: now, firstTokenAt: null, lastTokenAt: null, chars: 0, chunks: 0 };
 }
@@ -96,6 +102,11 @@ export function usageFromMeta(meta) {
         out.model = usage.model;
     else if (claudeModel)
         out.model = claudeModel;
+    const thinking = usage.thinking;
+    if (thinking && typeof thinking === "object" && typeof thinking.thought === "boolean") {
+        const notice = typeof thinking.notice === "string" ? thinking.notice.trim() : "";
+        out.thinking = { level: typeof thinking.level === "string" ? thinking.level : "", thought: thinking.thought, ...(notice ? { notice } : {}) };
+    }
     return out;
 }
 /** 还没收尾的思考记上结束（后面来了别的内容，或这一轮答完了）。 */
@@ -138,6 +149,9 @@ export function applySessionUpdate(turn, update, now, wall = Date.now()) {
             const rawInput = update.rawInput !== undefined ? update.rawInput : previous?.args;
             const args = rawInput && typeof rawInput === "object" ? rawInput : {};
             const output = update.content != null ? contentText(update.content) : previous?.artifact.output || "";
+            // 改了什么：后来的 tool_call_update（completed / failed）不一定再带 diff，留着先前的。
+            const fresh = update.content != null ? editsOf(update.content) : [];
+            const diffs = fresh.length ? fresh : previous?.artifact.diffs;
             const finished = status === "completed" || status === "failed";
             const next = {
                 type: "tool-call",
@@ -155,6 +169,7 @@ export function applySessionUpdate(turn, update, now, wall = Date.now()) {
                     locations: update.locations != null ? locationText(update.locations) : previous?.artifact.locations || [],
                     output,
                     ...withMemory(memoryFromMeta(update._meta) ?? previous?.artifact.memory),
+                    ...(diffs?.length ? { diffs } : {}),
                 },
             };
             const parts = at >= 0 ? turn.parts.map((part, index) => (index === at ? next : part)) : [...closeOpenReasoning(turn.parts, wall), next];

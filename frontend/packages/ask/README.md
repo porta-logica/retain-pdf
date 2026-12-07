@@ -34,6 +34,13 @@ import type { AskPort, AskContext, AskMessage, AskTurnRecord } from "@retainpdf/
   onJumpToPage={(page) => goTo(page)}  // 回答里的页码点了
   pageCount={481}                   // 越界的数字不当页码
   katexStylesheetUrl={url}          // KaTeX 样式（宿主托管字体）
+  onLayout={({ mode, width }) => …}  // 摆法变了（浮动 / 贴右边 / 放大）：宿主据此给页面让出右边
+  dockTaken={…}                      // 宿主右边停了别的：变成 true 的那一下，贴右边的窗口变回浮动（记住的摆法不改）
+  dockInsets={{ top, bottom }}       // 贴右边时上下让出宿主的栏（阅读页：顶栏 54、底栏 36）；不给是上 60、下 0
+  answerAction={action}             // AskAnswerAction：回答底下宿主加的一个动作（阅读页「改这段译文」）
+  attachTools={[tool]}              // AskAttachTool[]：输入框那一行「带上……」（阅读页「带上这一页」的截图）
+  attachRequest={{ id, files }}     // 宿主从外面塞进来的附件（框选截图），id 变了就加
+  contextOffer={offer}              // AskContextOffer | null：已经带着出处时宿主又选了一处，问「换成 / 再加 / 不要」
 />
 ```
 
@@ -47,6 +54,11 @@ import type { AskPort, AskContext, AskMessage, AskTurnRecord } from "@retainpdf/
 - **`AskMessage`** 是存的格式（`role`、`text`、`thought`、`usage`，2026-11-26 加 `id`、`context`、`marks`）。字段只增不改。
 - **引用回复**：在回答上选字，输入框上面出「引用回答」，发问时写成「> …」放在问题前面，问题气泡里开头的引用画成引用框（`src/window/answer-quote.tsx`）。
   照搬的 Thread 为它加了 `prepareSend`、`UserText` 两个插槽。
+- **2026-11-27 加的**（[方案](../../../docs/ops/planning/reader-ask/20261127-提问窗七处改进.md)）：
+  - 窗口的摆法、浮动位置大小、贴右边的宽度、上次用的 agent 记在本机（`window-memory.ts`，`use-window-layout.ts`）；放大不记。
+  - 带着出处、输入框空着时，出处下面一排常问（`PendingStarters`）；空白对话带着出处时不再在下面重复。
+  - `AskContext.extra`：另外几处出处（一段字），认结构化出处的 agent 也照带（`_meta` 只放第一处）。
+  - 回答里太宽的独立公式、表格：1.5 倍以内缩到放得下（`style.zoom`），再宽横着滚、对话区出「放大看」（`wide-blocks.ts`）。
 - **「已记住」**：工具卡片完成时 `_meta.retainpdf.memory` 有值，回答正文下面画「已记住：……（撤销）」（`src/window/conversation.tsx`）。
 
 ## 里面有什么
@@ -62,7 +74,7 @@ import type { AskPort, AskContext, AskMessage, AskTurnRecord } from "@retainpdf/
 | `src/openui/` | 回答里的互动块：```` ```openui-lang ```` 代码块用 OpenUI 的渲染器画成能动手的界面（`OpenUIBlock.tsx`，单独一块懒加载）；组件库去掉了 `Image`、YouTube（`library.ts`） |
 | `scripts/openui-spec.mjs` | 从同一个组件库生成给后端的分层说明 `contracts/openui/`（`npm run generate:openui`）；组件库或 OpenUI 升级了要重新生成 |
 | `src/ui/` | **照搬** assistant-ui 官方组件（MIT，https://r.assistant-ui.com）；思考强度滑块 `elements/effort-slider.tsx` 改自 [zanwei/claude-model-selector](https://github.com/zanwei/claude-model-selector)（MIT）。每个文件开头写了改了什么，别处不动，方便对着上游更新 |
-| `styles/ask.css` | 窗口的样式。颜色、字号、圆角只用宿主的皮肤变量（`--paper`、`--ink`、`--ui-text-*`、`--ui-radius-*`） |
+| `styles/ask.css` | 窗口的样式入口：只按固定顺序 `@import` `styles/ask/` 下按组件分的几份（window、menus、conversation、tools、openui、composer、usage）。颜色、字号、圆角只用宿主的皮肤变量（`--paper`、`--ink`、`--ui-text-*`、`--ui-radius-*`） |
 | `styles/tailwind.css` | 照搬组件要的 Tailwind 部分（动画、流光、打字光标，并扫这个包的源码） |
 
 依赖：`@assistant-ui/react`（对话）、`@assistant-ui/react-markdown` + remark-math / rehype-katex（Markdown 和公式）、
@@ -70,9 +82,21 @@ react-rnd（窗口拖动）、ACP SDK、`@retainpdf/ui`（按钮、下拉框）�
 
 ## 选模型、思考强度
 
-输入框那一行（「+」旁边）有 agent 的设置，都是 assistant-ui 的 ModelSelector（`src/ui/elements/model-selector.tsx`）：
-一个按钮写「模型 · 思考强度」（前面是厂商图标），点开是带搜索、分组的模型列表，底下是思考强度的胶囊滑块（`src/ui/elements/effort-slider.tsx`，仿 Claude 桌面版：拖到刻度附近会吸过去，松手弹到最近一档；方向键、Home、End 也能换），
-别的设置项（模式、快速……）收在「更多」里（`src/window/AskModelPicker.tsx`）。
+输入框那一行（「+」、图片之后）是三颗按钮（2026-11-29 从一个 ModelSelector 下拉拆开，`src/window/AskModelPicker.tsx`）：
+
+- **ACP**：只有 agent 的图标，点开是从按钮正上方长出来的弹窗（`src/window/answerer-dialog.tsx`，Radix Popover，不遮罩；高度跟着内容、换页时伸缩）：
+  能用的 agent 一行一个，点了就换（输入框上方浮一句「换成 X，前面聊的会带过去」，`src/window/switch-note.tsx`）；没装的收在「更多 agent」，
+  弹窗往左滑到第二页，点了给安装命令。「返回」或 Esc 滑回来。
+- **模型**：厂商图标加模型名，点开是模型列表的弹窗（8 个以上有搜索），选了就关。
+- **思考**：脑子图标加一排信号格（几档几格，开到哪亮到哪，颜色按档位），不写字，档位名和说明在悬停里（`src/window/thinking-dial.tsx`）。
+  几档的点开在按钮上方弹竖着的胶囊滑块，从下往上拉越想越深（`src/ui/elements/effort-slider.tsx` 的 `orientation="vertical"`，仿 Claude 桌面版：
+  拖到刻度附近会吸过去，松手弹到最近一档；方向键、Home、End 也能换）；只能开 / 关的点一下就换。
+
+别的设置项（模式、快速……）收在「更多」里。这一排永远一行：窗口窄时模型名先截短（`thread.aui.tsx` 的左边那组 `min-w-0 flex-1`）。
+
+宿主的「带上……」按钮（`attachTools`）没成时，错误写在窗口上面（`attach-tools.tsx` 的 `fail`），不只在悬停里。
+常问按带的东西换（`blocks.tsx` 的 `startersFor`）：输入框里有图先问「图里是什么」（点了图跟着发）；带一段字是讲讲、推式子，有原文和译文才问译文准不准；
+只带页码（宿主没选字时给的「第 N 页」，没有 `quote`）时输入框上面不出这一排，空对话的欢迎处问「讲讲这页」「这页的图表」。
 
 - **图标多、字少**：标题栏选 agent 只有图标（自带模型是书本、retainpdf-pi 是 π，别的按名字认厂商，`src/window/BrandIcon.tsx`）；
   回答底下的用量只是一个图标，点开才是模型、token、缓存、速度、首字、用时。厂商图标来自 [lobe-icons](https://github.com/lobehub/lobe-icons)（MIT，
@@ -80,14 +104,14 @@ react-rnd（窗口拖动）、ACP SDK、`@retainpdf/ui`（按钮、下拉框）�
 - **思考强度**：档位、名字都照 agent 报的（ACP `thought_level`），前端不编、不翻译。颜色只看档位在列表里排第几（第一档灰，往后绿 → 橙 → 红，`effortColor`），滑块走过的那段轨道从灰渐到这个颜色；只有一档不画滑块；
   开了思考（不是第一档）时，输入框的边框、光晕、发送按钮和整个窗口的边框都染上这个颜色（`AskWindow` 写 `--ask-effort-color`、`data-effort`）。
 - **模型水印**：对话区背景正中放当前模型厂商的标志（很淡、在字后面、点不到；没有模型这一项就用 agent 的）。
-- 开着弹层时 Esc 只关弹层，不关窗。数据照 ACP 的 **session config options**：
+- 开着弹层、弹窗时 Esc 只关它，不关窗。数据照 ACP 的 **session config options**：
 
 - agent 开会话时给 `configOptions`（`category` 是 `model` / `thought_level` / `mode`……），窗口用 `session/set_config_option` 改，agent 推 `config_option_update` 也跟着变。
   本机 Claude Code、pi 都给（2026-11-26 本机握手看过：Claude Code 有模型、思考强度、快速、ultracode、模式五项）。
 - 选了 agent 就提前开会话（`prepare`），不用先问一句就能看到有哪些模型。
 - 用户选过的值按 agent 记在本机浏览器（`window/config-memory.ts`），新会话开了再设一次（`acp/config.ts` 的 `pendingConfig`）；
   开会话时也交给宿主（`AskPort.openSession` 的 `config`）。
-- 有的设置要在握手时定（`AskSession.reopenOnConfigChange`，可以按设置项判断。RetainPDF 的自带 agent：「模型」就是设置里存的连接，换了要换密钥和地址）：改了关掉会话，下一问按新设置重开，之前几轮照样带过去；别的设置（思考强度）照常 `session/set_config_option`。
+- 有的设置要在握手时定（`AskSession.reopenOnConfigChange`，可以按设置项判断。RetainPDF 的自带 agent：「模型」就是设置里存的连接，换了要换密钥和地址）：改了关掉会话、按新设置马上重开（拿新模型的思考档位，每个模型不一样），之前几轮跟着下一问带过去；别的设置（思考强度）照常 `session/set_config_option`。
 - agent 一个设置项都不给，就什么都不画。
 
 ## 回答里的互动块（OpenUI）
@@ -111,12 +135,33 @@ agent 在回答里写 ```` ```openui-lang ```` 代码块，窗口用 [OpenUI](ht
 
 shadcn 那套主题变量（`--color-muted`、`--color-foreground` 等）由宿主给（RetainPDF 在阅读器的 `styles/shadcn-theme.css`）。
 
+层级由宿主定（提问窗不认识宿主的层级），没设时只保证提问窗自己几样的先后：
+
+```css
+:root {
+  --ask-z-float: …;    /* 浮动、放大的窗口 */
+  --ask-z-dock: …;     /* 贴右边（页面的一栏，通常压在宿主顶栏下面） */
+  --ask-z-popover: …;  /* 弹层、弹窗：ACP、模型、思考、更多设置、用量（挂在 body 上，要在窗口上面） */
+}
+```
+
+RetainPDF 阅读页在 `packages/reader/styles/ask-host.css` 里设。
+
+宿主自己的下拉要和标题栏下拉一个样子，用 `@retainpdf/ask/window` 的 `AskHeadMenu`、`AskHeadMenuItem`；转圈用 `AskSpinner`。
+不要在宿主里写这个包的类名（`.ask-*`），改了这边会碰坏宿主。
+
 ## 改的时候守的规矩
 
 - 不引宿主：不许 `import` 阅读器、web、`@retainpdf/api`，相对路径不出 `src/`。要宿主的东西，加到 `AskWindowProps` 或 `AskPort` 上。
 - 宿主只从三个出口引：`@retainpdf/ask`、`@retainpdf/ask/window`、`@retainpdf/ask/acp`。
 - 自己写的文件（`src/ui/` 以外）每个不超过 380 行。
 - 按钮、下拉框用 `@retainpdf/ui`，不写原生控件；CSS 不写死字号、圆角（`src/ui/` 照搬的除外）。
+- 样式按组件分在 `styles/ask/` 下：一个类只在它组件那一份里当主角，每份顶层不写两处同一个选择器。
+- 不从外面改照搬的组件（`src/ui/`）：不写 `.aui-*`、`[data-slot]`、`[cmdk-*]`、Radix 弹层外壳、Tailwind 工具类、`!important`；
+  要改就改照搬组件自己的 `className`（在文件头记一笔）。照搬的输入框外壳、发送键读窗口上的颜色变量
+  （`--ask-composer-edge / -bg / -glow`、`--ask-send-bg / -fg / -hover`，思考强度靠它染色，`styles/ask/window.css` 里定）。
+- 层级只写 `var(--ask-z-*, 默认)`，不引宿主的层级变量。
+- 以上几条 `web/tests/architecture/ask-package-boundary.test.mjs` 守着。
 - 界面文字用简体中文，图标为主、字放悬停提示里，整窗 13px。
 - 改了接口（`contract.ts`、`AskWindowProps`），同时改 `packages/reader/src/ask/ReaderAskPanel.tsx`（阅读页怎么接）和这份 README。
 

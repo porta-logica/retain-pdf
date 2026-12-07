@@ -1,8 +1,11 @@
 // @retainpdf/ask 的接口：宿主给什么、窗口回什么。只有类型，引它不会带进任何运行时代码。
 // 提问窗只说 ACP（Agent Client Protocol）；不认识「书」「阅读页」——问的是哪儿由宿主写成 AskContext 交进来。
 
+import type { ReactNode } from "react";
 import type {
   ContentBlock,
+  CreateElicitationRequest,
+  CreateElicitationResponse,
   RequestPermissionRequest,
   RequestPermissionResponse,
   SessionUpdate,
@@ -21,6 +24,14 @@ export type AskAgent = {
   reason?: string;
   /** 没装时的安装命令（标题栏插头图标里列出来，能复制）。 */
   install?: string;
+  /** 推荐的默认 agent（2026-12-02 用户：默认接 OpenCode，它自带免费模型）：没记过用哪个时先选它；一个能用的都没有时自动代装。 */
+  recommended?: boolean;
+  /** 名字后面的一句亮点（比如「免费模型」）。 */
+  tag?: string;
+  /** 没装、但宿主能代装（点「装上」，见 AskPort.installAgent）；installing 正在装，installError 上次没装上的原因。 */
+  installable?: boolean;
+  installing?: boolean;
+  installError?: string;
 };
 
 export type AskHandlers = {
@@ -28,6 +39,8 @@ export type AskHandlers = {
   onUpdate: (update: SessionUpdate) => void;
   /** agent 要许可（session/request_permission）：等用户点，返回选了哪个，或取消。 */
   onPermission: (request: RequestPermissionRequest) => Promise<RequestPermissionResponse>;
+  /** agent 问用户（ACP elicitation/create 表单）：等用户答。不给就不报这个能力，agent 不会这样问。 */
+  onElicitation?: (request: CreateElicitationRequest) => Promise<CreateElicitationResponse>;
 };
 
 export type AskPromptResult = {
@@ -93,6 +106,8 @@ export type AskPort = {
    * agent 自己会取前文（capabilities.conversation）时不调。不给就用窗口里看得到的前几轮拼。
    */
   conversationPreamble?: () => Promise<string>;
+  /** 代装一个没装的 agent（installable 的），装好了回新的列表，没装上 reject（消息是原因）。不给就只给安装命令。 */
+  installAgent?: (agentId: string) => Promise<AskAgent[]>;
 };
 
 /** 问题上方的小标签：这一问问的是哪儿（点了回到那一处）。 */
@@ -101,6 +116,29 @@ export type AskMessageContext = {
   label: string;
   /** 宿主自己认的东西（比如结构化出处），点标签时原样交回。 */
   data?: unknown;
+};
+
+/** 输入框那一行宿主加的「带上……」按钮：点了宿主给一张图（截图），当附件跟下一问发出去；给 null 是不加。 */
+export type AskAttachTool = {
+  key: string;
+  label: string;
+  title: string;
+  icon: import("react").ReactNode;
+  run: () => Promise<File | null>;
+};
+
+/**
+ * 回答底下宿主加的一个动作（阅读页：「改这段译文」），只出在问题带着出处、available 认这处的回答下面。
+ * 点了交回问的那一处、这条回答的全文、窗口里正选着的回答里的字（没有是 ""），宿主自己挑要用的那段。
+ */
+export type AskAnswerAction = {
+  label: string;
+  title: string;
+  /** 按钮上的图标；不给是一支笔（「改这段译文」）。 */
+  icon?: ReactNode;
+  available: (context: AskMessageContext) => boolean;
+  /** questionId：这条回答的问题在窗口里的消息编号（宿主拿去找库里的编号，「回到对话」用）。 */
+  run: (context: AskMessageContext, answer: { text: string; selection: string; questionId?: string }) => void;
 };
 
 /** 存下来的一条问答：问题，或者回答（带思考和用量）。宿主拿去存、下次原样交回来。 */
@@ -176,4 +214,15 @@ export type AskContext = {
   preamble?: string;
   /** 放进这一问 session/prompt 的 _meta（宿主的结构化出处，比如 {retainpdf: {selection}}）。 */
   meta?: Record<string, unknown>;
+  /** 另外几处出处（一段字）：认结构化出处的 agent 也照带（_meta 只放得下一处）。 */
+  extra?: string;
+};
+
+/** 输入框上面问一句：已经带着出处时，宿主那边又选了一处（书页上新选的字），换成它还是再加上它。 */
+export type AskContextOffer = {
+  label: string;
+  replace: () => void;
+  /** 再加一处；带满了不给。 */
+  add?: () => void;
+  dismiss: () => void;
 };

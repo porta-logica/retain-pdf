@@ -1,6 +1,7 @@
 // 阅读页提问（ACP）的宿主端口。见 docs/core/frontend/reader-ask.md、docs/api/16-AI/01-阅读页提问.md。
 //
-// - 列 agent：GET /api/v1/ai/agents。
+// - 列 agent：GET /api/v1/ai/agents。没装的能让后端代装：POST /api/v1/ai/agents/{id}/install，再轮询列表（2026-12-02）。
+//   默认推荐 OpenCode（2026-12-02 用户：它有免费额度；不登录也有几个免费模型）。
 // - 连一个 agent：WebSocket /api/v1/ai/agents/{id}/acp?api_key=…（浏览器的 WebSocket 带不了请求头），每条文字消息是一条 ACP JSON-RPC。
 //   自带 agent（retainpdf）再带模型配置：设置里默认的翻译模型（地址、模型、协议、思考）和凭据库里翻译密钥的引用（不传明文 key）。
 // - 演示模式给假 agent；局域网共享打开的页面不给（桌面网关拦了 /api/v1/ai）。
@@ -19,16 +20,21 @@ import type {
 } from "@retainpdf/reader/contracts";
 
 import { API_PREFIX } from "@/platform/config/api-constants.js";
-import { createAskThread, deleteAskThread, getAskThread, listAiAgents, listAskThreads, updateAskThread, type AskModelConnectionInput } from "@retainpdf/api/ai";
+import { createAskThread, deleteAskThread, getAskThread, installAiAgent, listAiAgents, listAskThreads, updateAskThread, type AskModelConnectionInput } from "@retainpdf/api/ai";
 import { apiBase, frontendApiKey, isLanSharedPage, isMockMode } from "@/platform/config/runtime.js";
 import { connectionValue, savedDefaultTranslationModel, savedTranslationConnections, type TranslationConnection } from "@/platform/config/translation-connections.js";
 import { loadBrowserStoredConfig, savePersistedBrowserStoredConfig } from "@/platform/config/persisted-config.js";
 import { createCredential, updateCredential } from "@/platform/api/domains/credentials.js";
 import { mockAskPort } from "@/platform/mock/ask-agent.js";
 import { askMemoriesPort, createAskConversationsPort } from "./ask-conversations-port.js";
+import { askGlossaryPort } from "./ask-glossary-port.js";
+import { readerNotesPort } from "./reader-notes-port.js";
+import { readerCitations } from "./reader-citations-port.js";
 
 export const BUILTIN_AGENT_ID = "retainpdf";
 export const PI_AGENT_ID = "retainpdf-pi";
+/** 推荐的默认 agent（2026-12-02 用户：「最好我们直接默认接入 opencode，因为这个有免费额度」）。 */
+export const RECOMMENDED_AGENT_ID = "opencode";
 
 /**
  * RetainPDF + pi（后端 #231）：握手带了对话编号就自己取前文（摘要 + 最近几轮 + 记忆），但 pi-acp 的 initialize 不报 _meta.retainpdf，
@@ -39,7 +45,19 @@ export function withPiConversation<T extends { capabilities?: Record<string, boo
   return { ...session, capabilities: { ...session.capabilities, conversation: true } };
 }
 
-type AgentRow = { id?: string; name?: string; kind?: string; available?: boolean; reason?: string; launch?: string; install?: string };
+type AgentInstallStatus = { state?: string; installable?: boolean; error?: string };
+type AgentRow = { id?: string; name?: string; kind?: string; available?: boolean; reason?: string; launch?: string; install?: string; install_status?: AgentInstallStatus };
+
+/** 推荐、能代装、正在装、上次没装上（后端 install_status）。值都是 true 或有字才写，免得每项多一堆 undefined。 */
+export function agentExtras(row: AgentRow): Partial<ReaderAskAgent> {
+  const status = row.install_status;
+  return {
+    ...(row.id === RECOMMENDED_AGENT_ID ? { recommended: true, tag: "免费模型" } : {}),
+    ...(row.available === false && status?.installable ? { installable: true } : {}),
+    ...(status?.state === "installing" ? { installing: true } : {}),
+    ...(status?.state === "failed" && status.error ? { installError: `${status.error}` } : {}),
+  };
+}
 
 function defaultConnection(): TranslationConnection | null {
   const connections = savedTranslationConnections();
@@ -103,6 +121,7 @@ export function toReaderAgents(rows: readonly AgentRow[], builtinMissing: string
         reason: builtin && builtinMissing ? builtinMissing : `${row.reason || ""}`,
         install: `${row.install || ""}` || undefined,
         acceptsImages: builtin,
+        ...agentExtras(row),
       };
     });
 }
@@ -121,6 +140,21 @@ async function listAgents(builtinAgentIds: Set<string>): Promise<ReaderAskAgent[
   const rows = Array.isArray(view?.agents) ? (view.agents as AgentRow[]) : [];
   for (const row of rows) if (row?.id && isBuiltinAgentRow(row)) builtinAgentIds.add(`${row.id}`);
   return toReaderAgents(rows, builtinModelQuery().missing);
+}
+
+/** 代装：叫后端开始装，然后每 1.5 秒看一次列表，装好回新列表；没装上（failed、或者不在装了）就报原因。最多等 10 分钟。 */
+type InstallDeps = { start: (agentId: string) => Promise<unknown>; list: () => Promise<ReaderAskAgent[]>; wait?: (ms: number) => Promise<unknown>; limitMs?: number };
+
+export async function installAgent(agentId: string, { start, list, wait = (ms) => new Promise((done) => setTimeout(done, ms)), limitMs = 600_000 }: InstallDeps): Promise<ReaderAskAgent[]> {
+  await start(agentId);
+  for (const started = Date.now(); Date.now() - started < limitMs;) {
+    await wait(1500);
+    const agents = await list();
+    const agent = agents.find((entry) => entry.id === agentId);
+    if (!agent || agent.available !== false) return agents;
+    if (!agent.installing) throw new Error(agent.installError || agent.reason || "没装上");
+  }
+  throw new Error("装了 10 分钟还没装好，稍后再开提问窗看看");
 }
 
 /**
@@ -171,7 +205,12 @@ async function openSession(
   const builtin = builtinAgentIds.has(agentId);
   if (!builtin) {
     // 本机 agent：认证走 api_key，模型、思考强度由它自己的 configOptions 管（窗口开了会话再设）。
-    return openAcpWebSocketSession(acpSocketUrl(apiBase(), agentId, frontendApiKey(), {}), handlers);
+    // 也带阅读页的任务编号（merged-… 照传）和对话编号（2026-11-29 后端 AI 控制树）：桥给这条连接的控制会话绑书，
+    // 本机 agent 才读得到正在读的这本（以前只能自己翻 data/jobs）；任务不存在桥回 404，和自带 agent 一样。
+    const bound: Record<string, string> = {};
+    if (jobId) bound.job_id = jobId;
+    if (conversationId) bound.conversation_id = conversationId;
+    return openAcpWebSocketSession(acpSocketUrl(apiBase(), agentId, frontendApiKey(), bound), handlers);
   }
   const connections = savedTranslationConnections();
   const connection = builtinConnection(connections, config, defaultConnection());
@@ -179,7 +218,7 @@ async function openSession(
   const extra = builtinModelQuery(connection);
   if (extra.missing || !connection) throw new Error(extra.missing || "设置里还没有配翻译模型");
   extra.query = { ...extra.query, credential_ref: await ensureAskCredential(connection) };
-  // 自带 agent 自己读书（read_pages / search_book / view_page）：带上阅读页的任务编号（merged-… 也照传）。本机 agent 走 retainpdf mcp，不用。
+  // 自带 agent 自己读书（read_pages / search_book / view_page）：带上阅读页的任务编号（merged-… 也照传）。
   if (jobId) extra.query = { ...extra.query, job_id: jobId };
   // 主对话 / 副对话的编号：自带 agent 开会话时自己取前文（记忆 + 摘要 + 最近几轮），记忆的出处也记它。
   if (conversationId) extra.query = { ...extra.query, conversation_id: conversationId };
@@ -295,10 +334,14 @@ function createRealAskPort(): ReaderAskPort {
   const builtinAgentIds = new Set<string>([BUILTIN_AGENT_ID]);
   return {
     listAgents: () => listAgents(builtinAgentIds),
+    installAgent: (agentId) => installAgent(agentId, { start: (id) => installAiAgent(API_PREFIX, id), list: () => listAgents(builtinAgentIds) }),
     openSession: (options, handlers) => openSession(options, handlers, builtinAgentIds),
     threads: askThreadsPort,
     conversations: createAskConversationsPort(askModelConnection),
     memories: askMemoriesPort,
+    glossaries: askGlossaryPort,
+    notes: readerNotesPort,
+    citations: readerCitations,
   };
 }
 

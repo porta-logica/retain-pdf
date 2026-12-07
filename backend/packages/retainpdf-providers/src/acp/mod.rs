@@ -15,6 +15,7 @@
 //! 自带的有两个（2026-11-26）：`retainpdf`（Python `retainpdf_ask_agent`）和 `retainpdf-pi`（pi-acp + pi + 我们的扩展，
 //! 见 [`pi`]，方案 docs/ops/planning/reader-ask/20261126-RetainPDF加pi.md）。两个都用设置里的模型，握手参数一样。
 mod bridge;
+mod control;
 mod gate;
 mod install;
 mod openui;
@@ -29,7 +30,12 @@ use axum::http::HeaderMap;
 use retainpdf_api_base::error::AppError;
 use serde::{Deserialize, Serialize};
 
-pub use bridge::{run_bridge, AgentProcess, BridgeOut, SessionDefaults, CLOSE_AGENT_ENDED};
+pub use bridge::{run_bridge, run_bridge_with_asks, AgentProcess, BridgeOut, SessionDefaults, CLOSE_AGENT_ENDED};
+pub use control::{
+    attach_control_session, ControlKeep, ControlRegistration, ControlSession, ControlSessions, PermissionAnswer, PermissionAsk,
+    CONTROL_SESSION_ENV,
+    CONTROL_SESSION_HEADER,
+};
 pub use install::{AgentInstallView, InstallMethod, InstallState, AGENTS_DIR_NAME, DEFAULT_INSTALL_ENV, NODE_DIR_ENV};
 pub use openui::{default_openui_check_dir, default_openui_dir, NODE_BIN_ENV, OPENUI_CHECK_DIR_ENV, OPENUI_DIR_ENV};
 pub use pi::{remove_pi_sessions, PiSessionsRemoved, PI_AGENT_ID};
@@ -41,6 +47,10 @@ pub const ASK_ENV_MODEL: &str = "RETAIN_ASK_MODEL";
 pub const ASK_ENV_BASE_URL: &str = "RETAIN_ASK_BASE_URL";
 pub const ASK_ENV_API_PROTOCOL: &str = "RETAIN_ASK_API_PROTOCOL";
 pub const ASK_ENV_THINKING: &str = "RETAIN_ASK_THINKING";
+/// 自带 agent 记用户在提问窗里上次选的思考档位的文件（2026-11-27，按模型连接记一档，下次默认它；读写在 agent 那边）。
+pub const ASK_ENV_THINKING_FILE: &str = "RETAIN_ASK_THINKING_FILE";
+/// 那个文件在数据目录下的位置。
+pub const ASK_THINKING_FILE: &str = "ask/thinking-levels.json";
 pub const ASK_ENV_API_KEY: &str = "RETAIN_ASK_API_KEY";
 /// 自带 agent 读书用（握手带了 `job_id` 才给）：读哪本书、书编号（原文页图）、后端自己的地址、读书用的密钥。
 pub const ASK_ENV_JOB_ID: &str = "RETAIN_ASK_JOB_ID";
@@ -209,9 +219,25 @@ fn reading_key(config: &AcpConfig) -> Option<String> {
     first(&config.agent_keys).or_else(|| first(&config.api_keys))
 }
 
-fn books_dir(data_root: &Path) -> PathBuf {
+/// 书文件夹还没导出时 agent 的工作目录：数据目录下一个空目录（2026-12-02）。
+pub const EMPTY_WORKSPACE_DIR: &str = "ask-workspace";
+
+/// agent 的工作目录（三类 agent 一样）：导出过书文件夹就是它，没有就是一个空目录。
+/// 以前没有书文件夹时退回整个数据目录，agent 一上来去翻 `secrets/`、`db/`，不用读书工具（2026-12-02 前端报）。
+/// 不是安全边界：能跑 shell 的 agent 照样读得到别处，这里只是不把它领到数据目录里。
+fn agent_cwd(data_root: &Path) -> PathBuf {
     let books = data_root.join("books");
-    if books.is_dir() { books } else { data_root.to_path_buf() }
+    if books.is_dir() {
+        return books;
+    }
+    let empty = data_root.join(EMPTY_WORKSPACE_DIR);
+    match std::fs::create_dir_all(&empty) {
+        Ok(()) => empty,
+        Err(error) => {
+            tracing::warn!("acp bridge: cannot create {}: {error}; agents start in the temp dir", empty.display());
+            std::env::temp_dir()
+        }
+    }
 }
 
 fn session_defaults(config: &AcpConfig, cwd: &Path) -> SessionDefaults {
@@ -319,6 +345,7 @@ fn builtin_process(
         (ASK_ENV_BASE_URL.into(), settings.base_url),
         (ASK_ENV_API_PROTOCOL.into(), settings.protocol),
         (ASK_ENV_THINKING.into(), settings.thinking),
+        (ASK_ENV_THINKING_FILE.into(), config.data_root.join(ASK_THINKING_FILE).to_string_lossy().into_owned()),
         (ASK_ENV_API_KEY.into(), settings.secret),
     ];
     env.extend(ask_backend_env(config, book, conversation_id));
@@ -341,7 +368,7 @@ pub fn prepare_agent(
     query: &AcpConnectQuery,
     book: Option<&AskBook>,
 ) -> Result<(AgentProcess, SessionDefaults), AppError> {
-    let cwd = books_dir(&config.data_root);
+    let cwd = agent_cwd(&config.data_root);
     let process = if agent_id == BUILTIN_AGENT_ID {
         builtin_process(config, query, &cwd, book)?
     } else if agent_id == PI_AGENT_ID {
@@ -421,7 +448,7 @@ fn install_agent_on(
 }
 
 /// 后端启动时：设了 `RUST_API_ACP_DEFAULT_INSTALL=1`（桌面版）、本机 agent 开着，就在后台把名单 `default_install`
-/// 里没装的装上（pi-acp 连 pi、Claude Code 的适配器）。不挡启动，失败只记日志和状态。
+/// 里没装的装上（OpenCode 的压缩包、pi-acp 连 pi、Claude Code 的适配器）。不挡启动，失败只记日志和状态。
 pub fn spawn_default_installs(config: AcpConfig, flag: Option<&str>) -> Option<tokio::task::JoinHandle<()>> {
     if !install::default_install_enabled(flag) {
         return None;

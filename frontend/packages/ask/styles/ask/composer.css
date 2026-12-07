@@ -1,0 +1,736 @@
+/* @retainpdf/ask 提问窗的样式：输入框那一行：「谁来答」（agent 一排、模型列表、思考滑块 / 开关）、「更多设置」、输入框字号，
+ * 以及思考强度染输入框、发送按钮和窗口边。
+ * 由 ../ask.css 按固定顺序引入（2026-11-27 从一整份 ask.css 拆出）。 */
+
+/* ACP、模型按钮的弹窗（../src/window/answerer-dialog.tsx）：从按钮正上方长出来（Radix Popover，挂在 body 上），不遮罩、不居中，
+ * 两页左右滑。高度跟着上面还有多少地方走，最高 440。层级用宿主给的 --ask-z-popover，压在提问窗上面。 */
+.ask-answerer-dialog {
+  --ask-answerer-max: min(440px, calc(var(--radix-popover-content-available-height, 440px) - 8px));
+  z-index: var(--ask-z-popover, 60);
+  width: min(320px, calc(100vw - 16px));
+  height: var(--ask-answerer-h, auto);
+  max-height: var(--ask-answerer-max);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--ui-radius-lg, 14px);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--ink) 16%, transparent);
+  outline: none;
+  transform-origin: var(--radix-popover-content-transform-origin, bottom left);
+  transition: height 280ms cubic-bezier(0.32, 0.72, 0, 1);
+  animation: ask-answerer-in 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes ask-answerer-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.92); }
+}
+
+/* 两页并排，整条左右移：第一页 agent 和模型，第二页思考强度或没装的 agent。 */
+.ask-answerer-track {
+  display: flex;
+  align-items: flex-start;
+  width: 200%;
+  transition: transform 260ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.ask-answerer-track[data-page="sub"] {
+  transform: translateX(-50%);
+}
+
+/* 每页内容多高就多高（弹窗量现在这页的高度），最高到弹窗的上限，多了中间那段自己滚。 */
+.ask-answerer-page {
+  display: flex;
+  flex-direction: column;
+  width: 50%;
+  min-width: 0;
+  max-height: var(--ask-answerer-max);
+}
+
+.ask-answerer-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 0 8px 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ask-answerer-heading {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--ui-text-md, 14px);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ask-answerer-subheading {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ask-answerer-back {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  height: 28px;
+  margin-left: -8px;
+  padding: 0 8px 0 4px;
+  border: 0;
+  border-radius: var(--ui-radius-sm, 6px);
+  background: transparent;
+  color: var(--accent);
+  font-size: var(--ui-text-sm, 12px);
+  cursor: var(--cursor-pointer, pointer);
+}
+
+.ask-answerer-back:hover,
+.ask-answerer-close:hover {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+.ask-answerer-scroll {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px 8px 10px;
+}
+
+.ask-answerer-section + .ask-answerer-section,
+.ask-answerer-more + .ask-answerer-section {
+  margin-top: 8px;
+}
+
+.ask-answerer-title {
+  margin: 6px 8px 4px;
+  color: var(--muted);
+  font-size: var(--ui-text-xs, 11px);
+}
+
+.ask-answerer-list {
+  display: grid;
+  gap: 1px;
+}
+
+/* 一行一个：图标、名字（第二行小字是厂商）、右边对勾或箭头。 */
+.ask-answerer-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: var(--ui-radius-md, 8px);
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--ui-text-sm, 13px);
+  text-align: left;
+  cursor: var(--cursor-pointer, pointer);
+}
+
+.ask-answerer-item:hover,
+.ask-answerer-item:focus-visible {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  outline: none;
+}
+
+.ask-answerer-item[aria-checked="true"],
+.ask-answerer-item[aria-selected="true"] {
+  background: color-mix(in srgb, var(--accent) 10%, var(--paper));
+}
+
+.ask-answerer-item-text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.ask-answerer-item-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ask-answerer-item[aria-checked="true"] .ask-answerer-item-name,
+.ask-answerer-item[aria-selected="true"] .ask-answerer-item-name {
+  font-weight: 600;
+}
+
+.ask-answerer-item small {
+  color: var(--muted);
+  font-size: var(--ui-text-xs, 11px);
+}
+
+.ask-answerer-item > svg:last-child {
+  flex: none;
+  color: var(--muted);
+}
+
+.ask-answerer-item > .ask-answerer-check {
+  color: var(--accent);
+}
+
+.ask-answerer-agent[data-missing="true"] {
+  color: var(--muted);
+}
+
+.ask-answerer-more {
+  margin-top: 2px;
+}
+
+.ask-answerer-search {
+  box-sizing: border-box;
+  width: calc(100% - 8px);
+  margin: 0 4px 6px;
+}
+
+.ask-answerer-empty {
+  margin: 16px 8px;
+  color: var(--muted);
+  font-size: var(--ui-text-sm, 12px);
+  text-align: center;
+}
+
+.ask-answerer-missing {
+  display: grid;
+  gap: 4px;
+}
+
+/* 安装命令一行、复制按钮在它右边；上面一行说明。 */
+.ask-answerer-install {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 6px;
+  margin: 0 8px 8px 34px;
+  color: var(--muted);
+  font-size: var(--ui-text-xs, 11px);
+}
+
+.ask-answerer-install > span {
+  grid-column: 1 / -1;
+}
+
+.ask-answerer-install code {
+  min-width: 0;
+  overflow: hidden;
+  padding: 2px 6px;
+  border-radius: var(--ui-radius-sm, 4px);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-answerer-track { transition: none; }
+  .ask-answerer-dialog { transition: none; animation: none; }
+}
+
+/* 输入框那颗「谁来答」按钮：图标、名字（长了截断）、思考档位。 */
+.ask-config-icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.ask-config-label {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+}
+
+/* 输入框那一行的 ACP、模型、思考（../src/window/AskModelPicker.tsx），别的收进「更多」。永远一行（2026-11-29）：
+ * 窗口窄时模型名先截短，不折到第二行、不挤掉发送按钮。 */
+.ask-config {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ask-config > * {
+  flex: none;
+}
+
+.ask-panel .ask-config-trigger[data-kind="model"] {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 168px;
+}
+
+.ask-panel .ask-config-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 220px;
+  height: 26px;
+  overflow: hidden;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--ui-radius-sm, 6px);
+  background: transparent;
+  color: var(--muted);
+  white-space: nowrap;
+  cursor: var(--cursor-pointer, pointer);
+  font-size: var(--ui-text-sm, 12px);
+}
+
+.ask-panel .ask-config-trigger:hover,
+.ask-panel .ask-config-trigger[data-state="open"] {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  color: var(--ink);
+}
+
+.ask-config-chevron {
+  flex: none;
+  opacity: 0.5;
+}
+
+/* 「谁来答」弹窗思考那一页的胶囊滑块（../src/ui/elements/effort-slider.tsx，改自 zanwei/claude-model-selector，MIT）。
+ * 弹窗挂在 body 上，颜色变量组件自己带：--effort-color 当前那档、--effort-top-color 最强那档、--effort-progress 0~1。 */
+.aui-effort-slider {
+  --effort-thumb-w: 22px;
+  --effort-thumb-h: 22px;
+  --effort-pad: 1px;
+  padding: 10px 12px 8px;
+  color: var(--muted);
+  font-size: var(--ui-text-sm, 12px);
+}
+
+.aui-effort-slider-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 20px;
+}
+
+.aui-effort-slider-stage {
+  display: inline-grid;
+  color: color-mix(in srgb, var(--effort-color) 85%, var(--ink));
+  font-weight: 600;
+  transition: color 180ms ease;
+}
+
+.aui-effort-slider-stage > span {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+
+/* 换档：新的从下面（往强）或上面（往弱）淡入，旧的反方向淡出，原作 180ms、错开 24ms。 */
+.aui-effort-slider-in[data-animate="true"] {
+  animation: aui-effort-in 180ms cubic-bezier(0.2, 0, 0, 1) 24ms both;
+}
+
+.aui-effort-slider-out {
+  animation: aui-effort-out 180ms cubic-bezier(0.2, 0, 0, 1) both;
+  pointer-events: none;
+}
+
+.aui-effort-slider-in[data-forward="false"] { --effort-enter-y: -3px; }
+
+.aui-effort-slider-out[data-forward="false"] { --effort-exit-y: 3px; }
+
+@keyframes aui-effort-in {
+  from { opacity: 0; transform: translateY(var(--effort-enter-y, 3px)); filter: blur(2px); }
+}
+
+@keyframes aui-effort-out {
+  to { opacity: 0; transform: translateY(var(--effort-exit-y, -3px)); filter: blur(2px); }
+}
+
+.aui-effort-slider-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.aui-effort-slider-track-shell {
+  position: relative;
+  height: 32px;
+  margin-top: 4px;
+}
+
+.aui-effort-slider-track {
+  position: absolute;
+  inset: 5px 0;
+  overflow: hidden;
+  border-radius: var(--ui-radius-md, 10px);
+  background: color-mix(in srgb, var(--ink) 7%, var(--paper));
+  box-shadow: inset 0 1px 1px color-mix(in srgb, var(--ink) 5%, transparent);
+}
+
+/* 走过的那段：从灰渐到当前那档的颜色；到最强那档整条亮起来。 */
+.aui-effort-slider-fill {
+  position: absolute;
+  inset: 0 auto 0 var(--effort-pad);
+  width: calc((100% - var(--effort-pad) * 2 - var(--effort-thumb-w)) * var(--effort-progress, 0) + var(--effort-thumb-w) * 0.5);
+  border-radius: var(--ui-radius-md, 10px) 0 0 var(--ui-radius-md, 10px);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--muted) 14%, var(--paper)), color-mix(in srgb, var(--effort-color) 38%, var(--paper)));
+  pointer-events: none;
+}
+
+.aui-effort-slider-ticks {
+  position: absolute;
+  inset: 0 calc(var(--effort-pad) + var(--effort-thumb-w) * 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.aui-effort-slider-ticks > span {
+  width: 4px;
+  height: 4px;
+  border-radius: var(--ui-radius-pill, 999px);
+  background: color-mix(in srgb, var(--muted) 70%, transparent);
+  transition: opacity 180ms ease;
+}
+
+.aui-effort-slider-ticks > span[data-passed="true"] {
+  opacity: 0;
+}
+
+.aui-effort-slider-ticks > span:last-child {
+  background: var(--effort-top-color);
+  opacity: 1;
+}
+
+.aui-effort-slider-range {
+  position: absolute;
+  inset: 0 var(--effort-pad);
+  width: calc(100% - var(--effort-pad) * 2);
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.aui-effort-slider-range::-webkit-slider-runnable-track {
+  height: var(--effort-thumb-h);
+  border: 0;
+  background: transparent;
+}
+
+.aui-effort-slider-range::-moz-range-track {
+  height: var(--effort-thumb-h);
+  border: 0;
+  background: transparent;
+}
+
+.aui-effort-slider-range::-webkit-slider-thumb {
+  width: var(--effort-thumb-w);
+  height: var(--effort-thumb-h);
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid color-mix(in srgb, var(--effort-color) 45%, var(--line));
+  border-radius: var(--ui-radius-sm, 6px);
+  background: var(--paper);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 10%, transparent), 0 4px 10px color-mix(in srgb, var(--effort-color) 22%, transparent);
+  transition: transform 150ms ease-out, border-color 180ms ease;
+}
+
+.aui-effort-slider-range::-moz-range-thumb {
+  width: var(--effort-thumb-w);
+  height: var(--effort-thumb-h);
+  border: 1px solid color-mix(in srgb, var(--effort-color) 45%, var(--line));
+  border-radius: var(--ui-radius-sm, 6px);
+  background: var(--paper);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 10%, transparent), 0 4px 10px color-mix(in srgb, var(--effort-color) 22%, transparent);
+  transition: transform 150ms ease-out, border-color 180ms ease;
+}
+
+.aui-effort-slider-range:active::-webkit-slider-thumb { transform: scale(0.96); }
+
+.aui-effort-slider-range:active::-moz-range-thumb { transform: scale(0.96); }
+
+.aui-effort-slider-range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--effort-color) 30%, transparent), 0 1px 2px color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+.aui-effort-slider-range:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--effort-color) 30%, transparent), 0 1px 2px color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aui-effort-slider-in,
+  .aui-effort-slider-out { animation: none; }
+  .aui-effort-slider-out { display: none; }
+  .aui-effort-slider-stage,
+  .aui-effort-slider-ticks > span,
+  .aui-effort-slider-range::-webkit-slider-thumb,
+  .aui-effort-slider-range::-moz-range-thumb { transition: none; }
+}
+
+.ask-config-more {
+  width: 26px;
+  height: 26px;
+}
+
+.ask-panel .ask-config-effort select {
+  min-height: 26px;
+  padding: 0 22px 0 8px;
+  border: 0;
+  background-color: transparent;
+  color: var(--muted);
+  font-size: var(--ui-text-sm, 12px);
+}
+
+/* 「更多」弹层（Radix Popover 挂在 body 上，不在 .ask-panel 里面）。 */
+.ask-config-panel {
+  z-index: var(--ask-z-popover, 60);
+  display: grid;
+  gap: 8px;
+  width: 240px;
+  padding: 10px 12px;
+  font-size: var(--ui-text-sm, 12px);
+}
+
+.ask-config-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+}
+
+/* 输入框那一行的思考按钮（../src/window/thinking-dial.tsx，2026-11-29）：脑子图标加一排信号格，不写字。
+ * 颜色按档位位置（--ask-thinking-color，effortColor）；换档时图标弹一下（重新挂上就重播），格子从左到右依次亮。 */
+.ask-panel .ask-thinking {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: var(--ui-radius-sm, 6px);
+  background: transparent;
+  color: var(--muted);
+  cursor: var(--cursor-pointer, pointer);
+  transition: color 200ms ease, background 160ms ease;
+}
+
+.ask-panel .ask-thinking:hover,
+.ask-panel .ask-thinking[data-state="open"] {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+.ask-panel .ask-thinking[data-on="true"] {
+  color: var(--ask-thinking-color);
+}
+
+.ask-thinking-icon {
+  animation: ask-thinking-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes ask-thinking-pop {
+  0% { transform: scale(0.7) rotate(-8deg); }
+  60% { transform: scale(1.12) rotate(3deg); }
+}
+
+.ask-thinking-meter {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.ask-thinking-meter > span {
+  width: 3px;
+  height: calc(5px + var(--bar) * 2px);
+  max-height: 12px;
+  border-radius: var(--ui-radius-pill, 999px);
+  background: color-mix(in srgb, var(--muted) 30%, transparent);
+  transition: background 220ms ease calc(var(--bar) * 45ms), transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--bar) * 45ms);
+}
+
+.ask-thinking-meter > span[data-on="true"] {
+  background: var(--ask-thinking-color);
+  transform: scaleY(1.12);
+}
+
+/* 思考按钮的弹层：竖着的胶囊滑块，从按钮那里往上长出来。Radix 挂在 body 上。 */
+.ask-thinking-pop {
+  z-index: var(--ask-z-popover, 60);
+  width: auto;
+  padding: 0;
+  border-radius: var(--ui-radius-lg, 14px);
+  transform-origin: bottom center;
+  animation: ask-thinking-grow 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes ask-thinking-grow {
+  from { opacity: 0; transform: translateY(8px) scaleY(0.55) scaleX(0.85); }
+}
+
+/* 竖着的滑块（EffortSlider orientation="vertical"）：上面档位名，再是「想得深」图标、轨道、「快」图标；下面最弱、上面最强。 */
+.aui-effort-slider[data-orientation="vertical"] {
+  --effort-thumb-w: 26px;
+  --effort-thumb-h: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 72px;
+  padding: 10px 0 10px;
+}
+
+.aui-effort-slider[data-orientation="vertical"] .aui-effort-slider-head {
+  justify-content: center;
+  order: 0;
+  min-height: 18px;
+  font-size: var(--ui-text-xs, 11px);
+}
+
+.aui-effort-slider[data-orientation="vertical"] .aui-effort-slider-axis {
+  display: contents;
+}
+
+.aui-effort-slider[data-orientation="vertical"] .aui-effort-slider-axis > span:last-child { order: 1; display: inline-flex; }
+
+.aui-effort-slider[data-orientation="vertical"] .aui-effort-slider-axis > span:first-child { order: 3; display: inline-flex; }
+
+.aui-effort-slider[data-orientation="vertical"] .aui-effort-slider-track-shell {
+  order: 2;
+  width: 36px;
+  height: 168px;
+  margin: 0;
+}
+
+.aui-effort-slider[data-orientation="vertical"] .aui-effort-slider-track {
+  inset: 0 5px;
+  border-radius: var(--ui-radius-md, 10px);
+}
+
+.aui-effort-slider[data-orientation="vertical"] .aui-effort-slider-fill {
+  inset: auto 0 var(--effort-pad) 0;
+  width: auto;
+  height: calc((100% - var(--effort-pad) * 2 - var(--effort-thumb-h)) * var(--effort-progress, 0) + var(--effort-thumb-h) * 0.5);
+  border-radius: 0 0 var(--ui-radius-md, 10px) var(--ui-radius-md, 10px);
+  background: linear-gradient(0deg, color-mix(in srgb, var(--muted) 14%, var(--paper)), color-mix(in srgb, var(--effort-color) 42%, var(--paper)));
+}
+
+.aui-effort-slider[data-orientation="vertical"] .aui-effort-slider-ticks {
+  inset: calc(var(--effort-pad) + var(--effort-thumb-h) * 0.5) 0;
+  flex-direction: column-reverse;
+}
+
+.aui-effort-slider[data-orientation="vertical"] .aui-effort-slider-range {
+  inset: var(--effort-pad) 0;
+  width: 100%;
+  height: calc(100% - var(--effort-pad) * 2);
+  writing-mode: vertical-lr;
+  direction: rtl;
+  cursor: ns-resize;
+}
+
+.aui-effort-slider[data-orientation="vertical"] .aui-effort-slider-range::-webkit-slider-runnable-track {
+  width: var(--effort-thumb-w);
+  height: 100%;
+}
+
+.aui-effort-slider[data-orientation="vertical"] .aui-effort-slider-range::-moz-range-track {
+  width: var(--effort-thumb-w);
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-thinking-icon,
+  .ask-thinking-pop { animation: none; }
+  .ask-panel .ask-thinking,
+  .ask-thinking-meter > span { transition: none; }
+}
+
+/* 换了 agent 浮在输入框上方的一句（AskWindow 的 switched，2026-11-29）：冒出来、停两秒、淡掉，点不到。 */
+.ask-switch-note {
+  position: absolute;
+  bottom: 104px;
+  left: 50%;
+  z-index: 2;
+  margin: 0;
+  padding: 5px 12px;
+  border-radius: var(--ui-radius-pill, 999px);
+  background: color-mix(in srgb, var(--ink) 86%, var(--paper));
+  color: var(--paper);
+  font-size: var(--ui-text-xs, 11px);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: ask-switch-note 2600ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes ask-switch-note {
+  0% { opacity: 0; transform: translate(-50%, 8px) scale(0.94); }
+  10% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  82% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -4px) scale(0.98); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-switch-note { animation: none; }
+}
+
+/* 代装（2026-12-02）：「装上」小按钮；推荐的没装时第一页那一行（不是按钮，按钮在行里）；正在装、没装上那一行字。 */
+.ask-answerer-install-go {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  min-height: 24px;
+  padding: 2px 8px;
+  border: 1px solid var(--line, color-mix(in srgb, var(--ink) 14%, transparent));
+  border-radius: var(--ui-radius-sm, 4px);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--ui-text-xs, 11px);
+  cursor: var(--cursor-pointer, pointer);
+}
+
+.ask-answerer-install-go:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 10%, var(--paper));
+}
+
+.ask-answerer-install-go:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+
+.ask-answerer-install > .ask-answerer-install-go {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.ask-answerer-recommend,
+.ask-answerer-recommend:hover {
+  background: transparent;
+  cursor: default;
+}
+
+.ask-install-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0;
+  padding: 0 14px;
+  color: var(--muted);
+  font-size: var(--ui-text-sm, 13px);
+  line-height: 1.6;
+}
