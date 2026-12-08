@@ -112,7 +112,9 @@ CONVENTIONS="Conventions (also in translations/README.md):
 - The first line is: > English translation of [<original path>](<relative link from the translation to the original>). The Chinese original is authoritative.
   followed by one empty line.
 - Write only the one translation file you were asked for. Do not run commands that change anything."
-TOOLS=("Read" "Glob" "Grep" "Write(translations/en/**)" "Edit(translations/en/**)"
+# Edit(path) rules cover every file-writing tool (also creating files); Write(path) rules are ignored by Claude Code
+# and only print a warning at the start of each call.
+TOOLS=("Read" "Glob" "Grep" "Edit(translations/en/**)"
        "Bash(python3 translations/tools/translation_status.py --diff:*)" "Bash(git show:*)" "Bash(git log:*)")
 
 done_files=() failed_files=()
