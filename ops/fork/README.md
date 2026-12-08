@@ -7,7 +7,7 @@ Tools that exist only in this fork, for keeping `i18n` in step with upstream. Pl
 |---|---|---|
 | 1. Mirror | local `systemd --user` timer, daily 08:00 (`mirror-main.sh`); GitHub Actions workflow for manual runs | fast-forwards `main` to `upstream/main` |
 | 2. Integrate | local `systemd --user` timer, Mondays 08:30 (this directory) | merges `main` into a new branch `sync/<date>` from `i18n`, pushes it for review |
-| 3. Translations | local `systemd --user` timer, Tuesdays 08:30 (this directory) | updates stale translations and adds up to 10 new ones on a branch `translations/<date>`, pushes it for review |
+| 3. Translations | local `systemd --user` timer, Tuesdays 08:30 (this directory) | translates stale documents again and up to 30 new ones locally (tl) on a branch `translations/<date>`, pushes it for review |
 
 ## Job 1: daily mirror of upstream main
 
@@ -55,15 +55,16 @@ RETAIN_SYNC_NO_PUSH=1 ~/.local/bin/retain-pdf-sync-i18n # try without pushing
 recorded and committed at once; if a run breaks (even if the worktree disappears), the files finished so far are pushed:
 
 1. branches `translations/<date>` from `origin/i18n`;
-2. every stale translation (original changed upstream) is updated by headless Claude using
-   `translation_status.py --diff`, changing only what changed;
-3. up to `RETAIN_TRANSLATE_MAX` (10) new or queued (`--retranslate`) documents are translated, taken in order from
+2. every stale translation (original changed upstream) is translated again;
+3. up to `RETAIN_TRANSLATE_MAX` (30) new or queued (`--retranslate`) documents are translated, taken in order from
    `RETAIN_TRANSLATE_AREAS` (`docs/core docs/api docs/reference *`, `*` = everything else);
-4. new documents get an English path first: known folder names from the manifest, the remaining Chinese names from a
-   short Claude call without tools, validated and registered by `--set-en`;
-5. one Claude call per file, allowed to write only `translations/en/**`; the script fails the run if anything else
-   (except the manifest) changed, drops files without the header line, and warns about translations much shorter or
-   longer than the original;
+4. new documents get an English path first: known folder names from the manifest, the remaining Chinese names
+   translated (`translate_local.py --name`), validated and registered by `--set-en`;
+5. engine `local` (default, free): `translations/tools/translate_local.py` with the local `tl` CLI and the glossary
+   `translations/tools/glossary.csv` (link targets protected, documents translated in chunks, a lost link fails the
+   document); engine `claude` (`RETAIN_TRANSLATE_ENGINE=claude`): one `claude -p` call per file, writes limited to
+   `translations/en/**`. The script fails the run if anything outside `translations/en/` (except the manifest)
+   changed, drops files without the header line, and warns about translations much shorter or longer than the original;
 6. `--record`, then `--fix-links` (links to the new translations too), `--check`, commit, push, notification.
 
 ```bash
