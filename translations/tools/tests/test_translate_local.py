@@ -66,3 +66,8 @@ def test_names_keep_prefix_and_extension_and_drop_bad_characters(tl):
     assert tl.clean_name("01-Login.md", "01-登录.md") == "01-Login.md"
     with pytest.raises(tl.TranslationError):
         tl.clean_name("登录", "01-登录.md")
+
+
+def test_name_translation_asks_for_a_title_and_strips_the_label(tl, monkeypatch):
+    monkeypatch.setattr(tl, "tl_translate", lambda text: "Title: AI Control Tree" if text == "标题：AI控制树" else text)
+    assert tl.translate_name("03-AI控制树.md") == "03-AI Control Tree.md"

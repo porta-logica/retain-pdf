@@ -37,8 +37,18 @@ python3 $T --retranslate <original>...       # queue a bad translation again (ke
 ```
 
 The weekly job (`ops/fork/translate-docs.sh`, see [ops/fork/README.md](../ops/fork/README.md)) does all of this:
-it updates stale translations, names and translates up to 10 new or queued documents, then records, fixes links
-and checks.
+it translates stale documents again, names and translates up to 30 new or queued documents, then records, fixes
+links and checks. It translates locally with `tl` ([translate-local](https://github.com/its-magdy/translate-local),
+model translategemma) through `tools/translate_local.py`, at no cost; `RETAIN_TRANSLATE_ENGINE=claude` uses Claude.
+
+```bash
+python3 translations/tools/translate_local.py "<original>" "<English path>"   # one document, by hand
+python3 translations/tools/translate_local.py --name "<original path>"        # English names for a path
+python3 translations/tools/translate_local.py --import-glossary               # glossary.csv -> tl
+```
+
+`tools/glossary.csv` holds the project's fixed terms (领域 → domain, 任务 → job, …). The job imports it into tl's
+glossary at the start of every run (importing again updates, never duplicates); add a row to change or add a term.
 
 ## Conventions
 
@@ -46,6 +56,5 @@ and checks.
   the translations afterwards); translate link text only. Translate everything, including table rows and links.
 - English names: translate only the Chinese parts; keep leading numbers and dates (`01-`, `20261126-`), the file
   extension and the folder depth; no `/ \ : * ? " < > |` (invalid on Windows) and no leading dot.
-- Terms: 领域 domain, 任务 job, 书库 library, 术语表 glossary, 产物 artifact, 流水线 pipeline,
-  接口 endpoint/API, 快照 snapshot, 开发记录 devlog.
+- Terms: see `tools/glossary.csv`.
 - The fork's own English documents (`docs/ops/planning/i18n/`, `ops/fork/`) are not translated.

@@ -66,7 +66,12 @@ git -C "$REPO" fetch -q origin +refs/heads/i18n:refs/remotes/origin/i18n \
   || fail "git fetch origin failed (network or SSH agent?)"
 
 branch="translations/$DATE"
-if git -C "$REPO" ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
+# Taken if it is on GitHub, or checked out in another worktree (git refuses to check out a branch twice).
+in_other_worktree() {
+  git -C "$REPO" worktree list --porcelain | awk -v b="branch refs/heads/$1" -v w="worktree $WORKTREE" \
+    '/^worktree /{cur=$0} $0==b && cur!=w {found=1} END{exit !found}'
+}
+if git -C "$REPO" ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1 || in_other_worktree "$branch"; then
   branch="translations/$DATE-$(date +%H%M)"
 fi
 # The worktree must be a real git worktree of $REPO. A leftover directory (e.g. emptied by hand, or its worktree

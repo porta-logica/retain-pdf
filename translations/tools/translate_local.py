@@ -175,7 +175,8 @@ def translate_name(part: str) -> str:
     stem, ext = os.path.splitext(part)
     prefix = NUMBER_PREFIX.match(stem)
     core = stem[prefix.end():] if prefix else stem
-    english = tl_translate(core) if CJK.search(core) else core
+    # "标题：" (title:) makes the model answer with a short, title-style phrase instead of a sentence.
+    english = re.sub(r"^\s*title\s*[:：]\s*", "", tl_translate(f"标题：{core}"), flags=re.I) if CJK.search(core) else core
     return clean_name(f"{prefix.group(1) if prefix else ''}{english}{ext}", part)
 
 
