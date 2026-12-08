@@ -1667,6 +1667,11 @@
       "source_blob": "b7d55256478a22adb02b9075f80058cb643622c0",
       "translated": "2026-12-01"
     },
+    "docs/ops/planning/ai-data-access/20261130-命令行和接口给AI用.md": {
+      "en": "docs/ops/planning/ai-data-access/20261130-Command-line and endpoint for AI applications.md",
+      "source_blob": "f651c4424a854b406399afd310f095fd01395e9e",
+      "translated": "2026-12-08"
+    },
     "docs/ops/planning/ai-data-access/README.md": {
       "en": "docs/ops/planning/ai-data-access/README.md",
       "source_blob": "56568fe2cb6ed65ed499909cd1ae3eb6bf25f163",
