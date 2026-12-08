@@ -3915,8 +3915,8 @@
     },
     "ops/deployment/docker/requirements-app.txt": {
       "en": "ops/deployment/docker/requirements-app.txt",
-      "source_blob": "4f795e8a1683935ec013ae9dc815808e026068f2",
-      "translated": "2026-12-01"
+      "source_blob": "eed0b9b95d130712ac0651afb2b42c0b7048e0c0",
+      "translated": "2026-12-08"
     },
     "ops/deployment/docker/requirements-test.txt": {
       "en": "ops/deployment/docker/requirements-test.txt",
