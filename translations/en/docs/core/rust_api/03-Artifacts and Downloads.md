@@ -2,7 +2,7 @@
 
 # Artifacts and Downloads
 
-> File endpoints have been unified under `/jobs/{job_id}/files/…` and `/documents/{document_id}/files/…`; the old addresses `/artifacts`, `/artifacts-manifest`, `/pdf` and so on were deleted on 2026-10-18 (they return 404), and this document has been changed to the new addresses. For a mapping of old to new, see [Download overview](../../api/07-产物下载/01-下载总览.md); for all endpoints, see [Endpoint catalog](../../api/00-接口目录.md).
+> File endpoints have been unified under `/jobs/{job_id}/files/…` and `/documents/{document_id}/files/…`; the old addresses `/artifacts`, `/artifacts-manifest`, `/pdf` and so on were deleted on 2026-10-18 (they return 404), and this document has been changed to the new addresses. For a mapping of old to new, see [Download overview](../../api/07-Artifact%20Downloads/01-Download%20Overview.md); for all endpoints, see [Endpoint catalog](../../api/00-API%20Index.md).
 
 This document covers how job artifacts are discovered and downloaded.
 
@@ -25,7 +25,7 @@ Common fields of each item:
 - `updated_at`
 - `stage`
 
-There are also `source` (the original PDF, the book's file) and `pages.url_template`. For field details, see [Download overview](../../api/07-产物下载/01-下载总览.md).
+There are also `source` (the original PDF, the book's file) and `pages.url_template`. For field details, see [Download overview](../../api/07-Artifact%20Downloads/01-Download%20Overview.md).
 
 Recommended flow:
 

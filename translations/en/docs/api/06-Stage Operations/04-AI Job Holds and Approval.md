@@ -2,9 +2,9 @@
 
 # Jobs submitted by AI: per-page quotas, holds and approval
 
-Since 2026-12-02 (plan: [User decision: hold AI jobs that exceed the quota](../../ops/planning/ai-data-access/20261202-用户定：AI超额的任务挂起.md)).
+Since 2026-12-02 (plan: [User decision: hold AI jobs that exceed the quota](../../../../../docs/ops/planning/ai-data-access/20261202-用户定：AI超额的任务挂起.md)).
 
-Translations submitted with an AI-only key (see "AI-only keys" in [Authentication and errors](../00-约定/02-认证与错误.md)) —
+Translations submitted with an AI-only key (see "AI-only keys" in [Authentication and errors](../00-Conventions/02-Authentication%20and%20Errors.md)) —
 `POST /api/v1/documents/{document_id}/translate`,
 `POST /api/v1/jobs/{job_id}/actions/resume` — are accounted by page count. Within the quota they run as usual; over the quota the job **is still created** and its status is still `queued`,
 but it is held and does not start until the user approves it. Jobs submitted with the main key (web, desktop, the command line without `--agent`) are not limited and not counted.
@@ -56,7 +56,7 @@ No request body; returns `JobSubmissionView` (no longer with `hold`) and the job
 
 - Job not queued, or not held (already approved, or cancelled): 409, `error.details.reason = "job_not_held"`.
 - Job does not exist: 404.
-- To decline, [cancel](03-续跑取消与OCR歧义.md#取消) it, the same as any queued job.
+- To decline, [cancel](03-Resume,%20Cancel,%20and%20OCR%20Ambiguity.md#取消) it, the same as any queued job.
 
 Command line: `retainpdf jobs approve <job>` (refused with `--agent`); when an AI submission is held, `translate`, `jobs resume` and `jobs wait` exit with code 4,
 see "For AI use" in [Command line](../../core/cli/README.md).

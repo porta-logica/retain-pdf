@@ -19,32 +19,32 @@ Based on calls in the code and rust_api's per-endpoint counts (`backend/api/src/
 
 | Group | Endpoints | Owner | Used by |
 |---|---|---|---|
-| [Login and health check (no login needed)](00-接口目录/01-登录和健康检查.md) | 5 | accounts 3, platform 2 | cli 2, desktop 1, multiuser 2, ops 2, web 1 |
-| [Accounts, admin console](00-接口目录/02-账号和管理后台.md) | 22 | accounts 22 | multiuser 22 |
-| [Credentials](00-接口目录/03-凭据.md) | 5 | providers 5 | web 5 |
-| [Model and OCR providers](00-接口目录/04-服务商.md) | 8 | providers 8 | cli 4, none 2, web 6 |
-| [Upload](00-接口目录/05-上传.md) | 1 | ingest 1 | agent 1, cli 1, web 1 |
-| [Jobs](00-接口目录/06-任务.md) | 4 | jobs 4 | agent 2, cli 2, web 4 |
-| [Jobs · Actions](00-接口目录/07-任务-操作.md) | 7 | jobs 7 | agent 2, cli 3, web 6 |
-| [Jobs · Progress](00-接口目录/08-任务-进度.md) | 5 | jobs 5 | web 5 |
-| [Jobs · Files](00-接口目录/09-任务-文件.md) | 4 | jobs 4 | agent 2, cli 1, ops 1, web 2 |
-| [Jobs · Reports](00-接口目录/10-任务-报告.md) | 4 | jobs 4 | agent 1, cli 1, web 4 |
-| [Jobs · Reading](00-接口目录/11-任务-阅读.md) | 10 | jobs 10 | agent 2, web 9 |
-| [Jobs · Translations](00-接口目录/12-任务-译文.md) | 5 | jobs 5 | agent 2, web 5 |
-| [Jobs · Data](00-接口目录/13-任务-数据.md) | 1 | jobs 1 | web 1 |
-| [Books (documents)](00-接口目录/14-书.md) | 31 | library 31 | agent 11, cli 11, none 2, web 26 |
-| [Collections](00-接口目录/15-合集.md) | 6 | library 6 | web 6 |
-| [Tags](00-接口目录/16-标签.md) | 4 | library 4 | agent 2, cli 2, none 2 |
-| [Glossaries](00-接口目录/17-术语表.md) | 7 | glossaries 7 | web 7 |
-| [Fonts](00-接口目录/18-字体.md) | 1 | platform 1 | web 1 |
-| [Runtime assets (fonts, Typst downloaded on demand)](00-接口目录/19-运行资源.md) | 2 | platform 2 | none 2 |
-| [Multi-device sync](00-接口目录/20-多设备同步.md) | 4 | platform 4 | cli 4, web 4 |
-| [Backups, model usage](00-接口目录/21-备份和用量.md) | 9 | jobs 5, platform 4 | cli 4, none 2, web 7 |
-| [Internal: model calls](00-接口目录/22-内部-模型调用.md) | 3 | providers 3 | worker 3 |
-| [Operations metrics (Prometheus)](00-接口目录/23-运维指标.md) | 1 | platform 1 | ops 1 |
-| [AI: reading-page ask agent and ACP bridge](00-接口目录/24-AI.md) | 3 | providers 3 | web 3 |
-| [AI: reading-page ask main conversation, side conversations and memory](00-接口目录/25-AI-对话和记忆.md) | 19 | library 19 | agent 4, none 15 |
-| [AI: control tree (tools shared by the three kinds of agent)](00-接口目录/26-AI-控制树.md) | 5 | library 5 | agent 5 |
+| [Login and health check (no login needed)](00-API%20Index/01-Login%20and%20Health%20Checks.md) | 5 | accounts 3, platform 2 | cli 2, desktop 1, multiuser 2, ops 2, web 1 |
+| [Accounts, admin console](00-API%20Index/02-Accounts%20and%20Admin%20Console.md) | 22 | accounts 22 | multiuser 22 |
+| [Credentials](00-API%20Index/03-Credentials.md) | 5 | providers 5 | web 5 |
+| [Model and OCR providers](00-API%20Index/04-Providers.md) | 8 | providers 8 | cli 4, none 2, web 6 |
+| [Upload](00-API%20Index/05-Uploads.md) | 1 | ingest 1 | agent 1, cli 1, web 1 |
+| [Jobs](00-API%20Index/06-Jobs.md) | 4 | jobs 4 | agent 2, cli 2, web 4 |
+| [Jobs · Actions](00-API%20Index/07-Job%20Operations.md) | 7 | jobs 7 | agent 2, cli 3, web 6 |
+| [Jobs · Progress](00-API%20Index/08-Job%20Progress.md) | 5 | jobs 5 | web 5 |
+| [Jobs · Files](00-API%20Index/09-Job%20Files.md) | 4 | jobs 4 | agent 2, cli 1, ops 1, web 2 |
+| [Jobs · Reports](00-API%20Index/10-Job%20Reports.md) | 4 | jobs 4 | agent 1, cli 1, web 4 |
+| [Jobs · Reading](00-API%20Index/11-Job%20Reading.md) | 10 | jobs 10 | agent 2, web 9 |
+| [Jobs · Translations](00-API%20Index/12-Job%20Translations.md) | 5 | jobs 5 | agent 2, web 5 |
+| [Jobs · Data](00-API%20Index/13-Job%20Data.md) | 1 | jobs 1 | web 1 |
+| [Books (documents)](00-API%20Index/14-Books.md) | 31 | library 31 | agent 11, cli 11, none 2, web 26 |
+| [Collections](00-API%20Index/15-Collections.md) | 6 | library 6 | web 6 |
+| [Tags](00-API%20Index/16-Tags.md) | 4 | library 4 | agent 2, cli 2, none 2 |
+| [Glossaries](00-API%20Index/17-Glossaries.md) | 7 | glossaries 7 | web 7 |
+| [Fonts](00-API%20Index/18-Fonts.md) | 1 | platform 1 | web 1 |
+| [Runtime assets (fonts, Typst downloaded on demand)](00-API%20Index/19-Runtime%20Resources.md) | 2 | platform 2 | none 2 |
+| [Multi-device sync](00-API%20Index/20-Multi-Device%20Sync.md) | 4 | platform 4 | cli 4, web 4 |
+| [Backups, model usage](00-API%20Index/21-Backups%20and%20Usage.md) | 9 | jobs 5, platform 4 | cli 4, none 2, web 7 |
+| [Internal: model calls](00-API%20Index/22-Internal%20-%20Model%20Calls.md) | 3 | providers 3 | worker 3 |
+| [Operations metrics (Prometheus)](00-API%20Index/23-Operational%20Metrics.md) | 1 | platform 1 | ops 1 |
+| [AI: reading-page ask agent and ACP bridge](00-API%20Index/24-AI.md) | 3 | providers 3 | web 3 |
+| [AI: reading-page ask main conversation, side conversations and memory](00-API%20Index/25-AI%20Conversations%20and%20Memory.md) | 19 | library 19 | agent 4, none 15 |
+| [AI: control tree (tools shared by the three kinds of agent)](00-API%20Index/26-AI-Control%20Tree.md) | 5 | library 5 | agent 5 |
 
 ## Statistics
 
@@ -54,55 +54,55 @@ By owning domain: `accounts` 25, `glossaries` 7, `ingest` 1, `jobs` 45, `library
 
 ### No caller yet (added by the backend first, callers not wired up; either wire them up or delete them): 25
 
-- PATCH `/ai/ask-settings` ([AI: reading-page ask main conversation, side conversations and memory](00-接口目录/25-AI-对话和记忆.md))
-- POST `/ai/ask-conversations/main` ([AI: reading-page ask main conversation, side conversations and memory](00-接口目录/25-AI-对话和记忆.md))
-- GET `/ai/ask-conversations` ([AI: reading-page ask main conversation, side conversations and memory](00-接口目录/25-AI-对话和记忆.md))
-- POST `/ai/ask-conversations` ([AI: reading-page ask main conversation, side conversations and memory](00-接口目录/25-AI-对话和记忆.md))
-- GET `/ai/ask-conversations/:conversation_id` ([AI: reading-page ask main conversation, side conversations and memory](00-接口目录/25-AI-对话和记忆.md))
-- PATCH `/ai/ask-conversations/:conversation_id` ([AI: reading-page ask main conversation, side conversations and memory](00-接口目录/25-AI-对话和记忆.md))
-- DELETE `/ai/ask-conversations/:conversation_id` ([AI: reading-page ask main conversation, side conversations and memory](00-接口目录/25-AI-对话和记忆.md))
-- POST `/ai/ask-conversations/:conversation_id/close` ([AI: reading-page ask main conversation, side conversations and memory](00-接口目录/25-AI-对话和记忆.md))
-- GET `/ai/ask-conversations/:conversation_id/messages` ([AI: reading-page ask main conversation, side conversations and memory](00-接口目录/25-AI-对话和记忆.md))
-- POST `/ai/ask-conversations/:conversation_id/messages` ([AI: reading-page ask main conversation, side conversations and memory](00-接口目录/25-AI-对话和记忆.md))
-- POST `/ai/ask-conversations/:conversation_id/messages/:message_id/supersede` ([AI: reading-page ask main conversation, side conversations and memory](00-接口目录/25-AI-对话和记忆.md))
-- POST `/ai/ask-conversations/:conversation_id/compactions` ([AI: reading-page ask main conversation, side conversations and memory](00-接口目录/25-AI-对话和记忆.md))
-- GET `/ai/ask-conversations/:conversation_id/compactions` ([AI: reading-page ask main conversation, side conversations and memory](00-接口目录/25-AI-对话和记忆.md))
-- PATCH `/ai/memories/:memory_id` ([AI: reading-page ask main conversation, side conversations and memory](00-接口目录/25-AI-对话和记忆.md))
-- DELETE `/ai/memories/:memory_id` ([AI: reading-page ask main conversation, side conversations and memory](00-接口目录/25-AI-对话和记忆.md))
-- GET `/providers/ocr` ([Model and OCR providers](00-接口目录/04-服务商.md))
-- POST `/providers/translation/ask` ([Model and OCR providers](00-接口目录/04-服务商.md))
-- GET `/documents/:document_id/files` ([Books (documents)](00-接口目录/14-书.md))
-- GET `/documents/:document_id/ask-messages` ([Books (documents)](00-接口目录/14-书.md))
-- PATCH `/tags/:tag_id` ([Tags](00-接口目录/16-标签.md))
-- DELETE `/tags/:tag_id` ([Tags](00-接口目录/16-标签.md))
-- GET `/runtime-assets` ([Runtime assets (fonts, Typst downloaded on demand)](00-接口目录/19-运行资源.md))
-- POST `/runtime-assets/download` ([Runtime assets (fonts, Typst downloaded on demand)](00-接口目录/19-运行资源.md))
-- POST `/usage/prices` ([Backups, model usage](00-接口目录/21-备份和用量.md))
-- GET `/usage/estimate` ([Backups, model usage](00-接口目录/21-备份和用量.md))
+- PATCH `/ai/ask-settings` ([AI: reading-page ask main conversation, side conversations and memory](00-API%20Index/25-AI%20Conversations%20and%20Memory.md))
+- POST `/ai/ask-conversations/main` ([AI: reading-page ask main conversation, side conversations and memory](00-API%20Index/25-AI%20Conversations%20and%20Memory.md))
+- GET `/ai/ask-conversations` ([AI: reading-page ask main conversation, side conversations and memory](00-API%20Index/25-AI%20Conversations%20and%20Memory.md))
+- POST `/ai/ask-conversations` ([AI: reading-page ask main conversation, side conversations and memory](00-API%20Index/25-AI%20Conversations%20and%20Memory.md))
+- GET `/ai/ask-conversations/:conversation_id` ([AI: reading-page ask main conversation, side conversations and memory](00-API%20Index/25-AI%20Conversations%20and%20Memory.md))
+- PATCH `/ai/ask-conversations/:conversation_id` ([AI: reading-page ask main conversation, side conversations and memory](00-API%20Index/25-AI%20Conversations%20and%20Memory.md))
+- DELETE `/ai/ask-conversations/:conversation_id` ([AI: reading-page ask main conversation, side conversations and memory](00-API%20Index/25-AI%20Conversations%20and%20Memory.md))
+- POST `/ai/ask-conversations/:conversation_id/close` ([AI: reading-page ask main conversation, side conversations and memory](00-API%20Index/25-AI%20Conversations%20and%20Memory.md))
+- GET `/ai/ask-conversations/:conversation_id/messages` ([AI: reading-page ask main conversation, side conversations and memory](00-API%20Index/25-AI%20Conversations%20and%20Memory.md))
+- POST `/ai/ask-conversations/:conversation_id/messages` ([AI: reading-page ask main conversation, side conversations and memory](00-API%20Index/25-AI%20Conversations%20and%20Memory.md))
+- POST `/ai/ask-conversations/:conversation_id/messages/:message_id/supersede` ([AI: reading-page ask main conversation, side conversations and memory](00-API%20Index/25-AI%20Conversations%20and%20Memory.md))
+- POST `/ai/ask-conversations/:conversation_id/compactions` ([AI: reading-page ask main conversation, side conversations and memory](00-API%20Index/25-AI%20Conversations%20and%20Memory.md))
+- GET `/ai/ask-conversations/:conversation_id/compactions` ([AI: reading-page ask main conversation, side conversations and memory](00-API%20Index/25-AI%20Conversations%20and%20Memory.md))
+- PATCH `/ai/memories/:memory_id` ([AI: reading-page ask main conversation, side conversations and memory](00-API%20Index/25-AI%20Conversations%20and%20Memory.md))
+- DELETE `/ai/memories/:memory_id` ([AI: reading-page ask main conversation, side conversations and memory](00-API%20Index/25-AI%20Conversations%20and%20Memory.md))
+- GET `/providers/ocr` ([Model and OCR providers](00-API%20Index/04-Providers.md))
+- POST `/providers/translation/ask` ([Model and OCR providers](00-API%20Index/04-Providers.md))
+- GET `/documents/:document_id/files` ([Books (documents)](00-API%20Index/14-Books.md))
+- GET `/documents/:document_id/ask-messages` ([Books (documents)](00-API%20Index/14-Books.md))
+- PATCH `/tags/:tag_id` ([Tags](00-API%20Index/16-Tags.md))
+- DELETE `/tags/:tag_id` ([Tags](00-API%20Index/16-Tags.md))
+- GET `/runtime-assets` ([Runtime assets (fonts, Typst downloaded on demand)](00-API%20Index/19-Runtime%20Resources.md))
+- POST `/runtime-assets/download` ([Runtime assets (fonts, Typst downloaded on demand)](00-API%20Index/19-Runtime%20Resources.md))
+- POST `/usage/prices` ([Backups, model usage](00-API%20Index/21-Backups%20and%20Usage.md))
+- GET `/usage/estimate` ([Backups, model usage](00-API%20Index/21-Backups%20and%20Usage.md))
 
 ### Used only by the multi-user website edition (commercial edition discontinued 2026-10-16, code frozen): 24
 
-- POST `/auth/login` ([Login and health check (no login needed)](00-接口目录/01-登录和健康检查.md))
-- POST `/auth/register` ([Login and health check (no login needed)](00-接口目录/01-登录和健康检查.md))
-- POST `/auth/logout` ([Accounts, admin console](00-接口目录/02-账号和管理后台.md))
-- POST `/auth/password` ([Accounts, admin console](00-接口目录/02-账号和管理后台.md))
-- GET `/account/pages` ([Accounts, admin console](00-接口目录/02-账号和管理后台.md))
-- GET `/admin/users` ([Accounts, admin console](00-接口目录/02-账号和管理后台.md))
-- POST `/admin/users` ([Accounts, admin console](00-接口目录/02-账号和管理后台.md))
-- GET `/admin/users/:user_id` ([Accounts, admin console](00-接口目录/02-账号和管理后台.md))
-- DELETE `/admin/users/:user_id` ([Accounts, admin console](00-接口目录/02-账号和管理后台.md))
-- GET `/admin/users/:user_id/jobs` ([Accounts, admin console](00-接口目录/02-账号和管理后台.md))
-- POST `/admin/users/:user_id/role` ([Accounts, admin console](00-接口目录/02-账号和管理后台.md))
-- POST `/admin/users/:user_id/restore` ([Accounts, admin console](00-接口目录/02-账号和管理后台.md))
-- POST `/admin/users/:user_id/reset-password` ([Accounts, admin console](00-接口目录/02-账号和管理后台.md))
-- POST `/admin/users/:user_id/disable` ([Accounts, admin console](00-接口目录/02-账号和管理后台.md))
-- POST `/admin/users/:user_id/enable` ([Accounts, admin console](00-接口目录/02-账号和管理后台.md))
-- GET `/admin/users/:user_id/pages` ([Accounts, admin console](00-接口目录/02-账号和管理后台.md))
-- POST `/admin/users/:user_id/pages` ([Accounts, admin console](00-接口目录/02-账号和管理后台.md))
-- GET `/admin/invites` ([Accounts, admin console](00-接口目录/02-账号和管理后台.md))
-- POST `/admin/invites` ([Accounts, admin console](00-接口目录/02-账号和管理后台.md))
-- GET `/admin/invites/:invite_id` ([Accounts, admin console](00-接口目录/02-账号和管理后台.md))
-- POST `/admin/invites/:invite_id/revoke` ([Accounts, admin console](00-接口目录/02-账号和管理后台.md))
-- GET `/admin/platform` ([Accounts, admin console](00-接口目录/02-账号和管理后台.md))
-- PUT `/admin/platform` ([Accounts, admin console](00-接口目录/02-账号和管理后台.md))
-- POST `/admin/platform/test` ([Accounts, admin console](00-接口目录/02-账号和管理后台.md))
+- POST `/auth/login` ([Login and health check (no login needed)](00-API%20Index/01-Login%20and%20Health%20Checks.md))
+- POST `/auth/register` ([Login and health check (no login needed)](00-API%20Index/01-Login%20and%20Health%20Checks.md))
+- POST `/auth/logout` ([Accounts, admin console](00-API%20Index/02-Accounts%20and%20Admin%20Console.md))
+- POST `/auth/password` ([Accounts, admin console](00-API%20Index/02-Accounts%20and%20Admin%20Console.md))
+- GET `/account/pages` ([Accounts, admin console](00-API%20Index/02-Accounts%20and%20Admin%20Console.md))
+- GET `/admin/users` ([Accounts, admin console](00-API%20Index/02-Accounts%20and%20Admin%20Console.md))
+- POST `/admin/users` ([Accounts, admin console](00-API%20Index/02-Accounts%20and%20Admin%20Console.md))
+- GET `/admin/users/:user_id` ([Accounts, admin console](00-API%20Index/02-Accounts%20and%20Admin%20Console.md))
+- DELETE `/admin/users/:user_id` ([Accounts, admin console](00-API%20Index/02-Accounts%20and%20Admin%20Console.md))
+- GET `/admin/users/:user_id/jobs` ([Accounts, admin console](00-API%20Index/02-Accounts%20and%20Admin%20Console.md))
+- POST `/admin/users/:user_id/role` ([Accounts, admin console](00-API%20Index/02-Accounts%20and%20Admin%20Console.md))
+- POST `/admin/users/:user_id/restore` ([Accounts, admin console](00-API%20Index/02-Accounts%20and%20Admin%20Console.md))
+- POST `/admin/users/:user_id/reset-password` ([Accounts, admin console](00-API%20Index/02-Accounts%20and%20Admin%20Console.md))
+- POST `/admin/users/:user_id/disable` ([Accounts, admin console](00-API%20Index/02-Accounts%20and%20Admin%20Console.md))
+- POST `/admin/users/:user_id/enable` ([Accounts, admin console](00-API%20Index/02-Accounts%20and%20Admin%20Console.md))
+- GET `/admin/users/:user_id/pages` ([Accounts, admin console](00-API%20Index/02-Accounts%20and%20Admin%20Console.md))
+- POST `/admin/users/:user_id/pages` ([Accounts, admin console](00-API%20Index/02-Accounts%20and%20Admin%20Console.md))
+- GET `/admin/invites` ([Accounts, admin console](00-API%20Index/02-Accounts%20and%20Admin%20Console.md))
+- POST `/admin/invites` ([Accounts, admin console](00-API%20Index/02-Accounts%20and%20Admin%20Console.md))
+- GET `/admin/invites/:invite_id` ([Accounts, admin console](00-API%20Index/02-Accounts%20and%20Admin%20Console.md))
+- POST `/admin/invites/:invite_id/revoke` ([Accounts, admin console](00-API%20Index/02-Accounts%20and%20Admin%20Console.md))
+- GET `/admin/platform` ([Accounts, admin console](00-API%20Index/02-Accounts%20and%20Admin%20Console.md))
+- PUT `/admin/platform` ([Accounts, admin console](00-API%20Index/02-Accounts%20and%20Admin%20Console.md))
+- POST `/admin/platform/test` ([Accounts, admin console](00-API%20Index/02-Accounts%20and%20Admin%20Console.md))

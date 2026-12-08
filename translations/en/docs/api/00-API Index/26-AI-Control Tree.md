@@ -5,7 +5,7 @@
 <!-- Generated from the endpoint registry (backend/api/src/app/endpoints.rs) by backend/api/src/api_tests/route_manifest.rs. Do not edit by hand:
      UPDATE_ROUTES=1 cargo test -p retainpdf-api --lib route_manifest -->
 
-5 endpoints. Belongs to the [endpoint index](../00-接口目录.md); see there for the values of "Who can use", "Owner" and "Who is using". The `/api/v1` prefix is omitted from the addresses.
+5 endpoints. Belongs to the [endpoint index](../00-API%20Index.md); see there for the values of "Who can use", "Owner" and "Who is using". The `/api/v1` prefix is omitted from the addresses.
 
 | Method | Address | Who can use | Owner | Who is using | Description | Old address | Handler |
 |---|---|---|---|---|---|---|---|

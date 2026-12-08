@@ -2,10 +2,10 @@
 
 # Backend changes handoff (for the frontend)
 
-> Note: this is a dated handoff record. The old addresses mentioned in it were all removed on 2026-10-18 (they return 404); for the old/new mapping see [job endpoint categories](../../api/01-任务/04-任务接口分类.md) and [download overview](../../api/07-产物下载/01-下载总览.md).
+> Note: this is a dated handoff record. The old addresses mentioned in it were all removed on 2026-10-18 (they return 404); for the old/new mapping see [job endpoint categories](../../api/01-Jobs/04-Job%20Endpoint%20Categories.md) and [download overview](../../api/07-Artifact%20Downloads/01-Download%20Overview.md).
 >
 > The sections about Studio (`studio-bridge`, `embed=studio`, clip to notes, reading position……) are history: on 2026-11-06 Studio stopped embedding RetainPDF and the frontend's embedding code was deleted,
-> see [No longer looking after Studio](../../ops/planning/studio-workbench/20261106-不再管Studio.md).
+> see [No longer looking after Studio](../../ops/planning/studio-workbench/20261106-Stop-Managing-Studio.md).
 
 This document only records backend changes that **need the frontend's cooperation to take effect**: new endpoints, new fields, new error codes, and
 exactly which frontend file has to change. Pure backend hardening (transaction boundaries, timeout cleanup and the like) is not recorded here.
@@ -18,8 +18,8 @@ Sorted by backend commit, newest first.
 
 > Frontend has wired it up (2026-11-29, `feat/ask-control-tree`, merged into main as 923cacb21): the local agent connects to the bridge with `job_id` and `conversation_id`; the confirmation card compares the old and new translation character by character; "Memory and settings" got "Ask me before editing translations".
 
-2026-11-29, additive only, see [AI control tree](../../api/16-AI/03-AI控制树.md), plan [AI control tree](../../ops/planning/reader-ask/20261129-AI控制树.md),
-[User decision: AI control tree](../../ops/planning/reader-ask/20261129-用户定：AI控制树.md). Phase 1 is backend only; the three kinds of agent have not yet switched to the new tools, so the items below are only used once the agents switch over in phase 2, but they can be wired up already.
+2026-11-29, additive only, see [AI control tree](../../../../../docs/api/16-AI/03-AI控制树.md), plan [AI control tree](../../../../../docs/ops/planning/reader-ask/20261129-AI控制树.md),
+[User decision: AI control tree](../../../../../docs/ops/planning/reader-ask/20261129-用户定：AI控制树.md). Phase 1 is backend only; the three kinds of agent have not yet switched to the new tools, so the items below are only used once the agents switch over in phase 2, but they can be wired up already.
 Contract `ask-conversations.v1`: `AskSettingsRecord` and `PatchAskSettingsInput` gained `confirm_agent_edits` (optional key; the backend always returns it).
 
 | File | Now | Change to |
@@ -42,7 +42,7 @@ and the regular text in tables is the same; bold is unchanged. No endpoint chang
 ## Reader page loads only the original PDF: the layout states which original text to erase, tables go into the layout (feat/reader-layout-erase-tables)
 
 2026-11-28, additive only. Items 1 and 2 of the frontend plan `docs/ops/planning/reader-redesign/20261128-阅读页只加载原文PDF.md`; endpoint in
-[Reader endpoints](../../api/12-阅读/01-阅读接口.md) "Layout from the typesetting engine". Contract `reader-data.v1`: the manifest gains `features`, each page entry gains `tables`,
+[Reader endpoints](../../api/12-Reading/01-Reading%20API.md) "Layout from the typesetting engine". Contract `reader-data.v1`: the manifest gains `features`, each page entry gains `tables`,
 the page gains `erase` and `tables` (new definitions `ReaderLayoutPaint`, `ReaderLayoutTable`). The engine was synced to the commit where table layout also carries fonts and formula SVGs.
 
 | File | Now | Change to |
@@ -53,7 +53,7 @@ the page gains `erase` and `tables` (new definitions `ReaderLayoutPaint`, `Reade
 ## Reader page HTML page: draw from the typesetting engine's layout (feat/reader-layout, feat/reader-layout-fonts)
 
 2026-11-28, additive only. Frontend requirement `docs/ops/planning/reader-redesign/20261128-HTML页照排版结果画-后端需求.md`, endpoint in
-[Reader endpoints](../../api/12-阅读/01-阅读接口.md) "Layout from the typesetting engine". Contract `reader-data.v1` gained `ReaderLayoutView`, `ReaderLayoutPage` and others.
+[Reader endpoints](../../api/12-Reading/01-Reading%20API.md) "Layout from the typesetting engine". Contract `reader-data.v1` gained `ReaderLayoutView`, `ReaderLayoutPage` and others.
 The new endpoints have no `client_name`: add it when the frontend wires them up, together with generating the client, by running `npm --prefix frontend/packages/api run generate:client`.
 
 | File | Now | Change to |
@@ -63,7 +63,7 @@ The new endpoints have no `client_name`: add it when the frontend wires them up,
 
 ## Reader page ask: thinking levels get names users understand, the last choice is remembered, report whether it really thought (feat/ask-thinking-levels)
 
-2026-11-27, additive only. User: 「自带的 ai 对话为什么只有两个开和关的思考模式？太诡异了」 ("Why does the built-in AI chat only have two thinking modes, on and off? Too weird"), 「思考部分让后端去搞」 ("Let the backend handle the thinking part"). See "Thinking strength" in [Reader page ask](../../api/16-AI/01-阅读页提问.md).
+2026-11-27, additive only. User: 「自带的 ai 对话为什么只有两个开和关的思考模式？太诡异了」 ("Why does the built-in AI chat only have two thinking modes, on and off? Too weird"), 「思考部分让后端去搞」 ("Let the backend handle the thinking part"). See "Thinking strength" in [Reader page ask](../../api/16-AI/01-Ask%20Questions%20on%20the%20Reading%20Page.md).
 Handshake parameters and contracts are unchanged (ACP messages are not in the contracts).
 
 - `options[].name` in `configOptions` is the English name shown to users (Off / On / Minimal / Low / Medium / High / XHigh / Max, capitalized; user: 「思考不要用中文!」 ("No Chinese for thinking!")),
@@ -81,7 +81,7 @@ Handshake parameters and contracts are unchanged (ACP messages are not in the co
 
 ## Reader page ask: one question carries several sources (feat/ask-extra-selections)
 
-2026-11-27, additive only, see "Messages" in [Main conversation and memory](../../api/16-AI/02-主对话和记忆.md). Item 2 of the frontend handoff (`docs/ops/planning/reader-ask/20261127-提问窗七处改进.md` "Handed to the backend"):
+2026-11-27, additive only, see "Messages" in [Main conversation and memory](../../api/16-AI/02-Main%20Conversation%20and%20Memory.md). Item 2 of the frontend handoff (`docs/ops/planning/reader-ask/20261127-提问窗七处改进.md` "Handed to the backend"):
 the additional passages from "Add another passage" used to exist only in the text sent to the agent (`AskContext.extra`) and never made it into the message, so only the first one got a "?" on the book page, and they were lost on reopening or editing the question.
 Contract `ask-conversations.v1`: both `AskConversationMessageInput` and `AskConversationMessageRecord` gained `extra_selections` (database v46).
 
@@ -92,7 +92,7 @@ Contract `ask-conversations.v1`: both `AskConversationMessageInput` and `AskConv
 
 ## Reader page ask: main conversation per book (feat/ask-main-per-book)
 
-2026-11-27, additive only (frontend has wired it up: `feat/ask-main-per-book-web`, fetching the main conversation with this book's `document_id`, clearing the window on switching books), see "Main conversation per book" in [Main conversation and memory](../../api/16-AI/02-主对话和记忆.md), decision [Main conversation per book](../../ops/planning/reader-ask/20261127-主对话按书分.md).
+2026-11-27, additive only (frontend has wired it up: `feat/ask-main-per-book-web`, fetching the main conversation with this book's `document_id`, clearing the window on switching books), see "Main conversation per book" in [Main conversation and memory](../../api/16-AI/02-Main%20Conversation%20and%20Memory.md), decision [Main conversation per book](../../../../../docs/ops/planning/reader-ask/20261127-主对话按书分.md).
 User feedback: 「主对话串了，好几个 pdf 打开都是同一个聊天框」 ("The main conversations got mixed up; several PDFs open the same chat box"); decided: one main conversation per book, user-level memory stays shared. Contract `ask-conversations.v1`:
 `getMainAskConversation` gained an optional request body `EnsureAskMainConversationInput {document_id?}`, and `ListAskConversationsQuery` gained `document_id`.
 
@@ -113,7 +113,7 @@ User feedback: 「主对话串了，好几个 pdf 打开都是同一个聊天框
 
 ## Reader page ask: editing a question already sent (feat/ask-edit-message)
 
-2026-11-26, additive only, see "Editing a question already sent" in [Main conversation and memory](../../api/16-AI/02-主对话和记忆.md). User decision: everything after it is voided and asking restarts from here.
+2026-11-26, additive only, see "Editing a question already sent" in [Main conversation and memory](../../api/16-AI/02-Main%20Conversation%20and%20Memory.md). User decision: everything after it is voided and asking restarts from here.
 Contract `ask-conversations.v1` gained fields and one endpoint (no `client_name`).
 
 | File | Now | Change to |
@@ -124,7 +124,7 @@ Contract `ask-conversations.v1` gained fields and one endpoint (no `client_name`
 
 ## RetainPDF + pi also has memory and earlier context (feat/pi-ask-memory)
 
-2026-11-26, additive only, see "How to use RetainPDF + pi" in [Main conversation and memory](../../api/16-AI/02-主对话和记忆.md). Contracts unchanged.
+2026-11-26, additive only, see "How to use RetainPDF + pi" in [Main conversation and memory](../../api/16-AI/02-Main%20Conversation%20and%20Memory.md). Contracts unchanged.
 
 | File | Now | Change to |
 |---|---|---|
@@ -134,7 +134,7 @@ Contract `ask-conversations.v1` gained fields and one endpoint (no `client_name`
 
 ## Reader page ask, phase 2: compacting the main conversation, backend writes side-conversation conclusions (feat/ask-compaction)
 
-2026-11-26, additive only, see "Compaction" in [Main conversation and memory](../../api/16-AI/02-主对话和记忆.md). Contract `ask-conversations.v1` only gains fields and two endpoints (no `client_name`).
+2026-11-26, additive only, see "Compaction" in [Main conversation and memory](../../api/16-AI/02-Main%20Conversation%20and%20Memory.md). Contract `ask-conversations.v1` only gains fields and two endpoints (no `client_name`).
 User decision: the database is the master copy; compactions and side-conversation conclusions are both generated by the **backend** with the model in settings, regardless of which agent is in use.
 
 | File | Now | Change to |
@@ -146,7 +146,7 @@ User decision: the database is the master copy; compactions and side-conversatio
 
 ## Reader page ask: global main conversation, side conversations, memory (feat/ask-main-conversation)
 
-2026-11-26, additive only, see [Main conversation and memory](../../api/16-AI/02-主对话和记忆.md), plan [Main conversation, side conversations and memory](../../ops/planning/reader-ask/20261126-主对话副对话和记忆.md).
+2026-11-26, additive only, see [Main conversation and memory](../../api/16-AI/02-Main%20Conversation%20and%20Memory.md), plan [Main conversation, side conversations and memory](../../../../../docs/ops/planning/reader-ask/20261126-主对话副对话和记忆.md).
 New contract `ask-conversations.v1` (`@retainpdf/contracts/ask-conversations`; the endpoints have no `client_name` yet: add it when the frontend wires them up, together with generating the client).
 The old per-book ask records `/documents/{id}/ask-threads` stay as they are, **kept read-only** (not migrated); new Q&A is no longer written there.
 
@@ -172,7 +172,7 @@ memory has a user level (always included) and a book level (fetched per book); w
 
 ## Clearing pi sessions when deleting asks and books: ask records must carry `session_id` (fix/derived-follow-edits)
 
-2026-11-26, additive only, see "Delete" in the ask-records section of [Reader page ask](../../api/16-AI/01-阅读页提问.md). When a single ask or a book is deleted, the backend uses the ask record's
+2026-11-26, additive only, see "Delete" in the ask-records section of [Reader page ask](../../api/16-AI/01-Ask%20Questions%20on%20the%20Reading%20Page.md). When a single ask or a book is deleted, the backend uses the ask record's
 `session_id` to delete the session files `retainpdf-pi` keeps under `<data directory>/ask-pi/sessions/` (a second copy of the whole conversation). **At present the frontend sends no
 `session_id` when creating or updating ask records, so they are all empty in the database and this cleanup matches nothing**: session files only ever accumulate. Endpoints and contracts are unchanged (`session_id` has always been optional).
 
@@ -187,7 +187,7 @@ Sending it for other agents (`retainpdf`, local Claude Code, Codex) is fine: the
 
 ## Reader page ask: built-in agents report thinking levels, changeable within the session (feat/ask-thought-level)
 
-2026-11-26, additive only, see "Thinking strength: `configOptions` and `session/set_config_option`" in [Reader page ask](../../api/16-AI/01-阅读页提问.md)
+2026-11-26, additive only, see "Thinking strength: `configOptions` and `session/set_config_option`" in [Reader page ask](../../api/16-AI/01-Ask%20Questions%20on%20the%20Reading%20Page.md)
 and "Thinking strength" under "RetainPDF + pi". Handshake parameters and contract `ai-agents.v1` are unchanged (ACP messages are not in the contract).
 
 - The `session/new` results of both `retainpdf` and `retainpdf-pi` carry `configOptions` with a single item `{id: "thought_level", category: "thought_level", type: "select", currentValue, options: [{value, name}]}`;
@@ -209,7 +209,7 @@ skips values not in `options`, receives `config_option_update`) matches exactly.
 
 ## On retry, discarding the checkpoint produces an event (fix/regroup-followups)
 
-2026-11-26, additive only, see "The checkpoint can't be reused, already translated pages are discarded" in [Translation events](../../api/04-翻译/07-翻译事件.md). **Works without frontend changes**:
+2026-11-26, additive only, see "The checkpoint can't be reused, already translated pages are discarded" in [Translation events](../../api/04-Translation/07-Translation%20Events.md). **Works without frontend changes**:
 it is an ordinary progress event and its `message` is displayed as usual. To highlight "this run translated from scratch", read `payload.observation.resume_checkpoint_discarded`
 (`source_attempt_id`, `reason`); don't decide by keywords in `message`.
 
@@ -217,8 +217,8 @@ it is an ordinary progress event and its `message` is displayed as usual. To hig
 
 ## Reader page ask: interactive blocks in answers, the backend gives all three kinds of agent L0 and two tools (feat/ask-openui)
 
-2026-11-26, additive only, see "Interactive blocks in answers" in [Reader page ask](../../api/16-AI/01-阅读页提问.md), plan
-[Interactive blocks backend implementation](../../ops/planning/reader-ask/20261126-互动块后端实现.md). Endpoints, handshake parameters and contracts are unchanged; the two files in `contracts/openui/` are still generated by the frontend and only read by the backend.
+2026-11-26, additive only, see "Interactive blocks in answers" in [Reader page ask](../../api/16-AI/01-Ask%20Questions%20on%20the%20Reading%20Page.md), plan
+[Interactive blocks backend implementation](../../ops/planning/reader-ask/20261126-Interactive-Block-Backend-Implementation.md). Endpoints, handshake parameters and contracts are unchanged; the two files in `contracts/openui/` are still generated by the frontend and only read by the backend.
 **Works without frontend changes**: the system prompts of the two built-in agents and of local agents (via `retainpdf mcp`) include L0, and answers will contain ```` ```openui-lang ```` code blocks, which the frontend already renders.
 
 ### What the desktop app (`frontend/desktop`) has to do
@@ -245,7 +245,7 @@ If nothing is done: in the desktop app `contracts/openui/` can't be found, so in
 
 ## Display-formula numbers in scans: small CPU model recognizes crops (feat/formula-number-ocr-crop)
 
-2026-11-26, additive only, plan [Small model for formula numbers in scans](../../ops/planning/ocr-normalization/20261126-扫描件公式编号小模型.md).
+2026-11-26, additive only, plan [Small model for formula numbers in scans](../../ops/planning/ocr-normalization/20261126-Small-Model-for-Equation-Numbering-in-Scans.md).
 `content.formula_number.source` in document.v1 gains a value `ocr_crop`, plus two optional fields `repaired` and `repaired_from` (see
 "Display-formula numbers" in `backend/pipeline/retainpdf_pipeline/ocr/document_schema/README.md`). **No web frontend change needed** (it doesn't read this field yet).
 
@@ -278,8 +278,8 @@ Watch out for:
 
 ## Reader page ask: the backend installs local agents, the desktop app installs pi and Claude Code by default (feat/acp-agent-install)
 
-2026-11-26, additive only, see "Installing local agents" in [Reader page ask](../../api/16-AI/01-阅读页提问.md), plan
-[Installing local agents by default](../../ops/planning/reader-ask/20261126-本机agent默认安装.md). **Works without frontend changes**: the list shape is unchanged,
+2026-11-26, additive only, see "Installing local agents" in [Reader page ask](../../api/16-AI/01-Ask%20Questions%20on%20the%20Reading%20Page.md), plan
+[Installing local agents by default](../../ops/planning/reader-ask/20261126-Install-Local-Agent-by-Default.md). **Works without frontend changes**: the list shape is unchanged,
 there is only an extra `install_status`; in the recommended list Google Antigravity (`antigravity-acp`) replaces Gemini CLI (`gemini` is still listed, but no longer `featured`).
 The new endpoint `POST /api/v1/ai/agents/:agent_id/install` is registered as `by(none)`; once the frontend and desktop wire it up, change it to `by(web)` / `by(desktop)`.
 
@@ -310,8 +310,8 @@ The new endpoint `POST /api/v1/ai/agents/:agent_id/install` is registered as `by
 
 ## Reader page ask: second built-in agent "RetainPDF + pi" (feat/pi-agent)
 
-2026-11-26, additive only, see "RetainPDF + pi" in [Reader page ask](../../api/16-AI/01-阅读页提问.md), plan
-[RetainPDF plus pi](../../ops/planning/reader-ask/20261126-RetainPDF加pi.md). The second row of `GET /api/v1/ai/agents` is new:
+2026-11-26, additive only, see "RetainPDF + pi" in [Reader page ask](../../api/16-AI/01-Ask%20Questions%20on%20the%20Reading%20Page.md), plan
+[RetainPDF plus pi](../../ops/planning/reader-ask/20261126-RetainPDF-Add-pi.md). The second row of `GET /api/v1/ai/agents` is new:
 `{"id": "retainpdf-pi", "name": "RetainPDF + pi", "kind": "builtin", …}`: it uses the model in settings, and the agent is the locally installed pi (plus our book-reading extension).
 Only usable within the local-agent gate (single machine, opened locally); without pi-acp / pi installed it is `available: false`, with `reason` and `install` as for local agents.
 
@@ -338,8 +338,8 @@ Differences from `retainpdf` once connected (behaviour of pi-acp 0.0.35; the ask
 
 ## Reader page ask: local agents now come from the official ACP registry (feat/acp-registry)
 
-2026-11-26, additive only, see "Which agents are available" in [Reader page ask](../../api/16-AI/01-阅读页提问.md), plan
-[Official ACP registry](../../ops/planning/reader-ask/20261126-ACP官方登记表.md). **Works without frontend changes**: `GET /api/v1/ai/agents` keeps its shape,
+2026-11-26, additive only, see "Which agents are available" in [Reader page ask](../../api/16-AI/01-Ask%20Questions%20on%20the%20Reading%20Page.md), plan
+[Official ACP registry](../../ops/planning/reader-ask/20261126-ACP-Official-Registry.md). **Works without frontend changes**: `GET /api/v1/ai/agents` keeps its shape,
 the three ids `claude-code`, `codex`, `gemini` are unchanged, only the local agents go from 3 to 42 (pi, OpenCode, Qwen Code, Kimi Code, goose, Copilot, Cursor……),
 with installed ones first.
 
@@ -362,8 +362,8 @@ What the frontend should change (recommended):
 
 ## Reader page ask: the built-in agent reads the book itself (feat/ask-agent-tools)
 
-2026-11-25, additive only, see "The built-in agent reads the book" in [Reader page ask](../../api/16-AI/01-阅读页提问.md), plan
-[Built-in agent reads the book](../../ops/planning/reader-ask/20261125-自带agent读书.md). Without frontend changes, the built-in agent answers only from the source passage as before.
+2026-11-25, additive only, see "The built-in agent reads the book" in [Reader page ask](../../api/16-AI/01-Ask%20Questions%20on%20the%20Reading%20Page.md), plan
+[Built-in agent reads the book](../../ops/planning/reader-ask/20261125-Read-with-Built-in-Agent.md). Without frontend changes, the built-in agent answers only from the source passage as before.
 
 What the frontend has to change (the part of `frontend/web/src/features/reader/domain/ask-port.ts` that connects to agents):
 
@@ -386,7 +386,7 @@ What the frontend has to change (the part of `frontend/web/src/features/reader/d
 
 ## Reader page ask: ask records stored in the backend (feat/ask-records)
 
-2026-11-25, new endpoints, additive only, see "Ask records" in [Reader page ask](../../api/16-AI/01-阅读页提问.md) and contract `ask-threads.v1`
+2026-11-25, new endpoints, additive only, see "Ask records" in [Reader page ask](../../api/16-AI/01-Ask%20Questions%20on%20the%20Reading%20Page.md) and contract `ask-threads.v1`
 (`@retainpdf/contracts/ask-threads`, src and dist generated). The "?" on book pages can now be read from the backend instead of living only in memory:
 
 | Method | Address | Request body | Returned `data` |
@@ -414,7 +414,7 @@ What the frontend has to change (the part of `frontend/web/src/features/reader/d
 
 ## Reader page ask: agent list and ACP bridge (feat/acp-bridge)
 
-2026-11-25, new endpoints, see [Reader page ask](../../api/16-AI/01-阅读页提问.md) and contract `ai-agents.v1` (`@retainpdf/contracts/ai-agents`):
+2026-11-25, new endpoints, see [Reader page ask](../../api/16-AI/01-Ask%20Questions%20on%20the%20Reading%20Page.md) and contract `ai-agents.v1` (`@retainpdf/contracts/ai-agents`):
 
 - `GET /api/v1/ai/agents`: built-in + local agents, `available`, `reason`, `launch`; `local_agents.enabled`. The contract **has no `client_name` for now**:
   the generated client (`frontend/packages/api`) has a drift check, and if the backend added the name the frontend tests would go red. When the frontend wires it up, add `client_name` in the contract (e.g. `listAiAgents`),
@@ -428,7 +428,7 @@ What the frontend has to change (the part of `frontend/web/src/features/reader/d
 
 ## TOC agent: `translation.toc` when creating jobs (feat/toc-agent)
 
-2026-11-25, additive only, **no frontend change needed**, see "TOC translation (`toc`)" in [Translation parameters](../../api/04-翻译/01-翻译参数.md):
+2026-11-25, additive only, **no frontend change needed**, see "TOC translation (`toc`)" in [Translation parameters](../../api/04-Translation/01-Translation%20Parameters.md):
 
 - `TranslationInput` in contracts `create-job.v1` / `library-documents.v1` and `PublicTranslationInput` in `job-status.v1` gain an optional field
   `toc` (`agent` default / `translate`); src and dist of `@retainpdf/contracts` were regenerated, and `CREATE_JOB_SECTION_FIELDS.translation` gained `toc`.
@@ -439,8 +439,8 @@ What the frontend has to change (the part of `frontend/web/src/features/reader/d
 
 ## Preventing duplicate submissions: duplicate check on resume, `Idempotency-Key` request header (feat/job-idempotency)
 
-2026-11-24, additive only, see [Preventing duplicate submissions](../../api/00-约定/06-防重复提交.md) and
-[decision record](../../ops/planning/api-reorg/20261124-防重复提交.md):
+2026-11-24, additive only, see [Preventing duplicate submissions](../../api/00-Conventions/06-Idempotency.md) and
+[decision record](../../ops/planning/api-reorg/20261124-prevent-duplicate-submissions.md):
 
 - **Duplicate check when resume or retry produces a new job (takes effect without frontend changes)**: `POST /jobs/{id}/actions/resume` (old name `rerun`), `retry-stage` (when it produces a new job),
   `resolve-ocr-ambiguity`: if this job has already been resumed / retried into a new job that is still queued or running, they return `409`,
@@ -488,25 +488,25 @@ The frontend has caught up (`feat/idempotent-submit`, 2026-11-25), with two diff
 
 ## Malformed request bodies uniformly return 400, use of the top-level `code` (fix/api-error-format)
 
-2026-11-24, **no frontend change needed**, see [Request body errors uniformly return 400](../../ops/planning/api-reorg/20261124-请求体错误统一回400.md):
+2026-11-24, **no frontend change needed**, see [Request body errors uniformly return 400](../../ops/planning/api-reorg/20261124-standardize-invalid-request-bodies-to-return-400.md):
 
 - **Wrong request-body types, missing required fields, unknown enum values: `422 UNPROCESSABLE_ENTITY` (top-level `42200`) → `400 BAD_REQUEST` (top-level `40000`)**,
   `error.details.reason = "schema_mismatch"`, `message` unchanged. This applies to every endpoint that receives its body with `ApiJson` (credentials, glossaries, editing a single translation,
   job actions, library, settings……). The two kinds that were already 400 also gain a reason: not JSON `invalid_json`, unknown field `unknown_field`.
-  See [Authentication and errors · Malformed request body (400)](../../api/00-约定/02-认证与错误.md#请求体写错400).
+  See [Authentication and errors · Malformed request body (400)](../../api/00-Conventions/02-Authentication%20and%20Errors.md#请求体写错400).
 - `frontend/` was checked: nowhere in the source decides by `422`, `42200` or `UNPROCESSABLE_ENTITY`. A single translation edit whose **content** fails the check is still
   `422 TRANSLATION_REVISION_REJECTED` (`frontend/packages/api/src/translation-debug.ts` explains it in plain words by `details.reason`, which still works);
   the 422s in tests (`tests/shared/translation-debug-client.test.mjs`, `tests/book-detail/edit-translation.test.mjs`,
   `tests/reader/reader-block-edit.test.mjs`, `tests/shared/document-ocr-client.test.mjs`) are either this one or self-made fake responses, unaffected.
 - **Existing behaviour of the top-level `code` is unchanged**: mostly numbers; credentials, book metadata suggestions, live translation view, single translation edits, creating jobs reusing OCR, and accounts use strings
-  (list in [Response format · Types of the top-level code](../../api/00-约定/01-响应格式.md#顶层-code-的类型)). From now on, frontend branching should only look at
+  (list in [Response format · Types of the top-level code](../../api/00-Conventions/01-Response%20Format.md#顶层-code-的类型)). From now on, frontend branching should only look at
   `error.code` and `error.details.reason`, not the top-level `code` or its type; errors the backend adds in future always have a numeric top-level `code`.
 
 ---
 
 ## Failure brief carries `failure_code`, unsupported region gets its own code (feat/failure-brief-code)
 
-2026-11-24, additive only, see [Failure brief carries the failure code](../../ops/planning/error-codes/20261124-失败简报带失败码.md):
+2026-11-24, additive only, see [Failure brief carries the failure code](../../ops/planning/error-codes/20261124-Include%20Error%20Codes%20in%20Failure%20Summaries.md):
 
 - **The failure brief in job lists (`JobFailureBriefView`, `failure` of `GET /jobs`, `GET /documents/{id}/jobs`) gains an optional `failure_code`**,
   the same value as `failure.failure_code` in job details; when there is no failure code, or only the fallback `unknown` from old data, the key is absent entirely. Contracts
@@ -530,7 +530,7 @@ What the frontend has to do (this change is for these two):
 
 ## Server version header, security response headers (feat/api-response-headers)
 
-2026-11-24, additive only, **no frontend change needed**, details in [Authentication and errors · Version and security response headers](../../api/00-约定/02-认证与错误.md#版本和安全响应头):
+2026-11-24, additive only, **no frontend change needed**, details in [Authentication and errors · Version and security response headers](../../api/00-Conventions/02-Authentication%20and%20Errors.md#版本和安全响应头):
 
 - **Every response carries `X-RetainPDF-Version`** (both ports, errors and preflights too); the value is the application version (like `2026.11.23`; if not injected at build time it is
   `0.0.0+unknown`), from the same source as the frontend's `APP_VERSION` (`RETAIN_PDF_VERSION`). The `data` of `GET /health` gains `version` (same value) and
@@ -550,7 +550,7 @@ What the frontend has to do (this change is for these two):
 
 ## Closing gaps in the rules (fix/api-rule-gaps)
 
-2026-11-24, see [Closing gaps in the rules](../../ops/planning/api-reorg/20261124-规矩漏网补齐.md). **No frontend change needed**; everything below is optional:
+2026-11-24, see [Closing gaps in the rules](../../ops/planning/api-reorg/20261124-fill-in-missed-rules.md). **No frontend change needed**; everything below is optional:
 
 - **New 409 reasons**: `PUT /documents/{id}/translation-version` choosing a hidden version carries `version_hidden`; `files/internal/{name}` being a directory carries
   `artifact_is_directory` (not normally hit). The 409 when the job changed while "Retry from the translation stage" was filling in OCR artifacts now carries `job_active` / `stale_resolution`;
@@ -579,7 +579,7 @@ What the frontend has to do (this change is for these two):
 2026-11-24, additive only, **no frontend change needed**:
 
 - New endpoint `GET /metrics` (needs a Key, `admin` in multi-user mode, `by(ops)`): Prometheus text format, for monitoring to scrape; the frontend doesn't call it.
-  See [Ops metrics](../../api/08-调试诊断/04-运维指标.md).
+  See [Ops metrics](../../api/08-Debugging%20and%20Diagnostics/04-Operational%20Metrics.md).
 - New environment variables `RUST_LOG_FORMAT=json` (one JSON object per log line) and `RUST_API_ACCESS_LOG=1` (one access-log line per request); the defaults are as before.
   The desktop shell needn't set them when starting the backend.
 - The endpoint usage file `route-usage.json` gained `route_stats`; `routes` is unchanged.
@@ -588,7 +588,7 @@ What the frontend has to do (this change is for these two):
 
 ## Settings batch 2 completed: credentials, provider validation, fonts, sync, backups, login status, uploads into contracts (feat/contracts-settings)
 
-2026-11-24. Decision in [Settings batch 2 completed and in-use endpoints frozen](../../ops/planning/api-client-codegen/20261124-设置类第2批补完和在用接口冻结.md).
+2026-11-24. Decision in [Settings batch 2 completed and in-use endpoints frozen](../../ops/planning/api-client-codegen/20261124-Finish%20Settings%20Phase%202%20Batch%201%20and%20Freeze%20APIs%20in%20Use.md).
 **Endpoint behaviour is unchanged**; only contracts and backend tests were added.
 
 - **What the frontend has to do (required)**: regenerate the client with `npm --prefix frontend/packages/api run generate:client`. Without regenerating, the frontend test
@@ -621,7 +621,7 @@ What the frontend has to do (this change is for these two):
 ## Translation model unavailable, region unsupported, content moderation failed (fix/llm-request-codes)
 
 2026-11-23: the translation request layer fills in the remaining kinds of "retrying won't help"; details in
-[Failure structure](../../api/08-调试诊断/01-失败结构.md#翻译请求的模型不可用地区不支持内容审核). Additive only; not a single field changed:
+[Failure structure](../../api/08-Debugging%20and%20Diagnostics/01-Failure%20Structure.md#翻译请求的模型不可用地区不支持内容审核). Additive only; not a single field changed:
 
 - **New `failure_code` `upstream_model_unavailable`**: model name wrong, Key doesn't have the model enabled, endpoint address wrong (any 404). The whole translation stops at the first rejection,
   `failure_category=auth`, `retryable=false`, `resume_from=translation`, `summary` 「翻译模型不可用（HTTP 404）：模型名写错、这个 Key
@@ -654,7 +654,7 @@ Fields and where they appear are unchanged, **no frontend change needed**; displ
 
 2026-11-23, user decision: the probe endpoints (`/providers/deepseek/validate-token`, `/providers/{mineru,paddle}/validate-token`,
 `/providers/deepseek/balance`, `/providers/translation/models`, `/providers/translation/ask`) used to stuff the HTTP status code into `provider_code`,
-and treated every 429 as rate limiting: a Key in arrears was shown as 「可用（当前被限流）」 ("Usable (currently rate-limited)"). Details in [Provider validation endpoints, section 3.1](../../api/08-调试诊断/05-服务商校验.md).
+and treated every 429 as rate limiting: a Key in arrears was shown as 「可用（当前被限流）」 ("Usable (currently rate-limited)"). Details in [Provider validation endpoints, section 3.1](../../api/08-Debugging%20and%20Diagnostics/05-Provider%20Validation.md).
 
 What changed:
 - **Added** `http_status` (number or `null`): the HTTP status code returned by the provider, on all six endpoints. `TranslationModelListView` and `TranslationModelAskView` in contract `translation-providers.v1`
@@ -679,7 +679,7 @@ What the frontend has to do:
 ## Local-environment failure codes, Paddle's daily quota no longer called an authentication failure (fix/failure-fallback-classes)
 
 2026-11-23, the user handed the error-code gaps to the backend: the fallback cases of 「暂未识别出明确根因」 ("no clear root cause identified yet") got classifications. Additive only, not a single field changed; details in
-[Failure structure](../../api/08-调试诊断/01-失败结构.md#本机环境类失败码与-ocr-额度用完).
+[Failure structure](../../api/08-Debugging%20and%20Diagnostics/01-Failure%20Structure.md#本机环境类失败码与-ocr-额度用完).
 
 New `failure_code`s (all four `failure_category=environment`, `retryable=false`, `resume_from=null`; `summary` and `recovery_hint` supplied by the backend):
 `out_of_memory` (out of memory, #80), `runtime_environment_broken` (missing module / dependency library / install file, #7 #135 #143 #162),
@@ -700,7 +700,7 @@ What the frontend has to do: nothing. The failure card shows `summary` and `reco
 2026-11-23, the user wanted 「把这些模型的文档的错误码全部爬取下来，然后做成文档，接入 api，方便后面的前端提示」 ("scrape all the error codes from these models' docs, turn them into documentation, wire it into the API, to make frontend hints easier later"). New endpoint
 `GET /api/v1/providers/error-codes` (signed; after frontend feat/error-diagnostics wired it up, the registration was changed to `by(web)` on 2026-11-23), contract `provider-error-codes.v1`
 (`listProviderErrorCodes`, `ProviderErrorCodesQuery`, `ProviderErrorCatalogueView`); details in
-[Provider error-code endpoint](../../api/08-调试诊断/03-服务商错误码.md), per-vendor tables in [Provider error codes](../../reference/error-codes/README.md).
+[Provider error-code endpoint](../../api/08-Debugging%20and%20Diagnostics/03-Provider%20Error%20Codes.md), per-vendor tables in [Provider error codes](../../reference/error-codes/README.md).
 Additive only; not a single job-failure field changed.
 
 What it returns:
@@ -767,7 +767,7 @@ What the frontend has to do:
    when `upstream` is present, look up the catalogue by the rules above and show the entry's `user_hint_zh`; the place in `failure-recovery.ts` that takes `provider_code` from `ocr_provider_diagnostics.last_error`
    can switch to reading `failure.upstream.code` (the old way still works).
 
-Details in the "Upstream information" section of [Failure structure](../../api/08-调试诊断/01-失败结构.md). Translation failures via the Rust model executor used to have no `upstream`; this was added on 2026-11-23 (see the section further up).
+Details in the "Upstream information" section of [Failure structure](../../api/08-Debugging%20and%20Diagnostics/01-Failure%20Structure.md). Translation failures via the Rust model executor used to have no `upstream`; this was added on 2026-11-23 (see the section further up).
 
 ---
 
@@ -795,14 +795,14 @@ What the frontend should do (recommended):
    no need to piece together events itself.
 3. No change needed: the progress bar and `stage_detail` stay as before.
 
-Explained in [Querying job details](../../api/01-任务/02-查询任务详情.md#服务商限流等待stage_snapshotupstream_wait),
-[Event overview](../../api/02-进度事件/01-事件总览.md#服务商限流等待事件2026-11-23).
+Explained in [Querying job details](../../api/01-Jobs/02-Get%20Job%20Details.md#服务商限流等待stage_snapshotupstream_wait),
+[Event overview](../../api/02-Progress%20Events/01-Event%20Overview.md#服务商限流等待事件2026-11-23).
 
 ## Asking the model once through the translation endpoint, images allowed (feat/model-image-input)
 
 2026-11-22, the user wanted "后端增加一个 api，最好可以发图片" ("add an API in the backend, ideally one that can send images"). New endpoint `POST /api/v1/providers/translation/ask` (admin), in contract
 `translation-providers.v1` (`askTranslationProviderModel`, `TranslationModelAskRequest`, `TranslationModelAskView`);
-details in [Provider validation endpoints, section 9](../../api/08-调试诊断/05-服务商校验.md). Additive only; other endpoints untouched.
+details in [Provider validation endpoints, section 9](../../api/08-Debugging%20and%20Diagnostics/05-Provider%20Validation.md). Additive only; other endpoints untouched.
 
 What the frontend has to do:
 1. `npm --prefix frontend/packages/api run generate:client`: the contract gained an endpoint, so `src/generated/translation-providers.ts` must be regenerated
@@ -833,7 +833,7 @@ What the frontend (step 3) has to do; **release only after the packages are publ
    「生成的 PDF 会暂时用后备字体」 ("Generated PDFs will use the fallback font for now").
 5. Try once offline: fresh install without network, translate a book, the PDF still comes out (sans-serif style); after going online, re-render to switch to serif.
 
-Why and how: [Fonts and Typst downloaded on demand](../../ops/planning/desktop-size/20261122-字体和Typst按需下载.md).
+Why and how: [Fonts and Typst downloaded on demand](../../ops/planning/desktop-size/20261122-Download%20Fonts%20and%20Typst%20on%20Demand.md).
 
 ---
 
@@ -861,7 +861,7 @@ What the frontend has to do:
 3. **Tables in the translated PDF are still the original** (putting them back into the PDF is T5). The translation side of the reader page's PDF view doesn't show table translations; that is expected.
 4. **Table translations can't be "edited" yet**: single-block edits only change entries in the body translation manifest, and table translations aren't in the manifest (single-cell edits come later). Don't open "Edit" on table blocks for translations yet.
 
-Why and how: [T4 reader page uses table translations](../../ops/planning/table-translation/20261122-T4阅读页用上表格译文.md).
+Why and how: [T4 reader page uses table translations](../../ops/planning/table-translation/20261122-T4-Use-Table-Translations-in-Reader.md).
 
 ---
 
@@ -881,7 +881,7 @@ The original instructions: the translation the reader page displays also loads `
 Frontend optional: add a "Watermark on export" switch in settings; when off, download addresses carry `watermark=0` (`jobOutputFileUrl(...)` in `book-detail/domain/artifact-resources.ts`:
 old `?download=1`, new `?download=1&watermark=0`; for the translated PDF item use the `pdfUrl` the backend gives and append to it).
 
-How: [Export watermark](../../ops/planning/export-watermark/20261120-导出水印.md).
+How: [Export watermark](../../ops/planning/export-watermark/20261120-Export%20Watermarks.md).
 
 ## Per-job usage restored (feat/job-usage)
 
@@ -913,7 +913,7 @@ Frontend has caught up (`fix/job-usage`, 2026-11-20): `@retainpdf/api/usage` gai
 
 ## Fetching the model list from the translation endpoint (feat/provider-model-list)
 
-2026-11-19. New endpoint, additive only. See section 8 of [Provider validation endpoints](../../api/08-调试诊断/05-服务商校验.md).
+2026-11-19. New endpoint, additive only. See section 8 of [Provider validation endpoints](../../api/08-Debugging%20and%20Diagnostics/05-Provider%20Validation.md).
 
 - `POST /api/v1/providers/translation/models`, request `{base_url, api_key, api_protocol}` (inline Key, not stored after use).
 - Returns `{ok, status, summary, source: "provider", base_url, fetched_at, provider_code, provider_message, chat_models, models}`;
@@ -925,7 +925,7 @@ Frontend has caught up (`fix/job-usage`, 2026-11-20): `@retainpdf/api/usage` gai
 
 ## Unit price lookup, cost estimates (feat/usage-estimate)
 
-2026-11-19. New endpoints and new fields, additive only. See [Model usage](../../api/11-用量/01-模型用量.md#估价).
+2026-11-19. New endpoints and new fields, additive only. See [Model usage](../../api/11-Usage/01-Model%20Usage.md#估价).
 
 | Endpoint | Purpose |
 |---|---|
@@ -1041,7 +1041,7 @@ What the frontend has to do:
 - `web/src/features/ingest/ui/components/TranslationOptionsPanel.tsx`: the `unavailable` text 「翻译 agent 只支持 Anthropic 格式的接口……」 ("The translation agent only supports Anthropic-format endpoints……") is no longer needed.
 - An old frontend doesn't break without changes: it just can't select agent under the OpenAI protocol.
 
-Why and how: [Agent on the OpenAI protocol](../../ops/planning/translation-agent/20261118-agent接OpenAI协议.md).
+Why and how: [Agent on the OpenAI protocol](../../ops/planning/translation-agent/20261118-Connecting%20an%20Agent%20to%20the%20OpenAI%20Protocol.md).
 
 ---
 
@@ -1065,7 +1065,7 @@ will no longer be `job`, but the value stays in the contract for now: `features/
 
 What the frontend has to do: regenerate `frontend/packages/api/src/generated/` (otherwise the generation consistency test is red); the hand-written `QualityItem`, `QualityItemsView`, `QualityItemKind` in `frontend/packages/api/src/quality.ts`
 and the references to them in `web/src/platform/api/domains/quality.ts` and `mocks/quality.ts`
-can be deleted. Why they could be deleted: [Second batch of endpoint deletions](../../ops/planning/api-reorg/20261114-第二批删接口.md).
+can be deleted. Why they could be deleted: [Second batch of endpoint deletions](../../ops/planning/api-reorg/20261114-second-batch-of-interface-removals.md).
 
 ---
 
@@ -1118,7 +1118,7 @@ Message: `{protocol, v: 1, type: "reading", job_id, document_id, title, page_idx
 ## Calling up notes from the reader page (feat/studio-bridge-notes)
 
 2026-11-01. Following on from the next section, contract `contracts/studio-bridge.v1.schema.json`, additive only. How it works:
-[Calling up notes from the reader page](../../ops/planning/studio-workbench/20261101-阅读页唤出笔记.md).
+[Calling up notes from the reader page](../../ops/planning/studio-workbench/20261101-Open-Notes-from-Reader.md).
 
 | Place | Now | Change to |
 |---|---|---|
@@ -1132,7 +1132,7 @@ When Studio receives `open-notes` it opens this book's notes next to the reader 
 
 ## Talking to Studio (notes) when embedded in it (feat/studio-bridge-contract)
 
-2026-11-01. A new contract; backend endpoints unchanged. Approach and division of work in [Connecting books and notes](../../ops/planning/studio-workbench/20261101-书和笔记接在一起.md);
+2026-11-01. A new contract; backend endpoints unchanged. Approach and division of work in [Connecting books and notes](../../ops/planning/studio-workbench/20261101-Connect-Books-and-Notes.md);
 message format in `contracts/studio-bridge.v1.schema.json` (one definition per message kind; `description` says when it is sent and who recognizes it).
 
 Studio's left column "Translate" puts the RetainPDF web pages in an iframe with `?embed=studio` in the address. What the frontend has to do:
@@ -1149,7 +1149,7 @@ When not inside Studio (no `embed=studio` or no handshake) everything is as befo
 
 ## Fetching a single reader region (feat/reader-region-item)
 
-2026-11-01. A new endpoint; old ones unchanged. Endpoint description in [Job endpoint categories · Reading](../../api/01-任务/04-任务接口分类.md#阅读).
+2026-11-01. A new endpoint; old ones unchanged. Endpoint description in [Job endpoint categories · Reading](../../api/01-Jobs/04-Job%20Endpoint%20Categories.md#阅读).
 
 | Place | What was added | Frontend use |
 |---|---|---|
@@ -1163,8 +1163,8 @@ and merge into `main` paired with the backend branch.
 
 ## Editorial events of the translation agent, translation coverage carries the engine (feat/agent-editorial-events)
 
-2026-10-30. All new; old fields and addresses unchanged. Approach in [Editorial events endpoint](../../ops/planning/translation-agent/20261030-编辑部事件接口.md),
-endpoint description in [Editorial events](../../api/02-进度事件/03-编辑部事件.md).
+2026-10-30. All new; old fields and addresses unchanged. Approach in [Editorial events endpoint](../../ops/planning/translation-agent/20261030-Editorial%20Event%20Interface.md),
+endpoint description in [Editorial events](../../api/02-Progress%20Events/03-Editorial%20Events.md).
 
 | Place | What was added | Frontend use |
 |---|---|---|
@@ -1183,7 +1183,7 @@ are always present.
 ## Old bookshelf addresses deleted: bookshelf list, bookshelf deletion, and GET of the collection workspace removed (refactor/drop-library-shelf-old-routes)
 
 2026-10-22. Deleted after frontend branches `refactor/library-shelf-to-jobs`, `fix/collection-workspace-post` and others went into main (16d13071);
-approach, what was kept, and usage data in [Deleting old bookshelf addresses](../../ops/planning/api-reorg/20261022-删书架旧地址.md).
+approach, what was kept, and usage data in [Deleting old bookshelf addresses](../../ops/planning/api-reorg/20261022-remove-old-bookshelf-URLs.md).
 
 ### What changed
 
@@ -1215,7 +1215,7 @@ Optional (only wording in comments, no effect at runtime): 「书架冻结 / no 
 ## 0000000000. Library tag remnants cleared, the two `/assets` endpoints deleted
 
 Branch `chore/drop-tags-and-assets` (2026-10-19). Corresponds to library audit A2, B11, B12; decision and trade-offs in
-[Deleting tag remnants and asset endpoints](../../ops/planning/api-reorg/20261019-删标签残留和资产接口.md).
+[Deleting tag remnants and asset endpoints](../../ops/planning/api-reorg/20261019-remove-tag-remnants-and-asset-interface.md).
 
 ### What changed
 
@@ -1242,7 +1242,7 @@ the PATCH request body (`PatchDocumentInput`): sending `tag`, `tags` or any othe
 ## 000000000. Bookshelf frozen: deleting a single job uses `DELETE /jobs/{job_id}`, the bookshelf list calls `GET /jobs?job_ids=`
 
 Branch `refactor/library-books-freeze` (2026-10-19). Corresponds to library endpoint audit A1; approach and trade-offs in
-[Bookshelf freeze and the new job deletion address](../../ops/planning/api-reorg/20261019-书架冻结与删任务新地址.md), new endpoint in [Deleting jobs](../../api/01-任务/05-删除任务.md).
+[Bookshelf freeze and the new job deletion address](../../ops/planning/api-reorg/20261019-freeze-bookshelf-and-new-task-deletion-URL.md), new endpoint in [Deleting jobs](../../api/01-Jobs/05-Delete%20a%20Job.md).
 
 ### What changed in the backend (additive only; the frontend works without changes for now)
 
@@ -1285,7 +1285,7 @@ Branch `refactor/library-books-freeze` (2026-10-19). Corresponds to library endp
 ## 00000000. The collection workspace switches to POST; a missing collection goes from 200 to 404, a malformed id gives 400
 
 Branch `fix/collection-workspace-path` (2026-10-19). Corresponds to library endpoint audit A6; decision in
-[Collection workspace id validation and POST](../../ops/planning/api-reorg/20261019-合集工作区编号校验与POST.md).
+[Collection workspace id validation and POST](../../ops/planning/api-reorg/20261019-collection-workspace-ID-validation-and-POST.md).
 
 ### What changed
 
@@ -1315,8 +1315,8 @@ Branch `fix/collection-workspace-path` (2026-10-19). Corresponds to library endp
 
 ## 0000000. Not produced yet: 404 with `error.details.reason = "not_ready"`; a missing job is a 404 without reason
 
-Branch `fix/not-ready-404` (2026-10-19). Corresponds to audit C3, D2; the rule is in [Error conventions](../../api/00-约定/02-认证与错误.md#还没产出404),
-before and after for each endpoint in the [implementation record](../../ops/planning/api-reorg/20261019-还没产出返回404实现记录.md).
+Branch `fix/not-ready-404` (2026-10-19). Corresponds to audit C3, D2; the rule is in [Error conventions](../../api/00-Conventions/02-Authentication%20and%20Errors.md#还没产出404),
+before and after for each endpoint in the [implementation record](../../ops/planning/api-reorg/20261019-return-404-when-not-yet-produced-implementation-notes.md).
 
 ### What changed
 
@@ -1383,7 +1383,7 @@ unknown enum values are still `422`. Checked that nothing in the frontend branch
 
 ## 0000. Job actions refused: state not allowed is always 409, with `error.details.reason`
 
-Branch `fix/actions-409-reasons` (2026-10-19). Corresponds to audit B1, B8. Rules in [Error conventions](../../api/00-约定/02-认证与错误.md).
+Branch `fix/actions-409-reasons` (2026-10-19). Corresponds to audit B1, B8. Rules in [Error conventions](../../api/00-Conventions/02-Authentication%20and%20Errors.md).
 
 ### What changed
 
@@ -1735,7 +1735,7 @@ The generated DTO type `RuntimeInput` of `@retainpdf/contracts` already carries 
 (`contracts/dist/job-status.d.ts`), and it is **required**: if anything constructs a complete
 `RuntimeInput` object by hand, TypeScript will require it to be added; fill in `0`.
 
-See the "Timeouts" section of [Creating jobs](../../api/01-任务/01-创建任务.md)
+See the "Timeouts" section of [Creating jobs](../../api/01-Jobs/01-Create%20a%20Job.md)
 for details.
 
 ---
@@ -1761,7 +1761,7 @@ If the current implementation is "cancel succeeded → immediately treat as canc
 it should keep polling until the state really becomes `canceled`. This timing existed both before and after the change (before it was worse:
 it might never change); it's just that the window is short now.
 
-See [Resume, cancel and OCR ambiguity handling](../../api/06-阶段操作/03-续跑取消与OCR歧义.md) for details.
+See [Resume, cancel and OCR ambiguity handling](../../api/06-Stage%20Operations/03-Resume,%20Cancel,%20and%20OCR%20Ambiguity.md) for details.
 
 ---
 
@@ -1798,13 +1798,13 @@ and `retry-stage` without `accept_duplicate_risk` returns 409 `ambiguous_transla
 **No code change.** A full page refresh is needed after a restore anyway, and the job list then reads the reconciled states. `auto_resume_limit_exceeded` is a new `failure_code` value;
 the existing failure dialog shows `summary` / `recovery_hint` (`failure-recovery.ts` prefers the backend's `recovery_hint`), and the retry button follows `retryable` and `GET actions`.
 
-See [Failure structure](../../api/08-调试诊断/01-失败结构.md), [Database backups](../../api/10-备份/01-数据库备份.md).
+See [Failure structure](../../api/08-Debugging%20and%20Diagnostics/01-Failure%20Structure.md), [Database backups](../../api/10-Backups/01-Database%20Backups.md).
 
 ---
 
 ## Book images follow the original, expired merged reading carries a reason (fix/library-media-freshness)
 
-2026-10-19. Decision and trade-offs in [Library media freshness and merged reading](../../ops/planning/api-reorg/20261019-书库媒体新鲜度与合并阅读.md).
+2026-10-19. Decision and trade-offs in [Library media freshness and merged reading](../../ops/planning/api-reorg/20261019-library-media-freshness-and-merged-reading.md).
 
 ### What changed
 
@@ -1830,7 +1830,7 @@ See [Failure structure](../../api/08-调试诊断/01-失败结构.md), [Database
 
 ## Library list pagination, unknown fields 400 (fix/library-paging-and-unknown-fields)
 
-2026-10-22. Decision and caller check in [Library list pagination and unknown fields](../../ops/planning/api-reorg/20261022-书库列表分页与未知字段.md).
+2026-10-22. Decision and caller check in [Library list pagination and unknown fields](../../ops/planning/api-reorg/20261022-library-list-pagination-and-unknown-fields.md).
 
 ### What changed
 
@@ -1858,11 +1858,11 @@ and the largest, `limit=500` (collection page), is exactly the cap. Optional:
 
 ## Library contract library-documents.v1 (contracts/library-documents-v1)
 
-2026-10-22. Plan in [Library contract](../../ops/planning/api-reorg/20261022-书库契约.md).
+2026-10-22. Plan in [Library contract](../../ops/planning/api-reorg/20261022-library-contract.md).
 
 ### What changed
 
-1. New contract [`contracts/library-documents.v1.schema.json`](../../../contracts/library-documents.v1.schema.json); the generated TS types are imported from
+1. New contract [`contracts/library-documents.v1.schema.json`](../../../../../contracts/library-documents.v1.schema.json); the generated TS types are imported from
    `@retainpdf/contracts/library-documents`. It covers books (`DocumentRecord`, `DocumentListView`, `PatchDocumentInput`,
    `DeleteDocumentQuery`, `DocumentDeleteResultView`), the reading entry (`DocumentReadingView`), translation coverage (`TranslationCoverageView`,
    `CoverageSegment`, `CoverageJobView`), a book's file list (`DocumentFilesView`), metadata suggestions (`DocumentMetadataSuggestionView` etc.),
@@ -1902,7 +1902,7 @@ Notes:
 
 ## OCR provider options split into client and server: requests may not carry `ocr.options.command` (fix/ocr-server-owned-options)
 
-2026-10-22, audit A2. Approach and the classification of each option in [OCR provider options split into client and server](../../ops/planning/api-reorg/20261022-OCR提供方选项分客户端和服务器.md).
+2026-10-22, audit A2. Approach and the classification of each option in [OCR provider options split into client and server](../../ops/planning/api-reorg/20261022-separate-OCR-provider-options-for-client-and-server.md).
 
 | Place | Before | Now | What the frontend has to do |
 |---|---|---|---|
@@ -1912,7 +1912,7 @@ Notes:
 
 ## Credentials not returned in plain text, rules for credential endpoints, the `/ready` envelope (fix/credentials-no-plaintext)
 
-2026-10-22. Approach and trade-offs in [Credentials not returned in plain text, and internal endpoints](../../ops/planning/api-reorg/20261022-凭据不回明文与内部接口.md).
+2026-10-22. Approach and trade-offs in [Credentials not returned in plain text, and internal endpoints](../../ops/planning/api-reorg/20261022-never-return-credentials-in-plaintext-and-internal-interfaces.md).
 (Added at the end by convention, to avoid conflicts with branches being worked on at the same time.)
 
 ### What changed
@@ -1942,14 +1942,14 @@ Functionally nothing: `git grep`ped, no frontend caller sends `include_values` (
 Two more points left for the frontend to decide:
 
 - The settings page says "Keys are only stored in this browser", but Keys inlined when submitting a job are imported into the credential store by the backend and stay on the server as long as the job exists (when they are cleared: see
-  [Credentials](../../api/14-凭据/01-凭据.md#建任务时内联的密钥)).
+  [Credentials](../../api/14-Credentials/01-Credentials.md#建任务时内联的密钥)).
   Whether to add "Clear keys saved on the server" to the settings page (list with `GET /credentials`, delete with `DELETE /credentials/{credential_ref}`) is up to the frontend.
 - Credential `409`s can now branch on `error.details.reason`; the code at `credentials.ts:75` that reads the top-level `code` still works.
 
 ## Single-machine mode tightens CORS, terminal handshake checks Origin, Host checked when listening on loopback (fix/single-mode-origin-checks)
 
 2026-10-22. Audit section 3 item 6, the user decided to "tighten". Rules in [API main entry 1.1](../api/index.md#11-单机模式的来源和主机),
-plan in [Single-machine origin and host validation](../../ops/planning/api-reorg/20261022-单机来源和主机校验.md).
+plan in [Single-machine origin and host validation](../../ops/planning/api-reorg/20261022-single-machine-origin-and-host-validation.md).
 
 ### What changed
 
@@ -1988,8 +1988,8 @@ to change the `Origin` of requests to the local `apiBase` to `http://127.0.0.1`.
 
 ## Provider key validation: timeouts, redirects, unknown fields, local models testable in single-machine mode (fix/provider-probes)
 
-2026-10-22. Plan in [Provider probes and usage](../../ops/planning/api-reorg/20261022-服务商探测与用量.md), endpoint description in
-[Provider validation endpoints](../../api/08-调试诊断/05-服务商校验.md).
+2026-10-22. Plan in [Provider probes and usage](../../ops/planning/api-reorg/20261022-provider-probing-and-usage.md), endpoint description in
+[Provider validation endpoints](../../api/08-Debugging%20and%20Diagnostics/05-Provider%20Validation.md).
 
 ### What changed
 
@@ -2015,7 +2015,7 @@ No code change; fields and addresses unchanged; checked that all fields the fron
 
 ## Backup restore and sync detached from the request, 409 with reason, `last_restore` (fix/backup-sync-detached)
 
-2026-10-22. Plan in [Backup restore and sync detached from the request](../../ops/planning/api-reorg/20261022-备份恢复和同步脱离请求.md).
+2026-10-22. Plan in [Backup restore and sync detached from the request](../../ops/planning/api-reorg/20261022-backup-restore-and-sync-outside-the-request.md).
 
 ### What changed
 
@@ -2047,8 +2047,8 @@ Optional:
 
 ## Glossaries: reruns use the current table, PUT keeps fields not given, import deleted (fix/glossaries-rerun-and-put)
 
-2026-10-22. Plan in [Glossary reruns and full replacement](../../ops/planning/api-reorg/20261022-术语表重跑与整份替换.md), endpoint in
-[Glossaries](../../api/04-翻译/03-术语表.md).
+2026-10-22. Plan in [Glossary reruns and full replacement](../../ops/planning/api-reorg/20261022-rerun-glossary-and-replace-entire-file.md), endpoint in
+[Glossaries](../../api/04-Translation/03-Glossaries.md).
 
 ### What changed (works as before without frontend changes)
 
@@ -2082,8 +2082,8 @@ Optional:
 
 ## Contract endpoints gain `client_name`, `transport`: phase 0 can start (contracts/client-names-phase0)
 
-2026-10-22. The plan is the frontend's [Generating frontend request functions from contracts](../../ops/planning/api-client-codegen/20261022-从契约生成前端请求函数.md);
-what the backend did and how the consistency check compares is in [Contract endpoints gain function names and transport](../../ops/planning/api-reorg/20261022-契约端点加函数名和传输方式.md);
+2026-10-22. The plan is the frontend's [Generating frontend request functions from contracts](../../ops/planning/api-client-codegen/20261022-Generate%20Frontend%20Request%20Functions%20from%20Contracts.md);
+what the backend did and how the consistency check compares is in [Contract endpoints gain function names and transport](../../ops/planning/api-reorg/20261022-add-function-name-and-transport-method-to-contract-endpoints.md);
 field descriptions are under "Endpoint table" in [`contracts/README.md`](../../../contracts/README.md).
 
 ### What changed (endpoint behaviour unchanged)
@@ -2115,7 +2115,7 @@ Notes:
 
 ## Phase 1a: existing endpoints get `client_name` (contracts/client-names-phase1a)
 
-2026-10-22. Decision and list in [Contract phase 1a adds function names](../../ops/planning/api-reorg/20261022-契约第1a期补函数名.md). Endpoint behaviour and generated TS types unchanged.
+2026-10-22. Decision and list in [Contract phase 1a adds function names](../../ops/planning/api-reorg/20261022-add-function-names-to-contract-phase-1a.md). Endpoint behaviour and generated TS types unchanged.
 
 1. All 16 in the frontend's 1a list get `client_name` per the list, with `transport: "json"`: `listJobs`, `getJob` (job-status), `createJob` (create-job),
    `deleteJob` (library-books), `listJobDatasets`, `getJobDataset` (job-data), `listJobEvents` (job-events.v2), `listJobFiles`,
@@ -2135,7 +2135,7 @@ Notes:
 
 ## Phase 1b: job actions and reports (contracts/phase1b-job-actions-reports)
 
-2026-10-22. Decision in [Contract phase 1b: job actions and reports](../../ops/planning/api-reorg/20261022-契约第1b期任务操作与报告.md). Endpoint behaviour unchanged; only contracts were added.
+2026-10-22. Decision in [Contract phase 1b: job actions and reports](../../ops/planning/api-reorg/20261022-contract-phase-1b-task-actions-and-reports.md). Endpoint behaviour unchanged; only contracts were added.
 The translation items and a book's translate / OCR / job list from the same phase are on another branch.
 
 1. Two new contracts, imported from new subpaths:
@@ -2176,7 +2176,7 @@ The translation items and a book's translate / OCR / job list from the same phas
 
 ## Phase 1b: translation items and a book's jobs into contracts (contracts/phase1b-translations-documents)
 
-2026-10-22. Decision in [Contract phase 1b: translation items and a book's jobs](../../ops/planning/api-reorg/20261022-契约第1b期译文条目和书的任务.md). Endpoint behaviour unchanged; only contracts and types were added.
+2026-10-22. Decision in [Contract phase 1b: translation items and a book's jobs](../../ops/planning/api-reorg/20261022-contract-phase-1b-translation-entries-and-book-tasks.md). Endpoint behaviour unchanged; only contracts and types were added.
 
 | Function name | Method, address | Types imported from | Returns | Request |
 |---|---|---|---|---|
@@ -2211,7 +2211,7 @@ Points to note:
 
 ## Job list contract gains `include_live_stage` (contracts/list-jobs-include-live-stage)
 
-2026-10-23. Decision in [Job list contract gains include_live_stage](../../ops/planning/api-reorg/20261023-任务列表契约补include_live_stage.md). Endpoint behaviour unchanged.
+2026-10-23. Decision in [Job list contract gains include_live_stage](../../ops/planning/api-reorg/20261023-add-include_live_stage-to-task-list-contract.md). Endpoint behaviour unchanged.
 
 - `ListJobsQuery` in `job-status.v1` and `library-books.v1` gains `include_live_stage?: boolean`: `false` only reads the job summaries in the database without importing event history;
   omitted or `true` gives the full live stage.
@@ -2220,7 +2220,7 @@ Points to note:
 
 ## Removing the job list registered twice in `library-books.v1` (contracts/library-books-drop-duplicate-list-jobs)
 
-2026-10-23. Decision in [Removing the duplicate job list from library-books](../../ops/planning/api-reorg/20261023-删library-books重复的任务列表.md). Endpoint behaviour unchanged.
+2026-10-23. Decision in [Removing the duplicate job list from library-books](../../ops/planning/api-reorg/20261023-remove-duplicate-task-list-from-library-books.md). Endpoint behaviour unchanged.
 
 - `library-books.v1` only has `DELETE /api/v1/jobs/:job_id` (`deleteJob`) left. `@retainpdf/contracts/library-books` only exports `LibraryDeleteQuery`,
   `LibraryDeleteResultView`; `JobListView`, `JobListItemView`, `JobFailureBriefView`, `JobProgressView`, `ListJobsQuery` etc. come from
@@ -2236,7 +2236,7 @@ Points to note:
 
 ## Refusing new uploads and jobs when the disk is nearly full (fix/disk-space-guard)
 
-2026-10-24. Decision in [Minimum free disk space](../../ops/planning/backend-review/20261024-磁盘剩余空间下限.md). Additive only.
+2026-10-24. Decision in [Minimum free disk space](../../ops/planning/backend-review/20261024-Minimum%20Free%20Disk%20Space.md). Additive only.
 
 - When free space on the disk holding the data directory is below the minimum (`RUST_API_MIN_FREE_DISK_MB`, default 1024 MiB), `POST /uploads`, all job-creation entry points
   (`POST /jobs`, a book's translate and OCR, retry, resume) and in-place reruns return `503`, `error.details.reason = "insufficient_storage"`,
@@ -2248,7 +2248,7 @@ Points to note:
 
 ## Queued jobs start in order, 429 when the queue is full (fix/job-queue-fifo)
 
-2026-10-24. Decision in [Queue first-come-first-served and queue limit](../../ops/planning/backend-review/20261024-排队先来先跑和排队上限.md). Additive only.
+2026-10-24. Decision in [Queue first-come-first-served and queue limit](../../ops/planning/backend-review/20261024-FIFO%20Queueing%20and%20Queue%20Limits.md). Additive only.
 
 - Queued jobs now start in the order they were submitted (previously, when a slot freed up, whichever polled first ran). Endpoints unchanged.
 - When there are already `RUST_API_MAX_QUEUED_JOBS` (default 1000) queued (not yet started) jobs, all job-creation entry points (`POST /jobs`, a book's translate and OCR,
@@ -2259,7 +2259,7 @@ Points to note:
 
 ## Uploads and job creation during a backup restore return 409 `restore_in_progress` (fix/restore-in-progress-gate)
 
-2026-10-28. Decision in [No job creation or uploads while restoring a backup](../../ops/planning/backend-review/20261028-恢复备份期间不建任务不收上传.md). Additive only.
+2026-10-28. Decision in [No job creation or uploads while restoring a backup](../../ops/planning/backend-review/20261028-Block%20Task%20Creation%20and%20Uploads%20During%20Backup%20Restoration.md). Additive only.
 
 - During the few seconds of restoring a database backup, `POST /uploads`, all job-creation entry points (`POST /jobs`, a book's translate and OCR, retry, resume) and in-place reruns return `409`,
   `error.code = "CONFLICT"`, `error.details.reason = "restore_in_progress"`, with an English `message`
@@ -2269,7 +2269,7 @@ Points to note:
 
 ## Glossary contract glossaries.v1 (contracts/glossaries-v1)
 
-2026-10-29. Settings batch 2, group 1 (in the order the frontend set). Decision in [Settings batch 2: glossary contract](../../ops/planning/api-client-codegen/20261029-设置类第2批-术语表契约.md). Endpoint behaviour unchanged; only a contract was added.
+2026-10-29. Settings batch 2, group 1 (in the order the frontend set). Decision in [Settings batch 2: glossary contract](../../ops/planning/api-client-codegen/20261029-Settings%20Phase%202%20Batch%201%20-%20Glossary%20Contract.md). Endpoint behaviour unchanged; only a contract was added.
 
 - New contract `contracts/glossaries.v1.schema.json`, npm subpath `@retainpdf/contracts/glossaries`. All 7 endpoints have `client_name`:
   `listGlossaries` (`GET /glossaries`, query `ListGlossariesQuery`), `createGlossary`, `getGlossary`, `updateGlossary`, `deleteGlossary`
@@ -2290,7 +2290,7 @@ while the merged job from `GET /documents/{id}/reading` numbers pages across the
 
 ## Studio jumps by book: navigate in studio-bridge.v1 gains document_id
 
-2026-11-03. Plan in [Jumping by book](../../ops/planning/studio-workbench/20261103-按书跳转.md). Contract additive only.
+2026-11-03. Plan in [Jumping by book](../../ops/planning/studio-workbench/20261103-Navigate-by-Book.md). Contract additive only.
 
 - `NavigateMessage` gains an optional `document_id`; `Feature` gains `navigate-document`. `job_id` is still required (used when lookup by book fails).
 - What the frontend has to do (reader page, `frontend/web/src/platform/studio-bridge/`):
@@ -2302,7 +2302,7 @@ while the merged job from `GET /documents/{id}/reading` numbers pages across the
 
 ## RetainPDF's own AI removed (2026-11-03)
 
-2026-11-03. Decision in [RetainPDF doesn't need its own AI](../../ops/planning/frontend-migration/20261103-RetainPDF不要自己的AI.md): the product keeps only
+2026-11-03. Decision in [RetainPDF doesn't need its own AI](../../ops/planning/frontend-migration/20261103-RetainPDF%20Shouldn't%20Have%20Its%20Own%20AI.md): the product keeps only
 Studio's (`frontend/studio`) own AI, and the backend has deleted RetainPDF's own AI service and all its endpoints. The web side stopped calling these endpoints on 2026-11-03.
 This time endpoints are deleted, not additive-only; all addresses listed below are now `404`.
 
@@ -2368,7 +2368,7 @@ and `transport=official_cli` submit the whole file and still have the 100MB limi
 
 ## Tail end of the endpoint rules: all 409s carry a reason, `GET /jobs` tightened, translation edits no longer return 422 (2026-11-25, fix/api-rule-tail)
 
-See [Finishing the tail end of the rules](../../ops/planning/api-reorg/20261125-规矩尾巴补完.md). All changes are additive or no longer affect the frontend; **the frontend works as usual without changes**.
+See [Finishing the tail end of the rules](../../ops/planning/api-reorg/20261125-Finish%20Up%20the%20Remaining%20Rules.md). All changes are additive or no longer affect the frontend; **the frontend works as usual without changes**.
 
 1. Editing a single translation `PATCH /jobs/{job_id}/translations/{item_id}` when the new translation fails the check: `422` → `400`, `error.code` still
    `TRANSLATION_REVISION_REJECTED`, `details` unchanged. `reviseTranslationItem` in `frontend/packages/api/src/translation-debug.ts`
@@ -2392,7 +2392,7 @@ The frontend has caught up (`feat/idempotent-submit`, 2026-11-25):
 are now 6 (minus rerun). The job view's `actions.rerun` field is still there, with exactly the same value as `actions.resume` (the address is also `actions/resume`).
 
 What the frontend has to do (no hurry): remove the fallback `actions.rerun?.enabled ?? artifactActions.rerun?.enabled` in `frontend/packages/domain/src/job/actions.ts`
-and only read `resume`; after removing it tell the backend, which will then delete the `actions.rerun` field. See [Deleting the old resume name rerun](../../ops/planning/api-reorg/20261125-删续跑旧名rerun.md).
+and only read `resume`; after removing it tell the backend, which will then delete the `actions.rerun` field. See [Deleting the old resume name rerun](../../ops/planning/api-reorg/20261125-remove-old-resume-name-rerun.md).
 
 The frontend has caught up (`chore/drop-rerun-fallback`, 2026-11-25): `resolveJobActions` only looks at `actions.resume` (and `artifacts.actions.resume`)
 and no longer reads `actions.rerun`; demo-mode job data also switched to `actions.resume`. The backend can delete the `actions.rerun` field now.
@@ -2400,7 +2400,7 @@ and no longer reads `actions.rerun`; demo-mode job data also switched to `action
 ## Third batch of endpoint deletions (2026-11-25, chore/api-delete-batch3)
 
 Deleted `POST /fonts/upload`, `GET /jobs/{job_id}/data` (dataset catalogue, `listJobDatasets`), `GET /jobs/{job_id}/reports/translation-qa`,
-`reports/layout-fit`, `reports/refine`; the frontend called none of them. See [Third batch of endpoint deletions](../../ops/planning/api-reorg/20261125-第三批删接口.md).
+`reports/layout-fit`, `reports/refine`; the frontend called none of them. See [Third batch of endpoint deletions](../../ops/planning/api-reorg/20261125-Third%20Batch%20of%20API%20Removals.md).
 
 What the frontend has to do:
 1. Regenerate the request functions: `listJobDatasets` in `frontend/packages/api/src/generated/job-data.ts` disappears (`getJobDataset` stays); without regenerating,

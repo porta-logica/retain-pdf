@@ -4,12 +4,12 @@
 
 Since 2026-11-25. The Q&A window on the reading page speaks only [ACP](https://agentclientprotocol.com/protocol/overview) (Agent Client Protocol): the browser connects over
 WebSocket to the backend's bridge, and the bridge starts an agent subprocess (stdio, one JSON-RPC 2.0 message per line) and relays in both directions. Contract `ai-agents.v1`
-(`@retainpdf/contracts/ai-agents`). For design and trade-offs see [Backend ACP bridge and built-in agent](../../ops/planning/reader-ask/20261125-后端ACP桥和自带agent.md);
-for local agents now coming from the official ACP registry see [Official ACP registry](../../ops/planning/reader-ask/20261126-ACP官方登记表.md);
-for the backend installing local agents on the user's behalf (the desktop edition installs the pi and Claude Code adapters by default; since 2026-12-02 OpenCode is installed first) see [Default installation of local agents](../../ops/planning/reader-ask/20261126-本机agent默认安装.md),
-[Use OpenCode by default (backend)](../../ops/planning/reader-ask/20261202-阅读页提问默认用OpenCode-后端.md).
+(`@retainpdf/contracts/ai-agents`). For design and trade-offs see [Backend ACP bridge and built-in agent](../../ops/planning/reader-ask/20261125-Backend-ACP-Bridge-and-Built-in-Agent.md);
+for local agents now coming from the official ACP registry see [Official ACP registry](../../ops/planning/reader-ask/20261126-ACP-Official-Registry.md);
+for the backend installing local agents on the user's behalf (the desktop edition installs the pi and Claude Code adapters by default; since 2026-12-02 OpenCode is installed first) see [Default installation of local agents](../../ops/planning/reader-ask/20261126-Install-Local-Agent-by-Default.md),
+[Use OpenCode by default (backend)](../../../../../docs/ops/planning/reader-ask/20261202-阅读页提问默认用OpenCode-后端.md).
 
-For the second built-in agent, built with pi (`retainpdf-pi`), see [RetainPDF plus pi](../../ops/planning/reader-ask/20261126-RetainPDF加pi.md).
+For the second built-in agent, built with pi (`retainpdf-pi`), see [RetainPDF plus pi](../../ops/planning/reader-ask/20261126-RetainPDF-Add-pi.md).
 
 ## Which agents are available: `GET /api/v1/ai/agents`
 
@@ -123,11 +123,11 @@ an old version in the install directory is replaced with the snapshot's version.
   `anthropic`), `thinking`, `credential_ref` (required, a reference of the `translation_api_key` kind in the credential store; plaintext keys are not accepted).
 - Built-in agents reading the book (since 2026-11-25): additionally pass `job_id` — the job number the reading page is reading, the one used to open the reading page (given by `/documents/{id}/reading`;
   the virtual job `merged-…` of a merged reading also works). With it, the agent reads the book from the backend itself (nearby context is fetched by code; tools are given to the model only when the question carries no text, see "Built-in agents reading the book" below);
-  without it, as before, it relies only on the context attached to the question. Only letters, digits and `-_.:` are allowed, otherwise `400`; no such job `404`; in multi-user mode it must be your own (otherwise `403`). `retainpdf-pi` uses it like `retainpdf`. Since 2026-11-29 local agents look at it too: every agent's control session is bound to this book ([AI control tree](./03-AI控制树.md)); it is what local agents read through `retainpdf mcp`, and without it there is no `/book`.
+  without it, as before, it relies only on the context attached to the question. Only letters, digits and `-_.:` are allowed, otherwise `400`; no such job `404`; in multi-user mode it must be your own (otherwise `403`). `retainpdf-pi` uses it like `retainpdf`. Since 2026-11-29 local agents look at it too: every agent's control session is bound to this book ([AI control tree](../../../../../docs/api/16-AI/03-AI控制树.md)); it is what local agents read through `retainpdf mcp`, and without it there is no `/book`.
 - Which conversation the built-in Python agent continues (since 2026-11-26): additionally pass `conversation_id` (a number from `/ai/ask-conversations`; only letters, digits and `-_.:`, otherwise `400`);
-  when opening the session the agent fetches the memory and the last few turns from the backend itself, see "How the built-in agent uses it" in [Main conversation and memory](./02-主对话和记忆.md). `retainpdf-pi` and local agents ignore it.
+  when opening the session the agent fetches the memory and the last few turns from the backend itself, see "How the built-in agent uses it" in [Main conversation and memory](02-Main%20Conversation%20and%20Memory.md). `retainpdf-pi` and local agents ignore it.
 - Additional requirements for local agents: the handshake's `Host` is `localhost` or a loopback address, and there is no `Forwarded` / `X-Forwarded-*`.
-- Each connection registers a control session in the AI control tree (2026-11-29): the token goes into the agent process's environment variable `RETAINPDF_CONTROL_SESSION` and into the `env` of the `retainpdf mcp` added to `session/new`, and is revoked when the connection drops; the book-reading, memory and translation-editing tools of all three kinds of agent are forwarded to `/ai/control/*`, see [AI control tree](./03-AI控制树.md).
+- Each connection registers a control session in the AI control tree (2026-11-29): the token goes into the agent process's environment variable `RETAINPDF_CONTROL_SESSION` and into the `env` of the `retainpdf mcp` added to `session/new`, and is revoked when the connection drops; the book-reading, memory and translation-editing tools of all three kinds of agent are forwarded to `/ai/control/*`, see [AI control tree](../../../../../docs/api/16-AI/03-AI控制树.md).
   What is started is the command installed in the install directory (since 2026-11-26, preferred) or the one found on PATH, with arguments and environment variables from the snapshot (e.g. Factory Droid gets `DROID_DISABLE_AUTO_UPDATE=true`), added on top of the inherited environment.
 - Anything that fails before the handshake returns an HTTP error and does not upgrade: unknown agent (not in the snapshot, not listed, cannot be started on this platform), not installed, or the `job_id` job does not exist `404`; local agents disabled or failing the checks above `403`;
   malformed model configuration, credential or `job_id` `400`; not authenticated `401`.
@@ -148,7 +148,7 @@ The backend starts it with `python -m retainpdf_ask_agent` (`backend/ask-agent`,
 (`RETAIN_ASK_MODEL`, `RETAIN_ASK_BASE_URL`, `RETAIN_ASK_API_PROTOCOL`, `RETAIN_ASK_THINKING`, `RETAIN_ASK_API_KEY`).
 
 - `initialize`: `promptCapabilities.image = true` (screenshots of scanned pages), `embeddedContext = true`; `loadSession = false` (the database is the source of truth; continuing relies on the handshake's `conversation_id`).
-  Since 2026-11-26 it also reports `agentCapabilities._meta.retainpdf = {selection, memory, conversation}`, see [Main conversation and memory](./02-主对话和记忆.md).
+  Since 2026-11-26 it also reports `agentCapabilities._meta.retainpdf = {selection, memory, conversation}`, see [Main conversation and memory](02-Main%20Conversation%20and%20Memory.md).
 - Content blocks accepted by `session/prompt`: `text`, `image` (png / jpeg / webp / gif), `resource` (embedded text), `resource_link` (only mentioned as text).
 - The answer is streamed as it arrives: thinking as `agent_thought_chunk` (the thinking text the model provides), body as `agent_message_chunk`; at the end one `usage_update` is sent:
 
@@ -304,7 +304,7 @@ Tools (all read-only and coarse-grained, one call is enough):
 
 The second built-in agent: like `retainpdf` it uses the model from the settings and the same handshake parameters (`model`, `base_url`, `api_protocol`, `thinking`, `credential_ref`,
 `job_id`), and the book-reading endpoints, material, tools, prompts and 4-round limit are all the same; the difference is that the agent framework is the locally installed [pi](https://github.com/earendil-works/pi),
-and the user can modify the extension under `backend/pi-agent/` (TS, no compilation needed). For the plan and tests see [RetainPDF plus pi](../../ops/planning/reader-ask/20261126-RetainPDF加pi.md).
+and the user can modify the extension under `backend/pi-agent/` (TS, no compilation needed). For the plan and tests see [RetainPDF plus pi](../../ops/planning/reader-ask/20261126-RetainPDF-Add-pi.md).
 
 - **What must be installed**: local `pi-acp` and `pi` (`npm install -g @earendil-works/pi-coding-agent pi-acp`, requires Node ≥ 22.19; pi at least 1.1.0).
   "Installed or not" is judged the same way as for `pi-acp` in the local agent list. If not installed, `available: false`, `reason` says what is missing, and `install` gives the install command.
@@ -336,8 +336,8 @@ and the user can modify the extension under `backend/pi-agent/` (TS, no compilat
 
 ## Sources in answers
 
-Since 2026-11-30 (plan: [Sentence-precise sources in answers](../../ops/planning/reader-ask/20261130-回答精确到句的出处.md)). Agents reading the book through the control tree
-(all three kinds, see [AI control tree](03-AI控制树.md)) get source text with `⟨n⟩` before each sentence, and the end of the tool result teaches them how to write sources:
+Since 2026-11-30 (plan: [Sentence-precise sources in answers](../../../../../docs/ops/planning/reader-ask/20261130-回答精确到句的出处.md)). Agents reading the book through the control tree
+(all three kinds, see [AI control tree](../../../../../docs/api/16-AI/03-AI控制树.md)) get source text with `⟨n⟩` before each sentence, and the end of the tool result teaches them how to write sources:
 
 | Notation | Refers to |
 |---|---|
@@ -346,12 +346,12 @@ Since 2026-11-30 (plan: [Sentence-precise sources in answers](../../ops/planning
 | `[[p012-b0003]]` | the whole paragraph (formulas, tables, figures and one-sentence paragraphs are cited this way) |
 
 - The paragraph number is the block number in square brackets in the tool result; sentence numbers start at 1; several sources are written side by side.
-- The frontend renders them as superscripts: on hover it uses [`reader/citations`](../12-阅读/01-阅读接口.md#出处readercitations) to look up those sentences' source text, box on the page and translation, and clicking jumps there.
+- The frontend renders them as superscripts: on hover it uses [`reader/citations`](../12-Reading/01-Reading%20API.md#出处readercitations) to look up those sentences' source text, box on the page and translation, and clicking jumps there.
   If nothing is found (the model wrote a wrong number), it is shown as ordinary text.
 - **The rule is in the prompts** (added 2026-11-30): the built-in agent's `ask_system.txt`, `ask_tools.txt` (pi reads the same file), and the instructions `retainpdf mcp` gives local agents all say
   「用到书的内容在句末写 `[[段号#句号]]`，不要只写（第 12 页）」 ("When using content from the book, write `[[paragraph#sentence]]` at the end of the sentence; do not write only (page 12)"). Previously it was only mentioned at the end of book-reading results, while the system prompt told it to write 「（第 12 页）」 ("(page 12)"), so the model followed the system prompt and wrote page numbers.
 - **"Material given first" also carries sentence numbers**: the context the built-in agent and pi attach automatically before each question (「RetainPDF 从书里取的……」 ("What RetainPDF took from the book …")) is assembled by them, not through the control tree;
-  in control mode they additionally fetch [`reader/sentences`](../12-阅读/01-阅读接口.md#切句位置readersentences) (the sentence-split positions of each block's source text, one copy in the backend) to mark the source text with `⟨n⟩`,
+  in control mode they additionally fetch [`reader/sentences`](../12-Reading/01-Reading%20API.md#切句位置readersentences) (the sentence-split positions of each block's source text, one copy in the backend) to mark the source text with `⟨n⟩`,
   followed by the same sentence on how to write sources. If the positions cannot be fetched, nothing is marked, and answering works as before.
 - Without a control session, falling back to the old tools, neither the book-reading results nor the attached context carry sentence numbers or the sentence on how to write sources; the prompts still tell it to write `[[paragraph number]]` (block numbers are always there).
 - Answers are stored in the conversation record as-is; if the sentence-splitting rules get a new version later, the version will be recorded in the message (currently there is only `sentences.v1`).
@@ -360,8 +360,8 @@ Since 2026-11-30 (plan: [Sentence-precise sources in answers](../../ops/planning
 
 Answers are Markdown as usual; where hands-on interaction is needed, an ```` ```openui-lang ```` code block is inserted (the frontend also accepts ```` ```openui ````), containing a
 [OpenUI Lang](https://github.com/thesysdev/open-intelligent-ui) program, which the question window renders as an interactive interface (sliders, flashcards, charts, diagrams …).
-**Always on**, no handshake parameter needed; the same for all three kinds of agent. Requirements: [Layered prompts for interactive blocks](../../ops/planning/reader-ask/20261126-互动块分层提示词.md);
-backend implementation: [Interactive blocks backend implementation](../../ops/planning/reader-ask/20261126-互动块后端实现.md).
+**Always on**, no handshake parameter needed; the same for all three kinds of agent. Requirements: [Layered prompts for interactive blocks](../../ops/planning/reader-ask/20261126-Interactive-Block-Layered-Prompts.md);
+backend implementation: [Interactive blocks backend implementation](../../ops/planning/reader-ask/20261126-Interactive-Block-Backend-Implementation.md).
 
 **Layered instructions**: the frontend generates the two files in `contracts/openui/` from the component library (generated by the frontend, read-only for the backend). The `intro` of `ask-openui-prompt.v1.json` is
 **L0** (about 450 tokens: when it is worth writing one, how to wrap it, fetch instructions first and check afterwards, a table of contents of the sections that can be fetched), **included in every session**; `sections` are 17 sections of instructions
@@ -404,11 +404,11 @@ The Docker image includes the two files and the checker with its dependencies in
 
 ## Q&A records: `/api/v1/documents/{document_id}/ask-threads`
 
-> Since 2026-11-26 **kept read-only**: new Q&A goes into the global main conversation ([Main conversation and memory](./02-主对话和记忆.md)) and is no longer written here; old records are not migrated, and this group of endpoints is kept as it is.
+> Since 2026-11-26 **kept read-only**: new Q&A goes into the global main conversation ([Main conversation and memory](02-Main%20Conversation%20and%20Memory.md)) and is no longer written here; old records are not migrated, and this group of endpoints is kept as it is.
 
 Since 2026-11-25 (step 3, database v39). Each question is stored per book — a "?" on a page of the book: where it was asked (anchor), which agent was used, the ACP session number, and the Q&A.
 Contract `ask-threads.v1` (`@retainpdf/contracts/ask-threads`). Deleted together with the book; not synced to other devices. Design:
-[Step 3: Q&A records](../../ops/planning/reader-ask/20261125-第3步：问答记录.md).
+[Step 3: Q&A records](../../ops/planning/reader-ask/20261125-Step-3-QA-History.md).
 
 | Method | Address | Request | Returns |
 |---|---|---|---|

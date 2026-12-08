@@ -50,22 +50,22 @@ X-Request-ID: 3f9c2a7d1b4e8a60
   `CONFLICT`, `EVENT_CURSOR_EXPIRED` (`410`), `PAYLOAD_TOO_LARGE`, `UNSUPPORTED_MEDIA_TYPE`,
   `TOO_MANY_REQUESTS`, `BAD_GATEWAY`, `SERVICE_UNAVAILABLE`, `INTERNAL`, plus each endpoint's own codes (`CREDENTIAL_IN_USE`,
   `DOCUMENT_TITLE_CHANGED`, `TRANSLATION_REVISION_CONFLICT`……). `UNPROCESSABLE_ENTITY` (top-level `42200`) no longer appears since 2026-11-24:
-  wrong request body types or fields uniformly return `400 BAD_REQUEST`, see [Malformed request body (400)](02-认证与错误.md#请求体写错400).
+  wrong request body types or fields uniformly return `400 BAD_REQUEST`, see [Malformed request body (400)](02-Authentication%20and%20Errors.md#请求体写错400).
 - `error.http_status`: the same as the HTTP status code.
 - `error.details`: additional information; `{}` when there is none. The most common entry is `reason`: a stable lower-case reason within the same `error.code` (`job_active`,
-  `not_ready`, `queue_full`, `restore_in_progress`……); the values for each endpoint are in [Authentication and Errors](02-认证与错误.md#机器可读原因errordetailsreason).
+  `not_ready`, `queue_full`, `restore_in_progress`……); the values for each endpoint are in [Authentication and Errors](02-Authentication%20and%20Errors.md#机器可读原因errordetailsreason).
 - The error envelope has **no** `data` (exception: the `503` from `GET /ready` when not ready still carries the full readiness view, see Authentication and Errors).
 - `500`: `message` is `internal server error (ref <error_id>)`, and `error.details.error_id` is the same ID; the actual cause goes only into the server log
   (the log carries this `error_id`) and is not returned to the caller.
 - Every response (success and error alike) carries the response header `X-Request-ID`; when reporting a problem, give it together with the `error_id`, see
-  [Request ID](02-认证与错误.md#请求编号).
+  [Request ID](02-Authentication%20and%20Errors.md#请求编号).
 
 **How clients should branch**: look at `error.code` (a string) and `error.details.reason`, plus the HTTP status code. Do not look at the top-level `code`, and do not branch on whether it is a number
 or a string: it is kept only for compatibility with old callers.
 
 ### Type of the top-level `code`
 
-Decided 2026-11-24 (item 12, see [Type of the top-level code](../../ops/planning/api-reorg/20261124-请求体错误统一回400.md#第-12-条顶层-code-的类型)):
+Decided 2026-11-24 (item 12, see [Type of the top-level code](../../ops/planning/api-reorg/20261124-standardize-invalid-request-bodies-to-return-400.md#第-12-条顶层-code-的类型)):
 
 - **Existing behavior does not change.** For most errors the top-level `code` is a number ("HTTP status × 100"); the few kinds in the table below are strings, and clients already using them can still read them.
 - **Clients make branching decisions on `error.code` and `error.details.reason`**, not on the top-level `code`, and even less on its type.
@@ -79,7 +79,7 @@ Places where the top-level `code` is a string (the variants with `code: &'static
 | `OcrArtifactReuse` | Creating a job that reuses an OCR result: `POST /jobs`, `POST /documents/{document_id}/translate` (with `source.artifact_job_id`) | `OCR_JOB_NOT_FOUND`, `OCR_JOB_NOT_SUCCEEDED`, `OCR_ARTIFACT_MISSING`, `OCR_ARTIFACT_NOT_REUSABLE`, `OCR_PAGE_COVERAGE_MISMATCH` | Same; additionally carries top-level `reason` and `can_fallback_to_ocr` (also in `error.details`) |
 | `CredentialReference` | Credential vault `/api/v1/credentials…`, and fetching credentials by `credential_ref` when creating a job | `CREDENTIAL_IN_USE`, `CREDENTIAL_KIND_MISMATCH`, `CREDENTIAL_NOT_FOUND`, `CREDENTIAL_PROVIDER_MISMATCH`, `CREDENTIAL_REF_INVALID`, `CREDENTIAL_REF_NOT_FOUND`, `CREDENTIAL_REVISION_CONFLICT`, `CREDENTIAL_VAULT_REVISION_CONFLICT`, `CREDENTIAL_VAULT_UNAVAILABLE` | Same |
 | `LiveTranslation` | Watch-while-translating `GET /jobs/{job_id}/progress/layout`, `progress/pages/{page}` | `LIVE_TRANSLATION_LAYOUT_NOT_READY`, `LIVE_TRANSLATION_PAGE_NOT_COMMITTED`, `LIVE_TRANSLATION_LAYOUT_INVALID`, `LIVE_TRANSLATION_SNAPSHOT_INVALID`, `LIVE_TRANSLATION_SNAPSHOT_UNAVAILABLE`, `LIVE_TRANSLATION_EVENT_INVALID` | Same |
-| `DocumentMetadata` | Book metadata suggestions `/documents/{document_id}/metadata-suggestions…` | `DOCUMENT_METADATA_*`, `DOCUMENT_TITLE_*`, `DOCUMENT_REVISION_CONFLICT`, `OCR_JOB_NOT_FOUND` (full table in [Authentication and Errors](02-认证与错误.md#书的元数据建议的原因)) | Usually the same; **exception**: top-level `OCR_JOB_NOT_FOUND` corresponds to `error.code = "DOCUMENT_METADATA_JOB_NOT_FOUND"` |
+| `DocumentMetadata` | Book metadata suggestions `/documents/{document_id}/metadata-suggestions…` | `DOCUMENT_METADATA_*`, `DOCUMENT_TITLE_*`, `DOCUMENT_REVISION_CONFLICT`, `OCR_JOB_NOT_FOUND` (full table in [Authentication and Errors](02-Authentication%20and%20Errors.md#书的元数据建议的原因)) | Usually the same; **exception**: top-level `OCR_JOB_NOT_FOUND` corresponds to `error.code = "DOCUMENT_METADATA_JOB_NOT_FOUND"` |
 | `TranslationRevision` | Editing a single translation `PATCH /jobs/{job_id}/translations/{item_id}` | `TRANSLATION_REVISION_REJECTED` (400; 422 before 2026-11-25), `TRANSLATION_REVISION_CONFLICT` (409) | Same |
 | `Account` | Accounts, login, invitations, administrators, platform settings, page quota (multi-user edition, no longer maintained since 2026-10-16) | `INVALID_CREDENTIALS`, `ACCOUNT_DISABLED`, `ACCOUNT_DELETED`, `TOO_MANY_ATTEMPTS`, `USERNAME_TAKEN`, `WEAK_PASSWORD`, `INVITE_*`, `PAGE_QUOTA_EXCEEDED`, `INVALID_*`…… | Same |
 
@@ -108,13 +108,13 @@ or request body content are returned (merged in 2026-11-24 from `backend/api/doc
 | Wrong path parameter type | 400 | `40000` | `BAD_REQUEST` | `invalid path parameters` |
 | Multipart request malformed from the start | 400 | `40000` | `BAD_REQUEST` | `invalid multipart request` |
 
-Multipart file fields count bytes as they are received and do not trust `Content-Length`; exceeding the limit is still `413` `PAYLOAD_TOO_LARGE`; for the limits see [Limits](04-限制.md).
+Multipart file fields count bytes as they are received and do not trust `Content-Length`; exceeding the limit is still `413` `PAYLOAD_TOO_LARGE`; for the limits see [Limits](04-Limits.md).
 
 Unregistered `/api/...` addresses return `404` (`code: 40400`, `error.code: NOT_FOUND`, `message: "route not found"`). A registered address used with the wrong method:
 authentication runs first as usual, and a request that fails it gets the authentication error; one that passes gets `405` (`code: 40500`, `error.code: METHOD_NOT_ALLOWED`, `message: "method not allowed"`),
 with the `Allow` header supplied by the framework.
 
-A failed job run (`status=failed`) is not an HTTP error; the reason for the failure is in the structured failure information in the job details, see [Failure structure](../08-调试诊断/01-失败结构.md).
+A failed job run (`status=failed`) is not an HTTP error; the reason for the failure is in the structured failure information in the job details, see [Failure structure](../08-Debugging%20and%20Diagnostics/01-Failure%20Structure.md).
 
 The model executor's three internal endpoints (`/api/v1/internal/model/…`) return bare JSON on success, without the `{code, message, data}` wrapper; errors still use the envelope above.
 
@@ -136,6 +136,6 @@ These endpoints return file streams directly, without the JSON wrapper:
 
 The old addresses (`/jobs/{job_id}/pdf`, `/pdf/side-by-side`, `/cover`, `/thumbnail`, `/preview/pages/{page}`,
 `/markdown?raw=true`, `/markdown/images/{path}`, `/download`, `/artifacts/{artifact_key}`) were removed on 2026-10-18;
-for the mapping see [Download overview](../07-产物下载/01-下载总览.md).
+for the mapping see [Download overview](../07-Artifact%20Downloads/01-Download%20Overview.md).
 
 When the frontend downloads files it should go by the HTTP status and `Content-Type`, and not parse the response as JSON.

@@ -8,8 +8,8 @@ Since 2026-11-24 this page merges section 11 of `docs/core/api/index.md` and the
 
 | Endpoint | Description |
 |---|---|
-| `GET /api/v1/providers/ocr` | OCR provider list, not paginated; see [OCR provider list](../03-OCR/01-provider列表.md) |
-| `GET /api/v1/providers/error-codes` | Provider error code catalogue (2026-11-23); see [Provider error codes](03-服务商错误码.md) |
+| `GET /api/v1/providers/ocr` | OCR provider list, not paginated; see [OCR provider list](../03-OCR/01-Provider%20List.md) |
+| `GET /api/v1/providers/error-codes` | Provider error code catalogue (2026-11-23); see [Provider error codes](03-Provider%20Error%20Codes.md) |
 | `POST /api/v1/providers/mineru/validate-token` | Check a MinerU token |
 | `POST /api/v1/providers/paddle/validate-token` | Check a Paddle token |
 | `POST /api/v1/providers/deepseek/validate-token` | Check the key of the translation API (the request body may carry `base_url`, `model`, `api_protocol`; the address keeps its old name) |
@@ -22,7 +22,7 @@ In multi-user mode, everything in this group except `providers/ocr` and `provide
 ## Checks and balance
 
 Four endpoints, all `POST` and `admin` (in single-machine mode that is the local user); they are foreground requests where the user has clicked a "检测" (Check) button and is waiting for the result. Requests and responses have the contract
-[`provider-probes.v1`](../../../contracts/provider-probes.v1.schema.json) (2026-11-24; calling functions `validateMineruToken`, `validatePaddleToken`,
+[`provider-probes.v1`](../../../../../contracts/provider-probes.v1.schema.json) (2026-11-24; calling functions `validateMineruToken`, `validatePaddleToken`,
 `validateDeepSeekToken`, `queryDeepSeekBalance`):
 
 | Endpoint | Request body fields | Returns |
@@ -212,7 +212,7 @@ The validation endpoints use a client separate from the one for real job runs (t
 
 ## 8. Fetching the translation API's model list (2026-11-19)
 
-`POST /api/v1/providers/translation/models` (admin; contract [`translation-providers.v1`](../../../contracts/translation-providers.v1.schema.json), calling function `listTranslationProviderModels`). Used by 「从服务商拉取」 ("Fetch from provider") for models in the settings: the browser cannot call the provider directly (CORS, and the key must not be sent out),
+`POST /api/v1/providers/translation/models` (admin; contract [`translation-providers.v1`](../../../../../contracts/translation-providers.v1.schema.json), calling function `listTranslationProviderModels`). Used by 「从服务商拉取」 ("Fetch from provider") for models in the settings: the browser cannot call the provider directly (CORS, and the key must not be sent out),
 so the backend performs one `GET {base_url}/models` on its behalf. The key is not stored after use and not echoed back.
 
 Request (`deny_unknown_fields`):
@@ -262,7 +262,7 @@ everything else `provider_error`), and `summary` becomes 「服务商说这个 K
 
 ## 9. Asking the model once with the translation API configuration, optionally with images (2026-11-22)
 
-`POST /api/v1/providers/translation/ask` (admin; contract [`translation-providers.v1`](../../../contracts/translation-providers.v1.schema.json), calling function
+`POST /api/v1/providers/translation/ask` (admin; contract [`translation-providers.v1`](../../../../../contracts/translation-providers.v1.schema.json), calling function
 `askTranslationProviderModel`). For the frontend, debugging and the future table-layout agent: the browser cannot call the provider directly, so the backend sends one chat request on its behalf. The key is not stored after use and not echoed back.
 Implemented in `backend/packages/retainpdf-providers/src/provider_probe/ask.rs`.
 
@@ -321,8 +321,8 @@ These endpoints are "pre-flight validation". If authentication problems still oc
 these endpoints catch problems before submission, and failure diagnosis provides the fallback attribution during the run.
 
 Upstream error codes of each provider (meaning, hint for the user, how we handle them at runtime, and whether they match the official descriptions) have a separate catalogue endpoint `GET /api/v1/providers/error-codes`
-(2026-11-23, signed, contract `provider-error-codes.v1`); see [Provider error codes endpoint](03-服务商错误码.md),
+(2026-11-23, signed, contract `provider-error-codes.v1`); see [Provider error codes endpoint](03-Provider%20Error%20Codes.md),
 [Provider error codes](../../reference/error-codes/README.md). The probe endpoints used to report every 429 as 「可用（当前被限流）」 ("usable (currently rate-limited)"); since 2026-11-23 they are separated by business code (section 3.1);
 the corresponding gap on the runtime translation side is still recorded in the catalogue.
 
-For the plan and trade-offs see [Provider probing and usage](../../ops/planning/api-reorg/20261022-服务商探测与用量.md).
+For the plan and trade-offs see [Provider probing and usage](../../ops/planning/api-reorg/20261022-provider-probing-and-usage.md).

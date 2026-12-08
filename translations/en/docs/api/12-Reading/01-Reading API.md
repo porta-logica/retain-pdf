@@ -79,8 +79,8 @@ Regions and metadata are optional overlays. If retrieval fails, the already open
 
 ## Citations: `reader/citations`
 
-Since 2026-11-30 (plan [Sentence-precise citations in answers](../../ops/planning/reader-ask/20261130-回答精确到句的出处.md)). For a citation written in an AI answer,
-`[[p012-b0003#2]]` (see [Reader page questions](../16-AI/01-阅读页提问.md#回答里的出处)), the frontend uses this endpoint when drawing the floating card to look up those sentences' original text, their position on the page and the translation. Contract
+Since 2026-11-30 (plan [Sentence-precise citations in answers](../../../../../docs/ops/planning/reader-ask/20261130-回答精确到句的出处.md)). For a citation written in an AI answer,
+`[[p012-b0003#2]]` (see [Reader page questions](../16-AI/01-Ask%20Questions%20on%20the%20Reading%20Page.md#回答里的出处)), the frontend uses this endpoint when drawing the floating card to look up those sentences' original text, their position on the page and the translation. Contract
 `reader-data.v1`'s `ReaderCitationsView`, `client_name: getReaderCitations`.
 
 ```http

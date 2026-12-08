@@ -2,19 +2,19 @@
 
 # Asking questions on the reader page (ACP)
 
-Added 2026-11-25. For the plan and the user's decisions see [Asking questions on the reader page](../../ops/planning/reader-ask/20261125-阅读页提问.md); the backend half (ACP bridge, built-in agent) is in the backend document in the same directory.
+Added 2026-11-25. For the plan and the user's decisions see [Asking questions on the reader page](../../ops/planning/reader-ask/20261125-Ask-Questions-in-Reader.md); the backend half (ACP bridge, built-in agent) is in the backend document in the same directory.
 
 ## Entry points
 
-Since 2026-11-26 the ask window is attached to one main conversation (endpoint [Main conversation and memory](../../api/16-AI/02-主对话和记忆.md), plan
-[Main conversation, side conversations and memory](../../ops/planning/reader-ask/20261126-主对话副对话和记忆.md)): it is no longer "one window per spot in the book"; you can switch agents and keep talking,
-and each question carries its own source. Since 2026-11-27 there is **one main conversation per book** ([Main conversation per book](../../ops/planning/reader-ask/20261127-主对话按书分.md)):
+Since 2026-11-26 the ask window is attached to one main conversation (endpoint [Main conversation and memory](../../api/16-AI/02-Main%20Conversation%20and%20Memory.md), plan
+[Main conversation, side conversations and memory](../../../../../docs/ops/planning/reader-ask/20261126-主对话副对话和记忆.md)): it is no longer "one window per spot in the book"; you can switch agents and keep talking,
+and each question carries its own source. Since 2026-11-27 there is **one main conversation per book** ([Main conversation per book](../../../../../docs/ops/planning/reader-ask/20261127-主对话按书分.md)):
 opening fetches this book's one (`conversations.main(documentId)`, the request body carries `document_id`; with no book it is the global one); switching books within the same reader page clears the window and fetches the new book's;
 user-level memory is still shared by all books.
 
 - Right-click on a book page: one extra row above the row of pens. With no text selected it is 「在这里提问」 ("Ask here") (asks about the block under the mouse; if no block is recognized, asks about this position on this page); with text on the book page selected it is 「问这段」 ("Ask about this passage").
 - Press `?` with text on the book page selected: same as 「问这段」 ("Ask about this passage"). With no text selected, `?` is still the keyboard-shortcut help (ask gets it first in the capture phase and only intercepts it when text is selected).
-- Selecting and hovering **pop up nothing** ([the selection floating bar was removed twice before](../../ops/planning/reader-ask/20261125-阅读页提问.md)). While the window is open, selecting text on the book page
+- Selecting and hovering **pop up nothing** ([the selection floating bar was removed twice before](../../ops/planning/reader-ask/20261125-Ask-Questions-in-Reader.md)). While the window is open, selecting text on the book page
   only updates the source strip above the input box (「第 56 页 · 选中 37 字」 ("Page 56 · 37 characters selected"), × removes it, clicking opens the quoted passage); it is cleared once sent, so the same passage is never attached twice.
 - If the host does not provide a `ReaderAskPort`, none of these entry points exist. The web host (`frontend/web/src/features/reader/domain/ask-port.ts`): demo mode provides a fake agent
   (`platform/mock/ask-agent.ts`); pages opened via LAN sharing get none (the desktop gateway blocks `/api/v1/ai`); everything else gets the real one:
@@ -39,7 +39,7 @@ it knows nothing about books or the reader page; its interface, directories and 
 | `packages/reader/src/ask/conversation-messages.ts` | Pure functions: position in the book → structured source; messages in the database → ask window (small tag on the question, side-conversation conclusion card, compaction point); a finished round → append request (question and answer together, idempotency key, `memory_ids`); identifies the answer for 「深挖」 ("Dig deeper") |
 | `packages/reader/src/ask/use-ask-conversation.ts` | Main conversation: on open fetches the main conversation and reads the latest 50 messages, 「看更早的」 ("See earlier") fetches further back; appends after each finished round (on `compaction_due` lets the backend compact); 「深挖」 ("Dig deeper") opens a side conversation, 「结束」 ("Finish") lets the backend write the conclusion; archives the main conversation |
 | `packages/reader/src/ask/use-ask-marks.ts`, `ReaderAskMarks.tsx`, `styles/ask-marks.css` | The "?" in the left margin of the book page: questions about this book in the main conversation (`GET /documents/{id}/ask-messages`, drawn at the top edge of the block asked about; clicking opens the main conversation), and those previously stored per book (clicking shows that one session read-only) |
-| `packages/reader/src/ask/ReaderAskExtension.tsx` | Ask as a built-in extension of the reader page (since 2026-11-27, [reader page contribution table](../../ops/planning/reader-redesign/20261127-阅读页贡献表.md)): registers the context-menu items, the per-page "?" and the shortcut descriptions in the contribution table; the ask window is drawn by itself; the reader page's main component no longer wires up ask directly |
+| `packages/reader/src/ask/ReaderAskExtension.tsx` | Ask as a built-in extension of the reader page (since 2026-11-27, [reader page contribution table](../../../../../docs/ops/planning/reader-redesign/20261127-阅读页贡献表.md)): registers the context-menu items, the per-page "?" and the shortcut descriptions in the contribution table; the ask window is drawn by itself; the reader page's main component no longer wires up ask directly |
 | `packages/reader/src/ask/use-reader-ask.tsx` | Ask wiring: context-menu items (the moment of the right-click counts), the `?` key, updating the source from the book page selection while the window is open, what a "?" click opens, the lazily loaded `ReaderAskPanel` |
 | `packages/reader/src/ask/ReaderAskPanel.tsx` | Connects all of the above to `AskWindow` from `@retainpdf/ask/window` (the title bar breadcrumb 「主对话 › 副对话」 ("Main conversation › Side conversation"), the side conversation's 「结束，带回结论」 ("Finish and bring back the conclusion")); **a separate chunk, loaded only on the first question** |
 | `web/src/features/reader/domain/ask-port.ts`, `ask-conversations-port.ts` | Host port: lists agents (`GET /api/v1/ai/agents`), builds the WebSocket address (api_key; built-in-type agents additionally carry the model configuration, credential reference, job_id, `conversation_id`) and passes it to `openAcpWebSocketSession` from `@retainpdf/ask/acp`; main conversation endpoints (compaction and side-conversation conclusions carry the model connection from the settings) |
@@ -91,7 +91,7 @@ Animation relies on `tw-animate-css` and `tw-shimmer` (`packages/ask/styles/tail
 
 Since 2026-11-26 answers can contain **interactive blocks** (OpenUI): ```` ```openui-lang ```` code blocks are drawn as hands-on UI, always on, with `Image` and YouTube removed (HtmlView kept);
 prompts are layered (the frontend generates `contracts/openui/`, the backend's `openui_spec` / `openui_check` teach the agent), see
-[the plan](../../ops/planning/reader-ask/20261126-互动块分层提示词.md) and [the ask window package's README](../../../frontend/packages/ask/README.md).
+[the plan](../../ops/planning/reader-ask/20261126-Interactive-Block-Layered-Prompts.md) and [the ask window package's README](../../../frontend/packages/ask/README.md).
 
 Since 2026-11-26 the ask window can **choose the model and thinking effort** (in the input box row, assistant-ui's ModelSelector): following ACP's `configOptions`, which local Claude Code and pi provide themselves;
 for RetainPDF's built-in-type agents the web port synthesizes a "model" option (the connections stored in the settings; after a switch, the next question reopens the session with the new connection, `builtinModelOption` in `ask-port.ts`);
@@ -142,13 +142,13 @@ it calls `view_page` of `retainpdf mcp` by itself to look at this page; this tim
 ## 2026-11-27 round of improvements
 
 The user pasted in seven points (entry too hidden, window not remembered, common questions only when empty, no way back to the translation after asking, having to take screenshots yourself to show images, selecting text overriding the source, archiving by accident); each was done,
-plan and trade-offs in [Seven improvements to the ask window](../../ops/planning/reader-ask/20261127-提问窗七处改进.md).
+plan and trade-offs in [Seven improvements to the ask window](../../../../../docs/ops/planning/reader-ask/20261127-提问窗七处改进.md).
 
 - **Entry**: the small ball in the bottom right gains 「提问」 ("Ask") (the ask extension's `toolbarItems`), which opens / closes this book's main conversation without a source; the user guide `frontend/web/guide/reader.md` gains 「问 AI」 ("Ask AI").
 - **Window remembered**: layout, floating position and size, docked-right width and the last agent used are remembered locally; **when docked right the book page makes room**: the contribution table's `reserveRight` hook,
   the reader page root node carries `--reader-right-inset`, and the book page, bottom bar and ball move left (on narrow screens, if the book page would end up under 480px, it doesn't make room).
   The same day this was changed so the book page area (`.reader-stage`) gives up `--reader-stage-right`; only one thing docks on the right: when the ask window docks right the Markdown panel closes, and when Markdown opens afterwards
-  the ask window goes back to floating (`dockTaken`), see [Book page area and one dock slot on the right](../../ops/planning/reader-redesign/20261127-书页区和右边一个停靠位.md).
+  the ask window goes back to floating (`dockTaken`), see [Book page area and one dock slot on the right](../../../../../docs/ops/planning/reader-redesign/20261127-书页区和右边一个停靠位.md).
 - **Common questions follow the source**: with a source attached and the input box empty, a row 「讲讲这段 / 式子怎么来的 / 译文准不准」 ("Explain this passage / How was this formula derived / Is the translation accurate") appears under the source; clicking asks directly about that spot.
 - **Edit this passage's translation**: when the question recognized a block, this book can be edited and this block can be edited, there is a button under the answer: it jumps to that block, opens the edit box and pre-fills the text selected in the answer
   (otherwise the last ```` ```译文 ```` (translation) code block); saving is still up to you. The reader page interface gains `editBlock(itemId, draft?)`.
@@ -170,16 +170,16 @@ for now the user has to select that passage in the answer themselves.
 - When a scanned page has no text, send the image of that block (when the agent `acceptsImages`).
 - Continuing the previous session on the agent side (ACP `session/load`, to be wired up once the backend enables it).
 - Follow-up suggestions (ACP `prompt_suggestions_update`), switching model / thinking effort (`config_option_update`, `session/set_model`), a list of questions for this book.
-- Whiteboard: answers go into a whiteboard afterwards ([with the PDF at the center](../../ops/planning/learning-system/20261125-以PDF为主体的提问白板笔记.md)).
+- Whiteboard: answers go into a whiteboard afterwards ([with the PDF at the center](../../ops/planning/learning-system/20261125-PDF-Centered-Questioning-Whiteboard-Notes.md)).
 
 ## 2026-11-27 title bar and 「谁来答」 ("Who answers")
 
-Tidied up from the user's point of view ([plan](../../ops/planning/reader-redesign/20261127-按使用者收拾提问窗标题栏和底栏.md)):
+Tidied up from the user's point of view ([plan](../../../../../docs/ops/planning/reader-redesign/20261127-按使用者收拾提问窗标题栏和底栏.md)):
 
 - The title bar keeps only 「主对话 ▾」 ("Main conversation ▾") (`ReaderAskConversationMenu`: 开个新对话、以前的对话、回主对话 (start a new conversation, earlier conversations, back to main conversation)), 「···」 (memory), dock, maximize, close.
   The former breadcrumb, the 「以前的对话」 ("Earlier conversations") icon, the 「归档」 ("Archive") icon, the agent picker and the plug were all folded away.
 - 「谁来答」 ("Who answers") lives only in the button in the input box: the popover has a row of agents at the top (clicking one that isn't installed gives the install command), and model and thinking below. Thinking with only two levels is drawn as a switch.
 - Entry: 「提问」 ("Ask") among the tools on the right of the bottom bar (first in line); the ball in the bottom right is gone.
 
-Since 2026-11-28 the reader page is a three-row shell ([plan](../../ops/planning/reader-redesign/20261128-三行壳层.md)): 「提问」 ("Ask") is in the right section of the top bar, 「截图」 ("Screenshot") in the right section of the bottom bar;
+Since 2026-11-28 the reader page is a three-row shell ([plan](../../../../../docs/ops/planning/reader-redesign/20261128-三行壳层.md)): 「提问」 ("Ask") is in the right section of the top bar, 「截图」 ("Screenshot") in the right section of the bottom bar;
 when the ask window docks right it leaves the top bar and bottom bar free above and below (`AskWindow`'s `dockInsets`), and the middle workspace row reserves an empty column of the same width for it.

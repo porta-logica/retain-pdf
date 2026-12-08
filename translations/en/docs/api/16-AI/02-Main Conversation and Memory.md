@@ -152,7 +152,7 @@ The `selection` in responses has only keys with values (`page` and `item_ids` ar
 {"memory_enabled": true, "confirm_agent_edits": true, "updated_at": null}
 ```
 
-`confirm_agent_edits` ("改译文前问我" ("Ask me before changing the translation"), since 2026-11-29, database v47): when the AI changes the translation through the [control tree](./03-AI控制树.md), it first asks the user via the ACP bridge; on by default.
+`confirm_agent_edits` ("改译文前问我" ("Ask me before changing the translation"), since 2026-11-29, database v47): when the AI changes the translation through the [control tree](../../../../../docs/api/16-AI/03-AI控制树.md), it first asks the user via the ACP bridge; on by default.
 After `PATCH {"confirm_agent_edits": false}` turns it off, changes are made directly (still recorded in the revision history and undoable); the user clicking "以后都不用问" ("Don't ask again") on the confirmation card also turns it off.
 
 - On by default; `updated_at` is `null` if never changed. `PATCH` changes only what is given (`{"memory_enabled": false}`); giving nothing returns the current settings; returns the whole updated settings.

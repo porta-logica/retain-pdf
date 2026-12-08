@@ -53,7 +53,7 @@ JSON schema definitions for individual fields are defined in the [`contracts/`](
 - [Stage Actions Overview](06-Stage%20Operations/01-stage-actions.md): Contract `job-actions.v1` (available actions, resume, cancel, retry, OCR ambiguity resolution).
 - [Retry Stage](06-Stage%20Operations/02-retry-stage.md)
 - [Resume, Cancel, and OCR Ambiguity Resolution](06-Stage%20Operations/03-Resume,%20Cancel,%20and%20OCR%20Ambiguity.md)
-- [Jobs submitted by AI: per-page quota, holding and approval](06-阶段操作/04-AI交的任务挂起和同意.md) (2026-12-02, `hold`, `POST …/actions/approve`)
+- [Jobs submitted by AI: per-page quota, holding and approval](06-Stage%20Operations/04-AI%20Job%20Holds%20and%20Approval.md) (2026-12-02, `hold`, `POST …/actions/approve`)
 - [Download Overview](07-Artifact%20Downloads/01-Download%20Overview.md)
 - [Failure Structure](08-Debugging%20and%20Diagnostics/01-Failure%20Structure.md): Contract `job-reports.v1` (failure reasons, quality health check card, checklist, translation diagnostics).
 - [Translation Debug API](08-Debugging%20and%20Diagnostics/02-translation-debug.md)
@@ -70,12 +70,12 @@ JSON schema definitions for individual fields are defined in the [`contracts/`](
 - [Metadata Suggestions](13-Library/03-Metadata%20Suggestions.md)
 - [Fonts and Runtime Resources](13-Library/04-Fonts%20and%20Runtime%20Resources.md)
 - [Book Folders](13-Library/05-Book%20Folders.md): `POST /book-folder/export`: Exports a book collection as Markdown for AI consumption (`<data directory>/books/`).
-- [Reader Notes](13-书库/06-阅读页笔记.md): `/documents/{document_id}/notes`: list, create, edit and delete (to the recycle bin) notes per book; each note is pinned to a spot on a book page; contract `reader-notes.v1` (2026-11-29).
+- [Reader Notes](13-Library/06-Reader-Notes.md): `/documents/{document_id}/notes`: list, create, edit and delete (to the recycle bin) notes per book; each note is pinned to a spot on a book page; contract `reader-notes.v1` (2026-11-29).
 - [Credentials](14-Credentials/01-Credentials.md): `/credentials`, contract `credentials.v1`.
 - [Multi-User Mode](15-Multi-User/01-Multi-User.md): Access permissions for website accounts, page limits, admin panel, platform settings (commercial version is deprecated, but the code remains).
 - [AI Question Answering and PDF Operations](16-AI/01-Ask%20Questions%20on%20the%20Reading%20Page.md): `/ai/agents` (list agents), `/ai/agents/{id}/acp` (ACP bridge via WebSocket), contract `ai-agents.v1`. Question and answer history: `/documents/{document_id}/ask-threads`, contract `ask-threads.v1`.
-- [Main Conversation and Memory](16-AI/02-主对话和记忆.md): `/ai/ask-conversations`: the global main conversation, side conversations, append-only messages (each carrying its book and structured sources), context for starting a new session; `/ai/memories`: memories; contract `ask-conversations.v1` (2026-11-26).
-- [AI Control Tree](16-AI/03-AI控制树.md): `/ai/control/{tools,list,read,write,invoke}`, tools shared by the three kinds of agent (reading books, memory, editing translations); requires the control session token issued by the ACP bridge; editing translations asks the user via the bridge by default (2026-11-29).
+- [Main Conversation and Memory](16-AI/02-Main%20Conversation%20and%20Memory.md): `/ai/ask-conversations`: the global main conversation, side conversations, append-only messages (each carrying its book and structured sources), context for starting a new session; `/ai/memories`: memories; contract `ask-conversations.v1` (2026-11-26).
+- [AI Control Tree](../../../../docs/api/16-AI/03-AI控制树.md): `/ai/control/{tools,list,read,write,invoke}`, tools shared by the three kinds of agent (reading books, memory, editing translations); requires the control session token issued by the ACP bridge; editing translations asks the user via the bridge by default (2026-11-29).
 - [Details of Provider Key Verification](08-Debugging%20and%20Diagnostics/05-Provider%20Validation.md): Request body, possible `status` values for each provider; contract `provider-probes.v1`.
 - Login status: `GET /auth/session`, contract `auth-session.v1`. Upload endpoint: `POST /uploads`, return values: contract `uploads.v1` (as of November 24, 2026).
 
