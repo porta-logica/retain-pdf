@@ -867,6 +867,11 @@
       "source_blob": "2eac30611fb75be6db55c7bb33b3cdf8c231d111",
       "translated": "2026-12-03"
     },
+    "docs/api/00-接口目录/26-AI-控制树.md": {
+      "en": "docs/api/00-API Index/26-AI-Control Tree.md",
+      "source_blob": "a31e1362956705b2d193ca7a590d479f05abb415",
+      "translated": "2026-12-08"
+    },
     "docs/api/00-约定/01-响应格式.md": {
       "en": "docs/api/00-Conventions/01-Response Format.md"
     },
