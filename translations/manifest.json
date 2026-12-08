@@ -1677,6 +1677,11 @@
       "source_blob": "8e97e9a3a3b4ebc4ffc40ac0090c9edde350e510",
       "translated": "2026-12-08"
     },
+    "docs/ops/planning/ai-data-access/20261202-用户定：AI超额的任务挂起.md": {
+      "en": "docs/ops/planning/ai-data-access/20261202-User Defined - Suspending AI Overload Jobs.md",
+      "source_blob": "9d7a925c0abe1602093229c8f579066018fa6a34",
+      "translated": "2026-12-08"
+    },
     "docs/ops/planning/ai-data-access/README.md": {
       "en": "docs/ops/planning/ai-data-access/README.md",
       "source_blob": "56568fe2cb6ed65ed499909cd1ae3eb6bf25f163",
