@@ -3647,6 +3647,11 @@
       "source_blob": "b45d8734fbc1c72b003cfccd899e97231a6814e4",
       "translated": "2026-12-01"
     },
+    "docs/reference/ocr/PaddleOCR/异步 api使用.md": {
+      "en": "docs/reference/ocr/PaddleOCR/Using Asynchronous APIs.md",
+      "source_blob": "f32ebcca6e8001daf74b9bf23b9ade770e41ba97",
+      "translated": "2026-12-08"
+    },
     "docs/reference/ocr/PaddleOCR/错误码.md": {
       "en": "docs/reference/ocr/PaddleOCR/Error Codes.md",
       "source_blob": "180d65327f2f9ec3fdc3e2acf88ae852901b0d23",
