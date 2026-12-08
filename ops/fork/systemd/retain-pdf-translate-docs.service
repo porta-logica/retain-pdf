@@ -7,6 +7,6 @@ After=network-online.target
 [Service]
 Type=oneshot
 ExecStart=%h/.local/bin/retain-pdf-translate-docs
-# Up to ~10 documents, one Claude call each.
-TimeoutStartSec=90min
+# Up to 30 documents (plus stale ones) translated locally, one to several minutes each.
+TimeoutStartSec=8h
 Nice=10
