@@ -92,3 +92,6 @@ research/
 # IntelliJ IDEA project files
 /.idea/
 /.awb/
+
+# Fork: translations mirror upstream paths; upstream ignores every output/ folder (line 18), its translations must not be.
+!translations/**/output/

@@ -219,6 +219,9 @@ $CONVENTIONS"
     # Record and commit this file now, so a later failure cannot lose it.
     $STATUS --record "$path"
     git add translations
+    # An ignore rule must never drop a translation silently (upstream ignores every output/ folder, 2026-12-08).
+    git ls-files --error-unmatch "translations/en/$path_en" >/dev/null 2>&1 \
+      || fail "translations/en/$path_en is not added: a .gitignore rule hides it (git check-ignore -v shows which)"
     git commit -q -m "docs(translations): $mode $path" -m "Automatic translation job $DATE." \
       || fail "committing $path failed"
     done_files+=("$path")
