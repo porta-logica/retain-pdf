@@ -3665,8 +3665,8 @@
     },
     "frontend/desktop/requirements-desktop-macos.txt": {
       "en": "frontend/desktop/requirements-desktop-macos.txt",
-      "source_blob": "989e1369b4dfaf1c31af61a5bf7a7f8ea5872d8b",
-      "translated": "2026-12-01"
+      "source_blob": "50b1ea58ef1984fb2238e213c18ca68e47caf2a7",
+      "translated": "2026-12-08"
     },
     "frontend/desktop/requirements-desktop-posix.txt": {
       "en": "frontend/desktop/requirements-desktop-posix.txt",
