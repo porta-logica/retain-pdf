@@ -3675,8 +3675,8 @@
     },
     "frontend/desktop/requirements-desktop-windows.txt": {
       "en": "frontend/desktop/requirements-desktop-windows.txt",
-      "source_blob": "fc9f972c4eb219a541fb42da57745e8aa7fd0050",
-      "translated": "2026-12-01"
+      "source_blob": "7fd6032baa373df270e83713578e1ca0844bf116",
+      "translated": "2026-12-08"
     },
     "frontend/desktop/src/main/vendor/cordis/README.md": {
       "en": "frontend/desktop/src/main/vendor/cordis/README.md",
