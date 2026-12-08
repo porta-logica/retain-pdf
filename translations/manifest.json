@@ -387,6 +387,11 @@
       "source_blob": "c1d4017682272b080d595926e4ece3dd15d26185",
       "translated": "2026-12-08"
     },
+    "backend/pipeline/retainpdf_pipeline/render/output/tables/README.md": {
+      "en": "backend/pipeline/retainpdf_pipeline/render/output/tables/README.md",
+      "source_blob": "ef3c08ce613ea05389432b6c49487c5e635d4d7b",
+      "translated": "2026-12-08"
+    },
     "backend/pipeline/retainpdf_pipeline/render/pdf_structure_profile/README.md": {
       "en": "backend/pipeline/retainpdf_pipeline/render/pdf_structure_profile/README.md",
       "source_blob": "16f3a087276fa830d6d9447a1952cea7511584e7",
