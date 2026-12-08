@@ -1,40 +1,44 @@
 > English translation of [docs/api/08-调试诊断/05-服务商校验.md](../../../../../docs/api/08-调试诊断/05-服务商校验.md). The Chinese original is authoritative.
 
-# Service Provider Validation
+# Provider validation
 
-Starting November 24, 2026, this section merges content from `docs/core/api/index.md` (section 11) and the original `docs/core/rust_api/08-Provider validation interface.md` (which will only serve as a reference). The section number remains the same as the original, and references to "section 3" or "section 8" in the contract refer to this section.
+Since 2026-11-24 this page merges section 11 of `docs/core/api/index.md` and the former `docs/core/rust_api/08-Provider 校验接口.md` (which now only points here). Section numbers follow that former page; "section 3" and "section 8" in the contracts refer to this page.
 
-## API Overview
+## Endpoints at a glance
 
-| API Endpoint | Description |
+| Endpoint | Description |
 |---|---|
-| `GET /api/v1/providers/ocr` | List of OCR service providers (unpaginated). See [OCR Provider List](../03-OCR/01-Provider%20List.md) |
-| `GET /api/v1/providers/error-codes` | Directory of service provider error codes (updated November 23, 2026). See [Service Provider Error Codes](03-Provider%20Error%20Codes.md) |
-| `POST /api/v1/providers/mineru/validate-token` | Validate MinerU token |
-| `POST /api/v1/providers/paddle/validate-token` | Validate Paddle token |
-| `POST /api/v1/providers/deepseek/validate-token` | Validate DeepSeek translation API key (the request body can include `base_url`, `model`, and `api_protocol`, using the same endpoint name as before). |
-| `POST /api/v1/providers/deepseek/balance` | Check DeepSeek balance |
-| `POST /api/v1/providers/translation/models` | Retrieve the list of models from the translation API (updated November 19, 2026) |
-| `POST /api/v1/providers/translation/ask` | Query a model using the translation API configuration. Can include an image: up to 4 images, each with a maximum size of 4 MB. The request body has a maximum size of 24 MB (updated November 22, 2026). |
+| `GET /api/v1/providers/ocr` | OCR provider list, not paginated; see [OCR provider list](../03-OCR/01-provider列表.md) |
+| `GET /api/v1/providers/error-codes` | Provider error code catalogue (2026-11-23); see [Provider error codes](03-服务商错误码.md) |
+| `POST /api/v1/providers/mineru/validate-token` | Check a MinerU token |
+| `POST /api/v1/providers/paddle/validate-token` | Check a Paddle token |
+| `POST /api/v1/providers/deepseek/validate-token` | Check the key of the translation API (the request body may carry `base_url`, `model`, `api_protocol`; the address keeps its old name) |
+| `POST /api/v1/providers/deepseek/balance` | DeepSeek balance |
+| `POST /api/v1/providers/translation/models` | Fetch the model list from the translation API (2026-11-19) |
+| `POST /api/v1/providers/translation/ask` | Ask the model once using the translation API configuration, optionally with images: at most 4, 4 MB each, request body limit 24 MB (2026-11-22) |
 
-In multi-user mode, only administrators have access to these endpoints, except for `/providers/ocr` and `/providers/error-codes`.
+In multi-user mode, everything in this group except `providers/ocr` and `providers/error-codes` is admin-only.
 
-## Validation and Balance
+## Checks and balance
 
-These are four endpoints, all using the `POST` method. The `admin` parameter specifies the user (local user in single-machine mode). The frontend sends a request to these endpoints when a user clicks the "Validate" button, and the response is displayed on the frontend. The request and response formats are defined in the contract: [`provider-probes.v1`](../../../../../contracts/provider-probes.v1.schema.json) (updated November 24, 2026). This contract defines the functions `validateMineruToken`, `validatePaddleToken`, `validateDeepSeekToken`, and `queryDeepSeekBalance`):
+Four endpoints, all `POST` and `admin` (in single-machine mode that is the local user); they are foreground requests where the user has clicked a "检测" (Check) button and is waiting for the result. Requests and responses have the contract
+[`provider-probes.v1`](../../../contracts/provider-probes.v1.schema.json) (2026-11-24; calling functions `validateMineruToken`, `validatePaddleToken`,
+`validateDeepSeekToken`, `queryDeepSeekBalance`):
 
-| API Endpoint | Request Body Fields | Response |
+| Endpoint | Request body fields | Returns |
 |---|---|---|
-| `/api/v1/providers/mineru/validate-token` | `mineru_token` (required), `base_url`, `model_version` | Validation result (see section 3) |
+| `/api/v1/providers/mineru/validate-token` | `mineru_token` (required), `base_url`, `model_version` | Validation result (section 3 below) |
 | `/api/v1/providers/paddle/validate-token` | `paddle_token` (required), `base_url` | Validation result |
 | `/api/v1/providers/deepseek/validate-token` | `api_key` (required), `base_url`, `model`, `api_protocol` | Validation result |
-| `/api/v1/providers/deepseek/balance` | Same as above (only uses `api_key` and `base_url`) | Balance result (section 4) |
+| `/api/v1/providers/deepseek/balance` | Same as above (only `api_key` and `base_url` are used) | Balance result (section 4) |
 
-- If any unknown fields are present in the request body, a 400 error is returned (starting October 22, 2026). Previously, a misspelled `base_url` would silently use a default value, causing validation of a different provider. The fields sent by the frontend (`frontend/packages/api/src/providers.ts`) and CLI (`backend/cli/src/cmd/setup.rs`) are listed in the table above. The CLI recognizes all four fields when checking the balance.
-- If a required field is missing, a 400 error is returned (e.g., "mineru_token is required"). If the URL is invalid, a 400 error is also returned (section 5). In addition, connection failures, invalid keys, or provider errors will result in a 200 status code. The actual result is indicated in the `data.ok` and `data.status` fields.
-- The frontend waits for a maximum of 30 seconds (`PROVIDER_PROBE_TIMEOUT_MS`). The backend timeout should be shorter (see section 6).
+- **Unknown fields in the request body give 400** (since 2026-10-22; previously a misspelled `base_url` silently fell back to the default address and validated a different provider).
+  The fields sent by the frontend (`frontend/packages/api/src/providers.ts`) and the CLI (`backend/cli/src/cmd/setup.rs`) are all in the table above; all four fields the CLI sends when querying the balance are accepted.
+- An empty required field is also 400 (`mineru_token is required` and the like); a non-compliant address is 400 (section 5). Apart from that, connection failures, wrong keys and provider errors
+  are all **200**, with the verdict in `data.ok` and `data.status`.
+- The frontend waits only 30 seconds (`PROVIDER_PROBE_TIMEOUT_MS`); the backend timeout must be shorter, see section 6.
 
-## 1. Request Body Examples
+## 1. Request body
 
 ```json
 { "mineru_token": "mineru-xxxx", "base_url": "https://mineru.net", "model_version": "vlm" }
@@ -42,18 +46,19 @@ These are four endpoints, all using the `POST` method. The `admin` parameter spe
 { "api_key": "sk-xxxx", "base_url": "https://api.deepseek.com/v1", "model": "deepseek-chat", "api_protocol": "openai" }
 ```
 
-- If `base_url` is empty, the default URL for each provider is used (`RUST_API_MINERU_BASE_URL`, `RUST_API_PADDLE_BASE_URL`, `RUST_API_DEEPSEEK_BASE_URL`; `https://api.anthropic.com/v1` is the default if `api_protocol=anthropic`).
-- `model_version` defaults to `vlm`. The `api_protocol` can be `openai` (default), `openai_responses`, or `anthropic`. The probe sends a request using the actual protocol used by the translation API.
-- If the `model` field is empty for the translation API, only the list of models can be retrieved (only the key is validated). If the `model` field is present, a minimal request with `max_tokens: 1` is sent. The key, URL, and model are all validated together. For OpenAI-formatted requests, the provider may return a 400 error if `max_tokens` is not recognized (OpenAI's gpt-5.x and o series). In this case, the request is resubmitted with `max_completion_tokens: 16` (issue #161).
+- An empty `base_url` uses each provider's default address (`RUST_API_MINERU_BASE_URL`, `RUST_API_PADDLE_BASE_URL`, `RUST_API_DEEPSEEK_BASE_URL`;
+  with `api_protocol=anthropic` the default is `https://api.anthropic.com/v1`).
+- `model_version` defaults to `vlm`. `api_protocol` is `openai` (default), `openai_responses` or `anthropic`; the probe sends its request in the protocol translation actually uses.
+- If the translation API's `model` is empty, only the model list is queried (only the key is verified); if it is filled in, one minimal request with `max_tokens: 1` is sent, verifying key, address and model together. In OpenAI format, if the provider answers 400 saying it does not accept `max_tokens` (OpenAI's gpt-5.x and o series; `param` is `max_tokens` or the body mentions `max_completion_tokens`), the request is sent again with `max_completion_tokens: 16` (issue #161).
 
-## 2. How Each Provider is Validated
+## 2. How each provider is probed
 
-- MinerU: Creates a batch file upload request ( `POST /api/v4/file-urls/batch`) without uploading any files or creating an OCR task.
-- Paddle: Retrieves a random job ( `GET /api/v2/ocr/jobs/<random_id>`). A 404 error (job not found) indicates successful authentication.
-- Translation API: Sends a minimal request to `/chat/completions`, `/responses`, or Anthropic's `/messages`. If `model` is empty, it retrieves the model list (only the key is validated).
-- Balance: Only checks the balance if the `base_url` is the official DeepSeek address. The request is sent to the fixed URL `RUST_API_DEEPSEEK_BALANCE_URL` defined in the configuration, and the key is not sent to the user-provided URL.
+- MinerU: request an upload URL (`POST /api/v4/file-urls/batch`); no file is uploaded and no OCR job is created.
+- Paddle: query a job with a random ID (`GET /api/v2/ocr/jobs/<随机>`, `<随机>` = random); 404 / job not found counts as authentication passed.
+- Translation API: a minimal request to `/chat/completions`, `/responses` or Anthropic `/messages`; `GET /models` when `model` is empty.
+- Balance: only queried when `base_url` is the official DeepSeek address; sent to the fixed `RUST_API_DEEPSEEK_BALANCE_URL` from the configuration, so the key is never sent to a user-entered address.
 
-## 3. Validation Results
+## 3. Validation result
 
 ```json
 {
@@ -62,12 +67,12 @@ These are four endpoints, all using the `POST` method. The `admin` parameter spe
   "data": {
     "ok": false,
     "status": "expired",
-    "summary": "MinerU Token 已过期 (MinerU token has expired)",
+    "summary": "MinerU Token 已过期",
     "retryable": false,
     "http_status": 200,
     "provider_code": "A0211",
     "provider_message": "token expired",
-    "operator_hint": "更换新 Token (Replace with a new token)",
+    "operator_hint": "更换新 Token",
     "trace_id": "trace-1",
     "base_url": "https://mineru.net",
     "checked_at": "2026-04-06T08:30:00Z"
@@ -75,60 +80,156 @@ These are four endpoints, all using the `POST` method. The `admin` parameter spe
 }
 ```
 
-These three validation endpoints share the same structure (called `ProviderProbeView` in Rust, previously `MineruTokenValidationView` before October 22, 2026, but the JSON structure remains the same).
+(`"MinerU Token 已过期"` = "MinerU token has expired"; `"更换新 Token"` = "Replace with a new token".)
 
-- `summary` is the Chinese message displayed to the user. `operator_hint` provides a suggestion for the next step, which may include the original error message from the provider.
-- `http_status` (a number, updated November 23, 2026): The HTTP status code returned by the provider. If no response is received (connection failure, timeout), it is set to `null`. For MinerU and Paddle, a successful validation does not set a status code, so it is also `null`.
-- `provider_code` (a string): **The provider's internal business code**. This is read from the provider's documentation (MinerU `A0211`, Paddle `errorCode`, ZhiPu `1113`, OpenAI `insufficient_quota`, Baidian `Arrearage`, etc. - see section 3.1). If the code is not found in the documentation, it is set to `null`. Before November 23, 2026, the translation API used the HTTP status code in this field (e.g., `"429"` or `"200"` for success). MinerU also used the HTTP status code when no business code was available. Now, the HTTP status code is only available in the `http_status` field. The frontend and CLI do not read this field (as of November 23, 2026), so its meaning has been changed without introducing a new field.
-- `provider_message` and `operator_hint` are limited to 500 characters. If they exceed this limit, they are truncated and end with "…". This prevents the frontend from displaying an entire error page returned by the provider.
-- The API key is not included in the response. The key is only included in the request header. Sending the API key along with the base URL and password will result in a 400 error.
-- The `ok` field is used by the UI to determine whether the validation was successful. The `status` field is used to provide more specific information and **may be extended in the future**. If an unrecognized value is present, it is treated as `ok` with the `summary` message.
+The three validation endpoints share this one structure (called `ProviderProbeView` in Rust; before 2026-10-22 it was `MineruTokenValidationView`, the JSON did not change).
 
-### `status` Values
+- `summary` is Chinese text for the user; `operator_hint` is a suggested next step and may include the raw underlying error.
+- `http_status` (number, since 2026-11-23): the HTTP status code the provider returned; `null` when no response was received (connection failure, timeout).
+  When MinerU or Paddle validation succeeds the status code is not recorded either, so it is also `null`.
+- `provider_code` (string): **the provider's own business code**, read from the body (MinerU `A0211`, Paddle `errorCode`, Zhipu `1113`,
+  OpenAI `insufficient_quota`, Bailian `Arrearage`…; how it is read is in section 3.1); `null` when the body has none.
+  Before 2026-11-23 the translation API put the HTTP status code here (`"429"`, `"200"` on success), and MinerU also substituted the HTTP status code when it had no business code;
+  now the HTTP status code is only in `http_status`. Neither the frontend nor the CLI reads this field (checked 2026-11-23), so its meaning was changed directly instead of adding a new field.
+- `provider_message` and `operator_hint` are at most 500 characters; longer values are truncated and end with `…` (so a whole error page returned by the provider is not passed to the frontend verbatim).
+- The response never contains the key itself: the key goes only in request headers, and a `base_url` with username/password gives 400 straight away.
+- The UI decides by `ok`; `status` is for finer hints and **may gain values in the future**; treat unknown values by `ok` + `summary`.
+
+### `status` values
 
 | `status` | `ok` | MinerU | Paddle | Translation API | Meaning |
 |---|---|---|---|---|---|
-| `valid` | true | ✓ | ✓ | ✓ | Available |
-| `rate_limited` | true |  |  | ✓ | The key and model are accepted, but the service is currently rate-limited or overloaded (429, and the business code is not related to billing or quotas, see 3.1) |
-| `unauthorized` | false | ✓ | ✓ | ✓ | The key/token is invalid or there is no permission (401, 403, MinerU `A0202`, etc.); The model is not included in the plan, or the key type is incorrect (ZhiPu `1311`, `1315`, although it returns 429) |
-| `expired` | false | ✓ |  |  | The token has expired (MinerU `A0211`) |
-| `model_unavailable` | false |  |  | ✓ | The key is valid, but the model does not exist or is not enabled; This does not apply if the upstream indicates that the issue is due to different parameters (e.g., `error.param` is not `model`, or the code is `unsupported_parameter` / `unsupported_value`), which is classified as `provider_error` |
-| `insufficient_balance` | false |  |  | ✓ | Insufficient funds, balance, not subscribed, or plan expired: 402, or the business code falls into this category (OpenAI `credit_balance_exhaus
+| `valid` | true | ✓ | ✓ | ✓ | Usable |
+| `rate_limited` | true | | | ✓ | Key and model were both accepted, but right now rate-limited or the provider is busy (429, and the business code is not of the arrears/quota kind, see 3.1) |
+| `unauthorized` | false | ✓ | ✓ | ✓ | Key / token invalid or lacks permission (401, 403, MinerU `A0202`, etc.); also when the plan does not include this model or the key type is wrong (Zhipu `1311`, `1315`, even though they are 429) |
+| `expired` | false | ✓ | | | Token has expired (MinerU `A0211`) |
+| `model_unavailable` | false | | | ✓ | Key passed, but the model name does not exist or is not enabled; when upstream points at a different parameter (`error.param` is not `model`, or `code` is `unsupported_parameter` / `unsupported_value`) it does not count and goes to `provider_error` |
+| `insufficient_balance` | false | | | ✓ | Arrears, insufficient balance, not subscribed, plan expired: 402, or a business code of this kind (OpenAI `credit_balance_exhausted`, Zhipu `1113`/`1309`/`1314`, Bailian `Arrearage`, etc., often 429 or 400) |
+| `quota_exceeded` | false | | | ✓ | Since 2026-11-23: a usage or spending limit was reached (OpenAI `insufficient_quota`, Anthropic `enforced_spend_limit_reached`, Zhipu `1308`/`1310`/`1316`–`1321`, Bailian `BudgetLimitExceeded`, OpenCode "Policy budget exceeded", etc.); wait for the reset or raise the limit |
+| `invalid_input` | false | | | ✓ | The key contains line breaks, full-width spaces or other characters that cannot go in a request header; the request was not sent |
+| `redirected` | false | ✓ | ✓ | ✓ | The provider returned 3xx. Validation does not follow redirects (section 6); check the address |
+| `network_error` | false | ✓ | ✓ | ✓ | No response received from the provider (connection failure, timeout, dropped midway); Paddle and the translation API also count 5xx here |
+| `provider_error` | false | ✓ | ✓ | ✓ | The provider returned some other error; unclear whether it is a key problem |
 
-## 6. Timeouts, Retries, and Redirects
+For `insufficient_balance`, `quota_exceeded` and the plan-related `unauthorized`, the `summary` is 「翻译 API 不可用：<原因和下一步>」 ("Translation API unavailable: <reason and next step>"),
+for example 「翻译 API 不可用：智谱账户欠费或余额不足（也没有可用资源包），请充值后再用」 ("Translation API unavailable: the Zhipu account is in arrears or has insufficient balance (and no usable resource pack); top up before using it again"); `operator_hint` is 「这不是限流，过一会儿重试也没用；处理好之前翻译会失败。」 ("This is not rate limiting; retrying later will not help; translation will fail until this is resolved.").
 
-Separate the validation interface from the client used for running actual tasks (to avoid affecting the timeout and retry behavior of official tasks):
+`retryable` is `true` only for `network_error` and `provider_error` (key, model, balance and address problems all need the user to change the configuration first);
+`provider_error` can also be `false`, for example when the provider does not support the `/responses` endpoint, or rejects some parameter in the probe request (`summary` names the parameter, and `provider_message` ends with the upstream error code).
 
-- **Timeouts:** The four interfaces share the `RUST_API_PROVIDER_PROBE_TIMEOUT_SECS` setting, defaulting to 20 seconds. If not set, it uses the old name `RUST_API_DEEPSEEK_PROBE_TIMEOUT_SECS`.
-  Previously, MinerU and Paddle validation used the official task's 120-second timeout (with Paddle also retrying 3 times), but the frontend initially gave up after 30 seconds. Setting a value longer than 30 seconds will cause the webpage to display "Timeout" first.
-- **No Retries:** Paddle validation only attempts once.
-- **No Following Redirects:** If the provider returns a 3xx status code, it's directly returned as `redirected`. Following redirects would pass the Key to the redirected URL (reqwest only removes `Authorization` across hosts, and doesn't recognize Anthropic's `x-api-key`), and also bypasses the address checking in section 5. Common causes: HTTP and HTTPS are reversed, or there's an extra or missing path segment in the URL.
+### 3.1 Business codes and 429 (2026-11-23)
 
-## 7. How to Use in the Frontend
+With several providers HTTP 429 is not just rate limiting: OpenAI's exhausted quota, Zhipu arrears `1113`, Bailian `Arrearage`, Anthropic's monthly spending cap
+and OpenCode's workspace budget all come as 429. Previously translation API validation looked only at the status code and reported every 429 as 「可用（当前被限流）」 ("usable (currently rate-limited)"), so a key in arrears also got a green light.
+Now the business code in the body is read to tell them apart; the code is in `backend/packages/retainpdf-providers/src/upstream_limits.rs`
+(`upstream_error_code`, `classify_upstream_limit`, exported from the `retainpdf-providers` facade; anywhere else in Rust that needs to classify 429 uses it too).
 
-1. The user enters or updates a Key/Token and clicks "Test."
-2. The corresponding interface is called, and `data.ok` is checked to display `data.summary`.
-3. If it fails, the user can add `operator_hint`. In debug mode, also add `http_status`, `provider_code`, `provider_message`, and `trace_id`.
+The business code is looked up in this order; the first one with a value counts:
 
-## 8. Retrieving the List of Translation Interface Models (2026-11-19)
+1. Anthropic's `error.details.error_code`;
+2. `error.code` (OpenAI, Zhipu, Bailian compatible mode; numbers accepted too);
+3. top-level `code` (Bailian native protocol, Z.ai's alternative format);
+4. `error.type` (Anthropic; OpenAI billing errors that only give a type);
+5. if none of those, a fixed phrase in the message is used: OpenCode's `Policy budget exceeded`, `Insufficient account funds`,
+   Bailian Coding Plan's `hour/week/month allocated quota exceeded`. These phrases are checked before the codes (when OpenCode forwards inside an Anthropic wrapper, the wrapper's type is a generic rate limit).
 
-`POST /api/v1/providers/translation/models` (admin; contract `translation-providers.v1` [../../../contracts/translation-providers.v1.schema.json]); calls the function `listTranslationProviderModels`.  Use this to "pull" models from providers in the settings.  Browsers cannot directly call provider services (due to cross-origin restrictions and the inability to send the Key), so the backend makes a single `GET {base_url}/models` request.  The Key is not stored or displayed.
+| Category | Codes (examples) | `status` from key validation |
+|---|---|---|
+| Rate limit | 429 without a code, OpenAI `rate_limit_exceeded`/`slow_down`, Anthropic `rate_limit_error`/`ramp_limit_exceeded`, Zhipu `1302`, Bailian `Throttling.*` (except the overload kind), `limit_requests` | `rate_limited` (`ok: true`, 「可用（当前被限流）」 "usable (currently rate-limited)") |
+| Provider busy | Zhipu `1305`, Bailian `Throttling.ServiceOverloaded`/`ResourceExhausted` (all 429) | `rate_limited` (`ok: true`, 「可用（服务商当前繁忙）」 "usable (provider currently busy)") |
+| Arrears | 402; OpenAI `credit_balance_exhausted`; Anthropic `billing_error`, 400 "Your credit balance is too low"; Zhipu `1113`/`1309`/`1314`; Bailian `Arrearage` (400/403), `CommodityNotPurchased`, `PrepaidBillOverdue`, `PostpaidBillOverdue`; OpenCode "Insufficient account funds" | `insufficient_balance` |
+| Quota, limits | OpenAI `insufficient_quota` (code or type), `billing_hard_limit_reached`, `*_spend_limit_exceeded`, `organization_usage_limit_exceeded`; Anthropic `enforced_spend_limit_reached`, 400 "You have reached your specified … limits"; Zhipu `1308`/`1310`/`1313`/`1316`–`1321`; Bailian `BudgetLimitExceeded`, `AllocationQuota.FreeTierOnly` (403), Coding Plan time-window quotas; OpenCode "Policy budget exceeded" | `quota_exceeded` |
+| Not in plan, wrong key type | Zhipu `1311`, `1315` | `unauthorized` |
 
-**Request:** (`deny_unknown_fields`)
+Two special rules:
+
+- Bailian compatible mode's `insufficient_quota` is TPS/TPM rate limiting (`Throttling.AllocationQuota`), the opposite of OpenAI's code of the same name: if the host name contains
+  `dashscope` or ends with `aliyuncs.com` it is treated as rate limiting, and counts as quota exhausted only when the message mentions the free quota (free / 免费).
+- When the official Anthropic address (`*.anthropic.com`) returns 429 `rate_limit_error` with no `details.error_code` and no `retry-after` response header,
+  it is treated as a spending cap (per the official documentation). Third-party Anthropic-compatible addresses do not get this rule.
+
+Unrecognised 429s are still treated as rate limiting; non-429s with unrecognised codes follow the old classification (401/403 → `unauthorized`, 5xx → `network_error`…).
+No extra requests are sent; only this one response's body and headers are inspected. When only a key is filled in and no model (going through `GET /models`), arrears and quota kinds are still reported as unavailable, and an ordinary 429 is still `provider_error`.
+
+The code tables come from each provider's official error code documentation (fetched 2026-11-23), the same batch of data as the error code catalogue ([Provider error codes](../../reference/error-codes/README.md));
+the table here is a small copy for the probe endpoints only (covering just the five kinds rate limit, busy, arrears, quota and plan), and the unit test `codes_agree_with_the_error_code_catalogue`
+checks that every code is in the catalogue and the categories match (the only intentional difference is Zhipu `1313`: the catalogue classes it as rate limiting, here it counts as unusable because it requires a manual appeal).
+
+## 4. Balance result
+
+```json
+{
+  "ok": true, "status": "available", "summary": "DeepSeek 余额可用：CNY 12.30", "retryable": false,
+  "is_available": true,
+  "balance_infos": [{ "currency": "CNY", "total_balance": "12.30", "granted_balance": "0.00", "topped_up_balance": "12.30" }],
+  "http_status": 200, "provider_code": null, "provider_message": null, "trace_id": null,
+  "base_url": "https://api.deepseek.com/v1", "checked_at": "2026-10-22T08:30:00Z"
+}
+```
+
+(`"DeepSeek 余额可用：CNY 12.30"` = "DeepSeek balance available: CNY 12.30".)
+
+| `status` | Meaning |
+|---|---|
+| `available` | Balance available |
+| `insufficient_balance` | Insufficient balance (`is_available=false` in the response, or 402) |
+| `unauthorized` | Invalid key (401, 403) |
+| `unsupported_provider` | `base_url` is not the official DeepSeek address; not queried |
+| `redirected` | The balance endpoint returned 3xx; not followed |
+| `network_error` | No response received, or 5xx |
+| `provider_error` | Other HTTP error |
+
+`http_status` and `provider_code` are kept separate as in the validation result (since 2026-11-23): `http_status` is the status code returned by the balance endpoint, `provider_code` is the business code in the body
+(DeepSeek hardly has any, so it is mostly `null`; previously the HTTP status code was stored here).
+
+## 5. Address check
+
+`base_url` first goes through `validate_provider_base_url`: it must be http(s) and must not carry a username/password; whether it may reach the local machine and private networks depends on the deployment mode:
+
+| Deployment | Loopback (`127.0.0.1`, `localhost`, `::1`) and private networks (`10/8`, `172.16/12`, `192.168/16`, `fc00::/7`) | Link-local (`169.254/16`, `fe80::/10`, cloud host metadata) |
+|---|---|---|
+| Single-machine (default) | Allowed (since 2026-10-22; local Ollama and vLLM must be validatable) | Blocked |
+| Multi-user | Blocked (behaviour unchanged) | Blocked |
+| `RUST_API_ALLOW_PRIVATE_PROVIDER_URLS=1` set | Allowed | Allowed |
+
+A blocked address gives 400, with `message` stating the reason (`base_url host is not allowed; …`). Only the literal address is checked; a domain resolving to a private network is not blocked (multi-user is frozen, so this is only recorded).
+
+## 6. Timeouts, retries, redirects
+
+The validation endpoints use a client separate from the one for real job runs (timeouts and retries of real jobs are unaffected):
+
+- Timeout: all four endpoints share `RUST_API_PROVIDER_PROBE_TIMEOUT_SECS`, default 20 seconds; if unset, the old name `RUST_API_DEEPSEEK_PROBE_TIMEOUT_SECS` is accepted.
+  Previously MinerU and Paddle validation used the 120 seconds of real jobs (Paddle also retried 3 times), so the frontend gave up first after 30 seconds. If it is set longer than 30 seconds, the web UI will show 「检测超时」 ("check timed out") first.
+- No retries: Paddle validation tries only once.
+- No redirect following: a 3xx from the provider directly gives `redirected`. Following it would carry the key to the redirect target (reqwest only strips `Authorization` across hosts,
+  and does not know Anthropic's `x-api-key`), and the redirect target would also bypass the address check of section 5. Common causes: http and https swapped, or the address has one path segment too many or too few.
+
+## 7. How the frontend uses them
+
+1. The user enters or updates a key / token and clicks Check;
+2. Call the corresponding endpoint, look at `data.ok`, show `data.summary`;
+3. On failure `operator_hint` can be added; in debug mode also `http_status`, `provider_code`, `provider_message`, `trace_id`.
+
+## 8. Fetching the translation API's model list (2026-11-19)
+
+`POST /api/v1/providers/translation/models` (admin; contract [`translation-providers.v1`](../../../contracts/translation-providers.v1.schema.json), calling function `listTranslationProviderModels`). Used by 「从服务商拉取」 ("Fetch from provider") for models in the settings: the browser cannot call the provider directly (CORS, and the key must not be sent out),
+so the backend performs one `GET {base_url}/models` on its behalf. The key is not stored after use and not echoed back.
+
+Request (`deny_unknown_fields`):
 
 ```json
 { "base_url": "https://api.deepseek.com/v1", "api_key": "sk-…", "api_protocol": "openai" }
 ```
 
-- `api_protocol`: `openai` (default, also includes `openai_responses`) sends `GET {base_url}/models` with `Authorization: Bearer`.
-  `anthropic` sends `GET {…/v1}/models` with `x-api-key` + `anthropic-version`, using `has_more` / `last_id` for pagination (up to 10 pages).
-- If `base_url` is empty: Anthropic uses the official address, and others use the default translation address (same as the validation Key).
-- Address checking, timeouts, and not following redirects are the same as in sections 5 and 6.  A 400 error is returned if there's no Key or if the address is invalid.
+- `api_protocol`: `openai` (default, also covers `openai_responses`) sends `GET {base_url}/models` with `Authorization: Bearer`;
+  `anthropic` sends `GET {…/v1}/models` with `x-api-key` + `anthropic-version`, paging by `has_more` / `last_id` (at most 10 pages).
+- When `base_url` is empty: Anthropic uses the official address, others use the default translation address (same as key validation).
+- Address check, timeout and no redirect following are the same as in sections 5 and 6 above; a missing key or non-compliant address is 400.
 
-**Response:** (All responses are 200; check `ok` / `status`)
+Response (always 200; look at `ok` / `status`):
 
 ```json
-{ "ok": true, "status": "ok", "summary": "Retrieved 4 models, 2 of which are chat models", "source": "provider",
+{ "ok": true, "status": "ok", "summary": "拉到 4 个模型，其中 2 个对话模型", "source": "provider",
   "base_url": "https://api.deepseek.com/v1", "fetched_at": "…", "http_status": null, "provider_code": null, "provider_message": null,
   "chat_models": 2,
   "models": [ { "id": "deepseek-flash", "display_name": null, "owned_by": "deepseek", "created": 1760000000,
@@ -136,65 +237,92 @@ Separate the validation interface from the client used for running actual tasks 
                 "price": { "input": 0.15, "output": 0.6, "cache_read": 0.003, "cache_write": null, "tiers": [], "peak_multiplier": 2.0 } } ] }
 ```
 
-- `models` are sorted by `id` and duplicates are removed (the first occurrence is kept); up to 2000 models. It recognizes list formats like: `{"data": [...]}`, a bare array, or `{"models": [...]}` (the Gemini `name: "models/…" ` prefix is removed).
-- `kind`:  If the name indicates it's a vector, audio, image, moderation, re-ranking, OCR, real-time, or video model, it's marked as `other`; otherwise, it's `chat`. `chat_models` is the number of `chat` models. The frontend initially only displays `chat` models; clicking "Show All" displays the others.
-- `price`: Has the same format and pricing rules as `POST /api/v1/usage/prices` (the price in USD per million tokens; `null` if not available).
-- If `status` is not `ok`, the `models` array is empty:
+(`"拉到 4 个模型，其中 2 个对话模型"` = "Fetched 4 models, 2 of them chat models".)
 
-| `status` | When | Interface |
+- `models` is sorted by `id` and deduplicated (the first of duplicates is kept), at most 2000. Recognised list shapes: `{"data": [...]}`, a bare array, `{"models": [...]}`
+  (Gemini's `name: "models/…"` has the prefix stripped).
+- `kind`: names that show embedding, speech, image generation, moderation, reranking, OCR, realtime, video and the like are recorded as `other`, the rest as `chat`; `chat_models` is the count of `chat`.
+  The frontend lists only `chat` by default, and the others under 「显示全部」 ("Show all").
+- `price`: the same shape and the same pricing-match rules as `POST /api/v1/usage/prices` (US dollars per million tokens; `null` if not found).
+- When `status` is not `ok`, `models` is empty:
+
+| `status` | When | UI |
 |---|---|---|
-| `unsupported` | Provider returns 404 / 405 / 501, or returns something that is not JSON, or doesn't include a list of models | "This interface does not support listing models; please fill in manually." |
-| `unauthorized` | 401 / 403 | Key is invalid or there is no permission. |
-| `invalid_input` | The Key contains newline characters, full-width spaces, or other characters that cannot be included in the request header. | Ask the user to re-paste. |
-| `unreachable` | Cannot connect, timeout, or connection is interrupted. | Try again later. |
-| `provider_error` | Other errors, redirects, or a list that is too large (8 MB). | Displays the `summary` and, in debug mode, the `http_status`, `provider_code`, and `provider_message`. |
+| `unsupported` | Provider returns 404 / 405 / 501, or returns something that is not JSON / has no model list | 「这个接口不支持列模型，请手动填」 ("This API does not support listing models; please fill it in manually") |
+| `unauthorized` | 401 / 403 | Wrong key or no permission |
+| `invalid_input` | The key contains line breaks, full-width spaces or other characters that cannot go in a request header | Ask the user to paste it again |
+| `unreachable` | Connection failure, timeout, dropped midway while reading | Retry later |
+| `provider_error` | Other errors, redirects, list too large (8 MB) | Show `summary`; when debugging look at `http_status`, `provider_code`, `provider_message` |
 
-`provider_message` is the original error message from the provider, truncated to 500 characters, with any Keys replaced by `[REDACTED]`.
+`provider_message` is the provider's raw error text, truncated to 500 characters, with any occurrence of the key replaced by `[REDACTED]`.
 
-`http_status` is the HTTP status code returned by the provider in case of an error (null for successful responses or when no response is received), and `provider_code` is the business code in the body (section 3.1, null if not present).  Before 2026-11-23, `provider_code` contained the HTTP status code.  Starting 2026-11-23, the `status` remains the same (401/403 are `unauthorized`, others are `provider_error`) for cases of unpaid balances, exceeding limits, or套餐 not including the feature, but the `summary` is changed to "The provider said this Key is currently unusable: <reason>".
+`http_status` is the HTTP status code the provider returned on error (`null` on success or when no response was received), `provider_code` is the business code in the body (section 3.1; `null` if none);
+before 2026-11-23 `provider_code` held the HTTP status code. When the business code identifies arrears, exhausted quota or a plan that does not include the model, `status` stays as before (401/403 is `unauthorized`,
+everything else `provider_error`), and `summary` becomes 「服务商说这个 Key 现在不能用：<原因>」 ("The provider says this key cannot be used right now: <reason>").
 
-## 9. Using the Translation Interface to Query a Model with an Image (2026-11-22)
+## 9. Asking the model once with the translation API configuration, optionally with images (2026-11-22)
 
-`POST /api/v1/providers/translation/ask` (admin; contract `translation-providers.v1` [../../../contracts/translation-providers.v1.schema.json]); calls the function `askTranslationProviderModel`. Used for the frontend, debugging, and agent table formatting. Browsers cannot directly call provider services (due to cross-origin restrictions), so the backend makes a single conversation request. The Key is not stored or displayed. Implemented in `backend/packages/retainpdf-providers/src/provider_probe/ask.rs`.
+`POST /api/v1/providers/translation/ask` (admin; contract [`translation-providers.v1`](../../../contracts/translation-providers.v1.schema.json), calling function
+`askTranslationProviderModel`). For the frontend, debugging and the future table-layout agent: the browser cannot call the provider directly, so the backend sends one chat request on its behalf. The key is not stored after use and not echoed back.
+Implemented in `backend/packages/retainpdf-providers/src/provider_probe/ask.rs`.
 
-**Request:** (`deny_unknown_fields`; request body limit is 24 MB, larger than the 2 MB limit for other JSON interfaces; see the interface registration for `large_body`)
+Request (`deny_unknown_fields`; request body limit 24 MB, larger than the 2 MB of other JSON endpoints, see `large_body` in the endpoint registry):
 
 ```json
 { "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1", "api_key": "sk-…", "api_protocol": "openai",
-  "model": "qwen-vl-max", "system": "You are a formatting checker.", "prompt": "Are these two tables the same?",
+  "model": "qwen-vl-max", "system": "你是排版检查员。", "prompt": "这两张表一样吗？",
   "images": [ { "media_type": "image/png", "data": "<base64>" } ], "max_tokens": 512 }
 ```
 
-- Required: `api_key`, `model`, and `prompt` (maximum 100,000 characters). `images` can be up to 4 images, each with a maximum decoded size of 4 MB, types: png / jpeg / webp / gif, and `data` is a standard base64 encoding (without the `data:` prefix). `max_tokens` defaults to 1024 and can be up to 8192.
-- Changes based on `api_protocol`:  `openai` (default) sends `POST {base_url}/chat/completions` with images as `image_url` + data URL.  For new models that do not recognize `max_tokens`, use `max_completion_tokens` and send the request again. `openai_responses` sends to `/responses` (`input_image`, `store: false`); `anthropic` sends to `/messages` (an `image` block with base64 encoding).
-- Address checking and not following redirects are the same as in sections 5 and 6.  A 400 error is returned for missing Key, invalid address, unrecognized model, invalid image, or unrecognized fields.
+(`"你是排版检查员。"` = "You are a layout checker."; `"这两张表一样吗？"` = "Are these two tables the same?")
 
-**Response:** (The provider's responses are all 200; check `ok` / `status`)
+- Required: `api_key`, `model`, `prompt` (at most 100000 characters). `images`: at most 4, each at most 4 MB after decoding, type png / jpeg / webp / gif;
+  `data` is standard base64 (without a `data:` prefix). `max_tokens` defaults to 1024, at most 8192.
+- The format changes with `api_protocol`: `openai` (default) sends `POST {base_url}/chat/completions` with images as `image_url` + data URL, and if a newer model does not accept `max_tokens`
+  it is sent again with `max_completion_tokens`; `openai_responses` sends `/responses` (`input_image`, `store: false`); `anthropic` sends
+  `/messages` (`image` blocks, base64).
+- Address check and no redirect following are the same as in sections 5 and 6; the timeout is extended to 180 seconds (looking at images takes time). A missing key / model / prompt, bad images, a non-compliant address
+  or unknown fields give 400.
+
+Response (all provider-side outcomes are 200; look at `ok` / `status`):
 
 ```json
-{ "ok": true, "status": "ok", "summary": "Model answered", "base_url": "…", "model": "qwen-vl-max", "protocol": "openai",
-  "text": "The two tables are the same", "usage": { "input_tokens": 812, "output_tokens": 6 }, "images": 1, "elapsed_ms": 2310,
+{ "ok": true, "status": "ok", "summary": "模型已回答", "base_url": "…", "model": "qwen-vl-max", "protocol": "openai",
+  "text": "两张表一样", "usage": { "input_tokens": 812, "output_tokens": 6 }, "images": 1, "elapsed_ms": 2310,
   "http_status": 200, "provider_code": null, "provider_message": null, "asked_at": "…" }
 ```
 
+(`"模型已回答"` = "The model answered"; `"两张表一样"` = "The two tables are the same".)
+
 | `status` | When |
 |---|---|
-| `unauthorized` | 401 / 403;套餐 does not include this model, or the Key type is incorrect (e.g.,智谱 `1311`, `1315`). |
-| `rejected` | Other 4xx errors: Common causes include the model not supporting image recognition, the image is too large, or the model name is incorrect (check `provider_message`). |
-| `rate_limited` | 429 and the business code indicates rate limiting or the provider is busy, or there is no code (section 3.1). |
-| `insufficient_balance` | Starting 2026-11-23: unpaid balance, insufficient funds, not subscribed, or套餐 expired (402, or the business code for unpaid balances as described in section 3.1, often 429). |
-| `quota_exceeded` | Starting 2026-11-23: usage or spending limits (business codes for exceeding limits as described in section 3.1). |
-| `provider_error` | 5xx errors, redirects, or non-JSON response. |
-| `unreachable` | Cannot connect, timeout, or connection is interrupted. |
-| `empty` | Received a response but there is no text (possibly all tokens were used for thinking; increase `max_tokens`). |
-| `invalid_input` | The Key contains characters that cannot be included in the request header. |
+| `unauthorized` | 401 / 403; the plan does not include this model, or the key type is wrong (Zhipu `1311`, `1315`) |
+| `rejected` | Other 4xx: commonly the model does not support images, the image is too large, or the model name is wrong (see `provider_message`) |
+| `rate_limited` | 429 and the business code is rate limiting or provider busy, or there is no code (section 3.1) |
+| `insufficient_balance` | Since 2026-11-23: arrears, insufficient balance, not subscribed, plan expired (402, or an arrears-kind business code from section 3.1, often 429) |
+| `quota_exceeded` | Since 2026-11-23: usage or spending limit (a quota-kind business code from section 3.1) |
+| `provider_error` | 5xx, redirect, response is not JSON |
+| `unreachable` | Connection failure, timeout, dropped midway while reading |
+| `empty` | A response came back but without text (possibly all spent on thinking; increase `max_tokens`) |
+| `invalid_input` | The key contains characters that cannot go in a request header |
 
-`http_status` is the HTTP status code returned by the provider (can be present even for successful responses; null if there is no response or if the request was not sent), and `provider_code` is the business code in the body (section 3.1). Before 2026-11-23, `provider_code` contained the HTTP status code; starting 2026-11-23, the `status` remains the same for unpaid balances and exceeded limits (401/403 are `unauthorized`, others are `provider_error`), but the `summary` is changed to "The provider rejected this: <reason> (retrying is not helpful)".
+`http_status` is the HTTP status code the provider returned (present on success too; `null` on connection failure, timeout, or when the request was not sent), `provider_code` is the business code in the body (section 3.1).
+Previously every 429 was `rate_limited` with the `summary` 「服务商限流或额度不够」 ("provider rate limit or insufficient quota"), and `provider_code` held the HTTP status code; since 2026-11-23 they are separated by business code,
+and the `summary` for the arrears and quota kinds is 「服务商拒绝了：<原因>（重试没用）」 ("The provider refused: <reason> (retrying will not help)").
 
-## 10. Relationship to Runtime Failure Diagnosis
+On the Python side (`request_chat_content`, used by the translation and table agents) images can now be sent too: write the message `content` as a list of parts (`model_wire.text_part` /
+`model_wire.image_part`), and each of the three protocols uses its own format; see the beginning of `backend/translation/retainpdf_translation/llm/shared/model_wire.py`.
+The Rust model executor (`RETAIN_MODEL_EXECUTOR`) also accepts images since 2026-11-25: only data URL images in user messages, at most 4 at a time; the rules are in "模型执行器的内部接口" (Internal API of the model executor) in `docs/core/api/runtime.md`;
+anything it cannot accept (URL images, images in system, more than 4) raises an error right away on the Python side, so images are never silently dropped.
 
-These interfaces are "pre-validation checks". If authentication problems still occur during runtime, the failure diagnosis process will continue to identify the cause (e.g., MinerU `A0202` invalid Token, `A0211` Token expired). These interfaces provide early detection and prevention, while runtime failure diagnosis provides a fallback for identifying the cause.
+## 10. Relation to runtime failure diagnosis
 
-A separate directory contains the upstream error codes for each provider (meaning, user-facing messages, how we handle them in runtime, and whether the official documentation matches). This directory is located at `GET /api/v1/providers/error-codes` (2026-11-23, signed, contract `provider-error-codes.v1`), see [Provider Error Codes Interface](03-Provider%20Error%20Codes.md) and [Provider Error Codes](../../reference/error-codes/README.md). The validation interface previously reported all 429 errors as "Available (currently rate-limited)"; starting 2026-11-23, they are separated by business code (section 3.1).  Missing gaps for the same issue in the translation side are also documented in that directory.
+These endpoints are "pre-flight validation". If authentication problems still occur at runtime, job failure diagnosis keeps identifying them (for example MinerU `A0202` invalid token, `A0211` token expired):
+these endpoints catch problems before submission, and failure diagnosis provides the fallback attribution during the run.
 
-See [Provider Probing and Usage](../../ops/planning/api-reorg/20261022-provider-probing-and-usage.md) for solutions and trade-offs.
+Upstream error codes of each provider (meaning, hint for the user, how we handle them at runtime, and whether they match the official descriptions) have a separate catalogue endpoint `GET /api/v1/providers/error-codes`
+(2026-11-23, signed, contract `provider-error-codes.v1`); see [Provider error codes endpoint](03-服务商错误码.md),
+[Provider error codes](../../reference/error-codes/README.md). The probe endpoints used to report every 429 as 「可用（当前被限流）」 ("usable (currently rate-limited)"); since 2026-11-23 they are separated by business code (section 3.1);
+the corresponding gap on the runtime translation side is still recorded in the catalogue.
+
+For the plan and trade-offs see [Provider probing and usage](../../ops/planning/api-reorg/20261022-服务商探测与用量.md).

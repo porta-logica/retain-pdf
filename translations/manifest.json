@@ -1068,7 +1068,9 @@
       "translated": "2026-12-01"
     },
     "docs/api/08-调试诊断/05-服务商校验.md": {
-      "en": "docs/api/08-Debugging and Diagnostics/05-Provider Validation.md"
+      "en": "docs/api/08-Debugging and Diagnostics/05-Provider Validation.md",
+      "source_blob": "4d07178b1395612077c9804490de8b246a6264f1",
+      "translated": "2026-12-08"
     },
     "docs/api/08-调试诊断/06-翻译报告.md": {
       "en": "docs/api/08-Debugging and Diagnostics/06-Translation Reports.md",
