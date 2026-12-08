@@ -873,7 +873,9 @@
       "translated": "2026-12-08"
     },
     "docs/api/00-约定/01-响应格式.md": {
-      "en": "docs/api/00-Conventions/01-Response Format.md"
+      "en": "docs/api/00-Conventions/01-Response Format.md",
+      "source_blob": "89b8a7eaa46a9fccbfda7cb3df7c7ce9d0726ed0",
+      "translated": "2026-12-08"
     },
     "docs/api/00-约定/02-认证与错误.md": {
       "en": "docs/api/00-Conventions/02-Authentication and Errors.md",
