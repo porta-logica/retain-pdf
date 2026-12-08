@@ -152,6 +152,11 @@
       "source_blob": "f5d4c2a3aee1d33ff79675279a806b15b0408eaf",
       "translated": "2026-12-08"
     },
+    "backend/ask-agent/retainpdf_ask_agent/prompts/summarize_side.txt": {
+      "en": "backend/ask-agent/retainpdf_ask_agent/prompts/summarize_side.txt",
+      "source_blob": "889d35fe5c1929f1dc7e21ac573d379703307409",
+      "translated": "2026-12-08"
+    },
     "backend/base/README.md": {
       "en": "backend/base/README.md",
       "source_blob": "033bfbc51739e755197f190a9b36f6700ee3b914",
