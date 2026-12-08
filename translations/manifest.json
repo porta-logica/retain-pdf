@@ -132,6 +132,11 @@
       "source_blob": "6e8ac97572fba4ee6a49e751b0834a746ee3c3e2",
       "translated": "2026-12-08"
     },
+    "backend/ask-agent/retainpdf_ask_agent/prompts/ask_memory.txt": {
+      "en": "backend/ask-agent/retainpdf_ask_agent/prompts/ask_memory.txt",
+      "source_blob": "39781f0dc765cdc6b55294e7a0d619abad80000c",
+      "translated": "2026-12-08"
+    },
     "backend/ask-agent/retainpdf_ask_agent/prompts/ask_system.txt": {
       "en": "backend/ask-agent/retainpdf_ask_agent/prompts/ask_system.txt",
       "source_blob": "596a0743407d02368bf7d03158a21cd70c225414",
