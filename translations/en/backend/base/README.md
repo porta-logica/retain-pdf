@@ -15,6 +15,7 @@ It only relies on the standard library; the modules here do not import the pipel
 | `output_layout` | Defines the names of the `source/`, `ocr/`, `translated/`, `rendered/`, `artifacts/`, and `logs/` directories within a task directory (these can be changed using environment variables). |
 | `local_env` | Reads secrets from the local `.env` directory (default: `backend/pipeline/.env`; can be changed using the `RETAIN_PDF_ENV_DIR` environment variable). |
 | `credentials` | Parses the `credential_ref` from the stage specification (currently only supports `env:<variable_name>`). |
+| `toc_upgrade` | The marker `ocr/normalized/toc-upgrade.v1.json` for splitting out the table of contents during a retranslation (2026-11-29): written by the translation worker, read by rendering (`upgraded_document_for` checks whether `from` matches, and if so uses this job's document with the table of contents split out). |
 | `upstream` | Provides information about upstream failures, including `{provider, http_status, code}`. This includes the translation interface address -> error code mapping for each provider, error codes from the response bodies, and information extracted from exceptions (for structured upstream failure information, see `docs/api/08-debugging-and-diagnostics/01-failure-structure.md`). |
 
 ## Testing

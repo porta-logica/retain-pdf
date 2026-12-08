@@ -10,6 +10,6 @@
 | Method | Address | Who can use it | Responsible party | Who is using it | Description | Old Address | Handling function |
 |---|---|---|---|---|---|---|---|
 | POST | `/jobs` | signed | jobs | web | Creates a new task (translation, OCR only, re-rendering, etc., based on the workflow specified in the request). |  | `lifecycle::create_job` |
-| GET | `/jobs` | signed | jobs | web | Lists tasks. |  | `lifecycle::list_jobs` |
-| GET | `/jobs/:job_id` | signed | jobs | web | Task details: status, progress, output links, and available actions. |  | `lifecycle::get_job` |
+| GET | `/jobs` | signed | jobs | web, cli, agent | Lists tasks. |  | `lifecycle::list_jobs` |
+| GET | `/jobs/:job_id` | signed | jobs | web, cli, agent | Task details: status, progress, output links, and available actions. |  | `lifecycle::get_job` |
 | DELETE | `/jobs/:job_id` | signed | jobs | web | Deletes a task and its associated OCR sub-tasks. The original document is preserved (OCR tasks can also be deleted; a running task requires a forced deletion, and if the task is being used by another process, a 409 error will be returned). |  | `lifecycle::delete_job` |

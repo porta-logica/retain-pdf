@@ -11,5 +11,5 @@
 |---|---|---|---|---|---|---|---|
 | GET | `/jobs/:job_id/reports/quality` | signed | jobs | web | Quality check report |  | `reports::quality_summary_route` |
 | GET | `/jobs/:job_id/reports/translation` | signed | jobs | web | Translation diagnostics |  | `reports::get_translation_diagnostics` |
-| GET | `/jobs/:job_id/reports/failure` | signed | jobs | web | Failure reason |  | `reports::get_job_diagnostics` |
+| GET | `/jobs/:job_id/reports/failure` | signed | jobs | web, cli, agent | Failure reason |  | `reports::get_job_diagnostics` |
 | GET | `/jobs/:job_id/reports/usage` | signed | jobs | web | Model usage for this task |  | `reports::job_usage_route` |

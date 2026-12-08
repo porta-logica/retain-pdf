@@ -9,4 +9,4 @@
 
 | Method | Address | Who can use | Responsible party | Who is using | Description | Old Address | Handling function |
 |---|---|---|---|---|---|---|---|
-| POST | `/uploads` | signed | ingest | web | Upload a PDF (request body size is not limited). Use the returned `upload_id` when creating a task. |  | `uploads::upload_pdf` |
+| POST | `/uploads` | signed | ingest | web, cli, agent | Upload a PDF (request body size is not limited). Use the returned `upload_id` when creating a task. |  | `uploads::upload_pdf` |

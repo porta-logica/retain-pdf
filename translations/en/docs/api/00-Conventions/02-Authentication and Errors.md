@@ -18,9 +18,19 @@ Authentication failures typically return `401` or `403`.
 
 ### AI-Specific Key (2026-11-25)
 
-Another key is used for AI agents (`retainpdf mcp` tools, and the built-in agent for reading pages and answering questions). This key is set in the `RUST_API_AGENT_KEYS` environment variable (comma-separated, optional) and is also placed in the `X-API-Key` header:
+Another key is used for AI agents (`retainpdf mcp` tools, the built-in agent for reading pages and answering questions, and the command line's `--agent`). It is also placed in the `X-API-Key` header. It comes from two sources, and both are accepted:
 
-- This key can only be used to access endpoints that have "agent" listed in the "who is using" section of the [endpoint directory](../00-API%20Index.md): listing books, reading a book, full-text search, retrieving a translated sentence, modifying a translated sentence, image of the original page, image of the translated page, and blocks in the reading page (`reader/regions`, starting 2026-11-25, for the built-in agent used for reading).  A `403` error is returned for other endpoints, with `error.details.reason = "agent_key_not_allowed"`.  If the address does not exist, a `404` error is returned as usual.
+- **Issued by the backend itself** (2026-12-01): in single-machine mode, the backend generates one on its first start and stores it in `<数据目录>/auth/agent-key` (data directory; directory 0700, file 0600, starting with `rpa_`).
+  Each time the backend checks a key, it looks at whether this file has changed and rereads it if so: after `retainpdf agent key rotate` replaces it, the old key gets 401 immediately, no restart needed; if the file is deleted, this key no longer exists.
+  Multi-user mode does not issue one. The key handed to the agent for reader-page questions: `RUST_API_AGENT_KEYS` if configured, otherwise this one.
+- **Environment variable** `RUST_API_AGENT_KEYS` (comma-separated, optional).
+
+Keys from both sources are treated the same:
+
+- This key can only be used to access endpoints that have "agent" listed in the "who is using" section of the [endpoint directory](../00-API%20Index.md): listing books, reading a book, full-text search, retrieving a translated sentence, modifying a translated sentence, image of the original page, image of the translated page, and blocks in the reading page (`reader/regions`, starting 2026-11-25, for the built-in agent used for reading); starting 2026-12-01, also the job list, details, cancel, failure reason,
+  downloading results, upload, changing the book title and reading status, and reading, writing and deleting tags and notes; starting 2026-12-02, also submitting translations and resuming, with page-quota accounting and suspension pending the user's approval when the quota is exceeded
+  ([Jobs submitted by AI](../06-阶段操作/04-AI交的任务挂起和同意.md); the approval endpoint is not available to AI).
+  A `403` error is returned for other endpoints, with `error.details.reason = "agent_key_not_allowed"`.  If the address does not exist, a `404` error is returned as usual.
 - When modifying a translation (`PATCH /jobs/{job_id}/translations/{item_id}`), the `source` field must be set to "agent". Using any other value will result in a `403` error (`agent_source_required`). This allows distinguishing between edits made by humans and those made by AI in the revision history.
 - The credentials are associated with the user of the local machine (there is only one user in the single-machine version). It cannot be the same as the main key; if it is, the backend will not start.  For non-loopback listening, it must also be at least 16 characters long.
 - On the desktop version, this is just an extra layer: the agent and the user are the same system user, and the user can see the main key.  What truly prevents access is that the agent panel does not provide shell access, only the tools from `retainpdf mcp` (see [How AI Accesses Book Data](../../ops/planning/ai-data-access/20261124-How%20AI%20Accesses%20Book%20Data.md)).

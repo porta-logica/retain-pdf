@@ -127,7 +127,8 @@ When the application exits (or `docker stop` is used, starting on 2026-11-26), t
 
 ## `resume_from` Based on Failure Stage (`auth_failed`)
 
-(Added on 2026-11-12) The `resume_from` and `recovery_hint` fields are determined by looking up the `failure_code` in the recovery directory (`backend/packages/retainpdf-core/src/job_failure_catalogue.rs`), with further differentiation by `failed_stage` (using `STAGE_OVERRIDES` in the same file). Currently, there is only one entry:
+(Added on 2026-11-12) The `resume_from` and `recovery_hint` fields are determined by looking up the `failure_code` in the recovery directory (`backend/packages/retainpdf-core/src/job_failure_catalogue.rs`), with further differentiation by `failed_stage` (using `STAGE_OVERRIDES` in the same file). Below is the `auth_failed` entry; since 2026-11-27, network failures and
+`upstream_rate_limited` in the translation stage also resume from translation (see "Network failure codes" above):
 
 | `failure_code` | `failed_stage` | `resume_from` | `recovery_hint` |
 |---|---|---|---|
@@ -135,6 +136,29 @@ When the application exits (or `docker stop` is used, starting on 2026-11-26), t
 | `auth_failed` | Other (e.g., OCR stage) | `null` | The credentials are invalid or expired. Please update them and retry. |
 
 When a translation key is rejected by the upstream service (HTTP 401/403), the translation will stop the entire process ( `failed_stage=translation`). At this point, the OCR process has already completed. Note that `retryable` is still `false` (meaning "a direct retry will not work; first change the key"); after changing the key, resume from the translation stage using `resume_from` (`retry-stage`, `stage=translation`). The interface fields have not changed.
+
+## Network failure codes (split up on 2026-11-27)
+
+Previously, only two kinds of network problems were recognized, "DNS resolution failed" and "timeout"; everything else fell into `python_unhandled_exception` ("no clear root cause identified yet").
+The translation agent also reported every connection failure as rate limiting (stop reason `reason=rate_limited`). The case a user reported with desktop version 2026.11.23 (macOS) was exactly this:
+the certificate actually failed verification, while the UI said "rate limited" and "retryable". These are now split into the kinds below; `failure_category` is `network` for all of them (timeout stays `timeout`):
+
+| `failure_code` | Situation | `retryable` | Gist of the suggestion (`suggestion`) |
+|---|---|---|---|
+| `tls_certificate_untrusted` | HTTPS certificate verification failed: unknown issuer, self-signed, expired, or hostname mismatch | `false` | Three wordings by cause: unknown issuer → a proxy / VPN / antivirus software intercepting HTTPS or a self-signed certificate; upgrade old desktop versions; expired → first check the local date and time; hostname mismatch → check the endpoint address |
+| `tls_handshake_failed` | TLS errors other than certificates (handshake failure, `wrong version number`, `EOF occurred in violation of protocol`, record layer failure) | `true` | Mostly an unstable network or proxy interference; `wrong version number` usually means http / https are swapped or the proxy port is wrong |
+| `proxy_failed` | The proxy cannot be reached, requires authentication (407), or refuses to forward | `true` | Check the proxy address, port and account; turn it off if not needed |
+| `dns_resolution_failed` | The domain name cannot be resolved (the wording of every system is recognized: macOS `nodename nor servname provided`, Linux `Name or service not known`, Windows `getaddrinfo failed`, reqwest `dns error`) | `true` | Check the network, the domain in the endpoint address, and the proxy / VPN / DNS |
+| `connection_refused` | No service is listening at the remote address (errno 61 / 111, WinError 10061) | `true` | Check the endpoint address and port; start local model services (Ollama, vLLM, LM Studio) first |
+| `network_unreachable` | No route to the remote host (offline, Wi-Fi / VPN not connected; errno 51 / 65 / 101 / 113) | `true` | Retry once the network is back |
+| `upstream_timeout` | Waited too long (including handshake timeout) | `true` | Unchanged |
+| `connection_reset` | The connection was dropped after being established (`Connection reset by peer`, `RemoteDisconnected`, `connection closed before message completed`) | `true` | Mostly an unstable network; just retry; if it keeps happening, switch networks or check the proxy |
+
+- Both producers recognize them the same way: Python's `structured_errors.py` matches against "exception type + message + traceback", and the Rust fallback (when there is no structured failure, `job_failure_network.rs`)
+  matches against the job's error; the substrings and their order are identical word for word (pinned by tests). Classifications declared by the provider (quota exhausted, key rejected, model unavailable, region not supported) come before the network checks.
+- For these kinds (and `upstream_rate_limited`) raised **in the translation stage**, `resume_from` is `translation`: OCR is already done, so resume from translation without paying for OCR again; other stages are rerun in full as before.
+- Translation agent: when it stops after retrying network-layer errors, the reason is `reason=network_error` (no longer `rate_limited`; genuine rate limiting stays as before); certificate verification failures **stop on the first occurrence**,
+  instead of waiting in vain through 6 rounds of backoff. The shared request layer (classic translation, the agent's OpenAI protocol) also no longer retries certificate errors.
 
 ## Native Environment Failure Codes and OCR Quota Exhaustion
 

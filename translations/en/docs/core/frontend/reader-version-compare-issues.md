@@ -30,6 +30,9 @@ Implementation:
 
 ## To-Do
 
+> Since 2026-11-27 the list has moved into the left sidebar's "To-Do" tab (this button in the bottom bar was removed; the button on the left of the top bar carries a count in its corner); N / Shift+N work as before.
+> See [page area, left sidebar](../../ops/planning/reader-redesign/20261127-左栏收拢目录搜索书签待处理.md). What follows describes how it was at the time.
+
 A "⚠ N" indicator appears in the bottom bar (only visible when there are issues to address):
 
 - Clicking the indicator displays a list of paragraphs that need to be reviewed, categorized as follows:

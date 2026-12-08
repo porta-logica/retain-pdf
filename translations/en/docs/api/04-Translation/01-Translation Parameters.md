@@ -152,6 +152,11 @@ Added on November 25, 2026, and **defaults to `agent`** (user-defined).
 - If a directory entry cannot be translated or the model request fails, the entry is not provided with a translation, and it is submitted to the regular translation process; this is no different from using `translate`. If the entire directory agent fails, only a log is created, and the translation continues.
 - Translated entries that are not included in the translation checkpoint (starting November 26, 2026; previously, they were included) are not reused, and existing breakpoints are used to continue the translation; for retried tasks, the same entries are reused in `toc-agent.v1.json` without incurring additional costs.
 - The usage log is recorded as `toc_translation`.
+- **Symbol tables** (since 2026-11-29, same switch): a paper's symbol table (Nomenclature / Notation / List of Symbols / Abbreviations) is split into entries by text layer during normalization
+  (`structure_role = symbol_entry`; only the descriptions are boxed, symbols, equals signs and units stay in the original image). With `agent`, the descriptions of the whole book are translated in one go (result written to `translated/symbol-agent.v1.json`),
+  handed to the translation engine as fixed translations, and the translations are written back into the symbol table at the original position on the original baseline; "description source → translated term" (units removed) also serves as this book's glossary terms, present before the body translation starts,
+  so the same word in the body gets the same translation (injected only as a suggestion, like the entries from the pre-translation term scan; for source terms already in the user's glossary, the user's are used). The terms do not enter the checkpoint fingerprint.
+  With `translate`, symbol table entries are translated block by block like regular translation and are not used as terms. Symbol tables that are not recognized are translated as whole blocks, as before.
 - The `translation.toc` parameter is echoed in the task details request parameters; for tasks created before this feature was added, this parameter does not exist, but the behavior is `agent` and the translation is not affected.
 
 ## Reviewer Model Configuration Options (`

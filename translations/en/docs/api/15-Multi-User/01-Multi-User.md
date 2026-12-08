@@ -89,7 +89,8 @@ All query parameters are optional. Without any parameters, it returns all accoun
 | `order` | `asc` (default) / `desc` |
 | `limit` / `offset` | Pagination, `limit` is 1-500; omitting `limit` disables pagination |
 
-Returns `{ users: [...], total }`, where `total` is the total number of matching accounts. Each account includes: `user_id`, `username`, `role`, `status`, `must_change_password`, `created_at`, `last_login_at`, `deleted_at` (empty string if not deleted), `page_balance` (null for administrators). Invalid parameter values result in a 400 `INVALID_QUERY` error, with `details.param` indicating the invalid parameter.
+Returns `{ users: [...], total }`, where `total` is the total number of matching accounts. Each account includes: `user_id`, `username`, `role`, `status`, `must_change_password`, `created_at`, `last_login_at`, `deleted_at` (empty string if not deleted), `page_balance` (null for administrators). Invalid parameter values result in a 400 `INVALID_QUERY` error, with `details.param` indicating the invalid parameter, plus the allowed values `details.allowed` (a list) or the range `details.min` / `details.max` (since 2026-12-01).
+Invalid invite code input (generating invite codes): 400 `INVALID_INVITE_INPUT`, with `details.field` indicating the field name, plus the range `details.min` / `details.max` (the note has only `max`, counted in characters) (since 2026-12-01).
 
 ### `GET /api/v1/admin/users/:user_id`
 
@@ -169,10 +170,11 @@ Request body:
 
 Non-credential fields are replaced entirely (empty string means not configured); `api_key` and `token` are not changed if omitted. Returns the same response as `GET`.
 Errors (400): `INVALID_API_PROTOCOL`, `INVALID_THINKING`, `INVALID_MAX_WORKERS` (0-64, 0 means unlimited), `INVALID_BASE_URL` (must be http(s), cannot contain username/password; internal addresses are not allowed by default, but can be enabled during deployment with `RUST_API_ALLOW_PRIVATE_PROVIDER_URLS=1`), `INVALID_OCR_PROVIDER` (only `mineru` and `paddle` are allowed), `OCR_TOKEN_REQUIRED` (if changing OCR provider, a new token must also be provided - OCR credentials must have a provider tag), `INVALID_SETTING`.
+Since 2026-12-01, errors include the allowed values and ranges, so clients don't need to parse `message`: `INVALID_API_PROTOCOL`, `INVALID_THINKING` and `INVALID_OCR_PROVIDER` include `details.allowed` (a list), `INVALID_MAX_WORKERS` includes `details.min` / `details.max`, and `INVALID_SETTING` includes `details.field` (`model` / `base_url`) and `details.max_chars`.
 
 ### `POST /api/v1/admin/platform/test`
 
 Request body: `{ "target": "translation" | "ocr", and optional model, base_url, api_protocol, api_key, provider, token }`: If any of the optional parameters are omitted, the saved values are used. This makes an actual request to the service provider. Returns `{ target, ok, status, summary, hint }`, where `summary` is in Chinese.
-`status` examples: `ok`, `unauthorized`, `model_not_found`, `rate_limited`, `missing_input` (required parameters were not provided), `invalid_input` (the URL is invalid). Returns 400 `INVALID_TEST_TARGET` if the `target` is incorrect.
+`status` examples: `ok`, `unauthorized`, `model_not_found`, `rate_limited`, `missing_input` (required parameters were not provided), `invalid_input` (the URL is invalid). Returns 400 `INVALID_TEST_TARGET` if the `target` is incorrect, with `details.allowed` listing the allowed values (since 2026-12-01).
 
 Environment variables (used if not saved in the admin backend): `RETAIN_PLATFORM_TRANSLATION_MODEL`, `…_BASE_URL`, `…_API_PROTOCOL`, `…_THINKING`, `…_MAX_WORKERS`, `…_CREDENTIAL_REF`, `RETAIN_PLATFORM_OCR_PROVIDER`, `RETAIN_PLATFORM_OCR_CREDENTIAL_REF`.

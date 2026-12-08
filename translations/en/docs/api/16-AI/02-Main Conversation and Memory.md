@@ -35,8 +35,8 @@ Design and phasing: [Main conversation, side conversations and memory](../../../
 | `POST` | `/ai/memories` | Record one | **Yes** |
 | `PATCH` | `/ai/memories/{memory_id}` | Change text, category | No |
 | `DELETE` | `/ai/memories/{memory_id}` | Delete (undo) one | No |
-| `GET` | `/ai/ask-settings` | Reading page question settings (the "Let AI use memory" master switch) | **Yes** |
-| `PATCH` | `/ai/ask-settings` | Change settings `{memory_enabled?}` | No |
+| `GET` | `/ai/ask-settings` | Reading page question settings (the "Let AI use memory" master switch, "Ask me before changing the translation") | **Yes** |
+| `PATCH` | `/ai/ask-settings` | Change settings `{memory_enabled?, confirm_agent_edits?}` | No |
 
 The path prefix `/api/v1` is omitted. Why not `/ai/conversations`: that path was removed on 2026-11-03 together with the old AI service and meant something different, so it is not reused.
 
@@ -89,27 +89,32 @@ Decision: [Main conversations per book](../../../../../docs/ops/planning/reader-
  "document_id": "<书>", "job_id": "<任务>", "version_id": "<译文版本>", "pane": "translated", "page": 56,
  "selection": {"document_id": "<书>", "job_id": "<任务>", "translation_version": "<译文版本>", "pane": "translated", "page": 56,
                "item_ids": ["p056-b0003"], "selected_text": "选中的一句", "section": "2 方法"},
- "client_message_id": "c-1", "created_at": "…", "superseded_at": null, "edited_from": null, "session_id": "019ab…"}
+ "client_message_id": "c-1", "created_at": "…", "superseded_at": null, "edited_from": null, "session_id": "019ab…",
+ "extra_selections": [{"page": 60, "item_ids": ["p060-b0001"], "selected_text": "另一处"}]}
 ```
 
-(Example values: `"这句是什么意思？"` = "What does this sentence mean?", `"<书>"` = "<book>", `"<任务>"` = "<job>", `"<译文版本>"` = "<translation version>", `"选中的一句"` = "the selected sentence", `"2 方法"` = "2 Methods".)
+(Example values: `"这句是什么意思？"` = "What does this sentence mean?", `"<书>"` = "<book>", `"<任务>"` = "<job>", `"<译文版本>"` = "<translation version>", `"选中的一句"` = "the selected sentence", `"2 方法"` = "2 Methods", `"另一处"` = "another passage".)
 
 - `role`: `user` / `assistant` / `side_summary` (written only by ending a side conversation). `seq` starts at 1; pagination uses it.
 - `document_id`: **which book this message belongs to** (the book being read when asked). Set to null when the book is deleted; the text snapshot stays. The main conversation is not split by book; each message records its own.
 - The most queried parts of the source are split out into `job_id`, `version_id` (the source's `translation_version`), `pane`, `page`; the whole source is in `selection` (normalised,
   only keys with values). `job_id` and `version_id` are just IDs and remain after the job is deleted or the version changes.
+- `extra_selections` (since 2026-11-27, database v46): the additional sources a question carries (the frontend's "再加一段" ("Add another passage"); at most three sources per question), in order and normalised the same way as `selection`;
+  the first source is still `selection` and the columns split out above. Empty array if there are none (old messages, answers).
 - **Append only, never overwrite**: `POST …/messages` takes 1–10 messages at a time (one question-and-answer round together), placed in order at the end. Two windows asking at the same time just each append.
   - A `client_message_id` (at most 128 characters) repeated within this conversation is not appended again; the original message is returned — safe for network retries.
   - If `document_id` is not given, `selection.document_id` is used; if both are given and differ, `400`; a book not in the library is treated as no book.
   - `memory_ids` (at most 10): memories recorded in this answer (the "Remembered" IDs); those whose source is still empty get this message filled in.
   - `session_id` (at most 256 characters, since 2026-11-27, database v44): the agent session that answered this (ACP `sessionId`); both question and answer may carry it. When a conversation is deleted it is used to delete
     the agent's own stored copy (currently only `retainpdf-pi` session files); without it that cannot be deleted.
+  - `extra_selections` (at most 4 sources): sources beyond the first, each validated like `selection` (errors name e.g. `extra_selections[i].page`). Only `user` may carry them,
+    and only with a `selection`; any that give a `document_id` must match this message's book (one question asks about one book only), otherwise `400`.
   - Conversation ended or archived: `409 ask_conversation_not_open`; more than 50000 messages: `409 ask_conversation_limit` (`details.limit`).
   - Lengths as for Q&A records: body 50000 characters, thought 20000 characters, usage is an object of at most 4096 bytes when written as JSON; exceeding gives `400`.
 - Pagination: `GET …/messages?before_seq=&limit=` (default 50, 1–200) returns the last `limit` messages with `seq < before_seq`, ordered by `seq` ascending; `has_more` says whether there are earlier ones;
   use the first message's `seq` as `before_seq` to page back.
 - The "?" marks on the book: `GET /documents/{document_id}/ask-messages` returns all questions (`role: user`) across conversations that belong to this book and have a page number, ordered by page then time, at most 2000.
-  Superseded questions do not count.
+  Superseded questions do not count. Ordering by page uses the first source's page; for a question carrying several sources, each source in `extra_selections` also gets a "?".
 
 ### Editing a question already sent (phase 2, owner decision 2026-11-26: "later ones are superseded, re-ask from here")
 
@@ -144,8 +149,11 @@ The `selection` in responses has only keys with values (`page` and `item_ids` ar
 ## "Let AI use memory" master switch: `/ai/ask-settings` (owner decision 2026-11-26)
 
 ```json
-{"memory_enabled": true, "updated_at": null}
+{"memory_enabled": true, "confirm_agent_edits": true, "updated_at": null}
 ```
+
+`confirm_agent_edits` ("改译文前问我" ("Ask me before changing the translation"), since 2026-11-29, database v47): when the AI changes the translation through the [control tree](./03-AI控制树.md), it first asks the user via the ACP bridge; on by default.
+After `PATCH {"confirm_agent_edits": false}` turns it off, changes are made directly (still recorded in the revision history and undoable); the user clicking "以后都不用问" ("Don't ask again") on the confirmation card also turns it off.
 
 - On by default; `updated_at` is `null` if never changed. `PATCH` changes only what is given (`{"memory_enabled": false}`); giving nothing returns the current settings; returns the whole updated settings.
 - Stored in the database (one row in `ask_settings`), not a browser setting: both the backend and agents must respect it.

@@ -9,7 +9,7 @@
 
 | Method | Address | Who can use | Responsible | Who is using | Description | Old Address | Handler Function |
 |---|---|---|---|---|---|---|---|
-| GET | `/tags` | signed | library | none | List of tags (with the number of books associated with each tag) |  | `tags::list_tags_route` |
-| POST | `/tags` | signed | library | none | Create a new tag (returns the existing tag if a tag with the same name already exists) |  | `tags::create_tag_route` |
+| GET | `/tags` | signed | library | cli, agent | List of tags (with the number of books associated with each tag) |  | `tags::list_tags_route` |
+| POST | `/tags` | signed | library | cli, agent | Create a new tag (returns the existing tag if a tag with the same name already exists) |  | `tags::create_tag_route` |
 | PATCH | `/tags/:tag_id` | signed | library | none | Modify a tag (name, color) |  | `tags::patch_tag_route` |
 | DELETE | `/tags/:tag_id` | signed | library | none | Delete a tag (removes the tag from any books it is associated with) |  | `tags::delete_tag_route` |

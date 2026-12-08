@@ -16,6 +16,35 @@ A standalone React-PDF reader package from RetainPDF. This package provides comp
 
 Importing the package root will not automatically mount the DOM.  A browser-based host needs to first call `setReaderAdapters(...)` and then explicitly call `bootReader()`, or render the exported React components directly.
 
+## How the Reader Page Main Component Is Split
+
+`src/ReaderAppReactPdf.tsx` only does assembly: who shares which state with whom, the reader context, and rendering order. Each part's state and effects live under `src/app/` (split out verbatim on 2026-11-27 from the former 685-line main component, behavior unchanged):
+
+| File | Responsible for |
+|---|---|
+| `pane-composition.ts` | Pure functions for the visible layout (how many panes, whether the live translation is overlaid); the main component still exports them |
+| `use-live-translation-overlay.tsx` | Live translation overlay: whether it is open, automatic open / close, the top-bar pill and the source pane's 「译文」 ("Translation") toggle, 「翻译完成 · 看对照」 ("Translation finished · view side by side") |
+| `use-reader-mode-persistence.ts` | Restoring and saving original / side-by-side / translation per book |
+| `use-reader-finder.ts`, `ReaderFinderArea.tsx` | Left pane: table of contents / in-book search (debounce, Cmd/Ctrl+F, click to jump) / bookmarks / pending items (N goes to the next one); floating or pinned (remembered on this machine) |
+| `use-reader-pdf-assets.ts` | The PDF's own bookmarks, each pane's PDF object, which block the zoom view has open |
+| `use-reader-block-editing.ts` | Editing translations and the "edited N times" badge |
+| `use-reader-extension-host.ts` | The contribution-table side: the reader page API exposed to extensions, the table the reader page builds, and what is collected from the table |
+| `ReaderOverlays.tsx` | Zoom view |
+
+Write a new feature first as a hook / component under `app/`; in the main component add only the call and the render position.
+
+## Extensions and the Contribution Table (`src/extensions/`)
+
+A feature can also be written as an **extension** (since 2026-11-27, with Ask as the first one; the plan is in `docs/ops/planning/reader-redesign/20261127-阅读页贡献表.md`):
+a component mounted at the overlay position inside the reader page's root node, whatever it draws is its overlay; it uses `useReaderApi()` to read the reader page (book, blocks, table of contents, page count, jumping to a page),
+and `useReaderContribution()` to register in the contribution table: context-menu items (`menuItems`) and a section of the menu (`menuSection`), a layer per page (`pageLayer`),
+text-layer marks (`textMarks`), buttons in the floating ball (`toolbarItems`), the document the side-by-side left pane is replaced with (`comparedDocument`), holding the pointer (`takesPointer`),
+shortcut descriptions (`shortcuts`); panels docked on the right are declared on the extension definition (`panels`).
+To add an extension: write the component and add one line to the list in `extensions/builtin.ts`. An extension that fails only drops itself.
+
+Current built-in extensions (in order): Pen, Markdown, Compare Versions, Cross-References (`extensions/builtin/`), Ask (`ask/ReaderAskExtension.tsx`).
+
+
 ## Host Contract
 
 This package does not directly depend on `frontend/web/src/js/*`. The host injects functionality through `ReaderAdapters`:

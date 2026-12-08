@@ -69,7 +69,7 @@ The stable facade is located at `services/jobs/facade.rs` (only contains structs
   - `config/paths.rs`
     Project root, `rust_api` root, data root, scripts, jobs/uploads/downloads paths, and runtime directory creation.
   - `config/auth.rs`
-    `auth.local.json`, `RUST_API_KEYS`, `RUST_API_AGENT_KEYS` (AI-specific keys, read only from environment variables), `RUST_API_MAX_RUNNING_JOBS`, `RUST_API_SIMPLE_PORT`.
+    `auth.local.json`, `RUST_API_KEYS`, `RUST_API_AGENT_KEYS` (environment variable for AI-specific keys; the key the backend issues itself is in `agent_key.rs`, stored at `<数据目录>/auth/agent-key` (`<data directory>/auth/agent-key`)), `RUST_API_MAX_RUNNING_JOBS`, `RUST_API_SIMPLE_PORT`.
   - `config/server.rs`
     `PYTHON_BIN`, `RUST_API_BIND_HOST`, `RUST_API_PORT`.
   - `config/upload.rs`
