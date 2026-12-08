@@ -1037,6 +1037,11 @@
       "source_blob": "1ab8a441997419cac5779372bd7c7b5ada9b52d1",
       "translated": "2026-12-01"
     },
+    "docs/api/06-阶段操作/04-AI交的任务挂起和同意.md": {
+      "en": "docs/api/06-Stage Operations/04-AI Job Holds and Approval.md",
+      "source_blob": "7eab7e638989f7f74284a42d750ec6080967356e",
+      "translated": "2026-12-08"
+    },
     "docs/api/07-产物下载/01-下载总览.md": {
       "en": "docs/api/07-Artifact Downloads/01-Download Overview.md",
       "source_blob": "3e626a614a55b399b67cdaa9bd160dd2d808a600",
