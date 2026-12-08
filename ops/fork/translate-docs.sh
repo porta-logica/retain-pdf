@@ -13,7 +13,8 @@
 # Installed as ~/.local/bin/retain-pdf-translate-docs by ops/fork/install-sync-timer.sh; run it by hand any time.
 # Environment:
 #   RETAIN_SYNC_REPO            main checkout (default: /home/$USER/Projects/IdeaProjects/retain-pdf)
-#   RETAIN_TRANSLATE_WORKTREE   dedicated worktree (default: <repo>/../retain-pdf-translate)
+#   RETAIN_TRANSLATE_WORKTREE   dedicated worktree (default: ~/.local/share/retain-pdf-jobs/translate, outside the
+#                               project folder so an IDE or a tidy-up does not remove it during a run)
 #   RETAIN_TRANSLATE_MAX        new documents per run (default 10; stale ones are always updated)
 #   RETAIN_TRANSLATE_AREAS      space-separated path prefixes, in order; "*" = everything else
 #                               (default "docs/core docs/api docs/reference *")
@@ -22,7 +23,7 @@
 set -euo pipefail
 
 REPO=${RETAIN_SYNC_REPO:-$HOME/Projects/IdeaProjects/retain-pdf}
-WORKTREE=${RETAIN_TRANSLATE_WORKTREE:-$(dirname "$REPO")/retain-pdf-translate}
+WORKTREE=${RETAIN_TRANSLATE_WORKTREE:-${XDG_DATA_HOME:-$HOME/.local/share}/retain-pdf-jobs/translate}
 MAX=${RETAIN_TRANSLATE_MAX:-10}
 AREAS=${RETAIN_TRANSLATE_AREAS:-docs/core docs/api docs/reference *}
 BASE=${RETAIN_TRANSLATE_BASE:-origin/i18n}
@@ -35,9 +36,18 @@ exec > >(tee -a "$LOG") 2>&1
 notify() {
   command -v notify-send >/dev/null 2>&1 && notify-send --app-name="retain-pdf translations" "$1" "$2" || true
 }
+# Every finished file is committed at once (see translate()). If the run breaks, push what is committed: through the
+# main checkout, which shares the branch with the worktree, so this works even if the worktree directory is gone.
+branch="" partial=""
 fail() {
   echo "FAILED: $1"
-  notify "retain-pdf: translation job failed" "$1 (log: $LOG)"
+  if [ -n "$branch" ] && [ "${RETAIN_SYNC_NO_PUSH:-}" != "1" ] \
+     && [ "$(git -C "$REPO" rev-list --count "$BASE..refs/heads/$branch" 2>/dev/null || echo 0)" -gt 0 ] \
+     && git -C "$REPO" push -q -u origin "$branch" 2>/dev/null; then
+    partial=" Finished files were committed and pushed on $branch."
+    echo "Pushed the files finished before the failure on $branch."
+  fi
+  notify "retain-pdf: translation job failed" "$1.$partial (log: $LOG)"
   exit 1
 }
 trap 'fail "unexpected error at line $LINENO"' ERR
@@ -60,6 +70,7 @@ if ! is_worktree "$WORKTREE"; then
     rmdir "$WORKTREE"
   fi
   [ ! -e "$WORKTREE" ] || fail "$WORKTREE exists but is not a git worktree; move it away and run again"
+  mkdir -p "$(dirname "$WORKTREE")"
   git -C "$REPO" worktree add -q --detach "$WORKTREE" "$BASE"
 fi
 cd "$WORKTREE"
@@ -124,8 +135,24 @@ Proposal (Chinese parts still to translate): $proposal" --allowedTools "" 2>/dev
   [ -n "$answer" ] && $STATUS --set-en "$path" "$answer"
 }
 
+# The worktree vanished once in the middle of a run (2026-12-08); stop at once instead of failing every later file.
+require_worktree() {
+  [ -f "$WORKTREE/.git" ] && [ -f "$WORKTREE/translations/manifest.json" ] \
+    || fail "the job's worktree $WORKTREE disappeared during the run"
+}
+
+# Claude may only have touched translations/en/ (the script itself changes translations/manifest.json).
+# NUL-separated, unquoted paths: file names contain spaces and Chinese characters.
+check_outside() {
+  local outside
+  outside=$(git status --porcelain=v1 -z --untracked-files=all | tr '\0' '\n' | grep -E '^.. ' | cut -c4- \
+    | grep -v '^translations/en/' | grep -vx 'translations/manifest.json' || true)
+  [ -z "$outside" ] || fail "files changed outside translations/en/: $outside"
+}
+
 translate() { # mode(update|new), original path
   local mode=$1 path=$2 path_en prompt named=""
+  require_worktree
   # A new document needs an English path, unless the manifest has one already (queued with --retranslate).
   if [ "$mode" = new ] && ! grep -qF "\"$path\": {" translations/manifest.json; then
     if ! name_new "$path"; then
@@ -149,8 +176,16 @@ $CONVENTIONS"
   echo "-- $mode: $path -> $path_en"
   if claude -p "$prompt" --allowedTools "${TOOLS[@]}" > "$STATE_DIR/claude-$DATE-$(echo "$path" | tr '/' '_').txt" 2>&1 \
      && [ -s "translations/en/$path_en" ] && head -1 "translations/en/$path_en" | grep -q '^> English translation of '; then
+    require_worktree
+    check_outside
+    # Record and commit this file now, so a later failure cannot lose it.
+    $STATUS --record "$path"
+    git add translations
+    git commit -q -m "docs(translations): $mode $path" -m "Automatic translation job $DATE." \
+      || fail "committing $path failed"
     done_files+=("$path")
   else
+    require_worktree
     echo "   failed (see $STATE_DIR)"
     git checkout -q -- "translations/en/$path_en" 2>/dev/null || rm -f "translations/en/$path_en"
     [ -z "$named" ] || $STATUS --forget "$path"
@@ -160,17 +195,11 @@ $CONVENTIONS"
 for path in "${stale[@]}"; do translate update "$path"; done
 for path in "${new[@]}"; do translate new "$path"; done
 
-# Claude may only have touched translations/en/; anything else means the run is not trustworthy.
-# NUL-separated, unquoted paths: file names may contain spaces and Chinese characters (`--porcelain` alone quotes
-# and escapes them, and splitting on spaces broke the 2026-12-02 run).
-# (translations/manifest.json is changed by the script itself when it registers English paths.)
-outside=$(git status --porcelain=v1 -z --untracked-files=all | tr '\0' '\n' | grep -E '^.. ' | cut -c4- \
-  | grep -v '^translations/en/' | grep -vx 'translations/manifest.json' || true)
-[ -z "$outside" ] || fail "files changed outside translations/en/: $outside"
+require_worktree
+check_outside
 [ "${#done_files[@]}" -gt 0 ] || fail "no file was translated (${#failed_files[@]} failed)"
 
-# Record first: --fix-links only handles recorded translations, and other translations may now link to the new ones.
-$STATUS --record "${done_files[@]}"
+# Every finished file is recorded already; now point links at the new translations (also from older ones).
 $STATUS --fix-links
 $STATUS --check || fail "translation check failed (manifest or English paths)"
 
@@ -185,8 +214,8 @@ done
 
 summary=$($STATUS | head -1)
 git add translations
-git commit -q -F - <<EOF
-docs(translations): ${#done_files[@]} translation(s) updated or added (automatic $DATE)
+git commit -q --allow-empty -F - <<EOF
+docs(translations): fix links; ${#done_files[@]} translation(s) updated or added (automatic $DATE)
 
 Stale updated: ${#stale[@]} planned; new: ${#new[@]} planned (max $MAX from: $AREAS).
 

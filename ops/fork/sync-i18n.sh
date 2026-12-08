@@ -13,7 +13,7 @@
 # Installed as ~/.local/bin/retain-pdf-sync-i18n by ops/fork/install-sync-timer.sh; run it by hand any time.
 # Environment:
 #   RETAIN_SYNC_REPO       main checkout (default: /home/$USER/Projects/IdeaProjects/retain-pdf)
-#   RETAIN_SYNC_WORKTREE   dedicated worktree (default: <repo>/../retain-pdf-sync)
+#   RETAIN_SYNC_WORKTREE   dedicated worktree (default: ~/.local/share/retain-pdf-jobs/sync, outside the project folder)
 #   RETAIN_SYNC_NO_AI=1    do not call Claude; stop and report if non-devlog conflicts remain
 #   RETAIN_SYNC_NO_PUSH=1  do everything except pushing (for trying it out)
 #   RETAIN_SYNC_BASE / RETAIN_SYNC_UPSTREAM   refs to merge into / from (default origin/i18n / origin/main; for tests)
@@ -21,7 +21,7 @@
 set -euo pipefail
 
 REPO=${RETAIN_SYNC_REPO:-$HOME/Projects/IdeaProjects/retain-pdf}
-WORKTREE=${RETAIN_SYNC_WORKTREE:-$(dirname "$REPO")/retain-pdf-sync}
+WORKTREE=${RETAIN_SYNC_WORKTREE:-${XDG_DATA_HOME:-$HOME/.local/share}/retain-pdf-jobs/sync}
 STATE_DIR=${XDG_STATE_HOME:-$HOME/.local/state}/retain-pdf-sync
 BASE=${RETAIN_SYNC_BASE:-origin/i18n}
 UPSTREAM=${RETAIN_SYNC_UPSTREAM:-origin/main}
@@ -67,6 +67,7 @@ if ! is_worktree "$WORKTREE"; then
     rmdir "$WORKTREE"
   fi
   [ ! -e "$WORKTREE" ] || fail "$WORKTREE exists but is not a git worktree; move it away and run again"
+  mkdir -p "$(dirname "$WORKTREE")"
   git -C "$REPO" worktree add -q --detach "$WORKTREE" "$BASE"
 fi
 cd "$WORKTREE"

@@ -25,7 +25,8 @@ RETAIN_SYNC_NO_PUSH=1 ~/.local/bin/retain-pdf-mirror-main   # report only
 
 ## Job 2: weekly main → i18n sync
 
-`sync-i18n.sh` works in its own worktree (`../retain-pdf-sync`), so your checkouts are never touched:
+`sync-i18n.sh` works in its own worktree (`~/.local/share/retain-pdf-jobs/sync`, outside the project folder), so your
+checkouts are never touched:
 
 1. fetches `origin`; stops if `i18n` already contains `main`;
 2. branches `sync/<date>` from `origin/i18n` and merges `origin/main`;
@@ -50,7 +51,8 @@ RETAIN_SYNC_NO_PUSH=1 ~/.local/bin/retain-pdf-sync-i18n # try without pushing
 
 ## Job 3: weekly translations
 
-`translate-docs.sh` works in its own worktree (`../retain-pdf-translate`):
+`translate-docs.sh` works in its own worktree (`~/.local/share/retain-pdf-jobs/translate`). Every finished file is
+recorded and committed at once; if a run breaks (even if the worktree disappears), the files finished so far are pushed:
 
 1. branches `translations/<date>` from `origin/i18n`;
 2. every stale translation (original changed upstream) is updated by headless Claude using
