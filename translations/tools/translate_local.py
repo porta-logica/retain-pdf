@@ -38,6 +38,7 @@ LINK_TARGET = re.compile(r"(\]\()([^)\n]+?)(\))")
 URL = re.compile(r"(?<![(\w])https?://[^\s)<>\]]+")
 PLACEHOLDER = re.compile(r"⟦[LU]\d+⟧")
 FENCE = re.compile(r"^\s*(```|~~~)")
+TABLE_ROW = re.compile(r"^\s*\|.*\|\s*$")
 NUMBER_PREFIX = re.compile(r"^(\d+[-_ .])")
 BAD_CHARS = re.compile(r'[/\\:*?"<>|]')
 
@@ -128,17 +129,109 @@ def chunks(text: str, limit: int = CHUNK) -> list[str]:
     return out
 
 
+LINK_SLOT = re.compile(r"\]\(⟦L\d+⟧\)")
+LOOSE_LINK_SLOT = re.compile(r"\]\s+\((⟦L\d+⟧)\)")
+
+
+def repair(out: str) -> str:
+    """Harmless model habits that would break Markdown links: "[text] (⟦L1⟧)" -> "[text](⟦L1⟧)"."""
+    return LOOSE_LINK_SLOT.sub(r"](\1)", out)
+
+
+# A small model sometimes answers instead of translating ("Here are some questions regarding …").
+CHATTER = re.compile(r"(^|\|)\s*(here (is|are)\b|sure\b|okay\b|ok,|certainly\b|i('m| am) sorry|as an ai\b|"
+                     r"i can(not|'t)\b|translation:)", re.I | re.M)  # at the start of a line or table cell
+
+
+def chatter(source: str, out: str) -> bool:
+    return bool(CHATTER.search(out)) and not CHATTER.search(source)
+
+
+def acceptable(source: str, out: str) -> bool:
+    """Every placeholder back exactly once, links still in link syntax; table rows keep their columns;
+    no chat reply instead of a translation."""
+    if chatter(source, out):
+        return False
+    if sorted(PLACEHOLDER.findall(out)) != sorted(PLACEHOLDER.findall(source)):
+        return False
+    if sorted(LINK_SLOT.findall(out)) != sorted(LINK_SLOT.findall(source)):
+        return False
+    src_rows = [line for line in source.split("\n") if line.lstrip().startswith("|")]
+    out_rows = [line for line in out.split("\n") if line.lstrip().startswith("|")]
+    if src_rows and [r.count("|") for r in src_rows] != [r.count("|") for r in out_rows]:
+        return False
+    return True
+
+
+def split_smaller(chunk: str) -> list[str]:
+    """Smaller pieces of a failed chunk: its blocks, or for a single block its lines (table rows, list items)."""
+    parts = blocks(chunk)
+    if len([p for p in parts if p.strip()]) > 1:
+        return parts
+    lines = chunk.split("\n")
+    return lines if len(lines) > 1 else []
+
+
+LINK_IN_TEXT = re.compile(r"\[([^\]\n]*)\]\((⟦L\d+⟧)\)")
+
+
+def translate_plain(text: str) -> str:
+    """A text piece without links: translated if it contains Chinese, surrounding spaces kept."""
+    core = text.strip()
+    if not core or not CJK.search(core):
+        return text
+    for _ in range(2):
+        out = tl_translate(core).strip()
+        if not chatter(core, out):
+            break
+    else:
+        raise TranslationError(f"the model answered instead of translating: {core[:80]!r}")
+    return text[: len(text) - len(text.lstrip())] + out + text[len(text.rstrip()):]
+
+
+def translate_around_links(line: str) -> str:
+    parts, pos = [], 0
+    for m in LINK_IN_TEXT.finditer(line):
+        parts.append(translate_plain(line[pos:m.start()]))
+        parts.append(f"[{translate_plain(m.group(1))}]({m.group(2)})")
+        pos = m.end()
+    parts.append(translate_plain(line[pos:]))
+    out = "".join(parts)
+    if not acceptable(line, out):  # a URL placeholder lost in the plain text: nothing smaller is left to try
+        raise TranslationError(f"URLs lost in: {line[:80]!r}")
+    return out
+
+
 def translate_chunk(chunk: str) -> str:
+    """Translate one chunk; after two failed attempts (lost link, broken table row, model error such as the
+    repeat limit) translate its blocks, then its single lines, one by one; fail only if a single line fails."""
     if not CJK.search(chunk):
         return chunk
-    expected = sorted(PLACEHOLDER.findall(chunk))
     lead = chunk[: len(chunk) - len(chunk.lstrip("\n"))]
     trail = chunk[len(chunk.rstrip("\n")):]
+    body = chunk.strip("\n")
+    problem = ""
     for _ in range(2):
-        out = tl_translate(chunk.strip("\n"))
-        if sorted(PLACEHOLDER.findall(out)) == expected:
+        try:
+            out = repair(tl_translate(body))
+        except TranslationError as error:
+            problem = str(error)
+            continue
+        if acceptable(body, out):
             return lead + out + trail
-    raise TranslationError(f"links or URLs lost in a chunk starting: {chunk.strip()[:80]!r}")
+        problem = "links, URLs or table columns lost"
+    pieces = split_smaller(body)
+    if not pieces and TABLE_ROW.match(body):
+        # Last resort for a table row: translate cell by cell, so its columns cannot be merged or lost.
+        cells = body.strip().strip("|").split("|")
+        return lead + "| " + " | ".join(translate_chunk(c.strip()) if c.strip() else "" for c in cells) + " |" + trail
+    if not pieces and LINK_IN_TEXT.search(body):
+        # Final fallback for one line or cell: translate only the texts around and inside its links; the link
+        # syntax and targets never go through the model.
+        return lead + translate_around_links(body) + trail
+    if not pieces:
+        raise TranslationError(f"{problem} in: {body[:80]!r}")
+    return lead + "\n".join(translate_chunk(piece) for piece in pieces) + trail
 
 
 def translate_document(text: str) -> str:
@@ -158,6 +251,7 @@ def header(original: str, en_path: str) -> str:
 def clean_name(english: str, original: str) -> str:
     """One translated path part: one line, no invalid characters, original number/date prefix and extension kept."""
     name = english.strip().splitlines()[0].strip().strip("`'\"“”‘’.")
+    name = re.sub(r"[\"“”„«»「」『』`]", "", name)  # quotation marks are dropped, not turned into hyphens
     name = name.replace(": ", " - ").replace("：", " - ")
     name = BAD_CHARS.sub("-", name)
     name = re.sub(r"\s+", " ", name).strip(" -")

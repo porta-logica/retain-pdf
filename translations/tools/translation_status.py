@@ -22,6 +22,8 @@ When upstream changes an original, its blob changes and the translation is repor
                                               remain that still need an English name
   translation_status.py --set-en PATH EN_PATH register the English path for PATH (new translation)
   translation_status.py --forget PATH         drop PATH's entry again if it was never recorded
+  translation_status.py --rename PATH NEW_EN  give PATH's translation a better English file name (same folder);
+                                              the file is moved and every link to it in other translations follows
   translation_status.py --retranslate PATH... keep the English path, but queue PATH as untranslated again
                                               (e.g. an incomplete translation); the weekly job redoes it
   translation_status.py --record PATH...      mark PATH's translation (at its English path) as current
@@ -351,6 +353,52 @@ def fix_links(manifest: Manifest) -> int:
     return 0
 
 
+def rename(manifest: Manifest, orig: str, new_en: str) -> list[str]:
+    entry = recorded(manifest).get(orig)
+    if not entry:
+        return [f"{orig}: no recorded translation"]
+    old_en = entry["en"]
+    if new_en == old_en:
+        return []
+    if PurePosixPath(new_en).parent != PurePosixPath(old_en).parent:
+        return [f"{new_en}: --rename changes the file name only; keep the folder {PurePosixPath(old_en).parent}"]
+    problems = validate_en(manifest, orig, new_en)
+    if (EN / new_en).exists():
+        problems.append(f"translations/en/{new_en} exists already")
+    if not (EN / old_en).is_file():
+        problems.append(f"translations/en/{old_en} is missing")
+    if problems:
+        return problems
+    old_abs, new_abs = (EN / old_en).resolve(), EN / new_en
+    # Links to the old name in other translations follow the file.
+    for _, translation in translations(manifest):
+        text = translation.read_text(encoding="utf-8")
+        head, body = header_and_body(text)
+
+        def repl(match: re.Match[str]) -> str:
+            target = match.group(2)
+            if target.startswith(EXTERNAL):
+                return match.group(0)
+            path, anchor = split_target(target)
+            if not path or (translation.parent / path).resolve() != old_abs:
+                return match.group(0)
+            new = encode(os.path.relpath(new_abs, translation.parent)) + (f"#{anchor}" if anchor else "")
+            return f"{match.group(1)}{new}{match.group(3)}"
+
+        new_body = LINK.sub(repl, body)
+        if new_body != body:
+            translation.write_text(head + new_body, encoding="utf-8")
+    tracked = subprocess.run(["git", "ls-files", "--error-unmatch", str(EN / old_en)], cwd=REPO,
+                             capture_output=True).returncode == 0
+    if tracked:
+        git("mv", str(EN / old_en), str(new_abs))
+    else:
+        (EN / old_en).rename(new_abs)
+    entry["en"] = new_en
+    save(manifest)
+    return []
+
+
 # ----------------------------------------------------------------------------- check
 
 
@@ -412,6 +460,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--set-en", nargs=2, metavar=("PATH", "EN_PATH"))
     parser.add_argument("--forget", metavar="PATH")
     parser.add_argument("--retranslate", nargs="+", metavar="PATH")
+    parser.add_argument("--rename", nargs=2, metavar=("PATH", "NEW_EN_PATH"))
     parser.add_argument("--record", nargs="+", metavar="PATH")
     parser.add_argument("--diff", metavar="PATH")
     parser.add_argument("--fix-links", action="store_true")
@@ -449,6 +498,11 @@ def main(argv: list[str] | None = None) -> int:
                                 if any(f == d or f.startswith(d + "/") for f in folders)}
             save(manifest)
         return 0
+    if args.rename:
+        problems = rename(manifest, *args.rename)
+        for line in problems:
+            print(f"error: {line}", file=sys.stderr)
+        return 1 if problems else 0
     if args.retranslate:
         for orig in args.retranslate:
             entry = manifest["files"].get(orig)

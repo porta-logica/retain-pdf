@@ -34,6 +34,7 @@ python3 $T --record "docs/api/16-AI/03-新文档.md"      # mark as current (alw
 python3 $T --fix-links                       # header -> original; other links -> translations, else originals
 python3 $T --check                           # structure errors fail; broken links and incomplete translations warn
 python3 $T --retranslate <original>...       # queue a bad translation again (keeps its English path)
+python3 $T --rename <original> "<folder>/<Better Name>.md"  # better file name; links in other translations follow
 ```
 
 The weekly job (`ops/fork/translate-docs.sh`, see [ops/fork/README.md](../ops/fork/README.md)) does all of this:
