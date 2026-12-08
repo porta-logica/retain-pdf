@@ -464,8 +464,8 @@
     },
     "backend/toc-agent/README.md": {
       "en": "backend/toc-agent/README.md",
-      "source_blob": "b2cedd2467cfa19526060c897e61229069914635",
-      "translated": "2026-12-01"
+      "source_blob": "bdb9a58ccd5f36b20d08ea2a4bf70b8b409be508",
+      "translated": "2026-12-08"
     },
     "backend/toc-agent/retainpdf_toc_agent/prompts/toc_translate_system.txt": {
       "en": "backend/toc-agent/retainpdf_toc_agent/prompts/toc_translate_system.txt",
