@@ -29,4 +29,5 @@ smoothing, so the PDF looked heavier than the reader's HTML page; the user picke
   are kept in the font, and it is distributed under the same OFL 1.1.
 - SHA-256 `1df6d4f8eea80b25d9401e943a9982a853cf41739e22dd448e857f029ae72970`.
 
-Apart from that derived instance, the font binaries are redistributed without modification. They are not covered by RetainPDF's project license; their redistribution terms are governed by the accompanying OFL.
+Apart from that derived instance, the font binaries are redistributed without modification. They are not covered by
+RetainPDF's project license; their redistribution terms are the accompanying OFL.
