@@ -870,8 +870,8 @@
     },
     "docs/api/00-约定/02-认证与错误.md": {
       "en": "docs/api/00-Conventions/02-Authentication and Errors.md",
-      "source_blob": "09cf7359a8e0cb35c2c7dc6673f12fb709ba318a",
-      "translated": "2026-12-01"
+      "source_blob": "49d5e7b28ebb797315bd04cec511656058b31a2c",
+      "translated": "2026-12-08"
     },
     "docs/api/00-约定/03-分页.md": {
       "en": "docs/api/00-Conventions/03-Pagination.md",
