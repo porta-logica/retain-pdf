@@ -507,6 +507,11 @@
       "source_blob": "bdb9a58ccd5f36b20d08ea2a4bf70b8b409be508",
       "translated": "2026-12-08"
     },
+    "backend/toc-agent/retainpdf_toc_agent/prompts/symbol_translate_system.txt": {
+      "en": "backend/toc-agent/retainpdf_toc_agent/prompts/symbol_translate_system.txt",
+      "source_blob": "cec9a45aa9d905081825245a9e0e79bc91170061",
+      "translated": "2026-12-08"
+    },
     "backend/toc-agent/retainpdf_toc_agent/prompts/toc_translate_system.txt": {
       "en": "backend/toc-agent/retainpdf_toc_agent/prompts/toc_translate_system.txt",
       "source_blob": "fd7cab3750097708f3080fb1bf73309349b38164",
