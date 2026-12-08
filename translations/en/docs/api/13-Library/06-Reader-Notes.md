@@ -4,7 +4,7 @@
 
 Since 2026-11-29 (database v48, library entry model step 5c). A note on the reader page is pinned to one spot on a book page: "存成笔记" (Save as note) under an AI answer (if a passage is selected, that passage is saved, otherwise the whole answer),
 or "在这里记一笔" (Make a note here) in the right-click menu. Contract `reader-notes.v1` (`@retainpdf/contracts/reader-notes`). For the design see
-[Library entries step 5c: reader notes](../../../../../docs/ops/planning/database-redesign/20261129-书库条目第5c步：阅读页笔记.md).
+[Library entries step 5c: reader notes](../../ops/planning/database-redesign/20261129-Step%205c%20in%20the%20library%20record%20process%20-%20Notes%20on%20the%20reader%20page.md).
 
 | Method | Path | Description |
 |---|---|---|

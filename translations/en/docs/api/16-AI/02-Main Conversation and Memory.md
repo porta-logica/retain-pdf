@@ -70,7 +70,7 @@ The path prefix `/api/v1` is omitted. Why not `/ai/conversations`: that path was
 ### Main conversations per book (owner decision 2026-11-27, database v45)
 
 User feedback: "the main conversation gets mixed up, several opened PDFs all show the same chat box". Decided: "**one main conversation per book; user-layer memory stays shared across all books**" (overturning the 11-26 "the main conversation is global").
-Decision: [Main conversations per book](../../../../../docs/ops/planning/reader-ask/20261127-主对话按书分.md).
+Decision: [Main conversations per book](../../ops/planning/reader-ask/20261127-Main%20Dialogue%20Organized%20by%20Book%20Chapters.md).
 
 - The request body `{document_id?}` of `POST /ai/ask-conversations/main` (contract `EnsureAskMainConversationInput`) **is optional**: with it, get or create this book's open main conversation
   (book not found `404`); no body, `{}`, or `document_id: null` all mean the global one (earlier calls work unchanged). Unknown fields in the body give `400` (older backends do not accept `document_id`,
@@ -152,7 +152,7 @@ The `selection` in responses has only keys with values (`page` and `item_ids` ar
 {"memory_enabled": true, "confirm_agent_edits": true, "updated_at": null}
 ```
 
-`confirm_agent_edits` ("改译文前问我" ("Ask me before changing the translation"), since 2026-11-29, database v47): when the AI changes the translation through the [control tree](../../../../../docs/api/16-AI/03-AI控制树.md), it first asks the user via the ACP bridge; on by default.
+`confirm_agent_edits` ("改译文前问我" ("Ask me before changing the translation"), since 2026-11-29, database v47): when the AI changes the translation through the [control tree](03-AI-Controlled%20Trees.md), it first asks the user via the ACP bridge; on by default.
 After `PATCH {"confirm_agent_edits": false}` turns it off, changes are made directly (still recorded in the revision history and undoable); the user clicking "以后都不用问" ("Don't ask again") on the confirmation card also turns it off.
 
 - On by default; `updated_at` is `null` if never changed. `PATCH` changes only what is given (`{"memory_enabled": false}`); giving nothing returns the current settings; returns the whole updated settings.

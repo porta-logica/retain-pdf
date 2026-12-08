@@ -132,6 +132,11 @@
       "source_blob": "6e8ac97572fba4ee6a49e751b0834a746ee3c3e2",
       "translated": "2026-12-08"
     },
+    "backend/ask-agent/retainpdf_ask_agent/prompts/ask_memory.txt": {
+      "en": "backend/ask-agent/retainpdf_ask_agent/prompts/ask_memory.txt",
+      "source_blob": "39781f0dc765cdc6b55294e7a0d619abad80000c",
+      "translated": "2026-12-08"
+    },
     "backend/ask-agent/retainpdf_ask_agent/prompts/ask_system.txt": {
       "en": "backend/ask-agent/retainpdf_ask_agent/prompts/ask_system.txt",
       "source_blob": "596a0743407d02368bf7d03158a21cd70c225414",
@@ -140,6 +145,16 @@
     "backend/ask-agent/retainpdf_ask_agent/prompts/ask_tools.txt": {
       "en": "backend/ask-agent/retainpdf_ask_agent/prompts/ask_tools.txt",
       "source_blob": "6dc4be476bdacbf6197db29885089b27158e90c0",
+      "translated": "2026-12-08"
+    },
+    "backend/ask-agent/retainpdf_ask_agent/prompts/summarize_compaction.txt": {
+      "en": "backend/ask-agent/retainpdf_ask_agent/prompts/summarize_compaction.txt",
+      "source_blob": "f5d4c2a3aee1d33ff79675279a806b15b0408eaf",
+      "translated": "2026-12-08"
+    },
+    "backend/ask-agent/retainpdf_ask_agent/prompts/summarize_side.txt": {
+      "en": "backend/ask-agent/retainpdf_ask_agent/prompts/summarize_side.txt",
+      "source_blob": "889d35fe5c1929f1dc7e21ac573d379703307409",
       "translated": "2026-12-08"
     },
     "backend/base/README.md": {
@@ -367,6 +382,26 @@
       "source_blob": "3e129636a28101e0d43d4488fe03fa1c6bbaf5b6",
       "translated": "2026-12-01"
     },
+    "backend/pipeline/retainpdf_pipeline/render/output/README.md": {
+      "en": "backend/pipeline/retainpdf_pipeline/render/output/README.md",
+      "source_blob": "c1d4017682272b080d595926e4ece3dd15d26185",
+      "translated": "2026-12-08"
+    },
+    "backend/pipeline/retainpdf_pipeline/render/output/tables/README.md": {
+      "en": "backend/pipeline/retainpdf_pipeline/render/output/tables/README.md",
+      "source_blob": "ef3c08ce613ea05389432b6c49487c5e635d4d7b",
+      "translated": "2026-12-08"
+    },
+    "backend/pipeline/retainpdf_pipeline/render/output/toc_replace/README.md": {
+      "en": "backend/pipeline/retainpdf_pipeline/render/output/toc_replace/README.md",
+      "source_blob": "eb28c05fc33c3daae797960e5ed1c18628d743fe",
+      "translated": "2026-12-08"
+    },
+    "backend/pipeline/retainpdf_pipeline/render/output/typst/README.md": {
+      "en": "backend/pipeline/retainpdf_pipeline/render/output/typst/README.md",
+      "source_blob": "748424c985c2ae5c760db03373d76cfcbec5f490",
+      "translated": "2026-12-08"
+    },
     "backend/pipeline/retainpdf_pipeline/render/pdf_structure_profile/README.md": {
       "en": "backend/pipeline/retainpdf_pipeline/render/pdf_structure_profile/README.md",
       "source_blob": "16f3a087276fa830d6d9447a1952cea7511584e7",
@@ -437,6 +472,11 @@
       "source_blob": "1692d6fd1f77ce9eb4dd37488fa7072a7f47e3c9",
       "translated": "2026-12-08"
     },
+    "backend/relay/README.md": {
+      "en": "backend/relay/README.md",
+      "source_blob": "62245ba6c8d185362965c20f633e3221b466c0b0",
+      "translated": "2026-12-08"
+    },
     "backend/rendering-engine/README.md": {
       "en": "backend/rendering-engine/README.md",
       "source_blob": "d03155bb70ada5dc74757fb5f7ccaf87c9d98cae",
@@ -465,6 +505,16 @@
     "backend/toc-agent/README.md": {
       "en": "backend/toc-agent/README.md",
       "source_blob": "bdb9a58ccd5f36b20d08ea2a4bf70b8b409be508",
+      "translated": "2026-12-08"
+    },
+    "backend/toc-agent/retainpdf_toc_agent/prompts/symbol_translate_system.txt": {
+      "en": "backend/toc-agent/retainpdf_toc_agent/prompts/symbol_translate_system.txt",
+      "source_blob": "cec9a45aa9d905081825245a9e0e79bc91170061",
+      "translated": "2026-12-08"
+    },
+    "backend/toc-agent/retainpdf_toc_agent/prompts/toc_context_system.txt": {
+      "en": "backend/toc-agent/retainpdf_toc_agent/prompts/toc_context_system.txt",
+      "source_blob": "de5f9da9fe637d4c3e297075674e5197727e2488",
       "translated": "2026-12-08"
     },
     "backend/toc-agent/retainpdf_toc_agent/prompts/toc_translate_system.txt": {
@@ -1147,6 +1197,11 @@
       "source_blob": "4aade4c72f6cdad7bc384bceeee66f6ebb0d8959",
       "translated": "2026-12-08"
     },
+    "docs/api/16-AI/03-AI控制树.md": {
+      "en": "docs/api/16-AI/03-AI-Controlled Trees.md",
+      "source_blob": "dcc8e7a0a5f9d81f6f649aec2ddf9c4a97e56d0c",
+      "translated": "2026-12-08"
+    },
     "docs/api/README.md": {
       "en": "docs/api/README.md",
       "source_blob": "439f4d6113f90df8db1d238d48a4812577a75119",
@@ -1612,13 +1667,30 @@
       "source_blob": "b7d55256478a22adb02b9075f80058cb643622c0",
       "translated": "2026-12-01"
     },
+    "docs/ops/planning/ai-data-access/20261130-命令行和接口给AI用.md": {
+      "en": "docs/ops/planning/ai-data-access/20261130-Command-line and endpoint for AI applications.md",
+      "source_blob": "f651c4424a854b406399afd310f095fd01395e9e",
+      "translated": "2026-12-08"
+    },
+    "docs/ops/planning/ai-data-access/20261130-用户定：命令行和接口给AI用.md": {
+      "en": "docs/ops/planning/ai-data-access/20261130-User-Defined - Command-Line and Endpoint Interfaces for AI Applications.md",
+      "source_blob": "8e97e9a3a3b4ebc4ffc40ac0090c9edde350e510",
+      "translated": "2026-12-08"
+    },
+    "docs/ops/planning/ai-data-access/20261202-用户定：AI超额的任务挂起.md": {
+      "en": "docs/ops/planning/ai-data-access/20261202-User Defined - Suspending AI Overload Jobs.md",
+      "source_blob": "9d7a925c0abe1602093229c8f579066018fa6a34",
+      "translated": "2026-12-08"
+    },
     "docs/ops/planning/ai-data-access/README.md": {
       "en": "docs/ops/planning/ai-data-access/README.md",
       "source_blob": "56568fe2cb6ed65ed499909cd1ae3eb6bf25f163",
       "translated": "2026-12-08"
     },
     "docs/ops/planning/api-boundary-migration.md": {
-      "en": "docs/ops/planning/api-boundary-migration.md"
+      "en": "docs/ops/planning/api-boundary-migration.md",
+      "source_blob": "ca6891440203d87c25eba043b0cac3bb08e408b2",
+      "translated": "2026-12-08"
     },
     "docs/ops/planning/api-client-codegen/20261022-从契约生成前端请求函数.md": {
       "en": "docs/ops/planning/api-client-codegen/20261022-Generate Frontend Request Functions from Contracts.md",
@@ -2413,6 +2485,11 @@
       "source_blob": "8cca8bbe3e0b48a9bf1652066398b4e478c46f15",
       "translated": "2026-12-01"
     },
+    "docs/ops/planning/database-redesign/20261129-书库条目第5c步：阅读页笔记.md": {
+      "en": "docs/ops/planning/database-redesign/20261129-Step 5c in the library record process - Notes on the reader page.md",
+      "source_blob": "0760c200481789350f4b3223406255e681cecfb3",
+      "translated": "2026-12-08"
+    },
     "docs/ops/planning/database-redesign/README.md": {
       "en": "docs/ops/planning/database-redesign/README.md",
       "source_blob": "96ef1d5774c9f8af8d443543ad602f9dc4c4b893",
@@ -2664,7 +2741,9 @@
       "translated": "2026-12-01"
     },
     "docs/ops/planning/layout-agent/README.md": {
-      "en": "docs/ops/planning/layout-agent/README.md"
+      "en": "docs/ops/planning/layout-agent/README.md",
+      "source_blob": "8efc7cee7677d505d1f6ac3594f3859caa9e9874",
+      "translated": "2026-12-08"
     },
     "docs/ops/planning/learning-system/20261125-以PDF为主体的提问白板笔记.md": {
       "en": "docs/ops/planning/learning-system/20261125-PDF-Centered-Questioning-Whiteboard-Notes.md",
@@ -2830,6 +2909,41 @@
       "en": "docs/ops/planning/reader-ask/20261126-Install-Local-Agent-by-Default.md",
       "source_blob": "60305c0f52414e04faf31c5515721429c62ed8c7",
       "translated": "2026-12-01"
+    },
+    "docs/ops/planning/reader-ask/20261127-主对话按书分.md": {
+      "en": "docs/ops/planning/reader-ask/20261127-Main Dialogue Organized by Book Chapters.md",
+      "source_blob": "f5dfc36c9c120e4e9cafd98a170c4113537d90d9",
+      "translated": "2026-12-08"
+    },
+    "docs/ops/planning/reader-ask/20261127-提问窗七处改进.md": {
+      "en": "docs/ops/planning/reader-ask/20261127-Improvements to the -Question Window- System (Version 7).md",
+      "source_blob": "b4185c55c073e6ca603bafe71f3e09010bb803a6",
+      "translated": "2026-12-08"
+    },
+    "docs/ops/planning/reader-ask/20261129-AI控制树.md": {
+      "en": "docs/ops/planning/reader-ask/20261129-AI-Controlled Trees.md",
+      "source_blob": "0864239d80c1c5710a6aeb971550dca35116a9df",
+      "translated": "2026-12-08"
+    },
+    "docs/ops/planning/reader-ask/20261129-前端接AI控制树第一期.md": {
+      "en": "docs/ops/planning/reader-ask/20261129-Phase 1 - Integrating AI Control with the Frontend.md",
+      "source_blob": "d94aa525bf5aae5ad355f2b56d8f79a69d3ce9a7",
+      "translated": "2026-12-08"
+    },
+    "docs/ops/planning/reader-ask/20261129-回答存成笔记和学习卡-方案.md": {
+      "en": "docs/ops/planning/reader-ask/20261129-Solution for Saving Responses as Notes and Study Cards.md",
+      "source_blob": "c9f965467882e905e3c89be065faca32b84b0c5f",
+      "translated": "2026-12-08"
+    },
+    "docs/ops/planning/reader-ask/20261129-用户定：AI控制树.md": {
+      "en": "docs/ops/planning/reader-ask/20261129-User-Defined - AI-Controlled Tree.md",
+      "source_blob": "1c4e85467f4a82272758b8df275c60626bff6a80",
+      "translated": "2026-12-08"
+    },
+    "docs/ops/planning/reader-ask/20261129-用户定：笔记存库.md": {
+      "en": "docs/ops/planning/reader-ask/20261129-User-Defined - Note Storage.md",
+      "source_blob": "e79ca7f4969d32eb708c6c73dc8674e5b04c18c5",
+      "translated": "2026-12-08"
     },
     "docs/ops/planning/reader-ask/README.md": {
       "en": "docs/ops/planning/reader-ask/README.md",
@@ -3641,6 +3755,11 @@
       "en": "docs/reference/mineru_api/output-types.md",
       "source_blob": "b45d8734fbc1c72b003cfccd899e97231a6814e4",
       "translated": "2026-12-01"
+    },
+    "docs/reference/ocr/PaddleOCR/异步 api使用.md": {
+      "en": "docs/reference/ocr/PaddleOCR/Using Asynchronous APIs.md",
+      "source_blob": "f32ebcca6e8001daf74b9bf23b9ade770e41ba97",
+      "translated": "2026-12-08"
     },
     "docs/reference/ocr/PaddleOCR/错误码.md": {
       "en": "docs/reference/ocr/PaddleOCR/Error Codes.md",
