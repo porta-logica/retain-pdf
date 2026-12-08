@@ -3920,8 +3920,8 @@
     },
     "ops/deployment/docker/requirements-test.txt": {
       "en": "ops/deployment/docker/requirements-test.txt",
-      "source_blob": "96e60415bfa6983441cc99b613b81f47099133ac",
-      "translated": "2026-12-01"
+      "source_blob": "ef9fa66223129daa5185117d2228f5c7529f6190",
+      "translated": "2026-12-08"
     },
     "ops/reports/api-endpoint-audit.md": {
       "en": "ops/reports/api-endpoint-audit.md",
