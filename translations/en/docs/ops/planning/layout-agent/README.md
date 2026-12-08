@@ -1,12 +1,12 @@
 > English translation of [docs/ops/planning/layout-agent/README.md](../../../../../../docs/ops/planning/layout-agent/README.md). The Chinese original is authoritative.
 
-# Layout Agent (Temporarily Suspended)
+# Layout agent (pending)
 
-First, use the existing layout tools to format the content. Then, the agent will review the formatted pages, adjust font sizes and spacing. 2026-11-12 User request: Put the layout plan on hold for now and focus on translating the tables.
-File names should follow the format `YYYYMMDD-Topic.md`. New decisions should be documented in new files, while existing files should be preserved and not modified.
+First, use the existing layout to format the content, then let the agent review the formatted pages, adjust font sizes and spacing. 2026-11-12 User request: Put the plan on hold for now and focus on translating the tables.
+Use the filename format `YYYYMMDD-topic.md`. New decisions should be added in new files, and existing files should be preserved without modification.
 
-| Date      | Document                                      | Content                                                                                                                                                                                                                                 |
-|-----------|-----------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 2026-11-12 | [Layout Agent Plan (Temporarily Suspended)] | The plan involves selecting problem pages, having the agent review only the selected pages and adjust a few parameters, creating "layout correction" files, and conducting evaluations. We need to decide when to revisit this. |
-| 2026-11-22 | [Table Layout Agent Plan]                   | User suggestion: "Create a cyclical process for generating tables, similar to writing code."  We have researched existing solutions. The agent will modify the table layout descriptions sent to the engine, focusing on rule checks and using visual cues as a secondary reference.  A maximum of 3 rounds of adjustments will be allowed. The first three steps are free. |
-| 2026-11-22 | [Model Requests with Images]                | The Python model calling layer supports sending images with all three protocols. The new interface `POST /providers/translation/ask` allows querying the model once using the translation interface (with a maximum of 4 images). The request body size has been increased to 24 MB using the `large_body` option. |
+| Date | Document | Content |
+|---|---|---|
+| 2026-11-12 | [Layout agent proposal (pending)](./20261112-排版agent方案（暂缓）.md) | The process will start by selecting problematic pages. The agent will only review the selected pages and adjust a few settings. This involves creating a "layout correction" file and conducting evaluations. We need to determine when to revisit this. |
+| 2026-11-22 | [Table layout agent proposal](./20261122-表格排版agent方案.md) | User idea: "Iterative table generation, similar to writing code." We need to research existing solutions. The agent will modify the table layout descriptions sent to the engine. The focus will be on rule checking, with visual references as a secondary aid. The process will involve a maximum of 3 rounds. A1-A5: Five steps, with the first three steps being free of charge. |
+| 2026-11-22 | [Model request with images](./20261122-模型请求带图.md) | The Python model's calling layer supports sending images with all three protocols. The new endpoint `POST /providers/translation/ask` allows sending one request to the translation model with up to 4 images. The request body size is increased to 24 MB using the `large_body` option. |
