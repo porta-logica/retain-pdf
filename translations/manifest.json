@@ -1688,7 +1688,9 @@
       "translated": "2026-12-08"
     },
     "docs/ops/planning/api-boundary-migration.md": {
-      "en": "docs/ops/planning/api-boundary-migration.md"
+      "en": "docs/ops/planning/api-boundary-migration.md",
+      "source_blob": "ca6891440203d87c25eba043b0cac3bb08e408b2",
+      "translated": "2026-12-08"
     },
     "docs/ops/planning/api-client-codegen/20261022-从契约生成前端请求函数.md": {
       "en": "docs/ops/planning/api-client-codegen/20261022-Generate Frontend Request Functions from Contracts.md",
