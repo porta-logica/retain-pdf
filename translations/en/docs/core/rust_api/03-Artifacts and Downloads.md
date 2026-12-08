@@ -1,20 +1,20 @@
 > English translation of [docs/core/rust_api/03-产物与下载.md](../../../../../docs/core/rust_api/03-产物与下载.md). The Chinese original is authoritative.
 
-# Products and Downloads
+# Artifacts and Downloads
 
-> File access endpoints have been unified to `/jobs/{job_id}/files/…` and `/documents/{document_id}/files/…`.  The old endpoints, such as `/artifacts`, `/artifacts-manifest`, and `/pdf`, have been removed (returning a 404 error) as of 2026-10-18. This document has been updated to reflect the new endpoints.  See the "Download Overview" [../../api/07-产物下载/01-下载总览.md] for a comparison of the old and new endpoints.  A complete list of endpoints can be found in the "API Directory" [../../api/00-接口目录.md].
+> File endpoints have been unified under `/jobs/{job_id}/files/…` and `/documents/{document_id}/files/…`; the old addresses `/artifacts`, `/artifacts-manifest`, `/pdf` and so on were deleted on 2026-10-18 (they return 404), and this document has been changed to the new addresses. For a mapping of old to new, see [Download overview](../../api/07-产物下载/01-下载总览.md); for all endpoints, see [Endpoint catalog](../../api/00-接口目录.md).
 
-This document explains how to discover and download task products.
+This document covers how job artifacts are discovered and downloaded.
 
-## File Listing
+## File list
 
-Main Endpoint:
+Main endpoint:
 
 - `GET /api/v1/jobs/{job_id}/files`
 
-This is the official programmatic entry point (replacing the deprecated `/artifacts-manifest`, which has a different structure).  It lists files grouped into `output`, `pages`, and `internal`.
+It is the official machine discovery entry point (it replaces the deleted `/artifacts-manifest`, with a different response structure). It lists files in three groups: `output`, `pages`, `internal`.
 
-Common Fields:
+Common fields of each item:
 
 - `name`
 - `url`
@@ -25,16 +25,16 @@ Common Fields:
 - `updated_at`
 - `stage`
 
-Additionally, there are `source` (the original PDF, for books) and `pages.url_template`.  See the "Download Overview" [../../api/07-产物下载/01-下载总览.md] for details on these fields.
+There are also `source` (the original PDF, the book's file) and `pages.url_template`. For field details, see [Download overview](../../api/07-产物下载/01-下载总览.md).
 
-Recommended Workflow:
+Recommended flow:
 
-1. Query the `/files` endpoint.
-2. Find the `name` of the target file.
-3. Confirm that `ready=true`.
-4. Use the `url` to download the file.
+1. First query `/files`
+2. Find the target file's `name`
+3. Confirm `ready=true`
+4. Then use `url`
 
-## Common Artifacts
+## Common artifacts
 
 - `source_pdf`
 - `translated_pdf`
@@ -51,9 +51,9 @@ Recommended Workflow:
 - `pipeline_summary`
 - `events_jsonl`
 
-## Download Endpoints
+## Download entry points
 
-Common download endpoints (`output/` group contains final products, `internal/` group contains intermediate products, accessible only to administrators for multiple users):
+Common download endpoints (the `output/` group is finished products, the `internal/` group is intermediate artifacts, available only to admins in multi-user mode):
 
 - `/files/output/translated.pdf`
 - `/files/output/ocr.md`
@@ -61,26 +61,26 @@ Common download endpoints (`output/` group contains final products, `internal/` 
 - `/files/output/all.zip`
 - `/files/internal/normalized-document.json`
 - `/files/internal/normalization-report.json`
-- `/files/pages/{page}.jpg` (Preview image for translated pages; original pages are located at `/documents/{document_id}/files/pages/{page}.jpg`)
+- `/files/pages/{page}.jpg` (translated page preview image; original pages are at `/documents/{document_id}/files/pages/{page}.jpg`)
 
-Markdown-Related Notes:
+Notes on Markdown:
 
-- `reader/markdown` returns a JSON wrapper.
-- `files/output/ocr.md` returns the raw Markdown.
-- `ocr.zip` (Markdown + images) is the most suitable package for direct download by the frontend.
+- `reader/markdown` returns a JSON wrapper
+- `files/output/ocr.md` returns raw Markdown
+- `ocr.zip` (Markdown + images) is the package best suited for direct download by the frontend
 
-Page-level preview images are used for the reader's initial loading:
+Page-level preview images serve as the reader's first-screen fallback:
 
-- Returns `image/jpeg`.
-- Translated pages, original pages (for books): `Cache-Control: private, max-age=0, must-revalidate` (Translated content is re-rendered, and original content changes when a new version is released.  Content is validated using `ETag` / `Last-Modified`).
-  The cover and thumbnails of books also have this header, freshness is determined based on the original content (`retainpdf-files`'s `derived_artifacts/freshness.rs`).
-- Returns 404 ("no such file: pages/N.jpg") if the page number exceeds the total number of pages.
-- Returns an `ETag`.
-- Cached in the `artifacts/` directory under the job.
+- Returns `image/jpeg`
+- Translated pages and original pages (book): `Cache-Control: private, max-age=0, must-revalidate` (the content changes after the translation is re-rendered or the original is replaced with a new version, so it relies on `ETag` / `Last-Modified` validation);
+  book covers and thumbnails use this header too, with freshness judged by the original's stamp (`derived_artifacts/freshness.rs` in `retainpdf-files`)
+- A page number beyond the total page count returns 404 `no such file: pages/N.jpg`
+- Returns `ETag`
+- Cached per job under `artifacts/`
 
-## Four Layers
+## Four-layer boundary
 
-From a backend perspective, there are four layers:
+Externally, the backend is seen as four layers:
 
 - `provider raw`
 - `normalized`
@@ -89,15 +89,15 @@ From a backend perspective, there are four layers:
 
 Do not treat the directory structure as a public contract.
 
-## Troubleshooting
+## Troubleshooting entry points
 
-If a button is disabled, check the following:
+If a button is not clickable, first check:
 
 - `actions.*.enabled`
 - `artifacts.*.ready`
-- The `ready` status for each item in `GET /jobs/{job_id}/files`.
+- `ready` of each item in `GET /jobs/{job_id}/files`
 
-If a download fails, check the following:
+If a download fails, check first:
 
 - `failure`
 - `runtime`

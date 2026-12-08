@@ -1490,7 +1490,9 @@
       "translated": "2026-12-01"
     },
     "docs/core/rust_api/03-产物与下载.md": {
-      "en": "docs/core/rust_api/03-Artifacts and Downloads.md"
+      "en": "docs/core/rust_api/03-Artifacts and Downloads.md",
+      "source_blob": "911fab88f811935f18de37e24528a8f881b50299",
+      "translated": "2026-12-08"
     },
     "docs/core/rust_api/04-任务生命周期.md": {
       "en": "docs/core/rust_api/04-Job Lifecycle.md",
