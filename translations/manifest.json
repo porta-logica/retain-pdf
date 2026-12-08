@@ -970,8 +970,8 @@
     },
     "docs/api/04-翻译/01-翻译参数.md": {
       "en": "docs/api/04-Translation/01-Translation Parameters.md",
-      "source_blob": "8558b4168e3b642a7db13621fc787c5d5edf70d0",
-      "translated": "2026-12-01"
+      "source_blob": "8fbd270a9cf1ff8eb7f915245813a8961f4f52ef",
+      "translated": "2026-12-08"
     },
     "docs/api/04-翻译/02-并发与批次.md": {
       "en": "docs/api/04-Translation/02-Concurrency and Batching.md",
