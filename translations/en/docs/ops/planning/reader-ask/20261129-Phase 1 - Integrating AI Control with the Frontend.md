@@ -3,7 +3,7 @@
 # Frontend Integration with AI Control Tree - Phase 1
 
 2026-11-29. Backend #259 (AI Control Tree - Phase 1) was merged into the local main branch. Users on the backend might say, "You're making the frontend connect."
-For details on the handover process, see the `docs/core/frontend/backend-changes-handoff.md` document, and for the overall solution, see the [AI Control Tree](./20261129-AI控制树.md).
+For details on the handover process, see the `docs/core/frontend/backend-changes-handoff.md` document, and for the overall solution, see the [AI Control Tree](20261129-AI-Controlled%20Trees.md).
 
 ## Three Areas of Integration
 

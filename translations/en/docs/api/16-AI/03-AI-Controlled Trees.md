@@ -3,7 +3,7 @@
 # AI Control Tree: Tools Shared by Three Types of Agents
 
 Starting November 29, 2026 (Phase 1). The three types of agents (the built-in `retainpdf` and `retainpdf-pi`, and the local agent using `retainpdf mcp`) previously had their own sets of tools.
-Now, they all use the tools provided by the backend. The backend only provides one set of tools, and the agents simply forward the requests. The design is described in [AI Control Tree](../../ops/planning/reader-ask/20261129-AI控制树.md), and the user-defined configurations are located in [User Configuration: AI Control Tree](../../ops/planning/reader-ask/20261129-用户定：AI控制树.md).
+Now, they all use the tools provided by the backend. The backend only provides one set of tools, and the agents simply forward the requests. The design is described in [AI Control Tree](../../ops/planning/reader-ask/20261129-AI-Controlled%20Trees.md), and the user-defined configurations are located in [User Configuration: AI Control Tree](../../ops/planning/reader-ask/20261129-User-Defined%20-%20AI-Controlled%20Tree.md).
 
 In Phase 2 (on the same day), all three types of agents will be updated to use forwarding: The bridge provides the control session token, and the tool definitions are accessed via `GET /ai/control/tools` (the `pi` agent registers the tools during extension loading, and the definitions are hardcoded in the backend's snapshot `backend/packages/retainpdf-library/tests/fixtures/ai_control/control_tools.json` for testing purposes). All calls are made to `/ai/control/*`:
 
@@ -82,7 +82,7 @@ Fields with no value do not appear.
 - The names, descriptions, and parameters of shortcuts, as well as the names of the built-in agents, must be identical to the previous `read_pages`, `search_book`, `view_page`, `remember`, and `search_memories`.
 - The characters provided to the model must also be the same (the `book_cases.json` file in `backend/packages/retainpdf-library/tests/fixtures/ai_control/` is run on both sides to ensure consistency).
 - **Original text marked by sentence delimiters** (2026-11-30): For `read_pages` and `search_book`, the original text provided to the model should be marked with `⟨n⟩` at the beginning of each sentence in paragraphs consisting of more than two sentences (formulas, tables, figures, and code blocks are not marked).
-The result should then be followed by the sentence "How should the source be cited?" (`CITE_HINT`: `[[paragraph number#sentence number]]`, see [question about reading page](01-阅读页提问.md#回答里的出处)).
+The result should then be followed by the sentence "How should the source be cited?" (`CITE_HINT`: `[[paragraph number#sentence number]]`, see [question about reading page](01-Ask%20Questions%20on%20the%20Reading%20Page.md#回答里的出处)).
 This marking is only done in the control tree; the fixture file (`book_cases.json`) used for comparison with Python does not include sentence delimiters, and `Book::with_sentences` is only enabled for this purpose.
 - **Only a portion of the book is recognized** (2026-11-30): The control tree knows the total number of pages in the original PDF. If the number of pages with recognized text is less than the total number of pages, the first sentence in `/book/overview` will state:
 "This book has a total of N pages, with text recognized and readable on pages a–b; the remaining pages have not yet been recognized... do not say that this book only has these few pages." The `/book/status` endpoint includes the `pdf_pages` field.

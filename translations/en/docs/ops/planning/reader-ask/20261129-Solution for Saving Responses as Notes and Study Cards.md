@@ -6,7 +6,7 @@
 
 > It's frustrating to finally get the AI to explain a difficult concept, only to have it disappear into a stream of chat logs. It should be possible to directly save these explanations as personal learning resources.
 
-The user indicated they want to implement this feature, starting with a plan. Following the [PDF-based approach: asking questions on the page, writing answers on a whiteboard, and taking notes](../learning-system/20261125-以PDF为主体的提问白板笔记.md) (11-25), which already includes "saving to notes," this will be implemented in the current question window.
+The user indicated they want to implement this feature, starting with a plan. Following the [PDF-based approach: asking questions on the page, writing answers on a whiteboard, and taking notes](../learning-system/20261125-PDF-Centered-Questioning-Whiteboard-Notes.md) (11-25), which already includes "saving to notes," this will be implemented in the current question window.
 
 ## Current Functionality
 

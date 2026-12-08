@@ -4,7 +4,7 @@
 
 > Date: 2026-11-30
 > Reason: User request: "Enhance CLI and API capabilities to facilitate AI control and background operation."
-> The user specified several features, details of which can be found in [User Request: Command-line and Endpoint Interfaces for AI Use](./20261130-用户定：命令行和接口给AI用.md).
+> The user specified several features, details of which can be found in [User Request: Command-line and Endpoint Interfaces for AI Use](20261130-User-Defined%20-%20Command-Line%20and%20Endpoint%20Interfaces%20for%20AI%20Applications.md).
 
 ## Current Situation
 

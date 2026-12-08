@@ -8,7 +8,7 @@ Added 2026-11-25. For the plan and the user's decisions see [Asking questions on
 
 Since 2026-11-26 the ask window is attached to one main conversation (endpoint [Main conversation and memory](../../api/16-AI/02-Main%20Conversation%20and%20Memory.md), plan
 [Main conversation, side conversations and memory](../../../../../docs/ops/planning/reader-ask/20261126-主对话副对话和记忆.md)): it is no longer "one window per spot in the book"; you can switch agents and keep talking,
-and each question carries its own source. Since 2026-11-27 there is **one main conversation per book** ([Main conversation per book](../../../../../docs/ops/planning/reader-ask/20261127-主对话按书分.md)):
+and each question carries its own source. Since 2026-11-27 there is **one main conversation per book** ([Main conversation per book](../../ops/planning/reader-ask/20261127-Main%20Dialogue%20Organized%20by%20Book%20Chapters.md)):
 opening fetches this book's one (`conversations.main(documentId)`, the request body carries `document_id`; with no book it is the global one); switching books within the same reader page clears the window and fetches the new book's;
 user-level memory is still shared by all books.
 
@@ -142,7 +142,7 @@ it calls `view_page` of `retainpdf mcp` by itself to look at this page; this tim
 ## 2026-11-27 round of improvements
 
 The user pasted in seven points (entry too hidden, window not remembered, common questions only when empty, no way back to the translation after asking, having to take screenshots yourself to show images, selecting text overriding the source, archiving by accident); each was done,
-plan and trade-offs in [Seven improvements to the ask window](../../../../../docs/ops/planning/reader-ask/20261127-提问窗七处改进.md).
+plan and trade-offs in [Seven improvements to the ask window](../../ops/planning/reader-ask/20261127-Improvements%20to%20the%20-Question%20Window-%20System%20(Version%207).md).
 
 - **Entry**: the small ball in the bottom right gains 「提问」 ("Ask") (the ask extension's `toolbarItems`), which opens / closes this book's main conversation without a source; the user guide `frontend/web/guide/reader.md` gains 「问 AI」 ("Ask AI").
 - **Window remembered**: layout, floating position and size, docked-right width and the last agent used are remembered locally; **when docked right the book page makes room**: the contribution table's `reserveRight` hook,

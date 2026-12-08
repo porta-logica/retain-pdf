@@ -98,7 +98,7 @@ used to compare the output of database schema changes. See [Database Contributio
 
 ## Submitting translations, managing jobs and the library: `retainpdf translate`, `jobs`, `books`, `notes`
 
-Since 2026-11-30 (step 1 of the plan [Command line and API for AI](../../../../../docs/ops/planning/ai-data-access/20261130-命令行和接口给AI用.md)).
+Since 2026-11-30 (step 1 of the plan [Command line and API for AI](../../ops/planning/ai-data-access/20261130-Command-line%20and%20endpoint%20for%20AI%20applications.md)).
 Everything goes through the backend (`POST /uploads`, `POST /documents/{书}/translate`, `/jobs/{job_id}/…`); if the backend is not running it reports 「后端没开」 ("backend is not running").
 
 - **How the request is built**: `job_request::translate_request` in `retainpdf-config`, from the effective configuration in `~/.retainpdf/` (when `upload_id` is empty, `source` is omitted):
@@ -154,7 +154,7 @@ Since 2026-12-01 (first half of step 3 of the plan).
 
 ## Starting the backend without the desktop version: `retainpdf serve`
 
-Since 2026-11-30 (step 2 of the plan [Command line and API for AI](../../../../../docs/ops/planning/ai-data-access/20261130-命令行和接口给AI用.md)).
+Since 2026-11-30 (step 2 of the plan [Command line and API for AI](../../ops/planning/ai-data-access/20261130-Command-line%20and%20endpoint%20for%20AI%20applications.md)).
 
 - **Layout detection** (`backend/cli/src/launch.rs`):
   - **Installer package**: the command line is in the desktop version's `Resources/backend/bin/retainpdf` (the one linked by "Settings → Update → Install Command-Line Tools"), next to `rust_api`, `retain-jobsd`,

@@ -2,7 +2,7 @@
 
 # Jobs submitted by AI: per-page quotas, holds and approval
 
-Since 2026-12-02 (plan: [User decision: hold AI jobs that exceed the quota](../../../../../docs/ops/planning/ai-data-access/20261202-用户定：AI超额的任务挂起.md)).
+Since 2026-12-02 (plan: [User decision: hold AI jobs that exceed the quota](../../ops/planning/ai-data-access/20261202-User%20Defined%20-%20Suspending%20AI%20Overload%20Jobs.md)).
 
 Translations submitted with an AI-only key (see "AI-only keys" in [Authentication and errors](../00-Conventions/02-Authentication%20and%20Errors.md)) —
 `POST /api/v1/documents/{document_id}/translate`,

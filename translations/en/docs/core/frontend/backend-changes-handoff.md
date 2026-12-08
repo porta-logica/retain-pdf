@@ -18,8 +18,8 @@ Sorted by backend commit, newest first.
 
 > Frontend has wired it up (2026-11-29, `feat/ask-control-tree`, merged into main as 923cacb21): the local agent connects to the bridge with `job_id` and `conversation_id`; the confirmation card compares the old and new translation character by character; "Memory and settings" got "Ask me before editing translations".
 
-2026-11-29, additive only, see [AI control tree](../../../../../docs/api/16-AI/03-AI控制树.md), plan [AI control tree](../../../../../docs/ops/planning/reader-ask/20261129-AI控制树.md),
-[User decision: AI control tree](../../../../../docs/ops/planning/reader-ask/20261129-用户定：AI控制树.md). Phase 1 is backend only; the three kinds of agent have not yet switched to the new tools, so the items below are only used once the agents switch over in phase 2, but they can be wired up already.
+2026-11-29, additive only, see [AI control tree](../../api/16-AI/03-AI-Controlled%20Trees.md), plan [AI control tree](../../ops/planning/reader-ask/20261129-AI-Controlled%20Trees.md),
+[User decision: AI control tree](../../ops/planning/reader-ask/20261129-User-Defined%20-%20AI-Controlled%20Tree.md). Phase 1 is backend only; the three kinds of agent have not yet switched to the new tools, so the items below are only used once the agents switch over in phase 2, but they can be wired up already.
 Contract `ask-conversations.v1`: `AskSettingsRecord` and `PatchAskSettingsInput` gained `confirm_agent_edits` (optional key; the backend always returns it).
 
 | File | Now | Change to |
@@ -92,7 +92,7 @@ Contract `ask-conversations.v1`: both `AskConversationMessageInput` and `AskConv
 
 ## Reader page ask: main conversation per book (feat/ask-main-per-book)
 
-2026-11-27, additive only (frontend has wired it up: `feat/ask-main-per-book-web`, fetching the main conversation with this book's `document_id`, clearing the window on switching books), see "Main conversation per book" in [Main conversation and memory](../../api/16-AI/02-Main%20Conversation%20and%20Memory.md), decision [Main conversation per book](../../../../../docs/ops/planning/reader-ask/20261127-主对话按书分.md).
+2026-11-27, additive only (frontend has wired it up: `feat/ask-main-per-book-web`, fetching the main conversation with this book's `document_id`, clearing the window on switching books), see "Main conversation per book" in [Main conversation and memory](../../api/16-AI/02-Main%20Conversation%20and%20Memory.md), decision [Main conversation per book](../../ops/planning/reader-ask/20261127-Main%20Dialogue%20Organized%20by%20Book%20Chapters.md).
 User feedback: 「主对话串了，好几个 pdf 打开都是同一个聊天框」 ("The main conversations got mixed up; several PDFs open the same chat box"); decided: one main conversation per book, user-level memory stays shared. Contract `ask-conversations.v1`:
 `getMainAskConversation` gained an optional request body `EnsureAskMainConversationInput {document_id?}`, and `ListAskConversationsQuery` gained `document_id`.
 

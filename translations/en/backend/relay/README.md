@@ -2,7 +2,7 @@
 
 # retainpdf-relay: Translation relay service for per-page pricing
 
-Details about the plan and user-defined rules can be found in the [subscription for per-page translation](../../docs/ops/planning/translation-subscription/20261127-按页卖翻译的订阅.md).
+Details about the plan and user-defined rules can be found in the [subscription for per-page translation](../../../../docs/ops/planning/translation-subscription/20261127-按页卖翻译的订阅.md).
 The desktop version still translates on the user's computer. When you choose the "RetainPDF subscription," OCR and model requests go through here, using our key.
 
 - The **key is only in the server's environment variables**; the library only stores the variable name. Invitation codes, device tokens, and order credentials are only stored as SHA-256 hashes.

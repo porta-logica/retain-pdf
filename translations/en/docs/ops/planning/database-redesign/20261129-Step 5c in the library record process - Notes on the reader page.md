@@ -9,7 +9,7 @@ The frontend session request (user on 2026-11-29, determined in the frontend ses
 - Right-click "Add Note Here".
 - The note is pinned to the corresponding page in the library, and can be listed in the lower-left corner.
 
-This needs to be stored in the backend. The user, in the backend session, decided to **implement this according to the library item specification**: notes are step 5c of the [library item model](./20261121-书库条目模型.md).
+This needs to be stored in the backend. The user, in the backend session, decided to **implement this according to the library item specification**: notes are step 5c of the [library item model](20261121-Library%20Entry%20Model.md).
 
 ## How to Store
 
@@ -29,7 +29,7 @@ This needs to be stored in the backend. The user, in the backend session, decide
 | `body` | Plain text in Markdown format |
 | `source_conversation_id`, `source_message_id` | From which conversation and message was this note saved (nullable; becomes null if the conversation is deleted) |
 
-- Location follows the unified anchor point in the [state description](../state-management/20261126-状态梳理-书库和用户数据.md), section 8.1, item 3: document page number + quote is the primary identifier; block ID and translation version are secondary information.
+- Location follows the unified anchor point in the [state description](../state-management/20261126-State-Review-Library-and-User-Data.md), section 8.1, item 3: document page number + quote is the primary identifier; block ID and translation version are secondary information.
 - For this implementation, only `quote_exact` is stored. Context before and after the quote (`prefix` / `suffix`) will be added as columns later when needed.
 - **Deletion to Recycle Bin:** The API deletion sets the `deleted_at` field for the row in the main table, and the item no longer appears in the list; the recycle bin is cleared afterwards. Deleting a book also deletes the entire book, including its notes.
 - **Synchronization:** Notes are not synchronized across multiple devices in this version. The synchronization trigger for the main table previously treated each row as a book (type `document`), but this has been changed to skip `item_type = 'note'`.

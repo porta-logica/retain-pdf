@@ -164,7 +164,7 @@ Subcommand dispatch is handled in [`retainpdf_pipeline/entrypoints/console.py`](
     Rendering worker core.
   - [`workflow/prepare_stage.py`](../../../../backend/pipeline/retainpdf_pipeline/render/workflow/prepare_stage.py)
     Rendering preparation process entry point.
-  - [`output/typst/`](../../../../backend/pipeline/retainpdf_pipeline/render/output/typst)
+  - [`output/typst/`](retainpdf_pipeline/render/output/typst)
     Typst output main chain.
 
 ### `retainpdf_pipeline/services/pipeline_shared/`

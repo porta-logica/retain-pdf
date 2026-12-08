@@ -189,7 +189,7 @@ Directories and files on the path cannot have the same name, following the retai
 If the translation is incorrect, it will still return `failed` and the current translation.
 - When merge books (using `merged-…`), the modified translation will be associated with the session's job ID, which may be rejected (`translations_owned_by_another_job`). In the second phase, we will consider whether to find the correct job for each block.
 
-The endpoint is described in [AI Control Tree](../../../api/16-AI/03-AI控制树.md). Reading, searching, and the built-in agent all have the same name, so we use the corresponding test cases from
+The endpoint is described in [AI Control Tree](../../../api/16-AI/03-AI-Controlled%20Trees.md). Reading, searching, and the built-in agent all have the same name, so we use the corresponding test cases from
 `backend/packages/retainpdf-library/tests/fixtures/ai_control/book_cases.json` (run once for each of Rust and Python).
 
 ## Second Phase Implementation (2026-11-29, feat/ai-control-clients)

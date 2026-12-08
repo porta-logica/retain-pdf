@@ -3,7 +3,7 @@
 # User Requirements: Command-Line and API for AI Use
 
 > Date: 2026-11-30
-> Plan: [Command-line and API for AI use, background operation](./20261130-命令行和接口给AI用.md)
+> Plan: [Command-line and API for AI use, background operation](20261130-Command-line%20and%20endpoint%20for%20AI%20applications.md)
 
 Q&A regarding the requirements:
 

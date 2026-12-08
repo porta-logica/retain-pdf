@@ -2,7 +2,7 @@
 
 # User Defined: AI Control for Books (2026-11-29)
 
-Following up on the "User Defined" section for [AI Control for Books](./20261129-AI控制树.md). The user's original comments:
+Following up on the "User Defined" section for [AI Control for Books](20261129-AI-Controlled%20Trees.md). The user's original comments:
 
 > 1. Use shortcuts.
 > 2. Must be editable.

@@ -3,7 +3,7 @@
 # User Request: Suspending AI job When Exceeding Limits, Without Adding a New Status
 
 > Date: 2026-12-02
-> Solution: [Command-line and endpoint for AI use](./20261130-命令行和接口给AI用.md) - Part 3 (page limits)
+> Solution: [Command-line and endpoint for AI use](20261130-Command-line%20and%20endpoint%20for%20AI%20applications.md) - Part 3 (page limits)
 
 ## What's Being Implemented
 

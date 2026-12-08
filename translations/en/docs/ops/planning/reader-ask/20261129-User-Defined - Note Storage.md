@@ -2,7 +2,7 @@
 
 # User Story: Save Answers as Notes (Store in Library, with "Make a Note Here")
 
-2026-11-29. Following up on [Saving Answers as Notes and Flashcards (Proposal)](./20261129-回答存成笔记和学习卡-方案.md), here are the user's answers to four questions:
+2026-11-29. Following up on [Saving Answers as Notes and Flashcards (Proposal)](20261129-Solution%20for%20Saving%20Responses%20as%20Notes%20and%20Study%20Cards.md), here are the user's answers to four questions:
 
 | Question | User Story |
 |---|---|
