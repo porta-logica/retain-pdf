@@ -18,7 +18,7 @@ Click on the book details to open the reading view. ![Compare Reading](../../../
 | Add annotations | The fountain pen in the bottom right corner (or press `P`; the small dot in its bottom right corner is the current pen colour); the ▾ next to it chooses the pen and colour. |
 | Capture part of a page to ask about | The viewfinder (Screenshot) in the bottom right corner, or right-click on the page and choose "Capture a region to ask". |
 | Download the PDF | The ![Download](../../../../../frontend/web/guide/icons/download.svg) at the very bottom of the vertical bar to the right of the page area. |
-| View all keyboard shortcuts | The ![Help](icons/help.svg) at the far right of the bottom right corner, or press `H`. |
+| View all keyboard shortcuts | The ![Help](../../../../../frontend/web/guide/icons/help.svg) at the far right of the bottom right corner, or press `H`. |
 
 <details>
 <summary>Detailed Instructions</summary>

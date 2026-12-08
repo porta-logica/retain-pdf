@@ -148,7 +148,7 @@ Added on November 25, 2026, and **defaults to `agent`** (user-defined).
 | `translate` | The directory entries are submitted to the regular translation process (this was the behavior before November 25, 2026). |
 
 - This only applies to directory entries that are extracted as text layers ( `structure_role = toc_entry`); books without directory entries are handled the same as with `translate`.
-- If a directory page (without a text layer) cannot be extracted, the entire page is submitted to the regular translation process.
+  Scanned directory pages (without a text layer) currently cannot be split into entries and, as before, are submitted whole to the regular translation process.
 - If a directory entry cannot be translated or the model request fails, the entry is not provided with a translation, and it is submitted to the regular translation process; this is no different from using `translate`. If the entire directory agent fails, only a log is created, and the translation continues.
 - Translated entries that are not included in the translation checkpoint (starting November 26, 2026; previously, they were included) are not reused, and existing breakpoints are used to continue the translation; for retried tasks, the same entries are reused in `toc-agent.v1.json` without incurring additional costs.
 - The usage log is recorded as `toc_translation`.
@@ -159,7 +159,18 @@ Added on November 25, 2026, and **defaults to `agent`** (user-defined).
   With `translate`, symbol table entries are translated block by block like regular translation and are not used as terms. Symbol tables that are not recognized are translated as whole blocks, as before.
 - The `translation.toc` parameter is echoed in the task details request parameters; for tasks created before this feature was added, this parameter does not exist, but the behavior is `agent` and the translation is not affected.
 
-## Reviewer Model Configuration Options (`
+## Reviewer Model Configuration Options (`reviewer_*`)
+
+All optional, default empty string. Used in two places: error-spotting in post-translation refinement (`refine`); and, with `engine=agent`, the per-page review and editorial rewrite (since 2026-11-18, see "Translation Engine" above).
+
+- `reviewer_model`: The reviewer model name; if left empty, falls back to `model`.
+- `reviewer_base_url`: The reviewer model endpoint; must start with `http://` or `https://`; if left empty, falls back to `base_url`.
+- `reviewer_api_key`: Inline key. Handled exactly like `api_key`: when the job is created it is imported into the credential store, replaced by `reviewer_credential_ref` and cleared, never stored in plain text; the response only echoes `reviewer_api_key_configured`.
+- `reviewer_credential_ref`: Credential reference (kind `translation_api_key`); mutually exclusive with `reviewer_api_key`.
+
+When neither is given: if `reviewer_base_url` is empty or the same as `base_url`, it falls back to the translation key; if `reviewer_base_url` points at a different provider, there is no fallback, so the translation key is never sent to another service.
+
+## Frontend Rules
 
 - The standard user interface only displays core options such as the model, concurrency, and glossary.
 - `context_mode`, `glossary_mode`, and `memory_mode` are more suitable as advanced options.

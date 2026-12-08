@@ -84,8 +84,8 @@
     },
     "backend/api/RUST_API_DIRECTORY_MAP.md": {
       "en": "backend/api/RUST_API_DIRECTORY_MAP.md",
-      "source_blob": "bf5d84fe92103c7d0852e322a9651881916ac254",
-      "translated": "2026-12-01"
+      "source_blob": "c2a8e9a146bf00c859c6df6f1a4c72923a1fc054",
+      "translated": "2026-12-08"
     },
     "backend/api/STAGE_EXECUTION_CONTRACT.md": {
       "en": "backend/api/STAGE_EXECUTION_CONTRACT.md",
@@ -114,8 +114,8 @@
     },
     "backend/api/docs/routes.txt": {
       "en": "backend/api/docs/routes.txt",
-      "source_blob": "8b457621275bcef89e56870047e62ac2249a37ad",
-      "translated": "2026-12-01"
+      "source_blob": "9cb6487f5f96e9d0f32aa2b7916813bdb66e7698",
+      "translated": "2026-12-08"
     },
     "backend/api/docs/submissions.txt": {
       "en": "backend/api/docs/submissions.txt",
@@ -129,23 +129,23 @@
     },
     "backend/ask-agent/README.md": {
       "en": "backend/ask-agent/README.md",
-      "source_blob": "6413f67f8c7ceec8c51e0905c419c1c6b3cb3f79",
-      "translated": "2026-12-01"
+      "source_blob": "6e8ac97572fba4ee6a49e751b0834a746ee3c3e2",
+      "translated": "2026-12-08"
     },
     "backend/ask-agent/retainpdf_ask_agent/prompts/ask_system.txt": {
       "en": "backend/ask-agent/retainpdf_ask_agent/prompts/ask_system.txt",
-      "source_blob": "ae21ee2507627e087080760de6323d2310dbdf3c",
-      "translated": "2026-12-01"
+      "source_blob": "596a0743407d02368bf7d03158a21cd70c225414",
+      "translated": "2026-12-08"
     },
     "backend/ask-agent/retainpdf_ask_agent/prompts/ask_tools.txt": {
       "en": "backend/ask-agent/retainpdf_ask_agent/prompts/ask_tools.txt",
-      "source_blob": "89a3f06aa3cf49729ee346d86a493329b81bee50",
-      "translated": "2026-12-01"
+      "source_blob": "6dc4be476bdacbf6197db29885089b27158e90c0",
+      "translated": "2026-12-08"
     },
     "backend/base/README.md": {
       "en": "backend/base/README.md",
-      "source_blob": "fae668be569f152f423a8e961bbbd3efa46ead3e",
-      "translated": "2026-12-01"
+      "source_blob": "033bfbc51739e755197f190a9b36f6700ee3b914",
+      "translated": "2026-12-08"
     },
     "backend/contracts/README.md": {
       "en": "backend/contracts/README.md",
@@ -434,8 +434,8 @@
     },
     "backend/pipeline/retainpdf_pipeline/translate/README.md": {
       "en": "backend/pipeline/retainpdf_pipeline/translate/README.md",
-      "source_blob": "ce0ebba01bb792cb787fa0fda59b20f45fa5782c",
-      "translated": "2026-12-01"
+      "source_blob": "1692d6fd1f77ce9eb4dd37488fa7072a7f47e3c9",
+      "translated": "2026-12-08"
     },
     "backend/rendering-engine/README.md": {
       "en": "backend/rendering-engine/README.md",
@@ -464,8 +464,8 @@
     },
     "backend/toc-agent/README.md": {
       "en": "backend/toc-agent/README.md",
-      "source_blob": "b2cedd2467cfa19526060c897e61229069914635",
-      "translated": "2026-12-01"
+      "source_blob": "bdb9a58ccd5f36b20d08ea2a4bf70b8b409be508",
+      "translated": "2026-12-08"
     },
     "backend/toc-agent/retainpdf_toc_agent/prompts/toc_translate_system.txt": {
       "en": "backend/toc-agent/retainpdf_toc_agent/prompts/toc_translate_system.txt",
@@ -474,8 +474,8 @@
     },
     "backend/translation-agent/README.md": {
       "en": "backend/translation-agent/README.md",
-      "source_blob": "2969571f9b3bbf3d35ae13b831f3147a1f05984c",
-      "translated": "2026-12-01"
+      "source_blob": "5f7b68e5ad81a45731f4ceaa45cab27e18c4efc3",
+      "translated": "2026-12-08"
     },
     "backend/translation-classic/README.md": {
       "en": "backend/translation-classic/README.md",
@@ -689,8 +689,8 @@
     },
     "contracts/README.md": {
       "en": "contracts/README.md",
-      "source_blob": "6ee45a0e0dc0d7796457972f2d597c42c9a68a4e",
-      "translated": "2026-12-01"
+      "source_blob": "bd80ce344d8aab340407d35878a07d358c48700a",
+      "translated": "2026-12-08"
     },
     "database/README.md": {
       "en": "database/README.md",
@@ -738,7 +738,9 @@
       "translated": "2026-12-01"
     },
     "docs/api/00-接口目录.md": {
-      "en": "docs/api/00-API Index.md"
+      "en": "docs/api/00-API Index.md",
+      "source_blob": "9cfda1a2b13bc6bc6213e20b4010f64b6647fa60",
+      "translated": "2026-12-08"
     },
     "docs/api/00-接口目录/01-登录和健康检查.md": {
       "en": "docs/api/00-API Index/01-Login and Health Checks.md",
@@ -762,18 +764,18 @@
     },
     "docs/api/00-接口目录/05-上传.md": {
       "en": "docs/api/00-API Index/05-Uploads.md",
-      "source_blob": "2d67ed8621ccc5b6ac68fde4adaa635fd5f385c0",
-      "translated": "2026-12-01"
+      "source_blob": "aad478e90aed58afeaa780da9ba273fdf4b43da5",
+      "translated": "2026-12-08"
     },
     "docs/api/00-接口目录/06-任务.md": {
       "en": "docs/api/00-API Index/06-Jobs.md",
-      "source_blob": "d288478ef592dd762d672054c3904bd54df3d051",
-      "translated": "2026-12-01"
+      "source_blob": "d2f11ac81f9bc1f8846fef9f6c682917ff01d3c8",
+      "translated": "2026-12-08"
     },
     "docs/api/00-接口目录/07-任务-操作.md": {
       "en": "docs/api/00-API Index/07-Job Operations.md",
-      "source_blob": "58ece05dbd9a458aff17f5088b348e2d2aa91912",
-      "translated": "2026-12-01"
+      "source_blob": "88e36c33edd8813c5556458edc252dd672565adf",
+      "translated": "2026-12-08"
     },
     "docs/api/00-接口目录/08-任务-进度.md": {
       "en": "docs/api/00-API Index/08-Job Progress.md",
@@ -782,18 +784,18 @@
     },
     "docs/api/00-接口目录/09-任务-文件.md": {
       "en": "docs/api/00-API Index/09-Job Files.md",
-      "source_blob": "adee817e9e75132fd7b4d06dcc780fa8867b0a5a",
-      "translated": "2026-12-01"
+      "source_blob": "7e740b73c0f275c54ff0692bb2c0c98a5efff37b",
+      "translated": "2026-12-08"
     },
     "docs/api/00-接口目录/10-任务-报告.md": {
       "en": "docs/api/00-API Index/10-Job Reports.md",
-      "source_blob": "6dbf076cb4d52a67adc4112c1ba27d96df506630",
-      "translated": "2026-12-01"
+      "source_blob": "b5228fd913cd3d2069fd8c7c007851390e787d74",
+      "translated": "2026-12-08"
     },
     "docs/api/00-接口目录/11-任务-阅读.md": {
       "en": "docs/api/00-API Index/11-Job Reading.md",
-      "source_blob": "c7346c28b514f96fca738f7f5b1533c08232b7eb",
-      "translated": "2026-12-01"
+      "source_blob": "553cc99a2b0b138ca72c5dc06695db1d30b86c0e",
+      "translated": "2026-12-08"
     },
     "docs/api/00-接口目录/12-任务-译文.md": {
       "en": "docs/api/00-API Index/12-Job Translations.md",
@@ -807,8 +809,8 @@
     },
     "docs/api/00-接口目录/14-书.md": {
       "en": "docs/api/00-API Index/14-Books.md",
-      "source_blob": "1456d9f349113456e3fc44c2e60d38a31ffb91b1",
-      "translated": "2026-12-01"
+      "source_blob": "46204f496f16414a7c3ee2aa3dc72408f5760071",
+      "translated": "2026-12-08"
     },
     "docs/api/00-接口目录/15-合集.md": {
       "en": "docs/api/00-API Index/15-Collections.md",
@@ -817,8 +819,8 @@
     },
     "docs/api/00-接口目录/16-标签.md": {
       "en": "docs/api/00-API Index/16-Tags.md",
-      "source_blob": "3e9c4026ca5f5b92b5bcd618bcb8f0e1da0e7c11",
-      "translated": "2026-12-01"
+      "source_blob": "8f8b6de5c5a8ed0f4ca38b89b8ff63c37371be29",
+      "translated": "2026-12-08"
     },
     "docs/api/00-接口目录/17-术语表.md": {
       "en": "docs/api/00-API Index/17-Glossaries.md",
@@ -857,21 +859,28 @@
     },
     "docs/api/00-接口目录/24-AI.md": {
       "en": "docs/api/00-API Index/24-AI.md",
-      "source_blob": "1da56cadccc2f90392510f9c2085035a149d7e98",
-      "translated": "2026-12-01"
+      "source_blob": "94f419b92a31d85060bdca3eadec4711a8b006ec",
+      "translated": "2026-12-08"
     },
     "docs/api/00-接口目录/25-AI-对话和记忆.md": {
       "en": "docs/api/00-API Index/25-AI Conversations and Memory.md",
       "source_blob": "2eac30611fb75be6db55c7bb33b3cdf8c231d111",
       "translated": "2026-12-03"
     },
+    "docs/api/00-接口目录/26-AI-控制树.md": {
+      "en": "docs/api/00-API Index/26-AI-Control Tree.md",
+      "source_blob": "a31e1362956705b2d193ca7a590d479f05abb415",
+      "translated": "2026-12-08"
+    },
     "docs/api/00-约定/01-响应格式.md": {
-      "en": "docs/api/00-Conventions/01-Response Format.md"
+      "en": "docs/api/00-Conventions/01-Response Format.md",
+      "source_blob": "89b8a7eaa46a9fccbfda7cb3df7c7ce9d0726ed0",
+      "translated": "2026-12-08"
     },
     "docs/api/00-约定/02-认证与错误.md": {
       "en": "docs/api/00-Conventions/02-Authentication and Errors.md",
-      "source_blob": "09cf7359a8e0cb35c2c7dc6673f12fb709ba318a",
-      "translated": "2026-12-01"
+      "source_blob": "49d5e7b28ebb797315bd04cec511656058b31a2c",
+      "translated": "2026-12-08"
     },
     "docs/api/00-约定/03-分页.md": {
       "en": "docs/api/00-Conventions/03-Pagination.md",
@@ -970,8 +979,8 @@
     },
     "docs/api/04-翻译/01-翻译参数.md": {
       "en": "docs/api/04-Translation/01-Translation Parameters.md",
-      "source_blob": "8558b4168e3b642a7db13621fc787c5d5edf70d0",
-      "translated": "2026-12-01"
+      "source_blob": "8fbd270a9cf1ff8eb7f915245813a8961f4f52ef",
+      "translated": "2026-12-08"
     },
     "docs/api/04-翻译/02-并发与批次.md": {
       "en": "docs/api/04-Translation/02-Concurrency and Batching.md",
@@ -990,8 +999,8 @@
     },
     "docs/api/04-翻译/05-translate-stage-spec.md": {
       "en": "docs/api/04-Translation/05-translate-stage-spec.md",
-      "source_blob": "e3749e665fff671c2645fe14143db713cb5fee3a",
-      "translated": "2026-12-01"
+      "source_blob": "508e2556991de1ce372411c314ad2c78309e223f",
+      "translated": "2026-12-08"
     },
     "docs/api/04-翻译/06-翻译工作流.md": {
       "en": "docs/api/04-Translation/06-Translation Workflow.md",
@@ -1028,6 +1037,11 @@
       "source_blob": "1ab8a441997419cac5779372bd7c7b5ada9b52d1",
       "translated": "2026-12-01"
     },
+    "docs/api/06-阶段操作/04-AI交的任务挂起和同意.md": {
+      "en": "docs/api/06-Stage Operations/04-AI Job Holds and Approval.md",
+      "source_blob": "7eab7e638989f7f74284a42d750ec6080967356e",
+      "translated": "2026-12-08"
+    },
     "docs/api/07-产物下载/01-下载总览.md": {
       "en": "docs/api/07-Artifact Downloads/01-Download Overview.md",
       "source_blob": "3e626a614a55b399b67cdaa9bd160dd2d808a600",
@@ -1035,8 +1049,8 @@
     },
     "docs/api/08-调试诊断/01-失败结构.md": {
       "en": "docs/api/08-Debugging and Diagnostics/01-Failure Structure.md",
-      "source_blob": "f5b236855cfedac146c945fc72ebc57a5cee0456",
-      "translated": "2026-12-01"
+      "source_blob": "9dc7d4a42776a0c356d22876bd136e1a40ebdc28",
+      "translated": "2026-12-08"
     },
     "docs/api/08-调试诊断/02-translation-debug.md": {
       "en": "docs/api/08-Debugging and Diagnostics/02-translation-debug.md",
@@ -1054,7 +1068,9 @@
       "translated": "2026-12-01"
     },
     "docs/api/08-调试诊断/05-服务商校验.md": {
-      "en": "docs/api/08-Debugging and Diagnostics/05-Provider Validation.md"
+      "en": "docs/api/08-Debugging and Diagnostics/05-Provider Validation.md",
+      "source_blob": "4d07178b1395612077c9804490de8b246a6264f1",
+      "translated": "2026-12-08"
     },
     "docs/api/08-调试诊断/06-翻译报告.md": {
       "en": "docs/api/08-Debugging and Diagnostics/06-Translation Reports.md",
@@ -1078,8 +1094,8 @@
     },
     "docs/api/12-阅读/01-阅读接口.md": {
       "en": "docs/api/12-Reading/01-Reading API.md",
-      "source_blob": "b9acd8b61489d8b6fafec8381d1add206e990122",
-      "translated": "2026-12-01"
+      "source_blob": "8583a68679569290d44386a70cfaf20d3868f2fb",
+      "translated": "2026-12-08"
     },
     "docs/api/13-书库/01-书与文档.md": {
       "en": "docs/api/13-Library/01-Books and Documents.md",
@@ -1106,6 +1122,11 @@
       "source_blob": "e073415fa3f95b97bc82e932c39507c5dae5bb4f",
       "translated": "2026-12-01"
     },
+    "docs/api/13-书库/06-阅读页笔记.md": {
+      "en": "docs/api/13-Library/06-Reader-Notes.md",
+      "source_blob": "a57ab4e1a43a8c7b9d73c1a23874b94135381dfa",
+      "translated": "2026-12-08"
+    },
     "docs/api/14-凭据/01-凭据.md": {
       "en": "docs/api/14-Credentials/01-Credentials.md",
       "source_blob": "0b7907724c23f30bd7c0342ae46b009a7e5368d4",
@@ -1113,21 +1134,23 @@
     },
     "docs/api/15-多用户/01-多用户.md": {
       "en": "docs/api/15-Multi-User/01-Multi-User.md",
-      "source_blob": "34b44ebc940d18612ba9fe01b332f2197ef3f03c",
-      "translated": "2026-12-01"
+      "source_blob": "ba7a7e4dad0c40e02095e6cd946ce9e55f6434e4",
+      "translated": "2026-12-08"
     },
     "docs/api/16-AI/01-阅读页提问.md": {
-      "en": "docs/api/16-AI/01-Ask Questions on the Reading Page.md"
+      "en": "docs/api/16-AI/01-Ask Questions on the Reading Page.md",
+      "source_blob": "bbcce252ac98f96984abc4aaedcd4e37215e6708",
+      "translated": "2026-12-08"
     },
     "docs/api/16-AI/02-主对话和记忆.md": {
       "en": "docs/api/16-AI/02-Main Conversation and Memory.md",
-      "source_blob": "79f85c209cbbf7a1f93ec8aa93ac0149f6f77221",
-      "translated": "2026-12-03"
+      "source_blob": "4aade4c72f6cdad7bc384bceeee66f6ebb0d8959",
+      "translated": "2026-12-08"
     },
     "docs/api/README.md": {
       "en": "docs/api/README.md",
-      "source_blob": "489fb713659c5e4a228cdc0c45d11d6cc368a17f",
-      "translated": "2026-12-01"
+      "source_blob": "439f4d6113f90df8db1d238d48a4812577a75119",
+      "translated": "2026-12-08"
     },
     "docs/core/README.md": {
       "en": "docs/core/README.md",
@@ -1161,8 +1184,8 @@
     },
     "docs/core/api/local-dev.md": {
       "en": "docs/core/api/local-dev.md",
-      "source_blob": "4bbc80cb9066fe14091dc4598ea90e65ee5a6c22",
-      "translated": "2026-12-01"
+      "source_blob": "a40a58793f10658c7a834f557f66fb35e5478907",
+      "translated": "2026-12-08"
     },
     "docs/core/api/overview.md": {
       "en": "docs/core/api/overview.md",
@@ -1181,8 +1204,8 @@
     },
     "docs/core/api/storage.md": {
       "en": "docs/core/api/storage.md",
-      "source_blob": "f356d71db22aa06da425e8a18115789c1191774a",
-      "translated": "2026-12-01"
+      "source_blob": "c01efca3aa38b60fcdb525a481ff05ad5ce7af9f",
+      "translated": "2026-12-08"
     },
     "docs/core/api/troubleshooting.md": {
       "en": "docs/core/api/troubleshooting.md",
@@ -1201,8 +1224,8 @@
     },
     "docs/core/cli/README.md": {
       "en": "docs/core/cli/README.md",
-      "source_blob": "251d1ab5143e5adcb0bce2f583ee32b918de4bf9",
-      "translated": "2026-12-01"
+      "source_blob": "9e19b426b47685312ba0f09cda15eff3776b2926",
+      "translated": "2026-12-08"
     },
     "docs/core/contributing/README.md": {
       "en": "docs/core/contributing/README.md",
@@ -1221,8 +1244,8 @@
     },
     "docs/core/contributing/backend.md": {
       "en": "docs/core/contributing/backend.md",
-      "source_blob": "a612991e5556d31ffa85323fd90a15279eb2d7e6",
-      "translated": "2026-12-01"
+      "source_blob": "ceb073c68bee3246f8dfcecdc5c64ba23e4b56bd",
+      "translated": "2026-12-08"
     },
     "docs/core/contributing/database.md": {
       "en": "docs/core/contributing/database.md",
@@ -1251,11 +1274,13 @@
     },
     "docs/core/frontend/README.md": {
       "en": "docs/core/frontend/README.md",
-      "source_blob": "06bc16de3e43de35d6d2a642394e3a93d00901b3",
-      "translated": "2026-12-01"
+      "source_blob": "9691ae879e7e2d68080132307a7fa396f18f917f",
+      "translated": "2026-12-08"
     },
     "docs/core/frontend/backend-changes-handoff.md": {
-      "en": "docs/core/frontend/backend-changes-handoff.md"
+      "en": "docs/core/frontend/backend-changes-handoff.md",
+      "source_blob": "1599aa246d39f0d51de40e0a39a525dfa1e220cf",
+      "translated": "2026-12-08"
     },
     "docs/core/frontend/editorial-room.md": {
       "en": "docs/core/frontend/editorial-room.md",
@@ -1268,7 +1293,9 @@
       "translated": "2026-12-01"
     },
     "docs/core/frontend/reader-ask.md": {
-      "en": "docs/core/frontend/reader-ask.md"
+      "en": "docs/core/frontend/reader-ask.md",
+      "source_blob": "6c74af468cd7b80ba793e6958e0e6a587f7047c3",
+      "translated": "2026-12-08"
     },
     "docs/core/frontend/reader-block-edit.md": {
       "en": "docs/core/frontend/reader-block-edit.md",
@@ -1302,8 +1329,8 @@
     },
     "docs/core/frontend/reader-version-compare-issues.md": {
       "en": "docs/core/frontend/reader-version-compare-issues.md",
-      "source_blob": "ade95785295c83d2e611a78a7c5f2fe046e6bc37",
-      "translated": "2026-12-01"
+      "source_blob": "85c73168e5f7ce870a55ac40ab83142235f2e159",
+      "translated": "2026-12-08"
     },
     "docs/core/frontend/reader-xrefs.md": {
       "en": "docs/core/frontend/reader-xrefs.md",
@@ -1447,8 +1474,8 @@
     },
     "docs/core/python/pipeline_dependencies.md": {
       "en": "docs/core/python/pipeline_dependencies.md",
-      "source_blob": "0ab624fef385a44dfb67f1ffc12cc758298d67e4",
-      "translated": "2026-12-01"
+      "source_blob": "08ee9f262a663cdd0bee3137ddf4f88b1c10c9d7",
+      "translated": "2026-12-08"
     },
     "docs/core/python/translation.md": {
       "en": "docs/core/python/translation.md",
@@ -1486,7 +1513,9 @@
       "translated": "2026-12-01"
     },
     "docs/core/rust_api/03-产物与下载.md": {
-      "en": "docs/core/rust_api/03-Artifacts and Downloads.md"
+      "en": "docs/core/rust_api/03-Artifacts and Downloads.md",
+      "source_blob": "911fab88f811935f18de37e24528a8f881b50299",
+      "translated": "2026-12-08"
     },
     "docs/core/rust_api/04-任务生命周期.md": {
       "en": "docs/core/rust_api/04-Job Lifecycle.md",
@@ -1560,8 +1589,8 @@
     },
     "docs/ops/planning/README.md": {
       "en": "docs/ops/planning/README.md",
-      "source_blob": "c97ef661bcc33f0f1e8795cc0113a48558680cfe",
-      "translated": "2026-12-01"
+      "source_blob": "ed2d99717b3d873562a79831f6730d01e8d0b4f5",
+      "translated": "2026-12-08"
     },
     "docs/ops/planning/ai-data-access/20261124-AI怎么拿到书的数据.md": {
       "en": "docs/ops/planning/ai-data-access/20261124-How AI Accesses Book Data.md",
@@ -1585,8 +1614,8 @@
     },
     "docs/ops/planning/ai-data-access/README.md": {
       "en": "docs/ops/planning/ai-data-access/README.md",
-      "source_blob": "5729f83d0324e61e5e7d66af395e1694e2ebc591",
-      "translated": "2026-12-01"
+      "source_blob": "56568fe2cb6ed65ed499909cd1ae3eb6bf25f163",
+      "translated": "2026-12-08"
     },
     "docs/ops/planning/api-boundary-migration.md": {
       "en": "docs/ops/planning/api-boundary-migration.md"
@@ -2386,8 +2415,8 @@
     },
     "docs/ops/planning/database-redesign/README.md": {
       "en": "docs/ops/planning/database-redesign/README.md",
-      "source_blob": "c62d5cba197064640fac880d70a69c6fe89801ee",
-      "translated": "2026-12-01"
+      "source_blob": "96ef1d5774c9f8af8d443543ad602f9dc4c4b893",
+      "translated": "2026-12-08"
     },
     "docs/ops/planning/desktop-auto-update/20261122-自动更新和Mac签名.md": {
       "en": "docs/ops/planning/desktop-auto-update/20261122-Auto-Updates and Mac Signing.md",
@@ -2804,8 +2833,8 @@
     },
     "docs/ops/planning/reader-ask/README.md": {
       "en": "docs/ops/planning/reader-ask/README.md",
-      "source_blob": "daa957d18a14ad0bb6841cf010b8b78e300e36a4",
-      "translated": "2026-12-01"
+      "source_blob": "0dbf37272df9ab7ca9c8a1d5da11d5a66212543c",
+      "translated": "2026-12-08"
     },
     "docs/ops/planning/state-management/20261126-后端状态管理设计.md": {
       "en": "docs/ops/planning/state-management/20261126-Backend-State-Management-Design.md",
@@ -3089,8 +3118,8 @@
     },
     "docs/ops/planning/toc-agent/README.md": {
       "en": "docs/ops/planning/toc-agent/README.md",
-      "source_blob": "5a82ef907c029539ea0faba9b20afc06ea8f4033",
-      "translated": "2026-12-01"
+      "source_blob": "3f5b6ce91ff687d24b93792b96be5cdcd9991944",
+      "translated": "2026-12-08"
     },
     "docs/ops/planning/translation-agent/20261029-多角色多轮翻译与记忆系统.md": {
       "en": "docs/ops/planning/translation-agent/20261029-Multi-Role-Multiround-Translation-and-Memory-System.md",
@@ -3560,8 +3589,8 @@
     },
     "docs/reference/error-codes/retainpdf/失败码.md": {
       "en": "docs/reference/error-codes/retainpdf/Error Codes.md",
-      "source_blob": "058a98d080a32cd7460627005c580c13f821a9c9",
-      "translated": "2026-12-01"
+      "source_blob": "6e00849c0df893ada13b0ea0984d582b6deb55a9",
+      "translated": "2026-12-08"
     },
     "docs/reference/font-scaling/README.md": {
       "en": "docs/reference/font-scaling/README.md",
@@ -3665,18 +3694,18 @@
     },
     "frontend/desktop/requirements-desktop-macos.txt": {
       "en": "frontend/desktop/requirements-desktop-macos.txt",
-      "source_blob": "989e1369b4dfaf1c31af61a5bf7a7f8ea5872d8b",
-      "translated": "2026-12-01"
+      "source_blob": "50b1ea58ef1984fb2238e213c18ca68e47caf2a7",
+      "translated": "2026-12-08"
     },
     "frontend/desktop/requirements-desktop-posix.txt": {
       "en": "frontend/desktop/requirements-desktop-posix.txt",
-      "source_blob": "fc9f972c4eb219a541fb42da57745e8aa7fd0050",
-      "translated": "2026-12-01"
+      "source_blob": "7fd6032baa373df270e83713578e1ca0844bf116",
+      "translated": "2026-12-08"
     },
     "frontend/desktop/requirements-desktop-windows.txt": {
       "en": "frontend/desktop/requirements-desktop-windows.txt",
-      "source_blob": "fc9f972c4eb219a541fb42da57745e8aa7fd0050",
-      "translated": "2026-12-01"
+      "source_blob": "7fd6032baa373df270e83713578e1ca0844bf116",
+      "translated": "2026-12-08"
     },
     "frontend/desktop/src/main/vendor/cordis/README.md": {
       "en": "frontend/desktop/src/main/vendor/cordis/README.md",
@@ -3695,8 +3724,8 @@
     },
     "frontend/packages/ask/README.md": {
       "en": "frontend/packages/ask/README.md",
-      "source_blob": "56d714c8cd4376bc5fc61ab2b69f20abcaebeb4f",
-      "translated": "2026-12-01"
+      "source_blob": "3e65755982757098f675d3a933f5d0f34f6287fb",
+      "translated": "2026-12-08"
     },
     "frontend/packages/domain/README.md": {
       "en": "frontend/packages/domain/README.md",
@@ -3705,8 +3734,8 @@
     },
     "frontend/packages/reader/README.md": {
       "en": "frontend/packages/reader/README.md",
-      "source_blob": "ff160d1a19c315e16551336af3092998acab97e2",
-      "translated": "2026-12-01"
+      "source_blob": "ffe5864ca3a25f8f2b0b280696a2d88d1bc02a09",
+      "translated": "2026-12-08"
     },
     "frontend/packages/reader/src/LEGACY.md": {
       "en": "frontend/packages/reader/src/LEGACY.md",
@@ -3815,8 +3844,8 @@
     },
     "frontend/web/guide/reader.md": {
       "en": "frontend/web/guide/reader.md",
-      "source_blob": "69381788b80eccf187ac89bce500ae0391072ba0",
-      "translated": "2026-12-01"
+      "source_blob": "9a168a1bd95c7ceb7520be0bab652e81931102cc",
+      "translated": "2026-12-08"
     },
     "frontend/web/guide/settings.md": {
       "en": "frontend/web/guide/settings.md",
@@ -3915,13 +3944,13 @@
     },
     "ops/deployment/docker/requirements-app.txt": {
       "en": "ops/deployment/docker/requirements-app.txt",
-      "source_blob": "4f795e8a1683935ec013ae9dc815808e026068f2",
-      "translated": "2026-12-01"
+      "source_blob": "eed0b9b95d130712ac0651afb2b42c0b7048e0c0",
+      "translated": "2026-12-08"
     },
     "ops/deployment/docker/requirements-test.txt": {
       "en": "ops/deployment/docker/requirements-test.txt",
-      "source_blob": "96e60415bfa6983441cc99b613b81f47099133ac",
-      "translated": "2026-12-01"
+      "source_blob": "ef9fa66223129daa5185117d2228f5c7529f6190",
+      "translated": "2026-12-08"
     },
     "ops/reports/api-endpoint-audit.md": {
       "en": "ops/reports/api-endpoint-audit.md",
@@ -3940,8 +3969,8 @@
     },
     "resources/fonts/README.md": {
       "en": "resources/fonts/README.md",
-      "source_blob": "eae4efbb7ae969e9b9649166521593fd9579d4ea",
-      "translated": "2026-12-01"
+      "source_blob": "3c3c0eb35e013a85214071b0ab82dd0aff6393bc",
+      "translated": "2026-12-08"
     },
     "security/README.md": {
       "en": "security/README.md",

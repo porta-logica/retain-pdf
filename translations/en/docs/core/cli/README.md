@@ -98,7 +98,7 @@ used to compare the output of database schema changes. See [Database Contributio
 
 ## Submitting translations, managing jobs and the library: `retainpdf translate`, `jobs`, `books`, `notes`
 
-Since 2026-11-30 (step 1 of the plan [Command line and API for AI](../../ops/planning/ai-data-access/20261130-命令行和接口给AI用.md)).
+Since 2026-11-30 (step 1 of the plan [Command line and API for AI](../../../../../docs/ops/planning/ai-data-access/20261130-命令行和接口给AI用.md)).
 Everything goes through the backend (`POST /uploads`, `POST /documents/{书}/translate`, `/jobs/{job_id}/…`); if the backend is not running it reports 「后端没开」 ("backend is not running").
 
 - **How the request is built**: `job_request::translate_request` in `retainpdf-config`, from the effective configuration in `~/.retainpdf/` (when `upload_id` is empty, `source` is omitted):
@@ -110,7 +110,7 @@ Everything goes through the backend (`POST /uploads`, `POST /documents/{书}/tra
   Uploading the same PDF again keeps the book ID, so "same book, same parameters" requests are identical; pages of this book that were already recognized also reuse OCR.
   When pages mixing reused OCR are split into several jobs, `--json` gains a `sibling_job_ids`, and `--wait` waits only for the first.
 - **Duplicate-submission protection**: `--idempotency-key <key>` (also on `jobs resume`) goes into the `Idempotency-Key` request header, the mechanism the backend has had since 2026-11-24
-  ([Duplicate submission protection](../../api/00-约定/06-防重复提交.md)): within 24 hours, the same key with the same request returns the first result without creating a new job; a different request gets 409
+  ([Duplicate submission protection](../../api/00-Conventions/06-Idempotency.md)): within 24 hours, the same key with the same request returns the first result without creating a new job; a different request gets 409
   `idempotency_key_reused`, one still being processed gets 409 `idempotency_key_in_flight`. When AI retries the same thing it uses the same key; for a different thing, a different key.
   (The "add `Idempotency-Key` to `POST /jobs`" written in step 1 of the plan already existed in the backend; this step only makes the command line send it.)
 - **Non-blocking**: `translate` returns once submitted by default; it waits only with `--wait` (or when `--out` is given).
@@ -138,12 +138,12 @@ Since 2026-12-01 (first half of step 3 of the plan).
 - **Where the key comes from**: on first startup the backend (single-machine mode) generates an AI-only key, stored in `<data directory>/auth/agent-key` (directory 0700, file 0600);
   it does not go into `~/.retainpdf/credentials.toml` or into the agent's configuration files. The backend's environment variable `RUST_API_AGENT_KEYS` is still accepted as before.
 - **`--agent`**: the command line calls the backend with this key (with the environment variable `RETAINPDF_AGENT_KEY` when it has a value).
-  - It can only call endpoints the backend registers for AI (those whose "who uses it" in the [endpoint index](../../api/00-接口目录.md) lists `agent`); others return 403 `agent_key_not_allowed`;
+  - It can only call endpoints the backend registers for AI (those whose "who uses it" in the [endpoint index](../../api/00-API%20Index.md) lists `agent`); others return 403 `agent_key_not_allowed`;
   - When the backend is not running it does not modify the data directory directly (`backup`, `compact`, `sync` and others that operate on the database directly are all refused); it reports 「后端没开」 ("backend is not running") and tells the user to open RetainPDF or run `retainpdf serve --detach`;
   - Backend running but no key file yet (the backend is an old version): calls to the backend report 「还没有 AI 专用密钥」 ("no AI-only key yet"); restarting the backend once creates it.
 - **What is currently open to AI**: job list, details, cancel, failure reason, downloading results; upload; library book list, viewing books, search, renaming and reading status, tags; reading, writing and deleting notes (deleting moves to the recycle bin);
   the previously existing book reading, page images, revising translations, control tree, memory; submitting translations and resuming (since 2026-12-02, with a page quota, see below). Deleting jobs, deleting books, restoring backups, sync, admin endpoints and approving held jobs are not given.
-- **Page quota** (2026-12-02, [Jobs submitted by AI](../../api/06-阶段操作/04-AI交的任务挂起和同意.md)): translations and resumes submitted with `--agent` are counted by pages;
+- **Page quota** (2026-12-02, [Jobs submitted by AI](../../api/06-Stage%20Operations/04-AI%20Job%20Holds%20and%20Approval.md)): translations and resumes submitted with `--agent` are counted by pages;
   `agent.job_max_pages` (per job, default 100) and `agent.daily_pages` (daily total, default 200) are in `~/.retainpdf/config.toml`, changed with `retainpdf config set agent.daily_pages 300`; 0 means unlimited.
   Over the quota, the job is still created but held and not started: `translate` (does not wait even with `--wait`), `jobs resume`, `jobs wait` exit with code **4**, and `--json` gains a `hold`;
   `jobs show` and `jobs list` show 「挂起」 ("held") and how to approve. The user approves starting it with `retainpdf jobs approve <job>` (refused with `--agent`); to decline, `jobs cancel`.
@@ -154,7 +154,7 @@ Since 2026-12-01 (first half of step 3 of the plan).
 
 ## Starting the backend without the desktop version: `retainpdf serve`
 
-Since 2026-11-30 (step 2 of the plan [Command line and API for AI](../../ops/planning/ai-data-access/20261130-命令行和接口给AI用.md)).
+Since 2026-11-30 (step 2 of the plan [Command line and API for AI](../../../../../docs/ops/planning/ai-data-access/20261130-命令行和接口给AI用.md)).
 
 - **Layout detection** (`backend/cli/src/launch.rs`):
   - **Installer package**: the command line is in the desktop version's `Resources/backend/bin/retainpdf` (the one linked by "Settings → Update → Install Command-Line Tools"), next to `rust_api`, `retain-jobsd`,

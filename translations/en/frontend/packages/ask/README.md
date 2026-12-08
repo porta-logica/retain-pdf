@@ -56,7 +56,7 @@ import type { AskPort, AskContext, AskMessage, AskTurnRecord } from "@retainpdf/
 - **`AskMessage`** is the stored format (`role`, `text`, `thought`, `usage`; `id`, `context`, `marks` added 2026-11-26). Fields are only added, never changed.
 - **Quote reply**: selecting text in an answer shows "引用回答" ("Quote answer") above the input box; when asking, it is written as "> …" before the question, and a leading quote in the question bubble is drawn as a quote box (`src/window/answer-quote.tsx`).
   The replicated Thread got two slots for it, `prepareSend` and `UserText`.
-- **Added 2026-11-27** ([plan](../../../docs/ops/planning/reader-ask/20261127-提问窗七处改进.md)):
+- **Added 2026-11-27** ([plan](../../../../../docs/ops/planning/reader-ask/20261127-提问窗七处改进.md)):
   - The window's layout, floating position and size, right-docked width and the last used agent are remembered locally (`window-memory.ts`, `use-window-layout.ts`); maximized is not remembered.
   - With a source attached and the input box empty, a row of common questions appears below the source (`PendingStarters`); a blank conversation with a source attached no longer repeats them below.
   - `AskContext.extra`: additional sources (a passage each), also carried for agents that understand structured sources (`_meta` holds only the first).

@@ -24,7 +24,7 @@ The package contains two Python packages:
 ## Symbol tables (2026-11-29)
 
 A paper's symbol table (Nomenclature / Notation / List of Symbols / Abbreviations) is replaced in place just like the table of contents: the descriptions are translated, and the translated names are also treated as this book's terms.
-The plan is in [User decision: in-place replacement of symbol tables and terms](../../docs/ops/planning/toc-agent/20261129-用户定：符号表原位替换和术语.md).
+The plan is in [User decision: in-place replacement of symbol tables and terms](../../../../docs/ops/planning/toc-agent/20261129-用户定：符号表原位替换和术语.md).
 
 - It follows the same switch `translation.toc = agent` and the same `fixed_translations_fn`: the table of contents and the symbol table are translated separately, and if one fails it does not drag down the other.
 - Extract entries: symbol table entry blocks split out from the text layer during normalization (`structure_role = symbol_entry`, pipeline `ocr/document_schema/symbol_pages.py`);
@@ -38,7 +38,7 @@ The plan is in [User decision: in-place replacement of symbol tables and terms](
 ## Context recognition (R2, 2026-11-28)
 
 In-place replacement only swaps the text of headings, so it first has to work out which text fragments belong to the same entry and what each fragment is. The plan is in
-[R2: the context recognition agent](../../docs/ops/planning/toc-agent/20261128-R2：认上下文的agent.md).
+[R2: the context recognition agent](../../../../docs/ops/planning/toc-agent/20261128-R2：认上下文的agent.md).
 
 - Before translation starts (pipeline `translate/toc_context_stage.py`): the pipeline produces a draft using the entry-splitting rules (`toc_pages.page_draft`: each fragment's role
   title / number / label / leader / page / author / header / other and which entry it belongs to; blocks the rules don't recognize also get candidates). For scanned documents (no text layer, or the text layer
