@@ -1138,7 +1138,9 @@
       "translated": "2026-12-08"
     },
     "docs/api/16-AI/01-阅读页提问.md": {
-      "en": "docs/api/16-AI/01-Ask Questions on the Reading Page.md"
+      "en": "docs/api/16-AI/01-Ask Questions on the Reading Page.md",
+      "source_blob": "bbcce252ac98f96984abc4aaedcd4e37215e6708",
+      "translated": "2026-12-08"
     },
     "docs/api/16-AI/02-主对话和记忆.md": {
       "en": "docs/api/16-AI/02-Main Conversation and Memory.md",
