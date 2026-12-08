@@ -122,3 +122,21 @@ def test_retranslate_queues_but_keeps_the_english_path(ts, tmp_path):
     assert m["files"]["docs/说明.md"] == {"en": "docs/Notes.md"}
     assert "docs/说明.md" not in ts.recorded(m)
     assert ts.check(m) == 0
+
+
+def test_rename_moves_the_file_and_links_follow(ts, tmp_path):
+    write(tmp_path / "docs/a/说明.md", "说明\n")
+    write(tmp_path / "docs/a/索引.md", "[说明](说明.md)\n")
+    write(ts.EN / "docs/a/Bad Name.md", "> English translation of [x](y). …\n\nNotes\n")
+    write(ts.EN / "docs/a/Index.md", "> English translation of [x](y). …\n\n[Notes](Bad%20Name.md#top)\n")
+    m = {"dirs": {}, "files": {
+        "docs/a/说明.md": {"en": "docs/a/Bad Name.md", "source_blob": "b", "translated": "d"},
+        "docs/a/索引.md": {"en": "docs/a/Index.md", "source_blob": "b", "translated": "d"},
+    }}
+    ts.save(m)
+    assert ts.rename(ts.load(), "docs/a/说明.md", "docs/a/Other/Notes.md")  # folder change refused
+    assert ts.rename(ts.load(), "docs/a/说明.md", "docs/a/Index.md")         # taken
+    assert ts.main(["--rename", "docs/a/说明.md", "docs/a/Notes.md"]) == 0
+    assert (ts.EN / "docs/a/Notes.md").is_file() and not (ts.EN / "docs/a/Bad Name.md").exists()
+    assert ts.load()["files"]["docs/a/说明.md"]["en"] == "docs/a/Notes.md"
+    assert "[Notes](Notes.md#top)" in (ts.EN / "docs/a/Index.md").read_text(encoding="utf-8")
