@@ -147,6 +147,11 @@
       "source_blob": "6dc4be476bdacbf6197db29885089b27158e90c0",
       "translated": "2026-12-08"
     },
+    "backend/ask-agent/retainpdf_ask_agent/prompts/summarize_compaction.txt": {
+      "en": "backend/ask-agent/retainpdf_ask_agent/prompts/summarize_compaction.txt",
+      "source_blob": "f5d4c2a3aee1d33ff79675279a806b15b0408eaf",
+      "translated": "2026-12-08"
+    },
     "backend/base/README.md": {
       "en": "backend/base/README.md",
       "source_blob": "033bfbc51739e755197f190a9b36f6700ee3b914",
