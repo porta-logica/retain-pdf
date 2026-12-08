@@ -738,7 +738,9 @@
       "translated": "2026-12-01"
     },
     "docs/api/00-接口目录.md": {
-      "en": "docs/api/00-API Index.md"
+      "en": "docs/api/00-API Index.md",
+      "source_blob": "9cfda1a2b13bc6bc6213e20b4010f64b6647fa60",
+      "translated": "2026-12-08"
     },
     "docs/api/00-接口目录/01-登录和健康检查.md": {
       "en": "docs/api/00-API Index/01-Login and Health Checks.md",
