@@ -134,8 +134,8 @@
     },
     "backend/ask-agent/retainpdf_ask_agent/prompts/ask_system.txt": {
       "en": "backend/ask-agent/retainpdf_ask_agent/prompts/ask_system.txt",
-      "source_blob": "ae21ee2507627e087080760de6323d2310dbdf3c",
-      "translated": "2026-12-01"
+      "source_blob": "596a0743407d02368bf7d03158a21cd70c225414",
+      "translated": "2026-12-08"
     },
     "backend/ask-agent/retainpdf_ask_agent/prompts/ask_tools.txt": {
       "en": "backend/ask-agent/retainpdf_ask_agent/prompts/ask_tools.txt",
