@@ -3025,6 +3025,11 @@
       "source_blob": "33b5d57275c063838b48538c29d44da8dc982561",
       "translated": "2026-12-09"
     },
+    "docs/ops/planning/reader-redesign/20261128-HTML页照排版结果画-后端需求.md": {
+      "en": "docs/ops/planning/reader-redesign/20261128-HTML page layout rendering - backend requirements.md",
+      "source_blob": "6ebed95cd55f37c69c3ceabb1918fe5255a0f5c5",
+      "translated": "2026-12-09"
+    },
     "docs/ops/planning/state-management/20261126-后端状态管理设计.md": {
       "en": "docs/ops/planning/state-management/20261126-Backend-State-Management-Design.md",
       "source_blob": "fc478b9ed6fc762908dc60ebb24e0175884e607a",
