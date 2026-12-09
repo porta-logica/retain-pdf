@@ -3000,6 +3000,11 @@
       "source_blob": "be2f37df9b31e024e4fecc14c8fb3ac0faeb04a7",
       "translated": "2026-12-09"
     },
+    "docs/ops/planning/reader-redesign/20261127-四个功能挪成扩展.md": {
+      "en": "docs/ops/planning/reader-redesign/20261127-Four Features Moved to Extensions.md",
+      "source_blob": "f743fc525c8f55d1cdbaaf44e42a66c2c3e91f4d",
+      "translated": "2026-12-09"
+    },
     "docs/ops/planning/state-management/20261126-后端状态管理设计.md": {
       "en": "docs/ops/planning/state-management/20261126-Backend-State-Management-Design.md",
       "source_blob": "fc478b9ed6fc762908dc60ebb24e0175884e607a",
