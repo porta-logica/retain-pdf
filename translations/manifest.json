@@ -3040,6 +3040,11 @@
       "source_blob": "fca05d75b45755fab53396c315fd7c8a85fd085e",
       "translated": "2026-12-09"
     },
+    "docs/ops/planning/reader-redesign/20261128-HTML页逐字改逐行.md": {
+      "en": "docs/ops/planning/reader-redesign/20261128-Modifying HTML pages, character by character, line by line.md",
+      "source_blob": "8a805fefb52e47b8d1954419e00386d9ca76c8d3",
+      "translated": "2026-12-09"
+    },
     "docs/ops/planning/state-management/20261126-后端状态管理设计.md": {
       "en": "docs/ops/planning/state-management/20261126-Backend-State-Management-Design.md",
       "source_blob": "fc478b9ed6fc762908dc60ebb24e0175884e607a",
