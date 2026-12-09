@@ -3055,6 +3055,11 @@
       "source_blob": "66226ac8741000ce87fb362133d2b1b65d62d52a",
       "translated": "2026-12-09"
     },
+    "docs/ops/planning/reader-redesign/20261128-书页选字.md": {
+      "en": "docs/ops/planning/reader-redesign/20261128-Selecting Characters from Book Pages.md",
+      "source_blob": "f51938891505d7fa3944d3fdb59cbf2bf22b47b5",
+      "translated": "2026-12-09"
+    },
     "docs/ops/planning/state-management/20261126-后端状态管理设计.md": {
       "en": "docs/ops/planning/state-management/20261126-Backend-State-Management-Design.md",
       "source_blob": "fc478b9ed6fc762908dc60ebb24e0175884e607a",
