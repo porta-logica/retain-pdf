@@ -3035,6 +3035,11 @@
       "source_blob": "2b184fb1064fad77161e1a76bebf0c2ffee19868",
       "translated": "2026-12-09"
     },
+    "docs/ops/planning/reader-redesign/20261128-HTML页选字和动效.md": {
+      "en": "docs/ops/planning/reader-redesign/20261128-Selecting Text and Creating Animations in HTML Pages.md",
+      "source_blob": "fca05d75b45755fab53396c315fd7c8a85fd085e",
+      "translated": "2026-12-09"
+    },
     "docs/ops/planning/state-management/20261126-后端状态管理设计.md": {
       "en": "docs/ops/planning/state-management/20261126-Backend-State-Management-Design.md",
       "source_blob": "fc478b9ed6fc762908dc60ebb24e0175884e607a",
