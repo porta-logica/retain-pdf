@@ -2,7 +2,7 @@
 
 # Change the bottom bar to a floating design
 
-November 28, 2026. After [changing the top bar to a floating design](./20261128-顶栏改成悬浮.md) and [hiding it when not in use](./20261128-顶栏读的时候藏起来.md), ...
+November 28, 2026. After [changing the top bar to a floating design](../../../../../../docs/ops/planning/reader-redesign/20261128-顶栏改成悬浮.md) and [hiding it when not in use](../../../../../../docs/ops/planning/reader-redesign/20261128-顶栏读的时候藏起来.md), ...
 On the page, only the bottom bar remained as a solid line. I suggested changing the method for the top bar to use three small capsules, and the user replied, "Okay, proceed with designing the bottom bar."
 
 ## Instructions/Method/Procedure:

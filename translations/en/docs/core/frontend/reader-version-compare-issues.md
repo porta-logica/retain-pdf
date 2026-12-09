@@ -31,7 +31,7 @@ Implementation:
 ## To-Do
 
 > Since 2026-11-27 the list has moved into the left sidebar's "To-Do" tab (this button in the bottom bar was removed; the button on the left of the top bar carries a count in its corner); N / Shift+N work as before.
-> See [page area, left sidebar](../../../../../docs/ops/planning/reader-redesign/20261127-左栏收拢目录搜索书签待处理.md). What follows describes how it was at the time.
+> See [page area, left sidebar](../../ops/planning/reader-redesign/20261127-Left%20Sidebar%20-%20Table%20of%20Contents,%20Search,%20Bookmarks,%20Pending%20Actions.md). What follows describes how it was at the time.
 
 A "⚠ N" indicator appears in the bottom bar (only visible when there are issues to address):
 

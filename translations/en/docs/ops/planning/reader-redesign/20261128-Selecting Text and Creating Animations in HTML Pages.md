@@ -2,7 +2,7 @@
 
 # HTML Page: Character Selection and Initial Animations
 
-2026-11-28. Following the [prototype drawn based on the layout](./20261128-HTML页照版面画-原型.md). User: "Continue working on the next two features, and let the backend team handle the backend tasks."
+2026-11-28. Following the [prototype drawn based on the layout](20261128-HTML%20Page%20Layout%20Design%20-%20Prototype.md). User: "Continue working on the next two features, and let the backend team handle the backend tasks."
 
 "The next two features": One is integrating character selection with the HTML page, and the other is testing real animations on the layout layer. The backend tasks (saving the layout, two endpoints, updating old job, base map, woff2 font, character subsetting) are being handled by the backend team. Items 1 and 2 are already in the draft PR #241.
 

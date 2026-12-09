@@ -2,8 +2,8 @@
 
 # reader: Questions, Main Conversation, Sub-Conversation, and Memory
 
-2026-11-26, branch `feat/ask-main-conversation`. Following [Step 3: Question and Answer Records](./20261125-第3步：问答记录.md); Usage of the first-generation API is described in
-[docs/api/16-AI/02-主对话和记忆.md](../../../api/16-AI/02-主对话和记忆.md).
+2026-11-26, branch `feat/ask-main-conversation`. Following [Step 3: Question and Answer Records](20261125-Step-3-QA-History.md); Usage of the first-generation API is described in
+[docs/api/16-AI/02-主对话和记忆.md](../../../api/16-AI/02-Main%20Conversation%20and%20Memory.md).
 
 ## Reasons for the Change
 
@@ -14,7 +14,7 @@ We reviewed two systems: Meta Muse (main chat + sub-chat + user-editable Memory.
 Problems with the current state (v39, `ask_threads` / `ask_messages`, contract `ask-threads.v1`):
 
 - Each question creates a separate thread, tied to a specific book, with no communication between threads. Asking a question in a new area requires starting from scratch.
-- Anchors are only available within a thread (once). Subsequent follow-up questions don't indicate which previous question they refer to. Anchors do not record the job and translation versions (Problem 3 in the [Status Overview Appendix](../state-management/20261126-状态梳理-书库和用户数据.md)), nor can they be converted between the four formats: book folders, full-text index, and the learning system anchor format.
+- Anchors are only available within a thread (once). Subsequent follow-up questions don't indicate which previous question they refer to. Anchors do not record the job and translation versions (Problem 3 in the [Status Overview Appendix](../state-management/20261126-State-Review-Library-and-User-Data.md)), nor can they be converted between the four formats: book folders, full-text index, and the learning system anchor format.
 - Question and answer coverage is complete (the entire document is `PATCH`ed), but there are no concurrency safeguards (Appendix question 10).
 - Sessions with a built-in Python agent run in a process and `loadSession: false`. Reopening a window requires the frontend to concatenate the previous rounds of conversation into text and include them in the first question. The source is parsed from a segment of text written by the frontend in front of the question ( `tools.py`'s `ANCHOR_MARKER_RE`, and the frontend's `ask-context.ts`'s `anchorPreamble`).
 
@@ -26,7 +26,7 @@ The initial draft of the solution was reviewed by the user, who stated, "I think
 2. **Compression and summary generation are handled by the backend** (following point 1): A fixed model connection is used as specified in the user settings; conversations are automatically compressed when they exceed a certain length threshold; summaries are stored in the database, indicating which messages they replace, while the original messages are preserved. **To be implemented in the second phase.**
 3. **The main conversation is global, and each message is tagged with the book it belongs to.** When providing context, the most recent few turns (regardless of book) are included, along with the book-level memory for the current book.
 4. **Memory:** A table with fields for level (`user` / `book`), content, source (which conversation, which message, which book), timestamp, and status (`active` / `superseded` / `deleted`). When there is a conflict between old and new information, the older information is marked as `superseded` instead of being directly overwritten. User-level memory is always included, with a maximum limit of approximately 2000 tokens. Book-level memory is retrieved on demand, initially using SQLite FTS5 (which is already in use), and vector search is not used. Third-party agents will be provided with the same tools in the **third phase**.
-5. As previously defined and adhered to: The reader **does not display any floating toolbars or buttons** (the main window only displays the currently selected area); user data is stored in the database; each fact is stored only once; and the frontend is read-only (state management is [approved](../state-management/20261126-状态管理拍板.md)).
+5. As previously defined and adhered to: The reader **does not display any floating toolbars or buttons** (the main window only displays the currently selected area); user data is stored in the database; each fact is stored only once; and the frontend is read-only (state management is [approved](../state-management/20261126-State-Management-Decisions.md)).
 
 The following sections describe the design; those marked as "first phase" have been implemented, and the rest will be implemented in phases.
 

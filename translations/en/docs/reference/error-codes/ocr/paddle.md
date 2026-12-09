@@ -2,7 +2,7 @@
 
 # PaddleOCR Error Codes
 
-OCR Provider. Endpoint host: `paddleocr.aistudio-app.com`. Data: [`backend/packages/retainpdf-providers/error-codes/ocr/paddle.json`](../../../../backend/packages/retainpdf-providers/error-codes/ocr/paddle.json); Endpoint: `GET /api/v1/providers/error-codes?provider=paddle`. Return to the [error code index](../README.md).
+OCR Provider. Endpoint host: `paddleocr.aistudio-app.com`. Data: [`backend/packages/retainpdf-providers/error-codes/ocr/paddle.json`](../../../../../../backend/packages/retainpdf-providers/error-codes/ocr/paddle.json); Endpoint: `GET /api/v1/providers/error-codes?provider=paddle`. Return to the [error code index](../README.md).
 
 The meanings and descriptions are paraphrased; the original text can be found in the source for each entry.
 
@@ -55,16 +55,16 @@ The "Code" column shows the code returned by the provider. If the provider does 
 
 ## Related Code
 
-- [`backend/packages/retainpdf-core/src/job_failure_fallback.rs`](../../../../backend/packages/retainpdf-core/src/job_failure_fallback.rs)
-- [`backend/packages/retainpdf-core/src/job_failure_ocr_provider.rs`](../../../../backend/packages/retainpdf-core/src/job_failure_ocr_provider.rs)
-- [`backend/packages/retainpdf-core/src/job_failure_structured.rs`](../../../../backend/packages/retainpdf-core/src/job_failure_structured.rs)
-- [`backend/packages/retainpdf-data/src/ocr_provider/paddle/client.rs`](../../../../backend/packages/retainpdf-data/src/ocr_provider/paddle/client.rs)
-- [`backend/packages/retainpdf-data/src/ocr_provider/paddle/errors.rs`](../../../../backend/packages/retainpdf-data/src/ocr_provider/paddle/errors.rs)
-- [`backend/packages/retainpdf-runner/src/job_runner/ocr_flow/dispatch_journal.rs`](../../../../backend/packages/retainpdf-runner/src/job_runner/ocr_flow/dispatch_journal.rs)
-- [`backend/pipeline/retainpdf_pipeline/foundation/shared/structured_errors.py`](../../../../backend/pipeline/retainpdf_pipeline/foundation/shared/structured_errors.py)
-- [`backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/paddle_api.py`](../../../../backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/paddle_api.py)
-- [`backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/paddle_chunked.py`](../../../../backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/paddle_chunked.py)
-- [`backend/pipeline/retainpdf_pipeline/ocr/provider_failures.py`](../../../../backend/pipeline/retainpdf_pipeline/ocr/provider_failures.py)
+- [`backend/packages/retainpdf-core/src/job_failure_fallback.rs`](../../../../../../backend/packages/retainpdf-core/src/job_failure_fallback.rs)
+- [`backend/packages/retainpdf-core/src/job_failure_ocr_provider.rs`](../../../../../../backend/packages/retainpdf-core/src/job_failure_ocr_provider.rs)
+- [`backend/packages/retainpdf-core/src/job_failure_structured.rs`](../../../../../../backend/packages/retainpdf-core/src/job_failure_structured.rs)
+- [`backend/packages/retainpdf-data/src/ocr_provider/paddle/client.rs`](../../../../../../backend/packages/retainpdf-data/src/ocr_provider/paddle/client.rs)
+- [`backend/packages/retainpdf-data/src/ocr_provider/paddle/errors.rs`](../../../../../../backend/packages/retainpdf-data/src/ocr_provider/paddle/errors.rs)
+- [`backend/packages/retainpdf-runner/src/job_runner/ocr_flow/dispatch_journal.rs`](../../../../../../backend/packages/retainpdf-runner/src/job_runner/ocr_flow/dispatch_journal.rs)
+- [`backend/pipeline/retainpdf_pipeline/foundation/shared/structured_errors.py`](../../../../../../backend/pipeline/retainpdf_pipeline/foundation/shared/structured_errors.py)
+- [`backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/paddle_api.py`](../../../../../../backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/paddle_api.py)
+- [`backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/paddle_chunked.py`](../../../../../../backend/pipeline/retainpdf_pipeline/ocr/ocr_provider/paddle_chunked.py)
+- [`backend/pipeline/retainpdf_pipeline/ocr/provider_failures.py`](../../../../../../backend/pipeline/retainpdf_pipeline/ocr/provider_failures.py)
 
 ## Notes
 
@@ -96,4 +96,4 @@ The "Code" column shows the code returned by the provider. If the provider does 
 
 ## Related documentation
 
-- [`docs/reference/ocr/PaddleOCR/错误码.md`](../../../../docs/reference/ocr/PaddleOCR/错误码.md)
+- [`docs/reference/ocr/PaddleOCR/错误码.md`](../../ocr/PaddleOCR/Error%20Codes.md)

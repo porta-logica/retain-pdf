@@ -24,7 +24,7 @@ A complete list of extension points can be found in the [Extension Point Invento
 
 ## 2. Learning from DeepSeek Harness (and what not to)
 
-While Cordis, a component of DeepSeek Harness, can only run in JavaScript and uses runtime plugin loading, which is not suitable for our Rust and Python environments (desktop shell main process 10-22 has already been tested with Cordis, see [desktop-cordis-pilot](../../../../../../docs/ops/planning/desktop-cordis-pilot/README.md)), we can adopt its principles.
+While Cordis, a component of DeepSeek Harness, can only run in JavaScript and uses runtime plugin loading, which is not suitable for our Rust and Python environments (desktop shell main process 10-22 has already been tested with Cordis, see [desktop-cordis-pilot](../desktop-cordis-pilot/README.md)), we can adopt its principles.
 
 **What to learn:**
 

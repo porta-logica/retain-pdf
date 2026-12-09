@@ -2,7 +2,7 @@
 
 # Left Sidebar: Table of Contents, Search, Bookmarks, To-Do
 
-2026-11-27. The second step in redesigning the reading page interface, following [the book area and a docking panel on the right](./20261127-书页区和右边一个停靠位.md). Users said, "Keep going, it needs to be done."
+2026-11-27. The second step in redesigning the reading page interface, following [the book area and a docking panel on the right](20261127-Book%20page%20area%20and%20a%20docking%20station%20on%20the%20right.md). Users said, "Keep going, it needs to be done."
 
 ## Why
 

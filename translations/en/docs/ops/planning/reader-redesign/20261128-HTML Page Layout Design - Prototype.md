@@ -2,7 +2,7 @@
 
 # HTML Page Layout Rendering: Prototype
 
-2026-11-28. Following up on [backend requirements](./20261128-HTML页照排版结果画-后端需求.md). User: "Start working on it." Before the backend endpoint is available, use the locally available book with the `layout.json` file (specifically, `20261119144813-c8bcf5`, the JACS article, 10-page layout) as the renderer, and compare it pixel-by-pixel with its translation PDF.
+2026-11-28. Following up on [backend requirements](20261128-HTML%20page%20layout%20rendering%20-%20backend%20requirements.md). User: "Start working on it." Before the backend endpoint is available, use the locally available book with the `layout.json` file (specifically, `20261119144813-c8bcf5`, the JACS article, 10-page layout) as the renderer, and compare it pixel-by-pixel with its translation PDF.
 
 ## What was done
 

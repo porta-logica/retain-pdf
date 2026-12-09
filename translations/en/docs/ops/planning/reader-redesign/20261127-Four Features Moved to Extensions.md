@@ -2,7 +2,7 @@
 
 # Four Features Moved to Extensions
 
-2026-11-27, following the [contributor list](./20261127-阅读页贡献表.md).
+2026-11-27, following the [contributor list](20261127-Contribution%20List%20for%20the%20reader%20page.md).
 
 User: "Continue moving more features into extensions: Markdown panel, drawing tool, cross-references, version comparison. Add the necessary UI elements (e.g., panels, toolbar buttons) only when needed, don't pre-define them."
 

@@ -146,7 +146,7 @@ User decision: the database is the master copy; compactions and side-conversatio
 
 ## Reader page ask: global main conversation, side conversations, memory (feat/ask-main-conversation)
 
-2026-11-26, additive only, see [Main conversation and memory](../../api/16-AI/02-Main%20Conversation%20and%20Memory.md), plan [Main conversation, side conversations and memory](../../../../../docs/ops/planning/reader-ask/20261126-主对话副对话和记忆.md).
+2026-11-26, additive only, see [Main conversation and memory](../../api/16-AI/02-Main%20Conversation%20and%20Memory.md), plan [Main conversation, side conversations and memory](../../ops/planning/reader-ask/20261126-Main%20Dialogue,%20Sub-dialogue,%20and%20Memory.md).
 New contract `ask-conversations.v1` (`@retainpdf/contracts/ask-conversations`; the endpoints have no `client_name` yet: add it when the frontend wires them up, together with generating the client).
 The old per-book ask records `/documents/{id}/ask-threads` stay as they are, **kept read-only** (not migrated); new Q&A is no longer written there.
 

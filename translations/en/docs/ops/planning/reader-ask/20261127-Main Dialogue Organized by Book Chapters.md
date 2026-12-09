@@ -2,7 +2,7 @@
 
 # reader: Main dialogue organized by book
 
-2026-11-27, branch `feat/ask-main-per-book`. This modifies the third item that the user has specified in the [main dialogue, sub-dialogue, and memory](../../../../../../docs/ops/planning/reader-ask/20261126-主对话副对话和记忆.md): "The main dialogue is global." The rest remains the same. See the [docs/api/16-AI/02-主对话和记忆.md](../../../api/16-AI/02-Main%20Conversation%20and%20Memory.md) for the usage of the endpoint. "The main dialogue is organized by book."
+2026-11-27, branch `feat/ask-main-per-book`. This modifies the third item that the user has specified in the [main dialogue, sub-dialogue, and memory](20261126-Main%20Dialogue,%20Sub-dialogue,%20and%20Memory.md): "The main dialogue is global." The rest remains the same. See the [docs/api/16-AI/02-主对话和记忆.md](../../../api/16-AI/02-Main%20Conversation%20and%20Memory.md) for the usage of the endpoint. "The main dialogue is organized by book."
 
 ## Why the change
 

@@ -6,7 +6,7 @@ Since 2026-11-26 (database v40). **One main conversation per book** (since 2026-
 side conversations branch off a message in the main conversation to dig deeper, and when they end their conclusion goes back into the main conversation;
 each message records which book it belongs to and a **structured source** (job, translation version, page, block, selected text); **memory** has a user layer and a book layer. **The database is the source of truth**; the agent only answers:
 when a new session opens, the backend assembles the context and hands it to the agent, so switching agents lets the conversation carry on. Contract `ask-conversations.v1` (`@retainpdf/contracts/ask-conversations`).
-Design and phasing: [Main conversation, side conversations and memory](../../../../../docs/ops/planning/reader-ask/20261126-主对话副对话和记忆.md).
+Design and phasing: [Main conversation, side conversations and memory](../../ops/planning/reader-ask/20261126-Main%20Dialogue,%20Sub-dialogue,%20and%20Memory.md).
 
 - Everything is wrapped in `{code, message, data}`; unknown fields in the request body or query parameters give `400`.
 - **Disabled in multi-user mode** (website accounts get `404`): global conversations and memories have no ownership column. Single-machine use works as usual.

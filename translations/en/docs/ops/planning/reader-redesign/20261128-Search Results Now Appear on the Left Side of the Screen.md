@@ -8,7 +8,7 @@ User: "Please remove the "Contents" and "Search" options from the top left corne
 
 - On the top bar, only the "Back" button (‹) and the title remain.
 - **Search** (via `ReaderFinderToggles`: a magnifying glass icon + gray numbers indicating items needing revision, which opens the left-hand panel with "Search," "Bookmarks," and "To Do"). Move this to the far left of the bottom bar, placing it before "Bookmarks" and "Favorites." A slot named `startSlot` (located at the very front on the left) in `ReaderZoomHud` has been added to the bottom bar, and the reader page is placed within it. The appearance should match the other bottom bar buttons (26px high, gray icon, with hover/pressed states using ink colors, as defined in `hud.css`). `⌘F` functions as before.
-- **Table of Contents:** The "Table of Contents" button in the top bar (`ReaderTocToggle`) has been removed. The fixed table of contents will now only be accessible through the pin icon on the table of contents card[The table of contents can be fixed in a designated section](./20261128-目录可以固定成一栏.md)). The `hasToc` property was only used for that button, so I removed it along with the button.
+- **Table of Contents:** The "Table of Contents" button in the top bar (`ReaderTocToggle`) has been removed. The fixed table of contents will now only be accessible through the pin icon on the table of contents card[The table of contents can be fixed in a designated section](20261128-The%20table%20of%20contents%20can%20be%20fixed%20in%20a%20column.md)). The `hasToc` property was only used for that button, so I removed it along with the button.
 
 ## Current Layout/Arrangement/Configuration
 

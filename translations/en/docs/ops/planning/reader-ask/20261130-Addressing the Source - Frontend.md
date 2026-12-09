@@ -2,7 +2,7 @@
 
 # Source: Frontend Integration (2026-11-30)
 
-This integrates with the [precise sentence-level source attribution](./20261130-回答精确到句的出处.md) (backend #264 merged). When the AI controls the reading process, the `original` text has "⟨n⟩" marked before each sentence. In the answer, it's written as "[[p012-b0003#2]]" (sentence 2), "[[p012-b0003#2-4]]" (several sentences), or "[[p012-b0003]]" (entire paragraph).
+This integrates with the [precise sentence-level source attribution](20261130-Accurately%20citing%20the%20source%20of%20each%20sentence.md) (backend #264 merged). When the AI controls the reading process, the `original` text has "⟨n⟩" marked before each sentence. In the answer, it's written as "[[p012-b0003#2]]" (sentence 2), "[[p012-b0003#2-4]]" (several sentences), or "[[p012-b0003]]" (entire paragraph).
 
 ## What was done
 

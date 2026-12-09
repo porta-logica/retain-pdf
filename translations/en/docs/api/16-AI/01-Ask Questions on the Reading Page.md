@@ -7,7 +7,7 @@ WebSocket to the backend's bridge, and the bridge starts an agent subprocess (st
 (`@retainpdf/contracts/ai-agents`). For design and trade-offs see [Backend ACP bridge and built-in agent](../../ops/planning/reader-ask/20261125-Backend-ACP-Bridge-and-Built-in-Agent.md);
 for local agents now coming from the official ACP registry see [Official ACP registry](../../ops/planning/reader-ask/20261126-ACP-Official-Registry.md);
 for the backend installing local agents on the user's behalf (the desktop edition installs the pi and Claude Code adapters by default; since 2026-12-02 OpenCode is installed first) see [Default installation of local agents](../../ops/planning/reader-ask/20261126-Install-Local-Agent-by-Default.md),
-[Use OpenCode by default (backend)](../../../../../docs/ops/planning/reader-ask/20261202-阅读页提问默认用OpenCode-后端.md).
+[Use OpenCode by default (backend)](../../ops/planning/reader-ask/20261202-The%20default%20backend%20for%20the%20reading%20page%20question%20is%20OpenCode.md).
 
 For the second built-in agent, built with pi (`retainpdf-pi`), see [RetainPDF plus pi](../../ops/planning/reader-ask/20261126-RetainPDF-Add-pi.md).
 
@@ -336,7 +336,7 @@ and the user can modify the extension under `backend/pi-agent/` (TS, no compilat
 
 ## Sources in answers
 
-Since 2026-11-30 (plan: [Sentence-precise sources in answers](../../../../../docs/ops/planning/reader-ask/20261130-回答精确到句的出处.md)). Agents reading the book through the control tree
+Since 2026-11-30 (plan: [Sentence-precise sources in answers](../../ops/planning/reader-ask/20261130-Accurately%20citing%20the%20source%20of%20each%20sentence.md)). Agents reading the book through the control tree
 (all three kinds, see [AI control tree](03-AI-Controlled%20Trees.md)) get source text with `⟨n⟩` before each sentence, and the end of the tool result teaches them how to write sources:
 
 | Notation | Refers to |
