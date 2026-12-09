@@ -3075,6 +3075,11 @@
       "source_blob": "3be4c2301f9d5c4db6c321c1c8d972fc2b154811",
       "translated": "2026-12-09"
     },
+    "docs/ops/planning/reader-redesign/20261128-目录可以固定成一栏.md": {
+      "en": "docs/ops/planning/reader-redesign/20261128-The table of contents can be fixed in a column.md",
+      "source_blob": "c6d731447546931598812964d58197986c66f9d7",
+      "translated": "2026-12-09"
+    },
     "docs/ops/planning/state-management/20261126-后端状态管理设计.md": {
       "en": "docs/ops/planning/state-management/20261126-Backend-State-Management-Design.md",
       "source_blob": "fc478b9ed6fc762908dc60ebb24e0175884e607a",
