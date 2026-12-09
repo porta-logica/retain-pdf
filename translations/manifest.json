@@ -3699,7 +3699,9 @@
       "translated": "2026-12-01"
     },
     "docs/reference/error-codes/ocr/paddle.md": {
-      "en": "docs/reference/error-codes/ocr/paddle.md"
+      "en": "docs/reference/error-codes/ocr/paddle.md",
+      "source_blob": "062901a555f0a8e3f354907a121778cffca28f96",
+      "translated": "2026-12-09"
     },
     "docs/reference/error-codes/retainpdf/失败码.md": {
       "en": "docs/reference/error-codes/retainpdf/Error Codes.md",
