@@ -3080,6 +3080,11 @@
       "source_blob": "c6d731447546931598812964d58197986c66f9d7",
       "translated": "2026-12-09"
     },
+    "docs/ops/planning/reader-redesign/20261128-目录改成左缘短横线.md": {
+      "en": "docs/ops/planning/reader-redesign/20261128-Change the table of contents to use a left-aligned short horizontal line.md",
+      "source_blob": "3cd6625ff4f4c2cd13112b5c9b2c0c701c4560ae",
+      "translated": "2026-12-09"
+    },
     "docs/ops/planning/state-management/20261126-后端状态管理设计.md": {
       "en": "docs/ops/planning/state-management/20261126-Backend-State-Management-Design.md",
       "source_blob": "fc478b9ed6fc762908dc60ebb24e0175884e607a",
