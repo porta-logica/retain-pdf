@@ -2995,6 +2995,11 @@
       "source_blob": "0dbf37272df9ab7ca9c8a1d5da11d5a66212543c",
       "translated": "2026-12-08"
     },
+    "docs/ops/planning/reader-redesign/20261127-书页区和右边一个停靠位.md": {
+      "en": "docs/ops/planning/reader-redesign/20261127-Book page area and a docking station on the right.md",
+      "source_blob": "be2f37df9b31e024e4fecc14c8fb3ac0faeb04a7",
+      "translated": "2026-12-09"
+    },
     "docs/ops/planning/state-management/20261126-后端状态管理设计.md": {
       "en": "docs/ops/planning/state-management/20261126-Backend-State-Management-Design.md",
       "source_blob": "fc478b9ed6fc762908dc60ebb24e0175884e607a",
