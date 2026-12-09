@@ -3010,6 +3010,11 @@
       "source_blob": "96ff1a9e28985bcbe6936d21cd12f3a58acdfbf1",
       "translated": "2026-12-09"
     },
+    "docs/ops/planning/reader-redesign/20261127-按使用者收拾提问窗标题栏和底栏.md": {
+      "en": "docs/ops/planning/reader-redesign/20261127-Customizing the Question Window Title Bar and Footer Based on User Preferences.md",
+      "source_blob": "63441f16167fd826cc554624d683dd1df95d171f",
+      "translated": "2026-12-09"
+    },
     "docs/ops/planning/state-management/20261126-后端状态管理设计.md": {
       "en": "docs/ops/planning/state-management/20261126-Backend-State-Management-Design.md",
       "source_blob": "fc478b9ed6fc762908dc60ebb24e0175884e607a",
