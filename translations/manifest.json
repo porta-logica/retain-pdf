@@ -3045,6 +3045,11 @@
       "source_blob": "8a805fefb52e47b8d1954419e00386d9ca76c8d3",
       "translated": "2026-12-09"
     },
+    "docs/ops/planning/reader-redesign/20261128-三行壳层.md": {
+      "en": "docs/ops/planning/reader-redesign/20261128-Three-Layer Shell.md",
+      "source_blob": "d9524efa22adee75ccba8bd8a7163f056f593dbf",
+      "translated": "2026-12-09"
+    },
     "docs/ops/planning/state-management/20261126-后端状态管理设计.md": {
       "en": "docs/ops/planning/state-management/20261126-Backend-State-Management-Design.md",
       "source_blob": "fc478b9ed6fc762908dc60ebb24e0175884e607a",
