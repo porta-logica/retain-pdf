@@ -3065,6 +3065,11 @@
       "source_blob": "9ae53141e9a7469ee05151cd25454b4138747472",
       "translated": "2026-12-09"
     },
+    "docs/ops/planning/reader-redesign/20261128-搜索挪到底栏左边.md": {
+      "en": "docs/ops/planning/reader-redesign/20261128-Search Results Now Appear on the Left Side of the Screen.md",
+      "source_blob": "5f631845ea6d14f82b67fb8a40fb95652afe652a",
+      "translated": "2026-12-09"
+    },
     "docs/ops/planning/state-management/20261126-后端状态管理设计.md": {
       "en": "docs/ops/planning/state-management/20261126-Backend-State-Management-Design.md",
       "source_blob": "fc478b9ed6fc762908dc60ebb24e0175884e607a",
