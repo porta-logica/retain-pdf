@@ -2900,6 +2900,11 @@
       "source_blob": "5f9056282b93893ec84e76f0f29e6567748a204f",
       "translated": "2026-12-01"
     },
+    "docs/ops/planning/reader-ask/20261126-主对话副对话和记忆.md": {
+      "en": "docs/ops/planning/reader-ask/20261126-Main Dialogue, Sub-dialogue, and Memory.md",
+      "source_blob": "562722da7656647a8c0ffe21415f53693ab76fc9",
+      "translated": "2026-12-09"
+    },
     "docs/ops/planning/reader-ask/20261126-互动块分层提示词.md": {
       "en": "docs/ops/planning/reader-ask/20261126-Interactive-Block-Layered-Prompts.md",
       "source_blob": "26374a8cc8159789ad914d68eafd8e37da3425d4",
