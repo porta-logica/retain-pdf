@@ -3060,6 +3060,11 @@
       "source_blob": "f51938891505d7fa3944d3fdb59cbf2bf22b47b5",
       "translated": "2026-12-09"
     },
+    "docs/ops/planning/reader-redesign/20261128-底栏改成悬浮.md": {
+      "en": "docs/ops/planning/reader-redesign/20261128-Change the bottom bar to a floating one.md",
+      "source_blob": "9ae53141e9a7469ee05151cd25454b4138747472",
+      "translated": "2026-12-09"
+    },
     "docs/ops/planning/state-management/20261126-后端状态管理设计.md": {
       "en": "docs/ops/planning/state-management/20261126-Backend-State-Management-Design.md",
       "source_blob": "fc478b9ed6fc762908dc60ebb24e0175884e607a",
