@@ -3085,6 +3085,11 @@
       "source_blob": "3cd6625ff4f4c2cd13112b5c9b2c0c701c4560ae",
       "translated": "2026-12-09"
     },
+    "docs/ops/planning/reader-redesign/20261128-译文栏用HTML画.md": {
+      "en": "docs/ops/planning/reader-redesign/20261128-Drawing the translation bar using HTML.md",
+      "source_blob": "3b073e8584c6174a6cc9c8ecc18d7cfd9b359873",
+      "translated": "2026-12-09"
+    },
     "docs/ops/planning/state-management/20261126-后端状态管理设计.md": {
       "en": "docs/ops/planning/state-management/20261126-Backend-State-Management-Design.md",
       "source_blob": "fc478b9ed6fc762908dc60ebb24e0175884e607a",
