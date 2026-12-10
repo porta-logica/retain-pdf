@@ -3,8 +3,8 @@
 # User Preference: Default In-Place Replacement for Table of Contents
 
 > Date: 2026-11-29
-> Previous: [User Preference: In-Place Replacement for Table of Contents](./20261128-用户定：目录页原位替换.md) (Step R4 "Default In-Place"),
-> [R1: In-Place Rendering of Table of Contents](./20261129-R1：目录原位替换渲染.md), [R2: Context-Aware Agent](./20261128-R2：认上下文的agent.md).
+> Previous: [User Preference: In-Place Replacement for Table of Contents](20261128-User%20Defined%20-%20In-place%20Replacement%20of%20Catalog%20Pages.md) (Step R4 "Default In-Place"),
+> [R1: In-Place Rendering of Table of Contents](20261129-R1%20-%20In-place%20-rendering-rendering--rendering-%20of%20the%20table%20of%20contents.md), [R2: Context-Aware Agent](20261128-R2%20-%20Context-Aware%20Agents.md).
 
 ## User Feedback
 

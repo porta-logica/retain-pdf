@@ -2,7 +2,7 @@
 
 # Rendering the translation panel using HTML
 
-2026-11-28. Following step 3 of the "[Reading page only loads the original PDF](../../../../../../docs/ops/planning/reader-redesign/20261128-阅读页只加载原文PDF.md)" feature: After merging backend changes #246 (erase, tables) and #248 (PDF original text at 300 DPI), the user said "start working on it". Branch: `feat/reader-translated-html`.
+2026-11-28. Following step 3 of the "[Reading page only loads the original PDF](20261128-The%20reader%20page%20only%20loads%20the%20original%20PDF.md)" feature: After merging backend changes #246 (erase, tables) and #248 (PDF original text at 300 DPI), the user said "start working on it". Branch: `feat/reader-translated-html`.
 
 ## How to determine when to use HTML rendering
 

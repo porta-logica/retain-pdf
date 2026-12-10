@@ -142,7 +142,7 @@ it calls `view_page` of `retainpdf mcp` by itself to look at this page; this tim
 ## 2026-11-27 round of improvements
 
 The user pasted in seven points (entry too hidden, window not remembered, common questions only when empty, no way back to the translation after asking, having to take screenshots yourself to show images, selecting text overriding the source, archiving by accident); each was done,
-plan and trade-offs in [Seven improvements to the ask window](../../ops/planning/reader-ask/20261127-Improvements%20to%20the%20-Question%20Window-%20System%20(Version%207).md).md).
+plan and trade-offs in [Seven improvements to the ask window](../../ops/planning/reader-ask/20261127-Improvements%20to%20the%20-Question%20Window-%20System%20(Version%207).md).md).md).
 
 - **Entry**: the small ball in the bottom right gains 「提问」 ("Ask") (the ask extension's `toolbarItems`), which opens / closes this book's main conversation without a source; the user guide `frontend/web/guide/reader.md` gains 「问 AI」 ("Ask AI").
 - **Window remembered**: layout, floating position and size, docked-right width and the last agent used are remembered locally; **when docked right the book page makes room**: the contribution table's `reserveRight` hook,

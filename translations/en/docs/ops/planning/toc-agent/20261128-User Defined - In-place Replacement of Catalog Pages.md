@@ -3,8 +3,8 @@
 # User Requirement: In-place replacement of the directory page, without reformatting.
 
 > Date: 2026-11-28
-> Previous: [User Requirement: Agent translation of tables and directories, and layout](./20261125-用户定：表格和目录的agent翻译与排版.md) (Line 2, the item "Directory: Rule layout" is deprecated),
-> [Adding page numbers to the directory](./20261125-目录页码补画.md).
+> Previous: [User Requirement: Agent translation of tables and directories, and layout](20261125-User-Decision-Agent-Translation-and-Layout-for-Tables-and-TOCs.md) (Line 2, the item "Directory: Rule layout" is deprecated),
+> [Adding page numbers to the directory](20261125-Redraw-TOC-Page-Numbers.md).
 
 ## What the user said:
 

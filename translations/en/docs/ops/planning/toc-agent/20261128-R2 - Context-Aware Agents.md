@@ -3,7 +3,7 @@
 # R2: Context-Aware Agent
 
 > Date: 2026-11-28
-> Previous: [User Defined: In-place Replacement of Table of Contents Page](./20261128-用户定：目录页原位替换.md) (R2 in the step-by-step guide; User Defined: "Ask the model only when unsure about rules").
+> Previous: [User Defined: In-place Replacement of Table of Contents Page](20261128-User%20Defined%20-%20In-place%20Replacement%20of%20Catalog%20Pages.md) (R2 in the step-by-step guide; User Defined: "Ask the model only when unsure about rules").
 > Branch: `feat/toc-context-agent`, based on R0 `feat/toc-title-spans`. No model tuning or OCR tuning was performed; all tests used pre-recorded responses.
 > **2026-11-29: The user has changed the approach to "let the model view each page in a loop," as described at the end of this document ("User Defined: Ask the model for each page"). The following section, "Rules when unsure," should be followed accordingly.**
 

@@ -3,7 +3,7 @@
 # User Requirements: In-Place Replacement of Symbols and Terminology
 
 > Date: 2026-11-29
-> Branch: `feat/nomenclature-replace` (based on local main, includes #249–#254). Previous version: [User Requirements: In-Place Replacement of Table of Contents](./20261129-用户定：目录默认原位替换.md).
+> Branch: `feat/nomenclature-replace` (based on local main, includes #249–#254). Previous version: [User Requirements: In-Place Replacement of Table of Contents](20261129-User%20Preference%20-%20Default%20In-Place%20Replacement%20for%20Directory%20Entries.md).
 
 ## 1. User's Direct Words and Requirements
 

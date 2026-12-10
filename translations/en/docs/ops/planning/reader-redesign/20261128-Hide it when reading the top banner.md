@@ -2,7 +2,7 @@
 
 # The Top Bar: Hidden by Default
 
-2026-11-28. The top bar has recently been changed to [two floating capsules](./20261128-顶栏改成悬浮.md). A user commented, "When the page is stationary, the three buttons at the top shouldn't be displayed. I think this enhances the reading experience. What do you think?"
+2026-11-28. The top bar has recently been changed to [two floating capsules](20261128-Change%20the%20top%20bar%20to%20a%20floating%20design.md). A user commented, "When the page is stationary, the three buttons at the top shouldn't be displayed. I think this enhances the reading experience. What do you think?"
 I agreed and implemented this change. When asked whether to hide the back button along with the top bar, the user replied, "Yes, hide them together." During the implementation, the user also pointed out, "These buttons need to appear when scrolling, otherwise the user might not see them."
 Therefore, the buttons are displayed during scrolling.
 

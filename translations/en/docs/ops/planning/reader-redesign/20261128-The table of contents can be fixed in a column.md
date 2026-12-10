@@ -4,7 +4,7 @@
 
 User: "Add a 'pin' button to the directory pop-up on the left side, so it can be fixed to the left."
 
-Then, [move the top bar to the right edge of the page area](../../../../../../docs/ops/planning/reader-redesign/20261128-顶栏右边挪到书页区右缘.md): The "Directory" button on the top bar in the previous version only kept the pop-up card open, and the card still covered the left side of the page. This time, it is truly fixed to the left.
+Then, [move the top bar to the right edge of the page area](20261128-Move%20the%20top%20bar%20to%20the%20right%20edge%20of%20the%20page.md): The "Directory" button on the top bar in the previous version only kept the pop-up card open, and the card still covered the left side of the page. This time, it is truly fixed to the left.
 
 ## What was done
 
