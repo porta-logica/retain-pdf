@@ -3655,6 +3655,11 @@
       "source_blob": "c5c777e6f91cdf8b85b8091de1ee17afc056bd15",
       "translated": "2026-12-01"
     },
+    "docs/ops/planning/translation-agent/20261130-翻译过程直播.md": {
+      "en": "docs/ops/planning/translation-agent/20261130-Live Translation Broadcast.md",
+      "source_blob": "4481efd90959aa0b78c08eea263709da24a03294",
+      "translated": "2026-12-11"
+    },
     "docs/ops/planning/translation-package/20261017-底座包与断依赖实现记录.md": {
       "en": "docs/ops/planning/translation-package/20261017-Base Package and Dependency-Decoupling Implementation Notes.md",
       "source_blob": "608b85ef3cd792c9732a27df7bde66da8e841ee7",
