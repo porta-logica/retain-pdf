@@ -3095,6 +3095,11 @@
       "source_blob": "9e43ddff7bf313da30e3054e1463f935106a2d92",
       "translated": "2026-12-10"
     },
+    "docs/ops/planning/reader-redesign/20261128-顶栏右边挪到书页区右缘.md": {
+      "en": "docs/ops/planning/reader-redesign/20261128-Move the top bar to the right edge of the page.md",
+      "source_blob": "15f75ade1cc6c44f88eb9b329a9cebf0e833fbd6",
+      "translated": "2026-12-10"
+    },
     "docs/ops/planning/state-management/20261126-后端状态管理设计.md": {
       "en": "docs/ops/planning/state-management/20261126-Backend-State-Management-Design.md",
       "source_blob": "fc478b9ed6fc762908dc60ebb24e0175884e607a",
