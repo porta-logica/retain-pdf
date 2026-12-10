@@ -3135,6 +3135,11 @@
       "source_blob": "8f0062b46f6110b35ad242916c47ff98d205568f",
       "translated": "2026-12-10"
     },
+    "docs/ops/planning/reader-redesign/README.md": {
+      "en": "docs/ops/planning/reader-redesign/README.md",
+      "source_blob": "fa9bc3a199de883fe73f5ce03dcb9458a056c079",
+      "translated": "2026-12-10"
+    },
     "docs/ops/planning/state-management/20261126-后端状态管理设计.md": {
       "en": "docs/ops/planning/state-management/20261126-Backend-State-Management-Design.md",
       "source_blob": "fc478b9ed6fc762908dc60ebb24e0175884e607a",
