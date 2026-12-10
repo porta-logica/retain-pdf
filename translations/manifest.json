@@ -3740,6 +3740,11 @@
       "source_blob": "32a724ebd36120def4c5dc7fd89db78b8e8ff962",
       "translated": "2026-12-01"
     },
+    "docs/ops/planning/translation-subscription/20261127-按页卖翻译的订阅.md": {
+      "en": "docs/ops/planning/translation-subscription/20261127-Subscription Model for Translated Content (Sold by Page).md",
+      "source_blob": "b0d405fd80cbf4c8d027e989a7acbb967d79a9c1",
+      "translated": "2026-12-11"
+    },
     "docs/ops/planning/translation-versions/20261118-译文版本第一期.md": {
       "en": "docs/ops/planning/translation-versions/20261118-Translation Versions - Phase 1.md",
       "source_blob": "8f2d5b9763fefb529303cb45f72c6aa6db746b60",
