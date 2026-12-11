@@ -166,7 +166,7 @@ def chunks(text: str, limit: int = CHUNK) -> list[str]:
 
 
 LINK_SLOT = re.compile(r"\]\(⟦L\d+⟧\)")
-LOOSE_LINK_SLOT = re.compile(r"\]\s+\((⟦L\d+⟧)\)")
+LOOSE_LINK_SLOT = re.compile(r" \]\s+\((⟦L\d+⟧)\)")
 
 
 def repair(out: str) -> str:
