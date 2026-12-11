@@ -8,9 +8,9 @@ The button in the upper left corner will only display the return button, and the
 
 ## Why it can now float
 
-In the morning, the [three-layer shell](20261128-Three-Layer%20Shell.md) changed the top bar to occupy a full line because there were too many floating elements (top bar, two sets of buttons on the left and right, and a small ball in the lower right corner),
-which blocked each other, and it was necessary to calculate who should give way to whom using `--reader-stage-*`. After several rounds of reduction, the top bar was reduced to only two sets: a return button and the book title on the left, the original text / comparison / translation in the middle, and nothing on the right.
-It was not cost-effective to occupy a full line of 54px for these two sets.
+In the morning, the [three-layer shell](20261128-Three-Layer%20Shell.md) changed the top bar to occupy a full line because there were too many floating elements (top bar, two groups of buttons on the left and right, a small ball in the lower right corner),
+which obscured each other, and it was necessary to calculate which element should yield to which using `--reader-stage-*`. After several iterations of reduction, the top bar was reduced to only two groups: the left side with the return and book title, the middle with the original / comparison / translation, and the right side was empty.
+It's not cost-effective for these two groups to occupy a full line of 54px.
 
 ## Implementation
 

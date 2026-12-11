@@ -1,8 +1,9 @@
 > English translation of [docs/ops/planning/reader-redesign/README.md](../../../../../../docs/ops/planning/reader-redesign/README.md). The Chinese original is authoritative.
 
-# Redesign of the reader page (starting November 2026)
+# Redesign of the reading page (Starting November 2026)
 
-User, November 27, 2026: "The reader page needs to be redesigned. The current design is too rigid." The proposed structure consists of three layers: a core document layer, a page view layer, and a workspace shell. The contribution table will connect the middle layers, and existing features will be gradually converted into built-in extensions. File names will follow the format `YYYYMMDD-theme.md`. New decisions will be implemented in new files, while existing files will be preserved without modification.
+User 2026-11-27: "The reading page needs to be redesigned. The current implementation is too rigid." The direction will be a three-layer structure: document core, page view, and workspace shell.
+The contribution table will connect the middle layer, and existing features will be converted into built-in extensions one by one. Filenames will use the format `YYYYMMDD-theme.md`. New decisions will be implemented in new files, and old files will be preserved without modification.
 
 | Date | Document | Content |
 |---|---|---|

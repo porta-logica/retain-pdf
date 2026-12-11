@@ -2183,7 +2183,9 @@
       "translated": "2026-12-01"
     },
     "docs/ops/planning/api-reorg/README.md": {
-      "en": "docs/ops/planning/api-reorg/README.md"
+      "en": "docs/ops/planning/api-reorg/README.md",
+      "source_blob": "394ccca0f297f30e6b353093ae882025c168c08f",
+      "translated": "2026-12-11"
     },
     "docs/ops/planning/backend-review/20261024-key比较和请求日志.md": {
       "en": "docs/ops/planning/backend-review/20261024-Key Comparison and Request Logs.md",
@@ -3091,54 +3093,54 @@
       "translated": "2026-12-09"
     },
     "docs/ops/planning/reader-redesign/20261128-阅读页只加载原文PDF.md": {
-      "en": "docs/ops/planning/reader-redesign/20261128-The reader page only loads the original PDF.md",
+      "en": "docs/ops/planning/reader-redesign/20261128-The reading page only loads the original PDF.md",
       "source_blob": "9e43ddff7bf313da30e3054e1463f935106a2d92",
-      "translated": "2026-12-10"
+      "translated": "2026-12-11"
     },
     "docs/ops/planning/reader-redesign/20261128-顶栏右边挪到书页区右缘.md": {
-      "en": "docs/ops/planning/reader-redesign/20261128-Move the top bar to the right edge of the page.md",
+      "en": "docs/ops/planning/reader-redesign/20261128-Move the top banner to the right edge of the page.md",
       "source_blob": "15f75ade1cc6c44f88eb9b329a9cebf0e833fbd6",
-      "translated": "2026-12-10"
+      "translated": "2026-12-11"
     },
     "docs/ops/planning/reader-redesign/20261128-顶栏底栏做减法.md": {
-      "en": "docs/ops/planning/reader-redesign/20261128-Subtraction in the Top and Bottom Bars.md",
+      "en": "docs/ops/planning/reader-redesign/20261128-Applying Subtraction to Top and Bottom Bars.md",
       "source_blob": "e50cae31ab50f1e810dffd314651ff9b274cabbc",
-      "translated": "2026-12-10"
+      "translated": "2026-12-11"
     },
     "docs/ops/planning/reader-redesign/20261128-顶栏改成悬浮.md": {
       "en": "docs/ops/planning/reader-redesign/20261128-Change the top bar to a floating design.md",
       "source_blob": "60ec77c88579bffb9ab6e755140369f7038c0a0e",
-      "translated": "2026-12-10"
+      "translated": "2026-12-11"
     },
     "docs/ops/planning/reader-redesign/20261128-顶栏读的时候藏起来.md": {
       "en": "docs/ops/planning/reader-redesign/20261128-Hide it when reading the top banner.md",
       "source_blob": "2ba39a054353dae658d13281643dc56352ff5213",
-      "translated": "2026-12-10"
+      "translated": "2026-12-11"
     },
     "docs/ops/planning/reader-redesign/20261129-提问窗第二批：多段出处和定位.md": {
-      "en": "docs/ops/planning/reader-redesign/20261129-Ask Me Anything Session, Part 2 - Identifying Sources and Locating Information.md",
+      "en": "docs/ops/planning/reader-redesign/20261129-Q&A Window - Second Batch - Multiple Citations and Localization.md",
       "source_blob": "0f3e760a02bba9fe304302c12f2cf04c04a29bdb",
-      "translated": "2026-12-10"
+      "translated": "2026-12-11"
     },
     "docs/ops/planning/reader-redesign/20261129-提问窗等回答时的提示.md": {
-      "en": "docs/ops/planning/reader-redesign/20261129-Tips for Answering Questions in Q&A Forums and Similar Platforms.md",
+      "en": "docs/ops/planning/reader-redesign/20261129-Prompts and guidance for answering questions in the Ask a Question section, etc..md",
       "source_blob": "f5123f991e5ec643c75e0a96055f4bc518920b94",
-      "translated": "2026-12-10"
+      "translated": "2026-12-11"
     },
     "docs/ops/planning/reader-redesign/20261129-提问窗输入框三颗按钮.md": {
       "en": "docs/ops/planning/reader-redesign/20261129-Question Input Field with Three Buttons.md",
       "source_blob": "6b5ec1e1971872c0037b16904d21d3f30d7ea632",
-      "translated": "2026-12-10"
+      "translated": "2026-12-11"
     },
     "docs/ops/planning/reader-redesign/20261130-按住看一眼和足迹.md": {
-      "en": "docs/ops/planning/reader-redesign/20261130-A Quick Glance and Footprints.md",
+      "en": "docs/ops/planning/reader-redesign/20261130-Hold and Glance, Leave Your Footprint.md",
       "source_blob": "8f0062b46f6110b35ad242916c47ff98d205568f",
-      "translated": "2026-12-10"
+      "translated": "2026-12-11"
     },
     "docs/ops/planning/reader-redesign/README.md": {
       "en": "docs/ops/planning/reader-redesign/README.md",
       "source_blob": "fa9bc3a199de883fe73f5ce03dcb9458a056c079",
-      "translated": "2026-12-10"
+      "translated": "2026-12-11"
     },
     "docs/ops/planning/state-management/20261126-后端状态管理设计.md": {
       "en": "docs/ops/planning/state-management/20261126-Backend-State-Management-Design.md",
@@ -3421,32 +3423,32 @@
       "translated": "2026-12-01"
     },
     "docs/ops/planning/toc-agent/20261128-R2：认上下文的agent.md": {
-      "en": "docs/ops/planning/toc-agent/20261128-R2 - Context-Aware Agents.md",
+      "en": "docs/ops/planning/toc-agent/20261128-R2 - Context-Aware Agent.md",
       "source_blob": "87984c2f9a4d239f37792ca1546145e3fc672fe4",
-      "translated": "2026-12-10"
+      "translated": "2026-12-11"
     },
     "docs/ops/planning/toc-agent/20261128-用户定：目录页原位替换.md": {
-      "en": "docs/ops/planning/toc-agent/20261128-User Defined - In-place Replacement of Catalog Pages.md",
+      "en": "docs/ops/planning/toc-agent/20261128-User Defined - In-place Replacement on the Catalog Page.md",
       "source_blob": "260b231fd73410f13916216cb6902189f43e7c65",
-      "translated": "2026-12-10"
+      "translated": "2026-12-11"
     },
     "docs/ops/planning/toc-agent/20261129-R1：目录原位替换渲染.md": {
-      "en": "docs/ops/planning/toc-agent/20261129-R1 - In-place -rendering-rendering--rendering- of the table of contents.md",
+      "en": "docs/ops/planning/toc-agent/20261129-R1 - In-place replacement of the table of contents rendering.md",
       "source_blob": "d245cba3d7a6548bc7295b7f3cb4a6a442d5fa20",
-      "translated": "2026-12-10"
+      "translated": "2026-12-11"
     },
     "docs/ops/planning/toc-agent/20261129-用户定：目录默认原位替换.md": {
-      "en": "docs/ops/planning/toc-agent/20261129-User Preference - Default In-Place Replacement for Directory Entries.md",
+      "en": "docs/ops/planning/toc-agent/20261129-User Setting - Default Directory Replacement (In-Place).md",
       "source_blob": "ae9b61abaab148b7e844aacf6b2a877c0e55148d",
-      "translated": "2026-12-10"
+      "translated": "2026-12-11"
     },
     "docs/ops/planning/toc-agent/20261129-用户定：符号表原位替换和术语.md": {
-      "en": "docs/ops/planning/toc-agent/20261129-User-Defined - In-Place Replacement of Symbol Tables and Terminology.md",
+      "en": "docs/ops/planning/toc-agent/20261129-User Defined - In-Place Replacement of Symbol Tables and Terminology.md",
       "source_blob": "3639e3d78bc8baf185b3bc2eedb77f1261b8eb04",
-      "translated": "2026-12-10"
+      "translated": "2026-12-11"
     },
     "docs/ops/planning/toc-agent/20261129-重翻时补拆目录.md": {
-      "en": "docs/ops/planning/toc-agent/20261129-Supplementing the Table of Contents When Reorganizing a Book.md",
+      "en": "docs/ops/planning/toc-agent/20261129-Re-adding the table of contents when re-uploading.md",
       "source_blob": "a7615858732090d66ac7457365b024d1e74cb915",
       "translated": "2026-12-11"
     },
