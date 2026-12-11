@@ -3117,6 +3117,11 @@
       "source_blob": "2ba39a054353dae658d13281643dc56352ff5213",
       "translated": "2026-12-11"
     },
+    "docs/ops/planning/reader-redesign/20261129-提问窗第二批：多段出处和定位.md": {
+      "en": "docs/ops/planning/reader-redesign/20261129-Q&A Window - Second Batch - Multiple Citations and Localization.md",
+      "source_blob": "0f3e760a02bba9fe304302c12f2cf04c04a29bdb",
+      "translated": "2026-12-11"
+    },
     "docs/ops/planning/state-management/20261126-后端状态管理设计.md": {
       "en": "docs/ops/planning/state-management/20261126-Backend-State-Management-Design.md",
       "source_blob": "fc478b9ed6fc762908dc60ebb24e0175884e607a",
