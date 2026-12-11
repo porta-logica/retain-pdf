@@ -3092,6 +3092,11 @@
       "source_blob": "3b073e8584c6174a6cc9c8ecc18d7cfd9b359873",
       "translated": "2026-12-09"
     },
+    "docs/ops/planning/reader-redesign/20261128-阅读页只加载原文PDF.md": {
+      "en": "docs/ops/planning/reader-redesign/20261128-The reading page only loads the original PDF.md",
+      "source_blob": "9e43ddff7bf313da30e3054e1463f935106a2d92",
+      "translated": "2026-12-11"
+    },
     "docs/ops/planning/state-management/20261126-后端状态管理设计.md": {
       "en": "docs/ops/planning/state-management/20261126-Backend-State-Management-Design.md",
       "source_blob": "fc478b9ed6fc762908dc60ebb24e0175884e607a",
