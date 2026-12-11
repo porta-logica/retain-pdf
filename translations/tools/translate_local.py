@@ -41,6 +41,8 @@ FENCE = re.compile(r"^\s*(```|~~~)")
 TABLE_ROW = re.compile(r"^\s*\|.*\|\s*$")
 NUMBER_PREFIX = re.compile(r"^(\d+[-_ .])")
 BAD_CHARS = re.compile(r'[/\\:*?"<>|]')
+IN_FENCE = -1
+IN_TABLE = 1
 
 
 class TranslationError(RuntimeError):
@@ -82,28 +84,62 @@ def unmask(text: str, slots: dict[str, str]) -> str:
 
 
 def blocks(text: str) -> list[str]:
-    """Paragraph-like blocks: split at blank lines and before headings; fenced code blocks stay whole."""
+    """Paragraph-like blocks: split at blank lines and before headings; fenced code blocks stay whole.
+
+        TranslateGemma Best Practices & Edge Cases (Markdown)
+
+        Do not wrap the table by fences (```).
+            TranslateGemma treats fenced code blocks as literal code to leave untranslated. Pass the table as raw Markdown.
+        Column widths will shift.
+            Translated cell text is often longer or shorter than the original. \
+            While Markdown renderers will still parse the table properly, run the output through a \
+            formatter (like Prettier or mdformat) afterward if you need aligned source pipes.
+        Avoid translating giant tables in one pass.
+            Because tables repeat structural tokens (|) frequently, \
+            very large tables can cause output truncation or row drift. Split tables larger than ~30–40 rows \
+            into smaller chunks, repeating the header row in each chunk so the model maintains column context.
+        Translating tables from images:
+            If your table is inside a screenshot or scanned PDF page, \
+            switch "type": "text" to "type": "image" (with "url" or "image"). TranslateGemma extracts and \
+            translates image text natively, though converting the image to \
+             Markdown first usually yields cleaner pipe formatting.
+    """
     out: list[str] = []
     current: list[str] = []
-    in_fence = False
+    in_block: int = 0
+    heading: str = ""
+
+    def close_current():
+        nonlocal out, current, in_block
+        out.append("\n".join(current))
+        current = []
+
     for line in text.split("\n"):
+        if TABLE_ROW.match(line):
+            if not heading:
+                heading = line
+            else:
+                if line.count('|') != heading.count('|'):
+                    print(f"broken md columns in source:\n{line}", file=sys.stderr)
+            if in_block != IN_TABLE and current:
+                close_current()
+                current.append(heading)
+            in_block = IN_TABLE
+            current.append(line.replace("|", "`|`"))
+            if len(current) > 5:
+                close_current()
+            continue
         if FENCE.match(line):
-            if not in_fence and current:
-                out.append("\n".join(current))
-                current = []
-            current.append(line)
-            if in_fence:
-                out.append("\n".join(current))
-                current = []
-            in_fence = not in_fence
-            continue
-        if in_fence:
+            if in_block != IN_FENCE and current:
+                close_current()
+            in_block = IN_FENCE
             current.append(line)
             continue
+        in_block = 0
+        heading = ""
         if not line.strip() or line.lstrip().startswith("#"):
             if current:
-                out.append("\n".join(current))
-                current = []
+                close_current()
             if not line.strip():
                 out.append("")
                 continue
@@ -153,12 +189,15 @@ def acceptable(source: str, out: str) -> bool:
     if chatter(source, out):
         return False
     if sorted(PLACEHOLDER.findall(out)) != sorted(PLACEHOLDER.findall(source)):
+        print(f"\nplaceholder error:\n{source}\n\n{out}", file=sys.stderr)
         return False
     if sorted(LINK_SLOT.findall(out)) != sorted(LINK_SLOT.findall(source)):
+        print(f"\nlink error:\n{source}\n\n{out}", file=sys.stderr)
         return False
     src_rows = [line for line in source.split("\n") if line.lstrip().startswith("|")]
     out_rows = [line for line in out.split("\n") if line.lstrip().startswith("|")]
     if src_rows and [r.count("|") for r in src_rows] != [r.count("|") for r in out_rows]:
+        print(f"\ncolumn mismatch error:\n{source}\n\n{out}", file=sys.stderr)
         return False
     return True
 
@@ -211,7 +250,7 @@ def translate_chunk(chunk: str) -> str:
     trail = chunk[len(chunk.rstrip("\n")):]
     body = chunk.strip("\n")
     problem = ""
-    for _ in range(2):
+    for _ in range(1):
         try:
             out = repair(tl_translate(body))
         except TranslationError as error:
@@ -237,7 +276,7 @@ def translate_chunk(chunk: str) -> str:
 def translate_document(text: str) -> str:
     masked, slots = mask(text)
     translated = "\n".join(translate_chunk(c) for c in chunks(masked))
-    return unmask(translated, slots)
+    return unmask(translated.replace("`|`", "|"), slots)
 
 
 def header(original: str, en_path: str) -> str:

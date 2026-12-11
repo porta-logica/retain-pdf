@@ -1,20 +1,30 @@
 source,target,from,to,domain,note,forms
-领域,domain,zh,en,retain-pdf,backend business area (accounts providers ingest files jobs library glossaries platform),domains
-任务,job,zh,en,retain-pdf,a processing job (OCR translation rendering),jobs
-书库,library,zh,en,retain-pdf,the collection of books and documents,
-术语表,glossary,zh,en,retain-pdf,translation term list,glossaries
 产物,artifact,zh,en,retain-pdf,files a job produces,artifacts
-流水线,pipeline,zh,en,retain-pdf,the Python processing pipeline,pipelines
-接口,endpoint,zh,en,retain-pdf,an HTTP API endpoint; "API" for the whole interface,endpoints|API
-快照,snapshot,zh,en,retain-pdf,,snapshots
-开发记录,devlog,zh,en,retain-pdf,docs/ops/devlog,
-译文,translation,zh,en,retain-pdf,translated text,translations|translated text
-原文,original,zh,en,retain-pdf,source text of a document,original text|source text
-阅读页,reader,zh,en,retain-pdf,the reading page of the app,reading page
 合集,collection,zh,en,retain-pdf,a user-defined group of books,collections
+内容,content,zh,en,retain-pdf,description,contents
 凭据,credential,zh,en,retain-pdf,API keys and tokens stored by the app,credentials
-服务商,provider,zh,en,retain-pdf,model or OCR service provider,providers
-渲染,rendering,zh,en,retain-pdf,producing the translated PDF,render
+开发记录,devlog,zh,en,retain-pdf,docs/ops/devlog,
+领域,domain,zh,en,retain-pdf,backend business area (accounts providers ingest files jobs library glossaries platform),domains
+接口,endpoint,zh,en,retain-pdf,an HTTP API endpoint; "API" for the whole interface,endpoints|API
+术语表,glossary,zh,en,retain-pdf,translation term list,glossaries
+幂等性键,id-key,zh,en,retain-pdf,identifier,
+任务,job,zh,en,retain-pdf,a processing job (OCR translation rendering),jobs
 排版,layout,zh,en,retain-pdf,,typesetting
+书库,library,zh,en,retain-pdf,the collection of books and documents,
 合,merge,zh,en,retain-pdf,owner's confirmation to merge a branch,
+合并,merge,zh,en,retain-pdf,alternative expression for merge,
+原文,original,zh,en,retain-pdf,source text of a document,original text|source text
+整理,organization,zh,en,retain-pdf,,organisations|organize
+负责人,owner,zh,en,retain-pdf,,owners
+流水线,pipeline,zh,en,retain-pdf,the Python processing pipeline,pipelines
+服务商,provider,zh,en,retain-pdf,model or OCR service provider,providers
 推送,push,zh,en,retain-pdf,owner's confirmation to push,
+阅读页,reader,zh,en,retain-pdf,the reading page of the app,reading page
+注册,registration,zh,en,retain-pdf,,registrations
+渲染,rendering,zh,en,retain-pdf,producing the translated PDF,render
+恢复,resume,zh,en,retain-pdf,continue processing,
+规则,rule,zh,en,retain-pdf,,rules
+范围,scope,zh,en,retain-pdf,,scopes
+快照,snapshot,zh,en,retain-pdf,,snapshots
+译文,translation,zh,en,retain-pdf,translated text,translations|translated text
+使用,usage,zh,en,retain-pdf,,usages
