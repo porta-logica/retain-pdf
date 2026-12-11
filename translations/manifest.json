@@ -2183,7 +2183,9 @@
       "translated": "2026-12-01"
     },
     "docs/ops/planning/api-reorg/README.md": {
-      "en": "docs/ops/planning/api-reorg/README.md"
+      "en": "docs/ops/planning/api-reorg/README.md",
+      "source_blob": "394ccca0f297f30e6b353093ae882025c168c08f",
+      "translated": "2026-12-11"
     },
     "docs/ops/planning/backend-review/20261024-key比较和请求日志.md": {
       "en": "docs/ops/planning/backend-review/20261024-Key Comparison and Request Logs.md",
