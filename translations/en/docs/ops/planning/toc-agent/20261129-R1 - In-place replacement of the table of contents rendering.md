@@ -3,7 +3,7 @@
 # R1: In-place replacement rendering of the table of contents
 
 > Date: 2026-11-29 (start on 11-28)
-> Previous: [User defined: In-place replacement of the table of contents page](./20261128-用户定：目录页原位替换.md) (Step-by-step for R0-R4). Branch `feat/toc-replace`, base `feat/toc-title-spans` (R0).
+> Previous: [User defined: In-place replacement of the table of contents page](20261128-User%20Defined%20-%20In-place%20Replacement%20on%20the%20Catalog%20Page.md) (Step-by-step for R0-R4). Branch `feat/toc-replace`, base `feat/toc-title-spans` (R0).
 
 ## 1. What was done
 

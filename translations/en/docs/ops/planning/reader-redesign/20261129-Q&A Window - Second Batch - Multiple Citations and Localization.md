@@ -2,7 +2,7 @@
 
 # Question Window, Second Batch: Multiple Citations, Citation Management, Question Mark Positioning
 
-2026-11-29, Following the suggestions from the user's perspective after the [three buttons on the question window input field](./20261129-提问窗输入框三颗按钮.md), the user chose to implement all of them. This is the second batch of changes.
+2026-11-29, Following the suggestions from the user's perspective after the [three buttons on the question window input field](20261129-Question%20Input%20Field%20with%20Three%20Buttons.md), the user chose to implement all of them. This is the second batch of changes.
 
 ## "Replace this section / Add another section" Functionality
 

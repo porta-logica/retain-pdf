@@ -3,8 +3,8 @@
 # User Requirement: In-place Replacement of Directory Pages, No Re-layout
 
 > Date: 2026-11-28
-> Previous: [User Requirement: Agent Translation of Tables and Directories and Layout](./20261125-用户定：表格和目录的agent翻译与排版.md) (Line 2, the item "Directory: Rule Layout" is obsolete),
-> [Drawing Page Numbers](./20261125-目录页码补画.md).
+> Previous: [User Requirement: Agent Translation of Tables and Directories and Layout](20261125-User-Decision-Agent-Translation-and-Layout-for-Tables-and-TOCs.md) (Line 2, the item "Directory: Rule Layout" is obsolete),
+> [Drawing Page Numbers](20261125-Redraw-TOC-Page-Numbers.md).
 
 ## What the User Said
 

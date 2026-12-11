@@ -8,7 +8,7 @@ The button in the upper left only shows the return function, and the book title 
 
 ## Why it's possible to float now
 
-In the morning, the [three-layer shell](./20261128-三行壳层.md) changed the top bar to occupy a full line because there were too many floating elements (top bar, two groups of buttons on the left and right, a small ball in the lower right corner),
+In the morning, the [three-layer shell](20261128-Three-Layer%20Shell.md) changed the top bar to occupy a full line because there were too many floating elements (top bar, two groups of buttons on the left and right, a small ball in the lower right corner),
 which obscured each other, and it was necessary to calculate which element should yield to which using `--reader-stage-*`. After several iterations of reduction, the top bar was reduced to only two groups: the left side with the return and book title, the middle with the original / comparison / translation, and the right side was empty.
 It's not cost-effective for these two groups to occupy a full line of 54px.
 

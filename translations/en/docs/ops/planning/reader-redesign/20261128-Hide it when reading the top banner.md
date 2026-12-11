@@ -2,7 +2,7 @@
 
 # The top bar should be hidden when reading
 
-2026-11-28. The top bar was recently changed to [floating capsules](./20261128-顶栏改成悬浮.md). A user then said: "When the page is stationary, the three buttons at the top should not be displayed. I think this would create a stronger sense of immersion. What do you think?"
+2026-11-28. The top bar was recently changed to [floating capsules](20261128-Change%20the%20top%20bar%20to%20a%20floating%20design.md). A user then said: "When the page is stationary, the three buttons at the top should not be displayed. I think this would create a stronger sense of immersion. What do you think?"
 I agree and provided a solution. When asked if the return button should be hidden as well, the user replied, "Yes, it should be hidden together." During the implementation, the user also said, "These buttons should appear when scrolling, otherwise the user might not be able to see them."
 Therefore, they appear when scrolling through pages.
 
