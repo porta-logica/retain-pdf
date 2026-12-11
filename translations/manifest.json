@@ -3102,6 +3102,11 @@
       "source_blob": "15f75ade1cc6c44f88eb9b329a9cebf0e833fbd6",
       "translated": "2026-12-11"
     },
+    "docs/ops/planning/reader-redesign/20261128-顶栏底栏做减法.md": {
+      "en": "docs/ops/planning/reader-redesign/20261128-Applying Subtraction to Top and Bottom Bars.md",
+      "source_blob": "e50cae31ab50f1e810dffd314651ff9b274cabbc",
+      "translated": "2026-12-11"
+    },
     "docs/ops/planning/state-management/20261126-后端状态管理设计.md": {
       "en": "docs/ops/planning/state-management/20261126-Backend-State-Management-Design.md",
       "source_blob": "fc478b9ed6fc762908dc60ebb24e0175884e607a",
