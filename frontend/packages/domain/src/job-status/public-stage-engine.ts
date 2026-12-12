@@ -36,6 +36,7 @@ import type {
   StageSnapshot,
   StructuredProgress,
 } from "./types.js";
+import { dt } from "../i18n.js";
 
 export type {
   EventsPayload,
@@ -280,7 +281,7 @@ function doneProgressRecord(): ProgressRecord {
     progressPercent: 100,
     displayPercent: 100,
     progressUnit: "percent",
-    progressText: "渲染完成",
+    progressText: dt("domain.progress.render_done", "渲染完成"),
     substageKey: "render_compile",
     visualStageKey: "render_compile",
     indeterminate: false,
@@ -307,13 +308,13 @@ function labelForStage(
   progress: ProgressRecord | Record<string, unknown> = {},
 ): string {
   if (stageKey === "done") {
-    return "完成";
+    return dt("domain.stage.done", "完成");
   }
   if (stageKey === "failed") {
-    return "失败";
+    return dt("domain.status.failed", "失败");
   }
   if (stageKey === "canceled") {
-    return "已取消";
+    return dt("domain.status.canceled", "已取消");
   }
   return summarizeStageLabel(stagePayloadForPresentation(job, stageKey, substageKey, progress));
 }
@@ -339,10 +340,10 @@ function detailForStage(
     return successDetailForWorkflow(job);
   }
   if (stageKey === "failed") {
-    return "任务失败，请查看详情";
+    return dt("domain.summary.failed_see_details", "任务失败，请查看详情");
   }
   if (stageKey === "canceled") {
-    return "任务已取消";
+    return dt("domain.summary.canceled_short", "任务已取消");
   }
   return substageDetail(substageKey)
     || summarizeStageDetail(stagePayloadForPresentation(job, stageKey, substageKey, progress));

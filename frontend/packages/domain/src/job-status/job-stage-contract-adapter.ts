@@ -29,6 +29,7 @@ import type {
   StageEvent,
   StructuredProgress,
 } from "./types.js";
+import { dt } from "../i18n.js";
 
 export type { AdaptedStageSnapshot, StageEvent } from "./types.js";
 
@@ -69,7 +70,7 @@ function detailFromPayload(
     return canonicalDetailFromPayload(payload, stageKey);
   }
   const summarized = summarizeStageDetail(payload);
-  if (summarized && summarized !== "等待任务开始") {
+  if (summarized && summarized !== dt("domain.summary.waiting_start", "等待任务开始")) {
     return summarized;
   }
   return firstNonEmpty(payload.stage_detail, payload.payload?.stage_detail, stageKey);

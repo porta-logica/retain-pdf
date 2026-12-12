@@ -62,6 +62,132 @@ export type I18nKey =
   | "auth.validation.password_length"
   | "auth.validation.password_mismatch"
   | "common.language.label"
+  | "domain.action.rerender"
+  | "domain.action.rerun"
+  | "domain.artifact.bundle"
+  | "domain.artifact.compare_pdf"
+  | "domain.artifact.markdown_images"
+  | "domain.artifact.source_pdf"
+  | "domain.artifact.translated_pdf"
+  | "domain.artifact.typst_pdf"
+  | "domain.artifact.word"
+  | "domain.diag.category"
+  | "domain.diag.last_log"
+  | "domain.diag.no"
+  | "domain.diag.retryable"
+  | "domain.diag.root_cause"
+  | "domain.diag.stage"
+  | "domain.diag.suggestion"
+  | "domain.diag.summary"
+  | "domain.diag.type"
+  | "domain.diag.upstream"
+  | "domain.diag.upstream_host"
+  | "domain.diag.yes"
+  | "domain.duration.hms"
+  | "domain.duration.ms"
+  | "domain.duration.s"
+  | "domain.history.ocr"
+  | "domain.history.parse"
+  | "domain.history.render"
+  | "domain.history.translate_prep"
+  | "domain.history.upload"
+  | "domain.math.direct_typst"
+  | "domain.math.placeholder"
+  | "domain.pin.ocr"
+  | "domain.pin.render"
+  | "domain.pin.translate"
+  | "domain.preview.truncated"
+  | "domain.progress.batch"
+  | "domain.progress.blocks"
+  | "domain.progress.count"
+  | "domain.progress.ocr_pages"
+  | "domain.progress.ocr_running"
+  | "domain.progress.page"
+  | "domain.progress.percent"
+  | "domain.progress.prepare"
+  | "domain.progress.prewarm"
+  | "domain.progress.refine"
+  | "domain.progress.refine_count"
+  | "domain.progress.render_done"
+  | "domain.progress.render_done_pages"
+  | "domain.progress.rendering_pages"
+  | "domain.progress.step"
+  | "domain.progress.translate_batches_done"
+  | "domain.refine.done"
+  | "domain.refine.fix"
+  | "domain.refine.prepare"
+  | "domain.refine.review"
+  | "domain.resume.from"
+  | "domain.resume.reruns"
+  | "domain.resume.unavailable"
+  | "domain.session.untitled"
+  | "domain.stage.done"
+  | "domain.stage.done_detail"
+  | "domain.stage.ocr"
+  | "domain.stage.ocr_detail"
+  | "domain.stage.render"
+  | "domain.stage.render_detail"
+  | "domain.stage.translate"
+  | "domain.stage.translate_detail"
+  | "domain.status.canceled"
+  | "domain.status.failed"
+  | "domain.status.idle"
+  | "domain.status.preparing"
+  | "domain.status.queued"
+  | "domain.status.running"
+  | "domain.status.succeeded"
+  | "domain.status.waiting"
+  | "domain.substage.continuation"
+  | "domain.substage.continuation_card"
+  | "domain.substage.continuation_detail"
+  | "domain.substage.domain_inference"
+  | "domain.substage.domain_inference_card"
+  | "domain.substage.domain_inference_detail"
+  | "domain.substage.finalize"
+  | "domain.substage.finalize_detail"
+  | "domain.substage.garbled_fix"
+  | "domain.substage.garbled_fix_detail"
+  | "domain.substage.normalize"
+  | "domain.substage.normalize_detail"
+  | "domain.substage.ocr_processing_detail"
+  | "domain.substage.ocr_result"
+  | "domain.substage.ocr_result_detail"
+  | "domain.substage.ocr_submitting"
+  | "domain.substage.ocr_submitting_detail"
+  | "domain.substage.ocr_upload"
+  | "domain.substage.ocr_upload_detail"
+  | "domain.substage.page_policy"
+  | "domain.substage.page_policy_detail"
+  | "domain.substage.prepare"
+  | "domain.substage.refine"
+  | "domain.substage.refine_detail"
+  | "domain.substage.render_compile"
+  | "domain.substage.render_compile_detail"
+  | "domain.substage.render_pages"
+  | "domain.substage.render_pages_detail"
+  | "domain.substage.render_prepare_detail"
+  | "domain.substage.render_prewarm"
+  | "domain.substage.render_prewarm_detail"
+  | "domain.substage.result_fix"
+  | "domain.substage.result_fix_detail"
+  | "domain.substage.tail_retry"
+  | "domain.substage.tail_retry_detail"
+  | "domain.substage.translate_batches"
+  | "domain.substage.translate_prepare"
+  | "domain.substage.translate_prepare_detail"
+  | "domain.summary.canceled"
+  | "domain.summary.canceled_short"
+  | "domain.summary.failed"
+  | "domain.summary.failed_generic"
+  | "domain.summary.failed_see_details"
+  | "domain.summary.idle"
+  | "domain.summary.ocr_done"
+  | "domain.summary.processing"
+  | "domain.summary.running"
+  | "domain.summary.submitted"
+  | "domain.summary.succeeded"
+  | "domain.summary.waiting_slot"
+  | "domain.summary.waiting_start"
   | "errors.ACCOUNT_DELETED"
   | "errors.ACCOUNT_DISABLED"
   | "errors.ADMIN_UNLIMITED"
@@ -250,6 +376,132 @@ export const RESOURCES: Record<string, Record<string, string>> = {
     "auth.validation.password_length": "The password must have {min}–{max} characters.",
     "auth.validation.password_mismatch": "The two passwords do not match.",
     "common.language.label": "Language",
+    "domain.action.rerender": "Render again",
+    "domain.action.rerun": "Run again",
+    "domain.artifact.bundle": "Complete job bundle",
+    "domain.artifact.compare_pdf": "Side-by-side PDF",
+    "domain.artifact.markdown_images": "Markdown image folder",
+    "domain.artifact.source_pdf": "Source PDF",
+    "domain.artifact.translated_pdf": "Translated PDF",
+    "domain.artifact.typst_pdf": "Typst-rendered PDF",
+    "domain.artifact.word": "Word layout",
+    "domain.diag.category": "Category",
+    "domain.diag.last_log": "Last log line",
+    "domain.diag.no": "no",
+    "domain.diag.retryable": "Retryable",
+    "domain.diag.root_cause": "Root cause",
+    "domain.diag.stage": "Stage",
+    "domain.diag.suggestion": "Suggestion",
+    "domain.diag.summary": "Summary",
+    "domain.diag.type": "Type",
+    "domain.diag.upstream": "Upstream",
+    "domain.diag.upstream_host": "Upstream host",
+    "domain.diag.yes": "yes",
+    "domain.duration.hms": "{hours} h {minutes} min {seconds} s",
+    "domain.duration.ms": "{minutes} min {seconds} s",
+    "domain.duration.s": "{seconds} s",
+    "domain.history.ocr": "Cloud OCR / normalization",
+    "domain.history.parse": "Parsing / OCR",
+    "domain.history.render": "Render PDF",
+    "domain.history.translate_prep": "Translation preparation / cross-column and cross-page checks",
+    "domain.history.upload": "Upload PDF",
+    "domain.math.direct_typst": "direct_typst - formulas written directly by the model",
+    "domain.math.placeholder": "placeholder - formulas protected by placeholders",
+    "domain.pin.ocr": "Step 1/4 · OCR",
+    "domain.pin.render": "Step 3/4 · Rendering",
+    "domain.pin.translate": "Step 2/4 · Translation",
+    "domain.preview.truncated": "... (preview truncated)",
+    "domain.progress.batch": "Batch {current}/{total}",
+    "domain.progress.blocks": "{current}/{total} blocks translated",
+    "domain.progress.count": "Progress {current}/{total}",
+    "domain.progress.ocr_pages": "OCR running, {total} pages",
+    "domain.progress.ocr_running": "OCR running",
+    "domain.progress.page": "Page {current}/{total}",
+    "domain.progress.percent": "Progress {current}%",
+    "domain.progress.prepare": "Preparation {current}/{total}",
+    "domain.progress.prewarm": "Warm-up {current}/{total}",
+    "domain.progress.refine": "Polishing the translation",
+    "domain.progress.refine_count": "Polishing {current}/{total}",
+    "domain.progress.render_done": "Rendering done",
+    "domain.progress.render_done_pages": "Rendering done, {total} pages",
+    "domain.progress.rendering_pages": "Rendering, {total} pages",
+    "domain.progress.step": "Step {step}/{total} · {label}",
+    "domain.progress.translate_batches_done": "Translation batches done",
+    "domain.refine.done": "Polish done",
+    "domain.refine.fix": "Correcting problematic translations",
+    "domain.refine.prepare": "Preparing the polish",
+    "domain.refine.review": "Looking for errors",
+    "domain.resume.from": "Can resume from {stage}",
+    "domain.resume.reruns": "Reruns: {count}",
+    "domain.resume.unavailable": "This job cannot be resumed at the moment.",
+    "domain.session.untitled": "Untitled conversation",
+    "domain.stage.done": "Done",
+    "domain.stage.done_detail": "Translated PDF created",
+    "domain.stage.ocr": "OCR",
+    "domain.stage.ocr_detail": "Recognizing the PDF content",
+    "domain.stage.render": "Rendering",
+    "domain.stage.render_detail": "Creating the translated PDF",
+    "domain.stage.translate": "Translation",
+    "domain.stage.translate_detail": "Translating the body text",
+    "domain.status.canceled": "Canceled",
+    "domain.status.failed": "Failed",
+    "domain.status.idle": "Not started",
+    "domain.status.preparing": "Preparing",
+    "domain.status.queued": "Queued",
+    "domain.status.running": "Processing",
+    "domain.status.succeeded": "Completed",
+    "domain.status.waiting": "Waiting",
+    "domain.substage.continuation": "Cross-column/cross-page check",
+    "domain.substage.continuation_card": "Cross-column/page",
+    "domain.substage.continuation_detail": "Finding paragraphs that continue across columns or pages",
+    "domain.substage.domain_inference": "Subject detection",
+    "domain.substage.domain_inference_card": "Subject",
+    "domain.substage.domain_inference_detail": "Detecting the document's subject and terms",
+    "domain.substage.finalize": "Final cleanup",
+    "domain.substage.finalize_detail": "Handling untranslated content",
+    "domain.substage.garbled_fix": "Garbled-text repair",
+    "domain.substage.garbled_fix_detail": "Repairing paragraphs that may be garbled",
+    "domain.substage.normalize": "Normalization",
+    "domain.substage.normalize_detail": "Normalizing the OCR results",
+    "domain.substage.ocr_processing_detail": "Running cloud OCR",
+    "domain.substage.ocr_result": "Collecting results",
+    "domain.substage.ocr_result_detail": "OCR results ready",
+    "domain.substage.ocr_submitting": "Starting",
+    "domain.substage.ocr_submitting_detail": "Starting the OCR subtask",
+    "domain.substage.ocr_upload": "Upload",
+    "domain.substage.ocr_upload_detail": "Uploading the PDF",
+    "domain.substage.page_policy": "Page strategy",
+    "domain.substage.page_policy_detail": "Deciding between body text and layout to keep",
+    "domain.substage.prepare": "Preparation",
+    "domain.substage.refine": "Polishing",
+    "domain.substage.refine_detail": "Polishing the translation",
+    "domain.substage.render_compile": "Compiling",
+    "domain.substage.render_compile_detail": "Compiling the PDF",
+    "domain.substage.render_pages": "Pages",
+    "domain.substage.render_pages_detail": "Creating the page content",
+    "domain.substage.render_prepare_detail": "Preparing rendering resources",
+    "domain.substage.render_prewarm": "Warm-up",
+    "domain.substage.render_prewarm_detail": "Warming up rendering resources",
+    "domain.substage.result_fix": "Result repair",
+    "domain.substage.result_fix_detail": "Repairing the translation results",
+    "domain.substage.tail_retry": "Final retries",
+    "domain.substage.tail_retry_detail": "Retrying the remaining translation batches",
+    "domain.substage.translate_batches": "Translation batches",
+    "domain.substage.translate_prepare": "Translation preparation",
+    "domain.substage.translate_prepare_detail": "Preparing the translation",
+    "domain.summary.canceled": "The job was canceled.",
+    "domain.summary.canceled_short": "The job was canceled",
+    "domain.summary.failed": "The job failed; check the error message and try again.",
+    "domain.summary.failed_generic": "The job failed. Check the input file and settings, then try again.",
+    "domain.summary.failed_see_details": "The job failed; see the details",
+    "domain.summary.idle": "Waiting for a job to be submitted.",
+    "domain.summary.ocr_done": "OCR / document parsing done",
+    "domain.summary.processing": "Processing the job",
+    "domain.summary.running": "The job is running; please wait for the current stage to finish.",
+    "domain.summary.submitted": "Job submitted, waiting for the backend to start.",
+    "domain.summary.succeeded": "The job is done; the results can be downloaded.",
+    "domain.summary.waiting_slot": "Waiting for a free execution slot",
+    "domain.summary.waiting_start": "Waiting for the job to start",
     "errors.ACCOUNT_DELETED": "This account has been deleted.",
     "errors.ACCOUNT_DISABLED": "This account has been disabled. Please contact an administrator.",
     "errors.ADMIN_UNLIMITED": "Administrators have no page limit; nothing to grant.",
@@ -438,6 +690,132 @@ export const RESOURCES: Record<string, Record<string, string>> = {
     "auth.validation.password_length": "Das Passwort muss {min}–{max} Zeichen haben.",
     "auth.validation.password_mismatch": "Die beiden Passwörter stimmen nicht überein.",
     "common.language.label": "Sprache",
+    "domain.action.rerender": "Erneut rendern",
+    "domain.action.rerun": "Erneut ausführen",
+    "domain.artifact.bundle": "Vollständiges Auftragspaket",
+    "domain.artifact.compare_pdf": "Gegenüberstellungs-PDF",
+    "domain.artifact.markdown_images": "Markdown-Bildordner",
+    "domain.artifact.source_pdf": "Quell-PDF",
+    "domain.artifact.translated_pdf": "Übersetztes PDF",
+    "domain.artifact.typst_pdf": "Mit Typst gerendertes PDF",
+    "domain.artifact.word": "Word-Satzdatei",
+    "domain.diag.category": "Kategorie",
+    "domain.diag.last_log": "Letzte Logzeile",
+    "domain.diag.no": "nein",
+    "domain.diag.retryable": "Wiederholbar",
+    "domain.diag.root_cause": "Ursache",
+    "domain.diag.stage": "Phase",
+    "domain.diag.suggestion": "Vorschlag",
+    "domain.diag.summary": "Zusammenfassung",
+    "domain.diag.type": "Typ",
+    "domain.diag.upstream": "Upstream",
+    "domain.diag.upstream_host": "Upstream-Host",
+    "domain.diag.yes": "ja",
+    "domain.duration.hms": "{hours} Std. {minutes} Min. {seconds} Sek.",
+    "domain.duration.ms": "{minutes} Min. {seconds} Sek.",
+    "domain.duration.s": "{seconds} Sek.",
+    "domain.history.ocr": "Cloud-OCR / Normalisierung",
+    "domain.history.parse": "Analyse / OCR",
+    "domain.history.render": "PDF rendern",
+    "domain.history.translate_prep": "Übersetzungsvorbereitung / spalten- und seitenübergreifende Prüfung",
+    "domain.history.upload": "PDF hochladen",
+    "domain.math.direct_typst": "direct_typst - Formeln direkt vom Modell geschrieben",
+    "domain.math.placeholder": "placeholder - Formeln durch Platzhalter geschützt",
+    "domain.pin.ocr": "Schritt 1/4 · OCR",
+    "domain.pin.render": "Schritt 3/4 · Rendern",
+    "domain.pin.translate": "Schritt 2/4 · Übersetzung",
+    "domain.preview.truncated": "... (Vorschau gekürzt)",
+    "domain.progress.batch": "Stapel {current}/{total}",
+    "domain.progress.blocks": "{current}/{total} Blöcke übersetzt",
+    "domain.progress.count": "Fortschritt {current}/{total}",
+    "domain.progress.ocr_pages": "OCR läuft, {total} Seiten",
+    "domain.progress.ocr_running": "OCR läuft",
+    "domain.progress.page": "Seite {current}/{total}",
+    "domain.progress.percent": "Fortschritt {current} %",
+    "domain.progress.prepare": "Vorbereitung {current}/{total}",
+    "domain.progress.prewarm": "Aufwärmen {current}/{total}",
+    "domain.progress.refine": "Übersetzung wird verfeinert",
+    "domain.progress.refine_count": "Feinschliff {current}/{total}",
+    "domain.progress.render_done": "Rendern abgeschlossen",
+    "domain.progress.render_done_pages": "Rendern abgeschlossen, {total} Seiten",
+    "domain.progress.rendering_pages": "Wird gerendert, {total} Seiten",
+    "domain.progress.step": "Schritt {step}/{total} · {label}",
+    "domain.progress.translate_batches_done": "Übersetzungsstapel abgeschlossen",
+    "domain.refine.done": "Feinschliff abgeschlossen",
+    "domain.refine.fix": "Fehlerhafte Übersetzungen werden korrigiert",
+    "domain.refine.prepare": "Feinschliff wird vorbereitet",
+    "domain.refine.review": "Fehler werden gesucht",
+    "domain.resume.from": "Fortsetzen ab {stage} möglich",
+    "domain.resume.reruns": "Wiederholungen: {count}",
+    "domain.resume.unavailable": "Dieser Auftrag kann gerade nicht fortgesetzt werden.",
+    "domain.session.untitled": "Unbenanntes Gespräch",
+    "domain.stage.done": "Fertig",
+    "domain.stage.done_detail": "Übersetztes PDF erstellt",
+    "domain.stage.ocr": "OCR",
+    "domain.stage.ocr_detail": "PDF-Inhalt wird erkannt",
+    "domain.stage.render": "Rendern",
+    "domain.stage.render_detail": "Übersetztes PDF wird erstellt",
+    "domain.stage.translate": "Übersetzung",
+    "domain.stage.translate_detail": "Fließtext wird übersetzt",
+    "domain.status.canceled": "Abgebrochen",
+    "domain.status.failed": "Fehlgeschlagen",
+    "domain.status.idle": "Nicht gestartet",
+    "domain.status.preparing": "Wird vorbereitet",
+    "domain.status.queued": "In der Warteschlange",
+    "domain.status.running": "In Bearbeitung",
+    "domain.status.succeeded": "Abgeschlossen",
+    "domain.status.waiting": "Wartet",
+    "domain.substage.continuation": "Spalten-/seitenübergreifende Prüfung",
+    "domain.substage.continuation_card": "Spalten-/seitenübergreifend",
+    "domain.substage.continuation_detail": "Absätze über Spalten oder Seiten hinweg werden erkannt",
+    "domain.substage.domain_inference": "Fachgebietserkennung",
+    "domain.substage.domain_inference_card": "Fachgebiet",
+    "domain.substage.domain_inference_detail": "Fachgebiet und Begriffe des Dokuments werden erkannt",
+    "domain.substage.finalize": "Abschluss",
+    "domain.substage.finalize_detail": "Unübersetzte Inhalte werden behandelt",
+    "domain.substage.garbled_fix": "Reparatur unleserlichen Texts",
+    "domain.substage.garbled_fix_detail": "Möglicherweise unleserliche Absätze werden repariert",
+    "domain.substage.normalize": "Normalisierung",
+    "domain.substage.normalize_detail": "OCR-Ergebnisse werden normalisiert",
+    "domain.substage.ocr_processing_detail": "Cloud-OCR läuft",
+    "domain.substage.ocr_result": "Ergebnisse sammeln",
+    "domain.substage.ocr_result_detail": "OCR-Ergebnisse bereit",
+    "domain.substage.ocr_submitting": "Start",
+    "domain.substage.ocr_submitting_detail": "OCR-Teilaufgabe wird gestartet",
+    "domain.substage.ocr_upload": "Hochladen",
+    "domain.substage.ocr_upload_detail": "PDF wird hochgeladen",
+    "domain.substage.page_policy": "Seitenstrategie",
+    "domain.substage.page_policy_detail": "Fließtext und beizubehaltendes Layout werden unterschieden",
+    "domain.substage.prepare": "Vorbereitung",
+    "domain.substage.refine": "Feinschliff",
+    "domain.substage.refine_detail": "Übersetzung wird verfeinert",
+    "domain.substage.render_compile": "Kompilieren",
+    "domain.substage.render_compile_detail": "PDF wird kompiliert",
+    "domain.substage.render_pages": "Seiten",
+    "domain.substage.render_pages_detail": "Seiteninhalt wird erstellt",
+    "domain.substage.render_prepare_detail": "Render-Ressourcen werden vorbereitet",
+    "domain.substage.render_prewarm": "Aufwärmen",
+    "domain.substage.render_prewarm_detail": "Render-Ressourcen werden aufgewärmt",
+    "domain.substage.result_fix": "Ergebnisreparatur",
+    "domain.substage.result_fix_detail": "Übersetzungsergebnisse werden repariert",
+    "domain.substage.tail_retry": "Abschließende Wiederholungen",
+    "domain.substage.tail_retry_detail": "Verbleibende Übersetzungsstapel werden wiederholt",
+    "domain.substage.translate_batches": "Übersetzungsstapel",
+    "domain.substage.translate_prepare": "Übersetzungsvorbereitung",
+    "domain.substage.translate_prepare_detail": "Übersetzung wird vorbereitet",
+    "domain.summary.canceled": "Der Auftrag wurde abgebrochen.",
+    "domain.summary.canceled_short": "Der Auftrag wurde abgebrochen",
+    "domain.summary.failed": "Der Auftrag ist fehlgeschlagen; bitte Fehlermeldung prüfen und erneut versuchen.",
+    "domain.summary.failed_generic": "Der Auftrag ist fehlgeschlagen. Bitte Eingabedatei und Einstellungen prüfen und erneut versuchen.",
+    "domain.summary.failed_see_details": "Der Auftrag ist fehlgeschlagen; siehe Details",
+    "domain.summary.idle": "Wartet auf einen Auftrag.",
+    "domain.summary.ocr_done": "OCR / Dokumentanalyse abgeschlossen",
+    "domain.summary.processing": "Auftrag wird bearbeitet",
+    "domain.summary.running": "Der Auftrag läuft; bitte warte, bis die aktuelle Phase fertig ist.",
+    "domain.summary.submitted": "Auftrag übermittelt, wartet auf den Start im Backend.",
+    "domain.summary.succeeded": "Der Auftrag ist fertig; die Ergebnisse können heruntergeladen werden.",
+    "domain.summary.waiting_slot": "Wartet auf einen freien Ausführungsplatz",
+    "domain.summary.waiting_start": "Wartet auf den Start des Auftrags",
     "errors.ACCOUNT_DELETED": "Dieses Konto wurde gelöscht.",
     "errors.ACCOUNT_DISABLED": "Dieses Konto wurde deaktiviert. Bitte wende dich an einen Administrator.",
     "errors.ADMIN_UNLIMITED": "Administratoren haben kein Seitenlimit; nichts zu vergeben.",
@@ -626,6 +1004,132 @@ export const RESOURCES: Record<string, Record<string, string>> = {
     "auth.validation.password_length": "密码要 {min}～{max} 位。",
     "auth.validation.password_mismatch": "两次输入的密码不一样。",
     "common.language.label": "语言",
+    "domain.action.rerender": "重新渲染",
+    "domain.action.rerun": "重新执行",
+    "domain.artifact.bundle": "完整任务包",
+    "domain.artifact.compare_pdf": "对照 PDF",
+    "domain.artifact.markdown_images": "Markdown 图片目录",
+    "domain.artifact.source_pdf": "源 PDF",
+    "domain.artifact.translated_pdf": "译后 PDF",
+    "domain.artifact.typst_pdf": "Typst 渲染 PDF",
+    "domain.artifact.word": "Word 排版稿",
+    "domain.diag.category": "分类",
+    "domain.diag.last_log": "最后日志",
+    "domain.diag.no": "否",
+    "domain.diag.retryable": "可重试",
+    "domain.diag.root_cause": "根因",
+    "domain.diag.stage": "阶段",
+    "domain.diag.suggestion": "建议",
+    "domain.diag.summary": "摘要",
+    "domain.diag.type": "类型",
+    "domain.diag.upstream": "上游",
+    "domain.diag.upstream_host": "上游主机",
+    "domain.diag.yes": "是",
+    "domain.duration.hms": "{hours}小时 {minutes}分 {seconds}秒",
+    "domain.duration.ms": "{minutes}分 {seconds}秒",
+    "domain.duration.s": "{seconds}秒",
+    "domain.history.ocr": "云端 OCR / 标准化",
+    "domain.history.parse": "解析 / OCR",
+    "domain.history.render": "渲染 PDF",
+    "domain.history.translate_prep": "翻译准备 / 跨栏跨页判断",
+    "domain.history.upload": "上传 PDF",
+    "domain.math.direct_typst": "direct_typst - 模型直出公式",
+    "domain.math.placeholder": "placeholder - 公式占位保护",
+    "domain.pin.ocr": "第 1/4 步 · OCR 解析",
+    "domain.pin.render": "第 3/4 步 · 渲染",
+    "domain.pin.translate": "第 2/4 步 · 翻译",
+    "domain.preview.truncated": "...（预览已截断）",
+    "domain.progress.batch": "第 {current}/{total} 批",
+    "domain.progress.blocks": "已翻译 {current}/{total} 块",
+    "domain.progress.count": "进度 {current}/{total}",
+    "domain.progress.ocr_pages": "OCR 处理中，共 {total} 页",
+    "domain.progress.ocr_running": "OCR 处理中",
+    "domain.progress.page": "第 {current}/{total} 页",
+    "domain.progress.percent": "进度 {current}%",
+    "domain.progress.prepare": "准备 {current}/{total}",
+    "domain.progress.prewarm": "预热 {current}/{total}",
+    "domain.progress.refine": "精修译文",
+    "domain.progress.refine_count": "精修 {current}/{total}",
+    "domain.progress.render_done": "渲染完成",
+    "domain.progress.render_done_pages": "渲染完成，共 {total} 页",
+    "domain.progress.rendering_pages": "正在渲染，共 {total} 页",
+    "domain.progress.step": "第 {step}/{total} 步 · {label}",
+    "domain.progress.translate_batches_done": "翻译批次完成",
+    "domain.refine.done": "精修完成",
+    "domain.refine.fix": "正在修改有问题的译文",
+    "domain.refine.prepare": "正在准备精修",
+    "domain.refine.review": "正在挑错",
+    "domain.resume.from": "可从 {stage} 恢复",
+    "domain.resume.reruns": "重跑 {count}",
+    "domain.resume.unavailable": "当前任务暂不可恢复。",
+    "domain.session.untitled": "未命名对话",
+    "domain.stage.done": "完成",
+    "domain.stage.done_detail": "翻译 PDF 已生成",
+    "domain.stage.ocr": "OCR 解析",
+    "domain.stage.ocr_detail": "正在识别 PDF 内容",
+    "domain.stage.render": "渲染",
+    "domain.stage.render_detail": "正在生成翻译后的 PDF",
+    "domain.stage.translate": "翻译",
+    "domain.stage.translate_detail": "正在翻译正文内容",
+    "domain.status.canceled": "已取消",
+    "domain.status.failed": "失败",
+    "domain.status.idle": "尚未开始",
+    "domain.status.preparing": "准备中",
+    "domain.status.queued": "排队中",
+    "domain.status.running": "处理中",
+    "domain.status.succeeded": "已完成",
+    "domain.status.waiting": "等待中",
+    "domain.substage.continuation": "跨栏/跨页判断",
+    "domain.substage.continuation_card": "跨栏/跨页",
+    "domain.substage.continuation_detail": "正在判断跨栏/跨页连续段",
+    "domain.substage.domain_inference": "领域判断",
+    "domain.substage.domain_inference_card": "领域",
+    "domain.substage.domain_inference_detail": "正在识别文档领域和术语",
+    "domain.substage.finalize": "最终收口",
+    "domain.substage.finalize_detail": "正在处理未翻译内容",
+    "domain.substage.garbled_fix": "乱码修复",
+    "domain.substage.garbled_fix_detail": "正在修复乱码候选段",
+    "domain.substage.normalize": "标准化",
+    "domain.substage.normalize_detail": "正在整理 OCR 结果",
+    "domain.substage.ocr_processing_detail": "正在执行云端 OCR",
+    "domain.substage.ocr_result": "结果整理",
+    "domain.substage.ocr_result_detail": "OCR 结果已就绪",
+    "domain.substage.ocr_submitting": "启动",
+    "domain.substage.ocr_submitting_detail": "正在启动 OCR 子任务",
+    "domain.substage.ocr_upload": "上传",
+    "domain.substage.ocr_upload_detail": "正在上传 PDF",
+    "domain.substage.page_policy": "页面策略",
+    "domain.substage.page_policy_detail": "正在判断正文与保留排版内容",
+    "domain.substage.prepare": "准备",
+    "domain.substage.refine": "精修",
+    "domain.substage.refine_detail": "正在精修译文",
+    "domain.substage.render_compile": "编译",
+    "domain.substage.render_compile_detail": "正在编译 PDF",
+    "domain.substage.render_pages": "页面",
+    "domain.substage.render_pages_detail": "正在生成页面内容",
+    "domain.substage.render_prepare_detail": "正在准备渲染资源",
+    "domain.substage.render_prewarm": "预热",
+    "domain.substage.render_prewarm_detail": "正在预热渲染资源",
+    "domain.substage.result_fix": "结果修复",
+    "domain.substage.result_fix_detail": "正在修复翻译结果",
+    "domain.substage.tail_retry": "尾部重试",
+    "domain.substage.tail_retry_detail": "正在重试剩余翻译批次",
+    "domain.substage.translate_batches": "翻译批次",
+    "domain.substage.translate_prepare": "翻译准备",
+    "domain.substage.translate_prepare_detail": "正在准备翻译任务",
+    "domain.summary.canceled": "任务已取消。",
+    "domain.summary.canceled_short": "任务已取消",
+    "domain.summary.failed": "任务已失败，请检查报错提示后重试。",
+    "domain.summary.failed_generic": "任务失败。请检查输入文件与配置后重试。",
+    "domain.summary.failed_see_details": "任务失败，请查看详情",
+    "domain.summary.idle": "等待提交任务。",
+    "domain.summary.ocr_done": "OCR/文档解析已完成",
+    "domain.summary.processing": "正在处理任务",
+    "domain.summary.running": "任务正在处理中，请等待当前阶段完成。",
+    "domain.summary.submitted": "任务已提交，等待后端开始处理。",
+    "domain.summary.succeeded": "任务已完成，可以下载结果。",
+    "domain.summary.waiting_slot": "等待可用执行槽位",
+    "domain.summary.waiting_start": "等待任务开始",
     "errors.ACCOUNT_DELETED": "账号已删除。",
     "errors.ACCOUNT_DISABLED": "这个账号已停用，请联系管理员。",
     "errors.ADMIN_UNLIMITED": "管理员不限额，不用发放。",
@@ -814,6 +1318,132 @@ export const RESOURCES: Record<string, Record<string, string>> = {
     "auth.validation.password_length": "[!! The password must have {min}–{max} characters. !!]",
     "auth.validation.password_mismatch": "[!! The two passwords do not match. !!]",
     "common.language.label": "[!! Language !!]",
+    "domain.action.rerender": "[!! Render again !!]",
+    "domain.action.rerun": "[!! Run again !!]",
+    "domain.artifact.bundle": "[!! Complete job bundle !!]",
+    "domain.artifact.compare_pdf": "[!! Side-by-side PDF !!]",
+    "domain.artifact.markdown_images": "[!! Markdown image folder !!]",
+    "domain.artifact.source_pdf": "[!! Source PDF !!]",
+    "domain.artifact.translated_pdf": "[!! Translated PDF !!]",
+    "domain.artifact.typst_pdf": "[!! Typst-rendered PDF !!]",
+    "domain.artifact.word": "[!! Word layout !!]",
+    "domain.diag.category": "[!! Category !!]",
+    "domain.diag.last_log": "[!! Last log line !!]",
+    "domain.diag.no": "[!! no !!]",
+    "domain.diag.retryable": "[!! Retryable !!]",
+    "domain.diag.root_cause": "[!! Root cause !!]",
+    "domain.diag.stage": "[!! Stage !!]",
+    "domain.diag.suggestion": "[!! Suggestion !!]",
+    "domain.diag.summary": "[!! Summary !!]",
+    "domain.diag.type": "[!! Type !!]",
+    "domain.diag.upstream": "[!! Upstream !!]",
+    "domain.diag.upstream_host": "[!! Upstream host !!]",
+    "domain.diag.yes": "[!! yes !!]",
+    "domain.duration.hms": "[!! {hours} h {minutes} min {seconds} s !!]",
+    "domain.duration.ms": "[!! {minutes} min {seconds} s !!]",
+    "domain.duration.s": "[!! {seconds} s !!]",
+    "domain.history.ocr": "[!! Cloud OCR / normalization !!]",
+    "domain.history.parse": "[!! Parsing / OCR !!]",
+    "domain.history.render": "[!! Render PDF !!]",
+    "domain.history.translate_prep": "[!! Translation preparation / cross-column and cross-page checks !!]",
+    "domain.history.upload": "[!! Upload PDF !!]",
+    "domain.math.direct_typst": "[!! direct_typst - formulas written directly by the model !!]",
+    "domain.math.placeholder": "[!! placeholder - formulas protected by placeholders !!]",
+    "domain.pin.ocr": "[!! Step 1/4 · OCR !!]",
+    "domain.pin.render": "[!! Step 3/4 · Rendering !!]",
+    "domain.pin.translate": "[!! Step 2/4 · Translation !!]",
+    "domain.preview.truncated": "[!! ... (preview truncated) !!]",
+    "domain.progress.batch": "[!! Batch {current}/{total} !!]",
+    "domain.progress.blocks": "[!! {current}/{total} blocks translated !!]",
+    "domain.progress.count": "[!! Progress {current}/{total} !!]",
+    "domain.progress.ocr_pages": "[!! OCR running, {total} pages !!]",
+    "domain.progress.ocr_running": "[!! OCR running !!]",
+    "domain.progress.page": "[!! Page {current}/{total} !!]",
+    "domain.progress.percent": "[!! Progress {current}% !!]",
+    "domain.progress.prepare": "[!! Preparation {current}/{total} !!]",
+    "domain.progress.prewarm": "[!! Warm-up {current}/{total} !!]",
+    "domain.progress.refine": "[!! Polishing the translation !!]",
+    "domain.progress.refine_count": "[!! Polishing {current}/{total} !!]",
+    "domain.progress.render_done": "[!! Rendering done !!]",
+    "domain.progress.render_done_pages": "[!! Rendering done, {total} pages !!]",
+    "domain.progress.rendering_pages": "[!! Rendering, {total} pages !!]",
+    "domain.progress.step": "[!! Step {step}/{total} · {label} !!]",
+    "domain.progress.translate_batches_done": "[!! Translation batches done !!]",
+    "domain.refine.done": "[!! Polish done !!]",
+    "domain.refine.fix": "[!! Correcting problematic translations !!]",
+    "domain.refine.prepare": "[!! Preparing the polish !!]",
+    "domain.refine.review": "[!! Looking for errors !!]",
+    "domain.resume.from": "[!! Can resume from {stage} !!]",
+    "domain.resume.reruns": "[!! Reruns: {count} !!]",
+    "domain.resume.unavailable": "[!! This job cannot be resumed at the moment. !!]",
+    "domain.session.untitled": "[!! Untitled conversation !!]",
+    "domain.stage.done": "[!! Done !!]",
+    "domain.stage.done_detail": "[!! Translated PDF created !!]",
+    "domain.stage.ocr": "[!! OCR !!]",
+    "domain.stage.ocr_detail": "[!! Recognizing the PDF content !!]",
+    "domain.stage.render": "[!! Rendering !!]",
+    "domain.stage.render_detail": "[!! Creating the translated PDF !!]",
+    "domain.stage.translate": "[!! Translation !!]",
+    "domain.stage.translate_detail": "[!! Translating the body text !!]",
+    "domain.status.canceled": "[!! Canceled !!]",
+    "domain.status.failed": "[!! Failed !!]",
+    "domain.status.idle": "[!! Not started !!]",
+    "domain.status.preparing": "[!! Preparing !!]",
+    "domain.status.queued": "[!! Queued !!]",
+    "domain.status.running": "[!! Processing !!]",
+    "domain.status.succeeded": "[!! Completed !!]",
+    "domain.status.waiting": "[!! Waiting !!]",
+    "domain.substage.continuation": "[!! Cross-column/cross-page check !!]",
+    "domain.substage.continuation_card": "[!! Cross-column/page !!]",
+    "domain.substage.continuation_detail": "[!! Finding paragraphs that continue across columns or pages !!]",
+    "domain.substage.domain_inference": "[!! Subject detection !!]",
+    "domain.substage.domain_inference_card": "[!! Subject !!]",
+    "domain.substage.domain_inference_detail": "[!! Detecting the document's subject and terms !!]",
+    "domain.substage.finalize": "[!! Final cleanup !!]",
+    "domain.substage.finalize_detail": "[!! Handling untranslated content !!]",
+    "domain.substage.garbled_fix": "[!! Garbled-text repair !!]",
+    "domain.substage.garbled_fix_detail": "[!! Repairing paragraphs that may be garbled !!]",
+    "domain.substage.normalize": "[!! Normalization !!]",
+    "domain.substage.normalize_detail": "[!! Normalizing the OCR results !!]",
+    "domain.substage.ocr_processing_detail": "[!! Running cloud OCR !!]",
+    "domain.substage.ocr_result": "[!! Collecting results !!]",
+    "domain.substage.ocr_result_detail": "[!! OCR results ready !!]",
+    "domain.substage.ocr_submitting": "[!! Starting !!]",
+    "domain.substage.ocr_submitting_detail": "[!! Starting the OCR subtask !!]",
+    "domain.substage.ocr_upload": "[!! Upload !!]",
+    "domain.substage.ocr_upload_detail": "[!! Uploading the PDF !!]",
+    "domain.substage.page_policy": "[!! Page strategy !!]",
+    "domain.substage.page_policy_detail": "[!! Deciding between body text and layout to keep !!]",
+    "domain.substage.prepare": "[!! Preparation !!]",
+    "domain.substage.refine": "[!! Polishing !!]",
+    "domain.substage.refine_detail": "[!! Polishing the translation !!]",
+    "domain.substage.render_compile": "[!! Compiling !!]",
+    "domain.substage.render_compile_detail": "[!! Compiling the PDF !!]",
+    "domain.substage.render_pages": "[!! Pages !!]",
+    "domain.substage.render_pages_detail": "[!! Creating the page content !!]",
+    "domain.substage.render_prepare_detail": "[!! Preparing rendering resources !!]",
+    "domain.substage.render_prewarm": "[!! Warm-up !!]",
+    "domain.substage.render_prewarm_detail": "[!! Warming up rendering resources !!]",
+    "domain.substage.result_fix": "[!! Result repair !!]",
+    "domain.substage.result_fix_detail": "[!! Repairing the translation results !!]",
+    "domain.substage.tail_retry": "[!! Final retries !!]",
+    "domain.substage.tail_retry_detail": "[!! Retrying the remaining translation batches !!]",
+    "domain.substage.translate_batches": "[!! Translation batches !!]",
+    "domain.substage.translate_prepare": "[!! Translation preparation !!]",
+    "domain.substage.translate_prepare_detail": "[!! Preparing the translation !!]",
+    "domain.summary.canceled": "[!! The job was canceled. !!]",
+    "domain.summary.canceled_short": "[!! The job was canceled !!]",
+    "domain.summary.failed": "[!! The job failed; check the error message and try again. !!]",
+    "domain.summary.failed_generic": "[!! The job failed. Check the input file and settings, then try again. !!]",
+    "domain.summary.failed_see_details": "[!! The job failed; see the details !!]",
+    "domain.summary.idle": "[!! Waiting for a job to be submitted. !!]",
+    "domain.summary.ocr_done": "[!! OCR / document parsing done !!]",
+    "domain.summary.processing": "[!! Processing the job !!]",
+    "domain.summary.running": "[!! The job is running; please wait for the current stage to finish. !!]",
+    "domain.summary.submitted": "[!! Job submitted, waiting for the backend to start. !!]",
+    "domain.summary.succeeded": "[!! The job is done; the results can be downloaded. !!]",
+    "domain.summary.waiting_slot": "[!! Waiting for a free execution slot !!]",
+    "domain.summary.waiting_start": "[!! Waiting for the job to start !!]",
     "errors.ACCOUNT_DELETED": "[!! This account has been deleted. !!]",
     "errors.ACCOUNT_DISABLED": "[!! This account has been disabled. Please contact an administrator. !!]",
     "errors.ADMIN_UNLIMITED": "[!! Administrators have no page limit; nothing to grant. !!]",

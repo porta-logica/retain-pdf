@@ -16,6 +16,7 @@ import {
 } from "./job-status-summary-stage-constants.js";
 import { isJobTerminal } from "../../job/core.js";
 import { JOB_STATUS_LABELS, normalizeJobStatus } from "../../job/status-presentation.js";
+import { dt } from "../../i18n.js";
 
 function publicStageKeyOf(payload) {
   const canonicalStage = canonicalStageOf(payload);
@@ -62,8 +63,8 @@ function detailForPayload(payload, fallback) {
 function successDetailForWorkflow(payload) {
   const workflow = `${payload?.workflow || ""}`.trim().toLowerCase();
   return workflow === "ocr"
-    ? "OCR/文档解析已完成"
-    : "翻译 PDF 已生成";
+    ? dt("domain.summary.ocr_done", "OCR/文档解析已完成")
+    : dt("domain.stage.done_detail", "翻译 PDF 已生成");
 }
 
 function userStageFor(payload) {
@@ -73,7 +74,7 @@ function userStageFor(payload) {
   if (status === "succeeded" && isJobTerminal({ ...payload, status })) {
     return {
       key: "done",
-      label: "完成",
+      label: dt("domain.stage.done", "完成"),
       detail: successDetailForWorkflow(payload),
       step: USER_STAGE_TOTAL,
       total: USER_STAGE_TOTAL,
@@ -83,7 +84,7 @@ function userStageFor(payload) {
     return {
       key: "failed",
       label: JOB_STATUS_LABELS.failed,
-      detail: "任务失败，请查看详情",
+      detail: dt("domain.summary.failed_see_details", "任务失败，请查看详情"),
       step: null,
       total: USER_STAGE_TOTAL,
     };
@@ -92,7 +93,7 @@ function userStageFor(payload) {
     return {
       key: "canceled",
       label: JOB_STATUS_LABELS.canceled,
-      detail: "任务已取消",
+      detail: dt("domain.summary.canceled_short", "任务已取消"),
       step: null,
       total: USER_STAGE_TOTAL,
     };
@@ -105,7 +106,7 @@ function userStageFor(payload) {
     return {
       key: "queued",
       label: JOB_STATUS_LABELS.queued,
-      detail: detailForPayload(payload, "等待可用执行槽位"),
+      detail: detailForPayload(payload, dt("domain.summary.waiting_slot", "等待可用执行槽位")),
       step: null,
       total: USER_STAGE_TOTAL,
     };
@@ -124,15 +125,15 @@ function userStageFor(payload) {
     return {
       key: "running",
       label: JOB_STATUS_LABELS.running,
-      detail: detailForPayload(payload, "正在处理任务"),
+      detail: detailForPayload(payload, dt("domain.summary.processing", "正在处理任务")),
       step: null,
       total: USER_STAGE_TOTAL,
     };
   }
   return {
     key: "idle",
-    label: "等待中",
-    detail: "等待任务开始",
+    label: dt("domain.status.waiting", "等待中"),
+    detail: dt("domain.summary.waiting_start", "等待任务开始"),
     step: null,
     total: USER_STAGE_TOTAL,
   };
@@ -143,7 +144,7 @@ function userStageLabel(payload) {
   if (stage.step && stage.total && !isJobTerminal(payload)) {
     const subtype = stageSubtypeOf(payload);
     const subtypeLabel = substageLabel(subtype) || stage.label;
-    return `第 ${stage.step}/${stage.total} 步 · ${subtypeLabel}`;
+    return dt("domain.progress.step", `第 ${stage.step}/${stage.total} 步 · ${subtypeLabel}`, { step: stage.step, total: stage.total, label: subtypeLabel });
   }
   return stage.label;
 }

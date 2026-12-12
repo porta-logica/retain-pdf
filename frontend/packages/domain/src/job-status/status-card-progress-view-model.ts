@@ -1,3 +1,4 @@
+import { dt } from "../i18n.js";
 /** 状态卡 snapshot 中与进度展示相关的字段 */
 export interface StatusCardProgressSnapshot {
   status?: string;
@@ -145,7 +146,7 @@ export function buildStatusCardProgressPresentation({
   const percent = cappedPercentOrNull(rawPercent, selected, status);
   const progressText = displayedCurrent === null || displayedCurrent >= Number(selectedProgress?.current)
     ? selectedProgress?.progressText || ""
-    : `第 ${displayedCurrent}/${total} 页`;
+    : dt("domain.progress.page", `第 ${displayedCurrent}/${total} 页`, { current: displayedCurrent, total: total });
   return {
     current,
     total,

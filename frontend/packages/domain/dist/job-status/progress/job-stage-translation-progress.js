@@ -1,4 +1,5 @@
 import { normalizeSubstageKey, substageDetail, substageProgressRange, } from "../contract/job-stage-substage-contract.js";
+import { dt } from "../../i18n.js";
 function percentForProgress(progress) {
     const rawCurrent = progress?.current;
     const rawTotal = progress?.total;
@@ -103,7 +104,7 @@ function progressTextForRecord(progressRecord = {}, substageKey = "", ratio = nu
         return substageDetail(substageKey) || progressRecord.progressText || "";
     }
     if (substageKey === "translation_batches" && ratio >= 1) {
-        return "翻译批次完成";
+        return dt("domain.progress.translate_batches_done", "翻译批次完成");
     }
     return progressRecord.progressText || substageDetail(substageKey) || "";
 }

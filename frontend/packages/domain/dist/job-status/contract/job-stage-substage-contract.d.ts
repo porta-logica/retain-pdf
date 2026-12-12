@@ -3,9 +3,9 @@ export declare function substageDefinitionForKey(key?: string): {
     key: string;
     stageKey: string;
     aliases: string[];
-    label: string;
-    cardLabel: string;
-    detail: string;
+    readonly label: string;
+    readonly cardLabel: string;
+    readonly detail: string;
     progressRange: number[];
     defaultProgressUnit: string;
     optional?: undefined;
@@ -15,9 +15,9 @@ export declare function substageDefinitionForKey(key?: string): {
     key: string;
     stageKey: string;
     aliases: string[];
-    label: string;
-    cardLabel: string;
-    detail: string;
+    readonly label: string;
+    readonly cardLabel: string;
+    readonly detail: string;
     optional: boolean;
 } | {
     progressRange?: undefined;
@@ -26,9 +26,9 @@ export declare function substageDefinitionForKey(key?: string): {
     key: string;
     stageKey: string;
     aliases: string[];
-    label: string;
-    cardLabel: string;
-    detail: string;
+    readonly label: string;
+    readonly cardLabel: string;
+    readonly detail: string;
 };
 export declare function substageDetail(key?: string): string;
 export declare function substageLabel(key?: string): string;

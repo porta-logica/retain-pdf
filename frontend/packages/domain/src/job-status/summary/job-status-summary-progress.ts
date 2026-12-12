@@ -5,6 +5,7 @@ import { stageKeyOf, stageSubtypeOf, userStageFor } from "./job-status-summary-s
 import {
   publicProgressOf,
 } from "../progress/job-stage-progress-adapter.js";
+import { dt } from "../../i18n.js";
 
 export function summarizeStageProgressText(payload) {
   const progress = publicProgressOf(payload);
@@ -32,62 +33,62 @@ export function progressTextForStageProgress({
   const stageInfo = stage || { key: stageKey };
   const progressUnit = progress.unit || "";
   if (progressUnit === "percent") {
-    return current > 0 ? `进度 ${current}%` : "处理中";
+    return current > 0 ? dt("domain.progress.percent", `进度 ${current}%`, { current: current }) : dt("domain.status.running", "处理中");
   }
   if (stageInfo.key === "render" && subtype === "render_compile") {
-    return current >= total ? "渲染完成" : "正在编译 PDF";
+    return current >= total ? dt("domain.progress.render_done", "渲染完成") : dt("domain.substage.render_compile_detail", "正在编译 PDF");
   }
   if (stageInfo.key === "render" && subtype === "render_prewarm") {
-    return `预热 ${current}/${total}`;
+    return dt("domain.progress.prewarm", `预热 ${current}/${total}`, { current: current, total: total });
   }
   if (stageInfo.key === "render" && subtype === "refining") {
     // 这里拿不到 refine_phase（挑错/修改），细分文案由状态卡的 compositeRenderRefineProgress 给。
-    return total > 1 ? `精修 ${current}/${total}` : "精修译文";
+    return total > 1 ? dt("domain.progress.refine_count", `精修 ${current}/${total}`, { current: current, total: total }) : dt("domain.progress.refine", "精修译文");
   }
   if (stageInfo.key === "render" && subtype === "render_prepare") {
-    return `准备 ${current}/${total}`;
+    return dt("domain.progress.prepare", `准备 ${current}/${total}`, { current: current, total: total });
   }
   if (progressUnit === "page") {
     if (stageInfo.key === "ocr" && current <= 0) {
-      return `OCR 处理中，共 ${total} 页`;
+      return dt("domain.progress.ocr_pages", `OCR 处理中，共 ${total} 页`, { total: total });
     }
     if (stageInfo.key === "render" && current <= 0) {
-      return `正在渲染，共 ${total} 页`;
+      return dt("domain.progress.rendering_pages", `正在渲染，共 ${total} 页`, { total: total });
     }
     if (stageInfo.key === "render" && current >= total) {
-      return `渲染完成，共 ${total} 页`;
+      return dt("domain.progress.render_done_pages", `渲染完成，共 ${total} 页`, { total: total });
     }
-    return `第 ${current}/${total} 页`;
+    return dt("domain.progress.page", `第 ${current}/${total} 页`, { current: current, total: total });
   }
   if (progressUnit === "batch") {
-    return `第 ${current}/${total} 批`;
+    return dt("domain.progress.batch", `第 ${current}/${total} 批`, { current: current, total: total });
   }
   if (progressUnit === "block") {
-    return `已翻译 ${current}/${total} 块`;
+    return dt("domain.progress.blocks", `已翻译 ${current}/${total} 块`, { current: current, total: total });
   }
   if (progressUnit === "step") {
     if (stageInfo.key === "render") {
-      return `准备 ${current}/${total}`;
+      return dt("domain.progress.prepare", `准备 ${current}/${total}`, { current: current, total: total });
     }
-    return `进度 ${current}/${total}`;
+    return dt("domain.progress.count", `进度 ${current}/${total}`, { current: current, total: total });
   }
   if (subtype === "continuation_review" || subtype === "page_policies") {
-    return `第 ${current}/${total} 页`;
+    return dt("domain.progress.page", `第 ${current}/${total} 页`, { current: current, total: total });
   }
   if (subtype === "domain_inference" || subtype === "translation_prepare") {
-    return `进度 ${current}/${total}`;
+    return dt("domain.progress.count", `进度 ${current}/${total}`, { current: current, total: total });
   }
   if (stageInfo.key === "translate") {
-    return `第 ${current}/${total} 批`;
+    return dt("domain.progress.batch", `第 ${current}/${total} 批`, { current: current, total: total });
   }
   if (stageInfo.key === "ocr") {
     if (looksLikeProviderPercentProgress(current, total)) {
-      return current > 0 ? `OCR ${current}%` : "OCR 处理中";
+      return current > 0 ? `OCR ${current}%` : dt("domain.progress.ocr_running", "OCR 处理中");
     }
-    return `第 ${current}/${total} 页`;
+    return dt("domain.progress.page", `第 ${current}/${total} 页`, { current: current, total: total });
   }
   if (stageInfo.key === "render") {
-    return `第 ${current}/${total} 页`;
+    return dt("domain.progress.page", `第 ${current}/${total} 页`, { current: current, total: total });
   }
-  return `进度 ${current}/${total}`;
+  return dt("domain.progress.count", `进度 ${current}/${total}`, { current: current, total: total });
 }

@@ -3,6 +3,7 @@
 // No DOM, no window, no fetch — only string/object formatting.
 import { firstNonEmpty } from "./core.js";
 import { resolveJobMarkdownContract } from "./artifacts.js";
+import { dt } from "../i18n.js";
 
 export function firstJobIdFromPayload(payload: unknown): string {
   const candidate = payload as {
@@ -39,10 +40,10 @@ export function summarizeResumePlan(plan: {
   reruns_stages?: unknown;
 } | null | undefined): string {
   if (!plan) {
-    return "当前任务暂不可恢复。";
+    return dt("domain.resume.unavailable", "当前任务暂不可恢复。");
   }
   if (!plan.can_resume) {
-    return `${(plan.reason as string) || "当前任务暂不可恢复。"}`;
+    return `${(plan.reason as string) || dt("domain.resume.unavailable", "当前任务暂不可恢复。")}`;
   }
   const fromStage = firstNonEmpty(
     plan.from_stage,
@@ -51,12 +52,12 @@ export function summarizeResumePlan(plan: {
   );
   const workflow = firstNonEmpty(plan.resume_workflow, plan.workflow);
   const reruns = Array.isArray(plan.reruns_stages) ? plan.reruns_stages.join("、") : "";
-  const bits = [`可从 ${fromStage} 恢复`];
+  const bits = [dt("domain.resume.from", `可从 ${fromStage} 恢复`, { stage: fromStage })];
   if (workflow) {
     bits.push(`workflow=${workflow}`);
   }
   if (reruns) {
-    bits.push(`重跑 ${reruns}`);
+    bits.push(dt("domain.resume.reruns", `重跑 ${reruns}`, { count: reruns }));
   }
   return bits.join("，");
 }
@@ -64,10 +65,10 @@ export function summarizeResumePlan(plan: {
 export function summarizeMathMode(job: { request_payload_math_mode?: unknown } | null | undefined): string {
   const mathMode = `${job?.request_payload_math_mode || ""}`.trim();
   if (mathMode === "placeholder") {
-    return "placeholder - 公式占位保护";
+    return dt("domain.math.placeholder", "placeholder - 公式占位保护");
   }
   if (mathMode === "direct_typst") {
-    return "direct_typst - 模型直出公式";
+    return dt("domain.math.direct_typst", "direct_typst - 模型直出公式");
   }
   return mathMode || "-";
 }
@@ -95,21 +96,21 @@ export function truncatePreview(value: unknown, maxChars = 4000): string {
   if (text.length <= maxChars) {
     return text;
   }
-  return `${text.slice(0, maxChars)}\n\n...（预览已截断）`;
+  return `${text.slice(0, maxChars)}\n\n${dt("domain.preview.truncated", "...（预览已截断）")}`;
 }
 
 export function summarizeArtifactLabel(key: unknown): string {
   switch (`${key || ""}`.trim()) {
     case "source_pdf":
-      return "源 PDF";
+      return dt("domain.artifact.source_pdf", "源 PDF");
     case "translated_pdf":
-      return "译后 PDF";
+      return dt("domain.artifact.translated_pdf", "译后 PDF");
     case "typst_render_pdf":
-      return "Typst 渲染 PDF";
+      return dt("domain.artifact.typst_pdf", "Typst 渲染 PDF");
     case "markdown_raw":
       return "Markdown Raw";
     case "markdown_images_dir":
-      return "Markdown 图片目录";
+      return dt("domain.artifact.markdown_images", "Markdown 图片目录");
     case "markdown_bundle_zip":
       return "Markdown Bundle";
     case "normalized_document_json":
@@ -133,11 +134,11 @@ export function summarizeArtifactLabel(key: unknown): string {
     case "events_jsonl":
       return "Events JSONL";
     case "side_by_side_pdf":
-      return "对照 PDF";
+      return dt("domain.artifact.compare_pdf", "对照 PDF");
     case "layout_docx":
-      return "Word 排版稿";
+      return dt("domain.artifact.word", "Word 排版稿");
     case "artifact_bundle_zip":
-      return "完整任务包";
+      return dt("domain.artifact.bundle", "完整任务包");
     case "render_config_json":
       return "Render Config";
     case "translation_checkpoint_json":

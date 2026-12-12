@@ -1,3 +1,4 @@
+import { dt } from "../i18n.js";
 // Vendored from frontend/web/src/js/features/job-runtime/stage-pin-state.ts — pure stage pin logic
 export function currentDisplayedStagePin(state: unknown) {
   const s = state as Record<string, unknown> | null | undefined;
@@ -47,15 +48,15 @@ export function keepDisplayedStageForward({
 export function pinnedStagePresentation(stageKey = "") {
   switch (stageKey) {
     case "done":
-      return { label: "完成", detail: "翻译 PDF 已生成" };
+      return { label: dt("domain.stage.done", "完成"), detail: dt("domain.stage.done_detail", "翻译 PDF 已生成") };
     case "render":
-      return { label: "第 3/4 步 · 渲染", detail: "正在生成翻译后的 PDF" };
+      return { label: dt("domain.pin.render", "第 3/4 步 · 渲染"), detail: dt("domain.stage.render_detail", "正在生成翻译后的 PDF") };
     case "translate":
-      return { label: "第 2/4 步 · 翻译", detail: "正在翻译正文内容" };
+      return { label: dt("domain.pin.translate", "第 2/4 步 · 翻译"), detail: dt("domain.stage.translate_detail", "正在翻译正文内容") };
     case "ocr":
-      return { label: "第 1/4 步 · OCR 解析", detail: "正在识别 PDF 内容" };
+      return { label: dt("domain.pin.ocr", "第 1/4 步 · OCR 解析"), detail: dt("domain.stage.ocr_detail", "正在识别 PDF 内容") };
     default:
-      return { label: "等待中", detail: "准备中" };
+      return { label: dt("domain.status.waiting", "等待中"), detail: dt("domain.status.preparing", "准备中") };
   }
 }
 

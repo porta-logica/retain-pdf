@@ -1,5 +1,6 @@
 import { eventStageForMatchRecord, normalizedStageEventRecord, } from "../job-stage-event-record.js";
 import { normalizeProgressRecordFromEventRecord, } from "../contract/job-stage-progress-record-normalizer.js";
+import { dt } from "../../i18n.js";
 function clampRatio(current, total) {
     return Math.max(0, Math.min(1, current / total));
 }
@@ -19,7 +20,7 @@ export function compositeRenderCompileProgress(record) {
     const compileRatio = hasProgress ? clampRatio(Number(record.current), Number(record.total)) : 0;
     const percent = 80 + Math.round(compileRatio * 20);
     const compileDone = hasProgress && Number(record.current) >= Number(record.total);
-    const compileText = compileDone ? "渲染完成" : "正在编译 PDF";
+    const compileText = compileDone ? dt("domain.progress.render_done", "渲染完成") : dt("domain.substage.render_compile_detail", "正在编译 PDF");
     const payload = (record.payload && typeof record.payload === "object")
         ? record.payload
         : {};
@@ -67,7 +68,7 @@ export function compositeRenderPrewarmProgress(record) {
     }
     const prewarmRatio = clampRatio(Number(record.current), Number(record.total));
     const percent = Math.round(prewarmRatio * 10);
-    const prewarmText = `预热 ${record.current}/${record.total}`;
+    const prewarmText = dt("domain.progress.prewarm", `预热 ${record.current}/${record.total}`, { current: record.current, total: record.total });
     const payload = (record.payload && typeof record.payload === "object")
         ? record.payload
         : {};
@@ -87,11 +88,11 @@ export function compositeRenderPrewarmProgress(record) {
     };
 }
 const REFINE_PHASE_TEXT = {
-    start: "正在准备精修",
-    prepare: "正在准备精修",
-    review: "正在挑错",
-    fix: "正在修改有问题的译文",
-    done: "精修完成",
+    get start() { return dt("domain.refine.prepare", "正在准备精修"); },
+    get prepare() { return dt("domain.refine.prepare", "正在准备精修"); },
+    get review() { return dt("domain.refine.review", "正在挑错"); },
+    get fix() { return dt("domain.refine.fix", "正在修改有问题的译文"); },
+    get done() { return dt("domain.refine.done", "精修完成"); },
 };
 export function refinePhaseText(record) {
     const payload = (record?.payload && typeof record.payload === "object")
@@ -106,7 +107,7 @@ export function refinePhaseText(record) {
         ? item.payload
         : {};
     const phase = `${itemPayload.refine_phase || item.refine_phase || payload.refine_phase || ""}`.trim();
-    return REFINE_PHASE_TEXT[phase] || "正在精修译文";
+    return REFINE_PHASE_TEXT[phase] || dt("domain.substage.refine_detail", "正在精修译文");
 }
 /**
  * 精修排在 render_prepare 之前，而 prepare 占 0–10%。精修要调模型、耗时没法按比例估，
@@ -154,7 +155,7 @@ export function compositeRenderPrepareProgress(record) {
         total: 100,
         progressUnit: "percent",
         displayPercent: percent,
-        progressText: `准备 ${record.current}/${record.total}`,
+        progressText: dt("domain.progress.prepare", `准备 ${record.current}/${record.total}`, { current: record.current, total: record.total }),
         payload: {
             ...payload,
             progress_unit: "percent",

@@ -1,3 +1,4 @@
+import { dt } from "../../i18n.js";
 function normalizeStageActionKey(stage = "") {
     const value = `${stage || ""}`.trim().toLowerCase();
     if (value === "translation" || value === "translate") {
@@ -18,7 +19,7 @@ export function normalizeStageRetryActions(stageActionsPayload = null) {
         }
         actions[stageKey] = {
             stage: item.stage === "translation" ? "translation" : stageKey,
-            label: item.label || (stageKey === "render" ? "重新渲染" : "重新执行"),
+            label: item.label || (stageKey === "render" ? dt("domain.action.rerender", "重新渲染") : dt("domain.action.rerun", "重新执行")),
             canRetry: item.can_retry === true,
             disabledReason: item.disabled_reason || item.reason || "",
             danger: item.danger === true,
