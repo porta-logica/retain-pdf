@@ -1,18 +1,19 @@
+import { t } from "@/platform/i18n/index.js";
 // 重新翻译时换翻译方式：选项和添加书时的「翻译质量」一一对应，换成 retry-stage 的 overrides.translation
 // （后端按段合并进原任务的设置）。不选 = 沿用原任务的设置，不带 overrides。纯函数，单测直接覆盖。
 
 export type RetranslateQuality = "" | "standard" | "terms" | "refined";
 
 export const RETRANSLATE_QUALITY_OPTIONS: Array<{ value: RetranslateQuality; label: string }> = [
-  { value: "", label: "翻译：沿用原来的" },
-  { value: "standard", label: "翻译：普通" },
-  { value: "terms", label: "翻译：统一术语" },
-  { value: "refined", label: "翻译：精翻（翻译 agent）" },
+  { value: "", label: t("book_detail.retranslate_quality.translation_keep_the_previous_one") },
+  { value: "standard", label: t("book_detail.retranslate_quality.translation_standard") },
+  { value: "terms", label: t("book_detail.retranslate_quality.translation_consistent_terms") },
+  { value: "refined", label: t("book_detail.retranslate_quality.translation_refined_translation_agent") },
 ];
 
 /** 选了精翻时确认框里补的一句。 */
 export const RETRANSLATE_AGENT_NOTE =
-  "这次用翻译 agent：先通读全文定好术语，再逐页翻译并审校，费用和耗时都比普通高；开头通读要一会儿，进度会先停在 0。";
+  t("book_detail.retranslate_quality.this_time_i_m_using");
 
 /**
  * 换成 overrides.translation。普通、统一术语显式写回 legacy 引擎并关掉老的渲染前精修，

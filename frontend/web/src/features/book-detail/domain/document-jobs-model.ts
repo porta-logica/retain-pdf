@@ -5,6 +5,7 @@ import type { DocumentJobSummary } from "@/platform/contracts/library-payloads.j
 import { isPollingBootstrapPlaceholder } from "@/features/jobs/index.js";
 import { isTerminalJobStatus } from "@/platform/contracts/job-status.js";
 import { isActiveJobStatus, jobStatusPresentation } from "@retainpdf/domain/job";
+import { t } from "@/platform/i18n/index.js";
 export const DOCUMENT_JOBS_REFRESH_INTERVAL_MS = 2_000;
 // 没有任务在跑时放慢到 30 秒：只为接住别处（终端、助手）新发起的任务。以前一律 2 秒，书翻完了还一直问。
 export const DOCUMENT_JOBS_IDLE_REFRESH_INTERVAL_MS = 30_000;
@@ -167,7 +168,7 @@ export function mergeRuntimeDocumentJob(
 
 // 文字和颜色统一出自 @retainpdf/domain/job 的 jobStatusPresentation。文档任务列表是摘要，
 // 没有完成信号，succeeded 就是完成（见那个文件的文件头）。
-export function documentJobPresentation(job?: DocumentJobSummary | null, idleLabel = "尚未开始") {
+export function documentJobPresentation(job?: DocumentJobSummary | null, idleLabel = t("book_detail.document_jobs_model.not_started_yet")) {
   if (!job) return { label: idleLabel, tone: "muted" };
   const { label, tone } = jobStatusPresentation(job.status, { idleLabel });
   return { label, tone };

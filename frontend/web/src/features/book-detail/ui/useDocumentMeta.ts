@@ -7,6 +7,7 @@ import type { LibraryController } from "@/features/library/index.js";
 import { fetchDocument } from "@/platform/api/index.js";
 import type { DocumentReadingStatus, DocumentRecord } from "@/platform/api/index.js";
 import { API_PREFIX } from "@/platform/config/api-constants.js";
+import { t } from "@/platform/i18n/index.js";
 
 export type DocumentMetaOptions = {
   open: boolean;
@@ -129,7 +130,7 @@ export function useDocumentMeta({
       await withBusy(
         "reading",
         () => actions.updateDocument(documentId, { reading_status: value }),
-        "更新阅读状态失败",
+        t("book_detail.usedocumentmeta.update_reading_status_failed"),
       );
     } catch {
       setReadingStatus(previous);
@@ -153,7 +154,7 @@ export function useDocumentMeta({
           if (updated) setDoc(updated as DocumentRecord);
           setEditing(false);
         },
-        "保存失败",
+        t("book_detail.usedocumentmeta.saving_failed"),
       );
     } catch {
       // 失败原因已由 withBusy -> setError 展示；这里吞掉避免事件回调产生未处理拒绝。
@@ -167,7 +168,7 @@ export function useDocumentMeta({
       await actions.deleteDocument(documentId);
       onClose?.();
     } catch (err) {
-      setError((err as { message?: string } | null)?.message || "删除失败");
+      setError((err as { message?: string } | null)?.message || t("book_detail.usedocumentmeta.deletion_failed"));
     } finally {
       setBusy("");
     }

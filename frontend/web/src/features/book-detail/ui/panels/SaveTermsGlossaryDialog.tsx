@@ -31,6 +31,7 @@ import {
   type SaveableTreatment,
   type TermRow,
 } from "../../domain/terms-model.js";
+import { t } from "@/platform/i18n/index.js";
 
 export type CreateGlossaryFromTerms = (payload: {
   name: string;
@@ -94,13 +95,13 @@ export function SaveTermsGlossaryDialog({
     try {
       await createGlossary({
         name: trimmedName,
-        description: `从《${`${bookTitle || ""}`.trim() || "这本书"}》翻译时抽取的术语生成`,
+        description: t("book_detail.save_terms.description", { v0: `${bookTitle || ""}`.trim() || t("book_detail.save_terms.this_book") }),
         entries: draft.entries,
       });
       onSaved({ name: trimmedName, count: draft.entries.length });
       onOpenChange(false);
     } catch (cause) {
-      setError((cause as { message?: string } | null)?.message || "保存术语表失败，请稍后重试。");
+      setError((cause as { message?: string } | null)?.message || t("book_detail.savetermsglossarydialog.saving_the_glossary_failed_please"));
     } finally {
       setPending(false);
     }
@@ -112,16 +113,16 @@ export function SaveTermsGlossaryDialog({
       <DialogContent id="book-detail-save-terms-dialog" level="nested" showCloseButton={false} size="compact">
         <DialogShell>
           <DialogHeader>
-            <DialogTitle>存为我的术语表</DialogTitle>
+            <DialogTitle>{t("book_detail.savetermsglossarydialog.save_as_my_glossary")}</DialogTitle>
             <DialogCloseButton />
           </DialogHeader>
           <DialogBody>
             <DialogDescription>
-              存好以后在「设置 → 术语表」里可以增删改；翻译时在选项里选它，译法就和这本书一致。
+              {t("book_detail.savetermsglossarydialog.after_saving_you_can_add")}
             </DialogDescription>
             <div className="book-detail-save-terms-form">
               <label className="book-detail-save-terms-field">
-                <span>表名</span>
+                <span>{t("book_detail.savetermsglossarydialog.table_name")}</span>
                 <Input
                   size="sm"
                   id="book-detail-save-terms-name"
@@ -131,12 +132,12 @@ export function SaveTermsGlossaryDialog({
                 />
               </label>
               <fieldset className="book-detail-save-terms-kinds">
-                <legend>存哪些</legend>
+                <legend>{t("book_detail.savetermsglossarydialog.what_should_be_stored")}</legend>
                 {SAVEABLE_TREATMENTS.map((treatment) => (
                   <Checkbox
                     key={treatment}
                     data-save-terms-kind={treatment}
-                    label={`${TREATMENT_LABELS[treatment]}（${counts[treatment]}）${treatment === "free" ? "：模型本来就能自己翻，一般不用存" : ""}`}
+                    label={`${t("book_detail.save_terms.treatment_count", { v0: TREATMENT_LABELS[treatment], v1: counts[treatment] })}${treatment === "free" ? t("book_detail.save_terms.free_hint") : ""}`}
                     checked={include.includes(treatment)}
                     disabled={!counts[treatment]}
                     onChange={(event) => toggle(treatment, event.target.checked)}
@@ -144,18 +145,18 @@ export function SaveTermsGlossaryDialog({
                 ))}
               </fieldset>
               <p className="book-detail-terms-note" data-save-terms-summary="true">
-                将存 {draft.entries.length} 条
-                {draft.truncated ? `；一张表最多 1000 条，出现次数少的 ${draft.truncated} 条没放进去` : ""}
-                {draft.skipped ? `；${draft.skipped} 条没有译文或太长，跳过` : ""}
+                {t("book_detail.save_terms.will_save", { v0: draft.entries.length })}
+                {draft.truncated ? t("book_detail.savetermsglossarydialog.a_table_contains_at_most", { v0: draft.truncated }) : ""}
+                {draft.skipped ? t("book_detail.savetermsglossarydialog.items_have_no_translation_or", { v0: draft.skipped }) : ""}
                 。
               </p>
             </div>
             <FormStatusLine status={error ? { message: error, tone: "error" } : null} />
           </DialogBody>
           <DialogFooter>
-            <Button variant="ghost" size="sm" disabled={pending} onClick={() => onOpenChange(false)}>取消</Button>
+            <Button variant="ghost" size="sm" disabled={pending} onClick={() => onOpenChange(false)}>{t("book_detail.savetermsglossarydialog.cancel")}</Button>
             <Button variant="primary" size="sm" id="book-detail-save-terms-submit" pending={pending} disabled={!canSave} onClick={() => void save()}>
-              保存
+              {t("book_detail.savetermsglossarydialog.save")}
             </Button>
           </DialogFooter>
         </DialogShell>

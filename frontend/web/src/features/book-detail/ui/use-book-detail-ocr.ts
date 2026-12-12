@@ -7,6 +7,7 @@ import { useState } from "react";
 import { describeActionError } from "@/platform/api/index.js";
 import { usePageRange } from "./use-page-range.js";
 import type { LibraryController } from "@/features/library/domain.js";
+import { t } from "@/platform/i18n/index.js";
 
 export function useBookDetailOcr({
   open,
@@ -56,7 +57,7 @@ export function useBookDetailOcr({
         });
       }
     } catch (cause) {
-      setError(`${(cause as { message?: string } | null)?.message || cause || "发起 OCR 失败"}`);
+      setError(`${(cause as { message?: string } | null)?.message || cause || t("book_detail.ocr.start_failed")}`);
     } finally {
       setPending(false);
     }
@@ -72,7 +73,7 @@ export function useBookDetailOcr({
       await actions.cancelJob?.(id, "ocr");
       await onCancelled?.();
     } catch (cause) {
-      setError(describeActionError(cause, "取消 OCR 失败"));
+      setError(describeActionError(cause, t("book_detail.use_book_detail_ocr.cancel_ocr_failure")));
     } finally {
       setCancelling(false);
     }

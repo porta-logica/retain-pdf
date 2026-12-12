@@ -25,6 +25,7 @@ import {
   type TermRow,
   type TreatmentFilter,
 } from "../../domain/terms-model.js";
+import { t } from "@/platform/i18n/index.js";
 
 type Row = Record<string, unknown>;
 type LoadDataset = (jobId: string, dataset: string, query?: Parameters<typeof fetchJobData>[3]) => Promise<JobDataView>;
@@ -102,16 +103,16 @@ export function BookDetailTermsTab({
         });
       })
       .catch((err: unknown) => {
-        if (!disposed) setError((err as { message?: string } | null)?.message || "读取术语失败。");
+        if (!disposed) setError((err as { message?: string } | null)?.message || t("book_detail.bookdetailtermstab.failed_to_read_the_terminology"));
       });
     return () => { disposed = true; };
     // load 默认值不变，测试注入的也不变；只按任务重读。
   }, [jobId]);
 
   if (error) return <p className="book-detail-terms-note" role="alert">{error}</p>;
-  if (!data) return <p className="book-detail-terms-note">正在读取术语…</p>;
+  if (!data) return <p className="book-detail-terms-note">{t("book_detail.bookdetailtermstab.reading_terms")}</p>;
   if (!data.terms.length && !data.rules.length && !data.domain) {
-    return <p className="book-detail-terms-note" data-book-terms-empty="true">这本书翻译时没有抽取术语。选「统一术语」重新翻译时会生成。</p>;
+    return <p className="book-detail-terms-note" data-book-terms-empty="true">{t("book_detail.bookdetailtermstab.this_book_was_translated_without")}</p>;
   }
 
   const counts = termCounts(data.terms);
@@ -122,48 +123,48 @@ export function BookDetailTermsTab({
   return (
     <div className="book-detail-tab-terms" data-book-detail-tab="terms">
       {domainName || text(data.domain?.summary) ? (
-        <section className="book-detail-overview-card book-detail-terms-domain" aria-label="领域">
-          <div className="book-detail-overview-card-heading"><h3>领域：{domainName || "未判断"}</h3></div>
+        <section className="book-detail-overview-card book-detail-terms-domain" aria-label={t("book_detail.bookdetailtermstab.domain")}>
+          <div className="book-detail-overview-card-heading"><h3>{t("book_detail.terms.subject", { v0: domainName || t("book_detail.terms.not_determined") })}</h3></div>
           {text(data.domain?.summary) ? <p>{text(data.domain?.summary)}</p> : null}
           {text(data.domain?.translation_guidance) ? (
             <details>
-              <summary>翻译指引</summary>
+              <summary>{t("book_detail.bookdetailtermstab.translation_guidelines")}</summary>
               <p className="book-detail-terms-guidance">{text(data.domain?.translation_guidance)}</p>
             </details>
           ) : null}
         </section>
       ) : null}
 
-      <section className="book-detail-overview-card book-detail-terms-list" aria-label="术语表">
+      <section className="book-detail-overview-card book-detail-terms-list" aria-label={t("book_detail.bookdetailtermstab.glossary")}>
         <div className="book-detail-overview-card-heading">
-          <h3>术语表</h3>
-          <span className="book-detail-terms-sub">{counts.all} 个 · 冲突 {data.conflicts.length} 处</span>
+          <h3>{t("book_detail.bookdetailtermstab.glossary")}</h3>
+          <span className="book-detail-terms-sub">{t("book_detail.terms.counts", { v0: counts.all, v1: data.conflicts.length })}</span>
           {counts.lock + counts.keep_original + counts.free > 0 ? (
             <Button variant="secondary" size="sm" id="book-detail-save-terms" className="book-detail-terms-save" onClick={() => setSaveOpen(true)}>
               <BookmarkPlus aria-hidden="true" />
-              存为我的术语表
+              {t("book_detail.savetermsglossarydialog.save_as_my_glossary")}
             </Button>
           ) : null}
         </div>
         {saved ? (
           <p className="book-detail-terms-saved" data-terms-saved="true" role="status">
             <Check aria-hidden="true" />
-            <span>已存为术语表「{saved.name}」，共 {saved.count} 条。翻译时在选项里选它就能用。</span>
+            <span>{t("book_detail.terms.saved_as_glossary", { v0: saved.name, v1: saved.count })}</span>
             {onOpenGlossarySettings ? (
-              <Button variant="ghost" size="sm" className="book-detail-terms-saved-edit" onClick={onOpenGlossarySettings}>去改</Button>
+              <Button variant="ghost" size="sm" className="book-detail-terms-saved-edit" onClick={onOpenGlossarySettings}>{t("book_detail.bookdetailtermstab.go_and_revise_it")}</Button>
             ) : null}
           </p>
         ) : null}
         <SegmentedControl<TreatmentFilter>
           size="sm"
-          label="按处理方式"
+          label={t("book_detail.bookdetailtermstab.according_to_processing_method")}
           columns={3}
           className="book-detail-terms-filters"
           value={treatment}
           onChange={setTreatment}
           options={FILTERS.map((key) => ({
             value: key,
-            label: `${key === "all" ? "全部" : TREATMENT_LABELS[key]} ${counts[key]}`,
+            label: `${key === "all" ? t("book_detail.common.all") : TREATMENT_LABELS[key]} ${counts[key]}`,
             props: { "data-terms-filter": key },
           }))}
         />
@@ -171,8 +172,8 @@ export function BookDetailTermsTab({
           type="search"
           size="sm"
           className="book-detail-terms-search"
-          placeholder="搜原文或译文"
-          aria-label="搜索术语"
+          placeholder={t("book_detail.bookdetailtermstab.search_for_the_original_text")}
+          aria-label={t("book_detail.bookdetailtermstab.search_terms")}
           value={search}
           onChange={(event) => setSearch(event.target.value)}
         />
@@ -181,23 +182,23 @@ export function BookDetailTermsTab({
             {visible.slice(0, VISIBLE_LIMIT).map((row) => (
               <li key={`${row.source}\u0000${row.target}`} className="book-detail-terms-row" data-term-source={row.source}>
                 <span className="book-detail-terms-source">{row.source}</span>
-                <span className="book-detail-terms-target">{row.treatment === "keep_original" ? "（保留原文）" : row.target || "—"}</span>
+                <span className="book-detail-terms-target">{row.treatment === "keep_original" ? t("book_detail.bookdetailtermstab.preserve_the_original_text") : row.target || "—"}</span>
                 <span className="book-detail-terms-meta">
                   {CATEGORY_LABELS[row.category] || row.category}
                   {row.status ? ` · ${AGENT_STATUS_LABELS[row.status] || row.status}` : ""}
-                  {row.page ? ` · 第 ${row.page} 页起` : ""}
+                  {row.page ? t("book_detail.bookdetailtermstab.starting_from_page", { v0: row.page }) : ""}
                   {row.note ? ` · ${row.note}` : ""}
-                  {row.frequency ? ` · 出现 ${row.frequency} 次` : ""}
-                  {row.conflictCount ? " · 有冲突" : ""}
+                  {row.frequency ? t("book_detail.bookdetailtermstab.appeared_times", { v0: row.frequency }) : ""}
+                  {row.conflictCount ? t("book_detail.bookdetailtermstab.there_is_a_conflict") : ""}
                 </span>
               </li>
             ))}
           </ol>
         ) : (
-          <p className="book-detail-terms-note">没有符合条件的术语。</p>
+          <p className="book-detail-terms-note">{t("book_detail.bookdetailtermstab.there_are_no_terms_that")}</p>
         )}
-        {visible.length > VISIBLE_LIMIT ? <p className="book-detail-terms-note">只列出前 {VISIBLE_LIMIT} 个，共 {visible.length} 个；可以搜索缩小范围。</p> : null}
-        {data.termsTotal > data.terms.length ? <p className="book-detail-terms-note">术语表共 {data.termsTotal} 个，这里读了前 {data.terms.length} 个。</p> : null}
+        {visible.length > VISIBLE_LIMIT ? <p className="book-detail-terms-note">{t("book_detail.terms.list_limit", { v0: VISIBLE_LIMIT, v1: visible.length })}</p> : null}
+        {data.termsTotal > data.terms.length ? <p className="book-detail-terms-note">{t("book_detail.terms.glossary_partial", { v0: data.termsTotal, v1: data.terms.length })}</p> : null}
       </section>
 
       <SaveTermsGlossaryDialog
@@ -214,15 +215,15 @@ export function BookDetailTermsTab({
       />
 
       {data.conflicts.length ? (
-        <section className="book-detail-overview-card book-detail-terms-conflicts" aria-label="术语冲突">
-          <div className="book-detail-overview-card-heading"><h3>译法冲突</h3><span className="book-detail-terms-sub">{data.agent ? "翻译时报上来的译法和术语表不一样，没有自动统一；左边是表里的" : "抽取时各段给出的译法不一致，最后定了左边这个"}</span></div>
+        <section className="book-detail-overview-card book-detail-terms-conflicts" aria-label={t("book_detail.bookdetailtermstab.terminology_conflicts")}>
+          <div className="book-detail-overview-card-heading"><h3>{t("book_detail.terms.conflicts_heading")}</h3><span className="book-detail-terms-sub">{data.agent ? t("book_detail.bookdetailtermstab.the_translations_appearing_in_the") : t("book_detail.bookdetailtermstab.during_the_translation_process_the")}</span></div>
           <ol className="book-detail-terms-rows">
             {data.conflicts.map((row, index) => (
               <li key={`${row.source}\u0000${index}`} className="book-detail-terms-row">
                 <span className="book-detail-terms-source">{row.source}</span>
                 <span className="book-detail-terms-target">{row.target}</span>
-                {row.candidates ? <span className="book-detail-terms-meta">{data.agent ? "报上来的" : "其它译法"}：{row.candidates}</span> : null}
-                {row.why ? <span className="book-detail-terms-meta">理由：{row.why}</span> : null}
+                {row.candidates ? <span className="book-detail-terms-meta">{data.agent ? t("book_detail.bookdetailtermstab.reported") : t("book_detail.bookdetailtermstab.other_translations")}：{row.candidates}</span> : null}
+                {row.why ? <span className="book-detail-terms-meta">{t("book_detail.terms.reason", { v0: row.why })}</span> : null}
               </li>
             ))}
           </ol>
@@ -230,14 +231,14 @@ export function BookDetailTermsTab({
       ) : null}
 
       {data.rules.length ? (
-        <section className="book-detail-overview-card book-detail-terms-rules" aria-label="风格规则">
-          <div className="book-detail-overview-card-heading"><h3>风格规则</h3></div>
-          {styleFailed ? <p className="book-detail-terms-warning">这本书的风格指南没生成成功，下面是通用规则。</p> : null}
+        <section className="book-detail-overview-card book-detail-terms-rules" aria-label={t("book_detail.bookdetailtermstab.style_rules")}>
+          <div className="book-detail-overview-card-heading"><h3>{t("book_detail.bookdetailtermstab.style_rules")}</h3></div>
+          {styleFailed ? <p className="book-detail-terms-warning">{t("book_detail.bookdetailtermstab.the_style_guide_for_this")}</p> : null}
           <ol className="book-detail-terms-rule-list">
             {data.rules.map((rule, index) => (
               <li key={text(rule.id) || index}>
                 <p>{text(rule.rule)}</p>
-                {text(rule.example) ? <p className="book-detail-terms-meta">例：{text(rule.example)}</p> : null}
+                {text(rule.example) ? <p className="book-detail-terms-meta">{t("book_detail.terms.example", { v0: text(rule.example) })}</p> : null}
               </li>
             ))}
           </ol>

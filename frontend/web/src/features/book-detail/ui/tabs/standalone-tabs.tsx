@@ -4,11 +4,12 @@ import { Languages, ShieldCheck } from "lucide-react";
 import type { BookDetailTab } from "@/ui/book-detail/book-detail-tab.js";
 import { QualityPanel } from "../panels/overview/QualityPanel.jsx";
 import { BookDetailTermsTab } from "./BookDetailTermsTab.jsx";
+import { t } from "@/platform/i18n/index.js";
 
 export const qualityBookDetailTab: BookDetailTab = {
   id: "quality",
-  label: "质量",
-  title: "译文质量",
+  label: t("book_detail.standalone_tabs.quality"),
+  title: t("book_detail.qualitypanel.translation_quality"),
   Icon: ShieldCheck,
   order: 40,
   lazy: true,
@@ -25,8 +26,8 @@ export const qualityBookDetailTab: BookDetailTab = {
 
 export const termsBookDetailTab: BookDetailTab = {
   id: "terms",
-  label: "术语",
-  title: "术语与风格",
+  label: t("book_detail.quality_model.terminology"),
+  title: t("book_detail.standalone_tabs.terms_and_style"),
   Icon: Languages,
   order: 50,
   lazy: true,

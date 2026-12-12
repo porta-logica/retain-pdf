@@ -14,6 +14,7 @@ import { API_PREFIX } from "@/platform/config/api-constants.js";
 import type { DocumentJobSummary } from "@/platform/contracts/library-payloads.js";
 import type { JobResumePlan } from "../domain/job-resume-model.js";
 import { submittedJobFromResume, type ResumeReceipt } from "./resume-receipt.js";
+import { t } from "@/platform/i18n/index.js";
 
 const RESUMABLE_STATUSES: readonly string[] = ["failed", "error", "timeout", "dead", "cancelled", "canceled"];
 
@@ -99,7 +100,7 @@ export function useBookDetailResume({
       }
       return receipt;
     } catch (cause) {
-      setError(describeActionError(cause, "提交失败，请稍后再试。"));
+      setError(describeActionError(cause, t("book_detail.use_book_detail_resume.submission_failed_please_try_again")));
       return null;
     } finally {
       setPending(false);

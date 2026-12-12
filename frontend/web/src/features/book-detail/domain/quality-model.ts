@@ -7,6 +7,7 @@
 //   907 块是公式，真失败 3 块）。
 // - 排版里「缩了字」是正常的（框装不下就缩），只有溢出和缩得太小才算要看的。
 import type { QualitySummaryView } from "@/platform/api/index.js";
+import { t } from "@/platform/i18n/index.js";
 
 export type QualityListKind = "layout" | "escalated" | "untranslated" | "qa" | "revisions";
 
@@ -31,15 +32,15 @@ export type QualityModel = {
 };
 
 const CHECK_LABELS: Record<string, string> = {
-  numbers: "数字",
-  references: "图表与章节编号",
-  placeholders: "占位符",
-  terms: "术语",
-  annotations: "术语括注",
-  english_residue: "残留英文",
-  omission: "漏译",
-  punctuation: "标点",
-  layout_fit: "排版装不下",
+  numbers: t("book_detail.quality_model.numbers"),
+  references: t("book_detail.quality_model.figures_and_chapter_numbering"),
+  placeholders: t("book_detail.quality_model.placeholder"),
+  terms: t("book_detail.quality_model.terminology"),
+  annotations: t("book_detail.quality_model.glossary_annotations"),
+  english_residue: t("book_detail.quality_model.remaining_english_text"),
+  omission: t("book_detail.quality_model.omission_mistranslation"),
+  punctuation: t("book_detail.quality_model.punctuation"),
+  layout_fit: t("book_detail.quality_model.does_not_fit_the_layout"),
 };
 
 function n(value: unknown): number {
@@ -55,7 +56,7 @@ function pages(list: number[], max = 6): string {
   const sorted = [...new Set(list.filter((page) => n(page)))].sort((a, b) => a - b);
   if (!sorted.length) return "";
   const head = sorted.slice(0, max).join("、");
-  return sorted.length > max ? `第 ${head} 等 ${sorted.length} 页` : `第 ${head} 页`;
+  return sorted.length > max ? t("book_detail.quality_model.page_of", { v0: head, v1: sorted.length }) : t("book_detail.quality_model.page", { v0: head });
 }
 
 export function qualityModel(summary: QualitySummaryView | null | undefined): QualityModel {
@@ -66,13 +67,13 @@ export function qualityModel(summary: QualitySummaryView | null | undefined): Qu
   const prep = summary.preparation;
   if (prep?.problems?.includes("term_base_incomplete") && prep.term_base) {
     const failed = prep.term_base.failed_batch_ids?.length || 0;
-    warnings.push(`术语表不完整：${prep.term_base.batch_count} 批里有 ${failed} 批没抽出来，那部分术语没统一。重新翻译会补上。`);
+    warnings.push(t("book_detail.quality_model.glossary_incomplete_terms_are_included", { v0: prep.term_base.batch_count, v1: failed }));
   }
   if (prep?.problems?.includes("style_guide_fallback")) {
-    warnings.push("这本书的风格指南没生成成功，翻译时用的是通用规则。重新翻译会重做。");
+    warnings.push(t("book_detail.quality_model.the_style_guide_for_this"));
   }
   const failed = n(summary.untranslated?.failed);
-  if (failed) warnings.push(`${failed} 块翻译失败，保留了原文。`);
+  if (failed) warnings.push(t("book_detail.quality_model.translation_failed_for_this_section", { v0: failed }));
 
   const rows: QualityRow[] = [];
   let attentionCount = failed;
@@ -85,16 +86,16 @@ export function qualityModel(summary: QualitySummaryView | null | undefined): Qu
     attentionCount += critical + major;
     rows.push({
       key: "qa",
-      label: "自动检查",
-      value: critical + major ? `${critical + major} 处要看` : "没有要看的问题",
-      detail: [critical ? `严重 ${critical}` : "", major ? `一般 ${major}` : "", minor ? `轻微 ${minor}（多是格式细节）` : ""]
+      label: t("book_detail.quality_model.automatic_check"),
+      value: critical + major ? t("book_detail.quality_model.to_review", { v0: critical + major }) : t("book_detail.quality_model.there_are_no_questions_to"),
+      detail: [critical ? t("book_detail.quality_model.severe", { v0: critical }) : "", major ? t("book_detail.quality_model.generally", { v0: major }) : "", minor ? t("book_detail.quality_model.minor_often_related_to_formatting", { v0: minor }) : ""]
         .filter(Boolean).join(" · "),
       tone: critical + major ? "warn" : "ok",
       breakdown: Object.entries(qa.by_check || {})
         .filter(([, count]) => n(count))
         .sort((a, b) => n(b[1]) - n(a[1]))
         .map(([check, count]) => ({ label: CHECK_LABELS[check] || check, value: n(count) })),
-      ...(critical + major ? { lists: [{ kind: "qa" as const, label: "看要处理的问题" }] } : {}),
+      ...(critical + major ? { lists: [{ kind: "qa" as const, label: t("book_detail.quality_model.it_depends_on_the_problem") }] } : {}),
     });
   }
 
@@ -106,14 +107,14 @@ export function qualityModel(summary: QualitySummaryView | null | undefined): Qu
     attentionCount += escalated;
     rows.push({
       key: "refine",
-      label: "精修",
-      value: before ? `问题 ${before} → ${after}${before > after ? `（少了 ${percent((before - after) / before)}）` : ""}` : `改了 ${n(refine.applied)} 处`,
-      detail: [`采纳 ${n(refine.applied)}`, `没采纳 ${n(refine.rejected)}`, n(refine.skipped) ? `跳过 ${n(refine.skipped)}` : "", escalated ? `留给你确认 ${escalated}` : ""]
+      label: t("book_detail.quality_model.carefully_edited"),
+      value: before ? t("book_detail.quality_model.problems_before_after", { v0: before, v1: after }) + (before > after ? t("book_detail.quality_model.reduced_by", { v0: percent((before - after) / before) }) : "") : t("book_detail.quality_model.changed_places", { v0: n(refine.applied) }),
+      detail: [t("book_detail.quality_model.adopt", { v0: n(refine.applied) }), t("book_detail.quality_model.not_adopted", { v0: n(refine.rejected) }), n(refine.skipped) ? t("book_detail.quality_model.skip", { v0: n(refine.skipped) }) : "", escalated ? t("book_detail.quality_model.please_confirm", { v0: escalated }) : ""]
         .filter(Boolean).join(" · "),
       tone: escalated ? "warn" : "ok",
       lists: [
-        ...(n(refine.applied) ? [{ kind: "revisions" as const, label: "看改了哪些" }] : []),
-        ...(escalated ? [{ kind: "escalated" as const, label: "看留给你确认的" }] : []),
+        ...(n(refine.applied) ? [{ kind: "revisions" as const, label: t("book_detail.quality_model.see_what_has_been_changed") }] : []),
+        ...(escalated ? [{ kind: "escalated" as const, label: t("book_detail.quality_model.please_refer_to_what_has") }] : []),
       ],
     });
   }
@@ -125,19 +126,19 @@ export function qualityModel(summary: QualitySummaryView | null | undefined): Qu
     const mathFailed = n(layout.math_failed);
     attentionCount += overflow + small + mathFailed;
     const parts = [
-      overflow ? `${overflow} 块溢出（${pages(layout.overflow_pages)}）` : "",
-      small ? `${small} 块字缩得太小（不到 ${percent(n(layout.small_scale_threshold) || 0.75)}）` : "",
-      mathFailed ? `${mathFailed} 个公式没排出来` : "",
+      overflow ? t("book_detail.quality_model.buffer_overflow", { v0: overflow, v1: pages(layout.overflow_pages) }) : "",
+      small ? t("book_detail.quality_model.the_block_characters_are_too", { v0: small, v1: percent(n(layout.small_scale_threshold) || 0.75) }) : "",
+      mathFailed ? t("book_detail.quality_model.formulas_could_not_be_rendered", { v0: mathFailed }) : "",
     ].filter(Boolean);
     rows.push({
       key: "layout",
-      label: "排版",
-      value: parts.length ? `${overflow + small + mathFailed} 处要看` : "都装得下",
+      label: t("book_detail.quality_model.layout"),
+      value: parts.length ? t("book_detail.quality_model.to_review", { v0: overflow + small + mathFailed }) : t("book_detail.quality_model.everything_fits"),
       detail: parts.length
-        ? `${parts.join(" · ")}；最小缩到 ${percent(n(layout.min_scale))}、${n(layout.min_final_font_size)}pt`
-        : `${n(layout.shrunk_blocks)} 块缩了字号以装进原位置，都在正常范围`,
+        ? t("book_detail.quality_model.minimum_size_scaling_down_to", { v0: parts.join(" · "), v1: percent(n(layout.min_scale)), v2: n(layout.min_final_font_size) })
+        : t("book_detail.quality_model.the_font_size_was_reduced", { v0: n(layout.shrunk_blocks) }),
       tone: parts.length ? "warn" : "ok",
-      ...(overflow + small ? { lists: [{ kind: "layout" as const, label: "看排不下的块" }] } : {}),
+      ...(overflow + small ? { lists: [{ kind: "layout" as const, label: t("book_detail.quality_model.check_the_blocks_that_cannot") }] } : {}),
     });
   }
 
@@ -146,11 +147,11 @@ export function qualityModel(summary: QualitySummaryView | null | undefined): Qu
     const kept = n(untranslated.formula) + n(untranslated.model_kept);
     rows.push({
       key: "untranslated",
-      label: "漏翻",
-      value: failed ? `${failed} 块没翻成` : "没有",
-      detail: kept ? `另有 ${kept} 块按原样保留（公式、编号、链接等，不需要翻）` : "",
+      label: t("book_detail.quality_model.untranslated"),
+      value: failed ? t("book_detail.quality_model.the_block_was_not_flipped", { v0: failed }) : t("book_detail.quality_model.there_is_none"),
+      detail: kept ? t("book_detail.quality_model.in_addition_blocks_will_be", { v0: kept }) : "",
       tone: failed ? "warn" : "ok",
-      ...(failed ? { lists: [{ kind: "untranslated" as const, label: "看没翻成的块" }] } : {}),
+      ...(failed ? { lists: [{ kind: "untranslated" as const, label: t("book_detail.quality_model.see_the_pieces_that_haven") }] } : {}),
     });
   }
 

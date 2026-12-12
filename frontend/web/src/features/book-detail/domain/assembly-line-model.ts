@@ -9,13 +9,14 @@
 import type { LibraryCardItem } from "@/platform/contracts/library-payloads.js";
 import { translationProcessModel } from "./translation-process-model.js";
 import { countFromProgress } from "./progress-value.js";
+import { t } from "@/platform/i18n/index.js";
 
 export const STATIONS = [
-  { key: "prepare", label: "文档准备" },
-  { key: "ocr", label: "OCR 识别" },
-  { key: "translate", label: "文本翻译" },
-  { key: "render", label: "版面重建" },
-  { key: "done", label: "完成" },
+  { key: "prepare", label: t("book_detail.assembly_line_model.document_preparation") },
+  { key: "ocr", label: t("book_detail.assembly_line_model.ocr_recognition") },
+  { key: "translate", label: t("book_detail.assembly_line_model.text_translation") },
+  { key: "render", label: t("book_detail.assembly_line_model.page_layout_reconstruction") },
+  { key: "done", label: t("book_detail.assembly_line_model.completed") },
 ] as const;
 
 export type StationKey = (typeof STATIONS)[number]["key"];
@@ -98,12 +99,12 @@ export function stationTimes(
 /** 「42 秒」「3 分 5 秒」「1 小时 2 分」。不到 1 秒算 1 秒以内。 */
 export function formatElapsed(ms: number): string {
   const seconds = Math.round(Math.max(0, ms) / 1000);
-  if (seconds < 1) return "不到 1 秒";
-  if (seconds < 60) return `${seconds} 秒`;
+  if (seconds < 1) return t("book_detail.assembly_line_model.less_than_1_second");
+  if (seconds < 60) return t("book_detail.assembly_line_model.seconds", { v0: seconds });
   const minutes = Math.floor(seconds / 60);
-  if (minutes < 60) return seconds % 60 ? `${minutes} 分 ${seconds % 60} 秒` : `${minutes} 分`;
+  if (minutes < 60) return seconds % 60 ? t("book_detail.assembly_line_model.minutes_seconds", { v0: minutes, v1: seconds % 60 }) : t("book_detail.assembly_line_model.points", { v0: minutes });
   const hours = Math.floor(minutes / 60);
-  return minutes % 60 ? `${hours} 小时 ${minutes % 60} 分` : `${hours} 小时`;
+  return minutes % 60 ? t("book_detail.assembly_line_model.hours_minutes", { v0: hours, v1: minutes % 60 }) : t("book_detail.assembly_line_model.hours", { v0: hours });
 }
 
 /** 1:28、2:51、1:02:03 —— 画面上的短写法，比「1 分 28 秒」短（HUD 和流水线各站的小标签用）。 */

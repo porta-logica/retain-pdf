@@ -34,6 +34,7 @@ export {
   selectLatestDocumentJob,
   upsertDocumentJob,
 } from "../domain/document-jobs-model.js";
+import { t } from "@/platform/i18n/index.js";
 
 type RuntimeJobStore = {
   getSnapshot: () => RuntimeJobState;
@@ -131,7 +132,7 @@ export function useDocumentJobs({
       return next;
     } catch (cause) {
       if (generation === generationRef.current) {
-        setError(`${(cause as { message?: string } | null)?.message || cause || "读取任务状态失败"}`);
+        setError(`${(cause as { message?: string } | null)?.message || cause || t("book_detail.document_jobs.load_status_failed")}`);
         setLoadedDocumentId(documentId);
       }
       return [];

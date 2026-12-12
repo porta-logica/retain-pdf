@@ -1,6 +1,5 @@
 // BookDetailDialog —— 容器：组合 hooks + shell/tabs。
 // 业务状态见 use-book-detail-*.js；UI 见 shell / tabs / panels。
-
 import { useContext, useEffect, useState } from "react";
 import { createBookDetailCaches } from "../domain/book-detail-caches.js";
 import {
@@ -52,6 +51,7 @@ import { buildProcessingTabProps } from "./processing-tab-props.js";
 import { useBookDetailTab } from "./use-book-detail-tab.js";
 import { useBookDetailArtifactCenter } from "./use-book-detail-artifact-center.js";
 import { useStoreSnapshot } from "@/ui/hooks/use-store.js";
+import { t } from "@/platform/i18n/index.js";
 
 export type BookDetailDialogProps = {
   /** 别的功能登记的页签（装配层 app/home/shell/book-detail-tabs.ts 列表），和书籍详情自己的页签按 order 排在一起。 */
@@ -160,9 +160,9 @@ export function BookDetailDialog({ extraTabs = [] }: BookDetailDialogProps = {})
     onCancelled: () => documentJobs.refresh(),
   });
   const latestTranslation = documentJobs.latestTranslation;
-  const overviewOcrStatus = documentJobPresentation(documentJobs.ocrStatusJob, "尚未执行");
+  const overviewOcrStatus = documentJobPresentation(documentJobs.ocrStatusJob, t("book_detail.bookdetaildialog.not_yet_executed"));
   const translationActive = isDocumentJobActive(latestTranslation);
-  const translationStatus = documentJobPresentation(latestTranslation, "尚未翻译");
+  const translationStatus = documentJobPresentation(latestTranslation, t("book_detail.bookdetaildialog.not_yet_translated"));
   const translationSucceeded = `${latestTranslation?.status || ""}`.toLowerCase() === "succeeded";
   const stageActionState = useBookDetailStageActions({
     open: open && processingSeen,
@@ -229,7 +229,7 @@ export function BookDetailDialog({ extraTabs = [] }: BookDetailDialogProps = {})
       open={open}
       onOpenChange={handleOpenChange}
       onCloseAutoFocus={onCloseAutoFocus}
-      title={`${docState.doc?.title || item.title || "文档"}`}
+      title={`${docState.doc?.title || item.title || t("book_detail.dialog.document")}`}
       left={(
         <CoverActionsPanel
           coverUrl={coverUrl}
@@ -277,7 +277,7 @@ export function BookDetailDialog({ extraTabs = [] }: BookDetailDialogProps = {})
           // extraTabs 是别的功能登记的。页签外壳按 order 排（见 ui/book-detail/book-detail-tab.ts）。
           tabs={[
             {
-              id: "overview", label: "概览", title: "文档概览", Icon: BookIcon, order: 10,
+              id: "overview", label: t("book_detail.bookdetaildialog.overview"), title: t("book_detail.bookdetaildialog.document_overview"), Icon: BookIcon, order: 10,
               render: ({ selectTab }) => (
                 <BookDetailOverviewTab
                   pageCount={docState.pageCount}
@@ -321,7 +321,7 @@ export function BookDetailDialog({ extraTabs = [] }: BookDetailDialogProps = {})
               ),
             },
             {
-              id: "processing", label: "进度", title: "文档进度", Icon: ProcessingIcon, order: 20,
+              id: "processing", label: t("book_detail.bookdetaildialog.progress"), title: t("book_detail.bookdetaildialog.document_progress"), Icon: ProcessingIcon, order: 20,
               render: ({ activeTab }) => (
                 <ProcessingTabWithUsage
                   documentId={documentId}
@@ -356,7 +356,7 @@ export function BookDetailDialog({ extraTabs = [] }: BookDetailDialogProps = {})
               ),
             },
             {
-              id: "artifacts", label: "文件", title: "文件与产物", Icon: FileIcon, order: 30,
+              id: "artifacts", label: t("book_detail.bookdetaildialog.file"), title: t("book_detail.bookdetaildialog.files_and_artifacts"), Icon: FileIcon, order: 30,
               render: () => (
                 <BookDetailArtifactsTab
                   onOpenSource={openSource}
@@ -368,7 +368,7 @@ export function BookDetailDialog({ extraTabs = [] }: BookDetailDialogProps = {})
             qualityBookDetailTab,
             termsBookDetailTab,
             {
-              id: "history", label: "历史", title: "任务记录", Icon: Clock3, order: 60, lazy: true,
+              id: "history", label: t("book_detail.bookdetaildialog.history"), title: t("book_detail.bookdetaildialog.job_records"), Icon: Clock3, order: 60, lazy: true,
               render: () => <BookDetailHistoryTab coverage={coverage} addedAt={docState.doc?.added_at} />,
             },
             ...extraTabs,

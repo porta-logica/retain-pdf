@@ -1,3 +1,4 @@
+import { t } from "@/platform/i18n/index.js";
 // 混合页码（`1-5, 8, 12-14`）的解析和压缩：书详情「指定页码」的输入框和翻译覆盖的页码摘要用。
 // 以前放在 features/library/domain/translation-ocr-reuse.ts，但书架自己不用，只有书详情用，挪到这里。
 
@@ -23,9 +24,9 @@ export function parsePageSelection(raw: string, pageCount: number): PageSelectio
     .replace(/[，、；;]/g, ",")
     .replace(/[~～—–]/g, "-")
     .trim();
-  if (!text) return fail("请填写要翻译的页码，比如 1-5, 8, 12-14");
+  if (!text) return fail(t("book_detail.page_selection.please_specify_the_page_numbers"));
   if (!Number.isInteger(pageCount) || pageCount < 1) {
-    return fail("还不知道这本书有几页，稍后再试");
+    return fail(t("book_detail.page_selection.i_m_not_yet_sure"));
   }
   const pages = new Set<number>();
   for (const rawPart of text.split(/[,\s]+/)) {
@@ -37,24 +38,24 @@ export function parsePageSelection(raw: string, pageCount: number): PageSelectio
       const start = Number(range[1]);
       const end = Number(range[2]);
       if (start > end) {
-        return fail(`「${part}」起止颠倒了，应写成 ${end}-${start}`);
+        return fail(t("book_detail.page_selection.has_start_and_end_reversed", { v0: part, v1: end, v2: start }));
       }
       if (start < 1 || end > pageCount) {
-        return fail(`「${part}」超出范围，这本书共 ${pageCount} 页`);
+        return fail(t("book_detail.page_selection.is_out_of_scope_this", { v0: part, v1: pageCount }));
       }
       for (let page = start; page <= end; page += 1) pages.add(page);
     } else if (single) {
       const page = Number(single[1]);
       if (page < 1 || page > pageCount) {
-        return fail(`第 ${page} 页不存在，这本书共 ${pageCount} 页`);
+        return fail(t("book_detail.page_selection.page_does_not_exist_this", { v0: page, v1: pageCount }));
       }
       pages.add(page);
     } else {
-      return fail(`看不懂「${part}」—— 页码写成 3 或 3-7，用逗号分开`);
+      return fail(t("book_detail.page_selection.unable_to_understand_the_page", { v0: part }));
     }
   }
   const sorted = [...pages].sort((a, b) => a - b);
-  if (sorted.length === 0) return fail("请填写要翻译的页码，比如 1-5, 8, 12-14");
+  if (sorted.length === 0) return fail(t("book_detail.page_selection.please_specify_the_page_numbers"));
   return { ok: true, pages: sorted, spec: compactPageSpec(sorted), error: "" };
 }
 

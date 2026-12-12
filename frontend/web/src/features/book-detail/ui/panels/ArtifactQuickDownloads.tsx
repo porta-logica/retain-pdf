@@ -41,13 +41,14 @@ import {
   writeWordExportDpi,
   WORD_EXPORT_DPI_OPTIONS,
 } from "../../domain/word-export-settings.js";
+import { t } from "@/platform/i18n/index.js";
 
 const DOWNLOADS = [
-  { id: "source", label: "原始 PDF", short: "原文", Icon: FileDown },
+  { id: "source", label: t("book_detail.artifact_center_sections.original_pdf"), short: t("book_detail.artifactquickdownloads.original"), Icon: FileDown },
   { id: "markdown", label: "Markdown", short: "MD", Icon: SquareM },
-  { id: "translated", label: "翻译 PDF", short: "译文", Icon: Languages },
-  { id: "comparison", label: "对照 PDF", short: "对照", Icon: Columns2 },
-  { id: "word", label: "Word 排版稿", short: "Word", Icon: FileType2 },
+  { id: "translated", label: t("book_detail.artifactquickdownloads.translate_pdf"), short: t("book_detail.artifactquickdownloads.translation"), Icon: Languages },
+  { id: "comparison", label: t("book_detail.artifact_classification.compare_with_pdf"), short: t("book_detail.artifactquickdownloads.comparison"), Icon: Columns2 },
+  { id: "word", label: t("book_detail.artifact_classification.word_layout_draft"), short: "Word", Icon: FileType2 },
 ] satisfies Array<{
   id: ArtifactQuickDownloadId;
   label: string;
@@ -94,15 +95,15 @@ export function ArtifactQuickDownloads({
   }, [dpi, onDownload, onDownloadMarkdown, items.translated?.jobId]);
 
   return (
-    <section className="book-detail-quick-downloads" aria-label="常用文件下载">
+    <section className="book-detail-quick-downloads" aria-label={t("book_detail.artifactquickdownloads.commonly_used_file_downloads")}>
       <header>
         <PackageOpen aria-hidden="true" />
-        <span>文件下载</span>
-        {loading ? <LoaderCircle className="book-detail-quick-downloads-loader" aria-label="正在读取产物" /> : null}
+        <span>{t("book_detail.artifactquickdownloads.file_download")}</span>
+        {loading ? <LoaderCircle className="book-detail-quick-downloads-loader" aria-label={t("book_detail.artifactquickdownloads.reading_artifact")} /> : null}
         <IconButton
           id="book-detail-download-settings-btn"
           size="sm"
-          label="导出设置"
+          label={t("book_detail.artifactquickdownloads.export_settings")}
           className="book-detail-quick-downloads-settings"
           onClick={() => setSettingsOpen(true)}
         >
@@ -114,7 +115,7 @@ export function ArtifactQuickDownloads({
           {DOWNLOADS.map(({ id, label, short, Icon }) => {
             const item = items[id];
             const downloading = Boolean(item && downloadingId === item.id);
-            const unavailableLabel = loading ? `正在读取${label}` : `${label}尚未生成`;
+            const unavailableLabel = loading ? t("book_detail.artifactquickdownloads.reading", { v0: label }) : t("book_detail.artifactquickdownloads.not_yet_generated", { v0: label });
             return (
               <Tooltip key={id}>
                 <TooltipTrigger asChild>
@@ -125,7 +126,7 @@ export function ArtifactQuickDownloads({
                       className="book-detail-quick-download-btn"
                       disabled={!item || Boolean(downloadingId)}
                       data-available={item ? "true" : "false"}
-                      aria-label={item ? `下载${label}` : unavailableLabel}
+                      aria-label={item ? t("book_detail.artifactquickdownloads.download", { v0: label }) : unavailableLabel}
                       aria-busy={downloading || undefined}
                       onClick={() => item && download(id, item)}
                     >
@@ -137,7 +138,7 @@ export function ArtifactQuickDownloads({
                   </span>
                 </TooltipTrigger>
                 <TooltipContent side="top" sideOffset={7}>
-                  {item ? `下载${label}` : unavailableLabel}
+                  {item ? t("book_detail.artifactquickdownloads.download", { v0: label }) : unavailableLabel}
                 </TooltipContent>
               </Tooltip>
             );
@@ -159,15 +160,15 @@ export function ArtifactQuickDownloads({
         >
           <DialogShell>
             <DialogHeader>
-              <DialogTitle>导出设置</DialogTitle>
+              <DialogTitle>{t("book_detail.artifactquickdownloads.export_settings")}</DialogTitle>
               <DialogCloseButton />
             </DialogHeader>
             <DialogBody>
               <DialogDescription>
-                Word 排版稿把每一页的原始扫描件作为背景图，再把译文按排版层算好的位置盖上去。
-                清晰度只影响背景图，不影响文字。
+                {t("book_detail.artifactquickdownloads.the_layout_process_uses_the")}
+                {t("book_detail.artifactquickdownloads.the_clarity_only_affects_the")}
               </DialogDescription>
-              <div className="book-detail-export-settings" role="radiogroup" aria-label="背景图清晰度">
+              <div className="book-detail-export-settings" role="radiogroup" aria-label={t("book_detail.artifactquickdownloads.background_image_clarity")}>
                 {WORD_EXPORT_DPI_OPTIONS.map((option) => (
                   <button
                     key={option.value}
@@ -186,7 +187,7 @@ export function ArtifactQuickDownloads({
             </DialogBody>
             <DialogFooter>
               <DialogClose asChild>
-                <Button variant="primary">完成</Button>
+                <Button variant="primary">{t("book_detail.assembly_line_model.completed")}</Button>
               </DialogClose>
             </DialogFooter>
           </DialogShell>

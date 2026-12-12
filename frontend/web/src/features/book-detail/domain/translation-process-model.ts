@@ -5,12 +5,13 @@ import type { LibraryCardItem } from "@/platform/contracts/library-payloads.js";
 import { translationUsesReusedOcr } from "@/features/library/domain.js";
 import { percentFromProgress } from "./progress-value.js";
 import { isActiveJobStatus } from "@retainpdf/domain/job";
+import { t } from "@/platform/i18n/index.js";
 
 const PROCESS_STAGES = [
   { key: "ocr", label: "OCR" },
-  { key: "translate", label: "翻译" },
-  { key: "render", label: "渲染" },
-  { key: "done", label: "完成" },
+  { key: "translate", label: t("book_detail.job_failure_model.translate") },
+  { key: "render", label: t("book_detail.job_failure_model.rendering") },
+  { key: "done", label: t("book_detail.assembly_line_model.completed") },
 ] as const;
 
 type ProcessStageKey = typeof PROCESS_STAGES[number]["key"];

@@ -3,6 +3,7 @@
 import { fetchJobData } from "@/platform/api/index.js";
 import { API_PREFIX } from "@/platform/config/api-constants.js";
 import type { QualityListKind } from "../domain/quality-model.js";
+import { t } from "@/platform/i18n/index.js";
 
 export type QualityListItem = {
   key: string;
@@ -27,7 +28,7 @@ export const QUALITY_LIST_LIMIT = 50;
 // 排版：缩到不到 75% 才算「缩得太小」（和质量摘要的阈值一致）。
 const SMALL_SCALE = 0.75;
 
-const LAYOUT_REASON = { overflow: "溢出", small: "字缩得太小" } as const;
+const LAYOUT_REASON = { overflow: t("book_detail.quality_list_loader.overflow"), small: t("book_detail.quality_list_loader.the_font_size_is_too") } as const;
 
 function text(value: unknown): string {
   return `${value ?? ""}`.trim();
@@ -45,16 +46,16 @@ function clip(value: unknown, max = 60): string {
 
 // 修订原因的前缀（refine[terminology,omission] …）翻成中文，后面的说明原样保留。
 const REASON_CATEGORY_LABELS: Record<string, string> = {
-  terminology: "术语",
-  mistranslation: "误译",
-  omission: "漏译",
-  addition: "多译",
-  number_unit: "数字与单位",
-  reference: "引用编号",
-  punctuation: "标点",
-  style: "文风",
-  fluency: "通顺",
-  formatting: "格式",
+  terminology: t("book_detail.quality_model.terminology"),
+  mistranslation: t("book_detail.quality_list_loader.misinterpretation"),
+  omission: t("book_detail.quality_model.omission_mistranslation"),
+  addition: t("book_detail.quality_list_loader.multiple_translations"),
+  number_unit: t("book_detail.quality_list_loader.numbers_and_units"),
+  reference: t("book_detail.quality_list_loader.reference_number"),
+  punctuation: t("book_detail.quality_model.punctuation"),
+  style: t("book_detail.quality_list_loader.writing_style"),
+  fluency: t("book_detail.quality_list_loader.smooth_and_fluent"),
+  formatting: t("book_detail.quality_list_loader.format"),
 };
 
 export function revisionReasonText(reason: unknown): string {
@@ -102,8 +103,8 @@ export function createQualityListLoader(fetchData: FetchJobData = fetchJobData):
         total: view.total,
         items: rowsOf(view).map((row, i) => ({
           ...base(row, i, "rev"),
-          title: revisionReasonText(row.reason) || "精修改写",
-          detail: `原：${clip(row.previous_text)}\n改：${clip(row.new_text)}`,
+          title: revisionReasonText(row.reason) || t("book_detail.quality_list_loader.proofreading_and_editing"),
+          detail: t("book_detail.quality_list_loader.before_nafter", { v0: clip(row.previous_text), v1: clip(row.new_text) }),
         })),
       };
     }
@@ -116,8 +117,8 @@ export function createQualityListLoader(fetchData: FetchJobData = fetchJobData):
           const attempts = Array.isArray(row.attempts) ? row.attempts.map(text).filter(Boolean) : [];
           return {
             ...base(row, i, "esc"),
-            title: `${text(row.reason) || "留给你确认"}${categories.length ? `（${categories.join("、")}）` : ""}`,
-            ...(attempts.length ? { detail: `试过：${attempts.join("；")}` } : {}),
+            title: `${text(row.reason) || t("book_detail.quality_list_loader.left_to_confirm")}${categories.length ? t("book_detail.quality_list_loader.categories", { v0: categories.join(t("book_detail.common.list_separator")) }) : ""}`,
+            ...(attempts.length ? { detail: t("book_detail.quality_list_loader.tried", { v0: attempts.join("；") }) } : {}),
           };
         }),
       };
@@ -126,7 +127,7 @@ export function createQualityListLoader(fetchData: FetchJobData = fetchJobData):
       const view = await get(jobId, "translation_items", { filters: { final_status: "failed" }, sort: "page", limit: QUALITY_LIST_LIMIT });
       return {
         total: view.total,
-        items: rowsOf(view).map((row, i) => ({ ...base(row, i, "fail"), title: "翻译失败", detail: `原文：${clip(row.source_text)}` })),
+        items: rowsOf(view).map((row, i) => ({ ...base(row, i, "fail"), title: t("book_detail.quality_list_loader.translation_failed"), detail: t("book_detail.quality_list_loader.original", { v0: clip(row.source_text) }) })),
       };
     }
     // layout：溢出的全拿；缩得太小的没有现成筛选字段，按缩放比例从小到大取一页再挑。
@@ -137,14 +138,14 @@ export function createQualityListLoader(fetchData: FetchJobData = fetchJobData):
     const overflow = rowsOf(overflowView).map((row, i) => ({
       ...base(row, i, "of"),
       title: LAYOUT_REASON.overflow,
-      detail: `超出 ${num(row.overflow_pt).toFixed(1)}pt，字号 ${num(row.final_font_size)}pt`,
+      detail: t("book_detail.quality_list_loader.exceeding_pt_font_size_pt", { v0: num(row.overflow_pt).toFixed(1), v1: num(row.final_font_size) }),
     }));
     const small = rowsOf(smallestView)
       .filter((row) => row.overflow !== true && num(row.scale) > 0 && num(row.scale) < SMALL_SCALE)
       .map((row, i) => ({
         ...base(row, i, "sm"),
-        title: `${LAYOUT_REASON.small}（缩到 ${percent(num(row.scale))}）`,
-        detail: `字号 ${num(row.final_font_size)}pt`,
+        title: t("book_detail.quality_list_loader.zoom_to", { v0: LAYOUT_REASON.small, v1: percent(num(row.scale)) }),
+        detail: t("book_detail.quality_list_loader.font_size_pt", { v0: num(row.final_font_size) }),
       }));
     const items = [...overflow, ...small].sort((a, b) => a.page - b.page);
     return { total: overflowView.total + small.length, items };

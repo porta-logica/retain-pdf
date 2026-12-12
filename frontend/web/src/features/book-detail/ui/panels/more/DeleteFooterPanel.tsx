@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { Button, ConfirmDialog } from "@retainpdf/ui";
 import { Trash2 } from "lucide-react";
+import { t } from "@/platform/i18n/index.js";
 
 type DeleteFooterPanelProps = {
   busy?: string | boolean;
@@ -30,13 +31,13 @@ export function DeleteFooterPanel({
           onClick={() => setConfirmOpen(true)}
         >
           <Trash2 aria-hidden="true" />
-          删除这本书
+          {t("book_detail.deletefooterpanel.delete_this_book")}
         </Button>
         <ConfirmDialog
           id="book-detail-delete-confirm"
-          title="删除书籍"
-          description={bookName ? `确定删除「${bookName}」吗？关联的任务与文件将一并删除，无法恢复。` : "确定删除这本书吗？关联的任务与文件将一并删除，无法恢复。"}
-          confirmLabel="删除"
+          title={t("book_detail.deletefooterpanel.delete_books")}
+          description={bookName ? t("book_detail.deletefooterpanel.are_you_sure_you_want_2", { v0: bookName }) : t("book_detail.deletefooterpanel.are_you_sure_you_want")}
+          confirmLabel={t("book_detail.deletefooterpanel.delete")}
           tone="danger"
           level="nested"
           open={confirmOpen}

@@ -2,6 +2,7 @@
 // 设置里一条可用的连接都没有时不画（只能沿用原来的）。估价（约 ¥x–y）由调用方按选项给。
 import { Select } from "@retainpdf/ui";
 import type { RetranslateModelOption } from "../../../domain/retranslate-model.js";
+import { t } from "@/platform/i18n/index.js";
 
 export function RetranslateModelSelect({
   options,
@@ -24,8 +25,8 @@ export function RetranslateModelSelect({
     <Select
       id="book-detail-translation-model"
       size={size}
-      aria-label="重新翻译用的模型"
-      title="重新翻译用的模型（设置里存的连接）"
+      aria-label={t("book_detail.retranslatemodellist.retrained_translation_model")}
+      title={t("book_detail.retranslatemodelselect.the_model_used_for_re")}
       className="book-detail-translation-model"
       value={value}
       disabled={disabled}

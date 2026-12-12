@@ -2,6 +2,7 @@
 // 选了就把这条连接整套（地址、模型、key、协议、思考深度）放进 retry-stage 的 overrides.translation，
 // 后端用新的一套，不和原任务的拼（2026-11-19 后端确认）；不选 = 沿用原任务的。纯函数，单测直接覆盖。
 import { connectionValue, type TranslationConnection } from "@/platform/config/translation-connections.js";
+import { t } from "@/platform/i18n/index.js";
 
 // 连接编号、换成翻译字段这两步上传弹窗选模型也要用，放在 platform（2026-11-20 挪过去），这里照旧导出。
 export { connectionOverrides, connectionValue } from "@/platform/config/translation-connections.js";
@@ -18,12 +19,12 @@ export function retranslateModelOptions(
 ): RetranslateModelOption[] {
   const sameEndpoint = (a = "", b = "") => a.trim().replace(/\/+$/, "").toLowerCase() === b.trim().replace(/\/+$/, "").toLowerCase();
   return [
-    { value: KEEP_MODEL, label: "模型：沿用原来的", connection: null },
+    { value: KEEP_MODEL, label: t("book_detail.retranslate_model.model_we_will_continue_to"), connection: null },
     ...connections.map((connection) => {
       const inUse = Boolean(current.model) && connection.model === current.model && sameEndpoint(connection.baseUrl, current.baseUrl);
       return {
         value: connectionValue(connection),
-        label: `模型：${connection.label} · ${connection.model}${inUse ? "（原来用的）" : ""}`,
+        label: t("book_detail.retranslate_model.model", { v0: connection.label, v1: connection.model, v2: inUse ? t("book_detail.retranslate_model.in_use") : "" }),
         connection,
       };
     }),
@@ -48,6 +49,6 @@ export function estimateText(view: Estimate): string {
   if (!parts.length) return "";
   const low = parts.reduce((sum, part) => sum + Number(part?.low_cny || 0), 0);
   const high = parts.reduce((sum, part) => sum + Number(part?.high_cny || 0), 0);
-  const range = yuan(low) === yuan(high) ? `约 ¥${yuan(low)}` : `约 ¥${yuan(low)}–${yuan(high)}`;
-  return view.basis === "library_average" ? `${range}（按书库平均）` : range;
+  const range = yuan(low) === yuan(high) ? t("book_detail.retranslate_model.approximately_2", { v0: yuan(low) }) : t("book_detail.retranslate_model.approximately", { v0: yuan(low), v1: yuan(high) });
+  return view.basis === "library_average" ? t("book_detail.retranslate_model.library_average", { v0: range }) : range;
 }

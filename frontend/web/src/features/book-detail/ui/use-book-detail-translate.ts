@@ -9,6 +9,7 @@ import type {
   OcrDocumentPayload,
   TranslateDocumentPayload,
 } from "@/platform/contracts/library-payloads.js";
+import { t } from "@/platform/i18n/index.js";
 
 /**
  * @param {object} options
@@ -109,7 +110,7 @@ export function useBookDetailTranslate({
           }
           onTranslateStarted?.();
         },
-        "发起翻译失败",
+        t("book_detail.use_book_detail_translate.translation_failed"),
       );
     } catch {
       // 失败原因（含额度不够的原话）已由 withBusy -> setError 显示在翻译表单和概览里；

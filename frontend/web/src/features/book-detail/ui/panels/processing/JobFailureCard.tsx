@@ -32,6 +32,7 @@ import {
   failureDiagnosticText,
   failureSubtitle,
 } from "../../../domain/job-failure-model.js";
+import { t } from "@/platform/i18n/index.js";
 
 export type JobFailureCardProps = {
   failure?: JobFailureBrief | null;
@@ -94,10 +95,10 @@ export function JobFailureCard({
     setLoadingDetail(true);
     setDetailError("");
     try {
-      setDetail((await loadDetail(jobId)) || "（服务端没有返回更多信息）");
+      setDetail((await loadDetail(jobId)) || t("book_detail.jobfailurecard.the_server_did_not_return"));
     } catch (cause) {
       // 取不到完整错误不该让这一块垮掉 —— 上面那份简报本身就有用。
-      setDetailError(cause instanceof Error ? cause.message : "读取完整错误失败");
+      setDetailError(cause instanceof Error ? cause.message : t("book_detail.jobfailurecard.failed_to_read_the_complete"));
     } finally {
       setLoadingDetail(false);
     }
@@ -112,13 +113,13 @@ export function JobFailureCard({
   }, [detail, failure, jobId, loadFacts]);
 
   return (
-    <section className="book-detail-failure-card" data-job-failure="true" aria-label="失败诊断">
+    <section className="book-detail-failure-card" data-job-failure="true" aria-label={t("book_detail.jobfailurecard.failed_diagnosis")}>
       <header className="book-detail-failure-head">
         <TriangleAlert className="book-detail-failure-icon" aria-hidden="true" />
         <h4>{advice.title}</h4>
         <span className="book-detail-failure-tools">
           {action}
-          <IconButton size="sm" label={copied ? "已复制" : "复制诊断信息"} onClick={() => void copy()}>
+          <IconButton size="sm" label={copied ? t("book_detail.coveractionspanel.copied") : t("book_detail.jobfailurecard.copy_diagnostic_information")} onClick={() => void copy()}>
             {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
           </IconButton>
         </span>
@@ -130,7 +131,7 @@ export function JobFailureCard({
         ) : null}
         <span className="book-detail-failure-chip" data-failure-chip="retry" data-retry-helps={advice.retryLikelyHelps ? "true" : "false"}>
           {advice.retryLikelyHelps ? <RotateCcw aria-hidden="true" /> : <Ban aria-hidden="true" />}
-          {advice.retryLikelyHelps ? "重试多半有用" : "重试解决不了"}
+          {advice.retryLikelyHelps ? t("book_detail.jobfailurecard.retrying_often_works") : t("book_detail.jobfailurecard.retrying_will_not_solve_the")}
         </span>
       </p>
 
@@ -168,7 +169,7 @@ export function JobFailureCard({
       {loadDetail && jobId && !expanded ? (
         <Button variant="ghost" size="sm" className="book-detail-failure-expand" disabled={loadingDetail} onClick={() => void expand()}>
           {loadingDetail ? <LoaderCircle className="animate-spin" aria-hidden="true" /> : <ChevronDown aria-hidden="true" />}
-          {loadingDetail ? "读取中…" : "完整错误"}
+          {loadingDetail ? t("book_detail.jobfailurecard.reading") : t("book_detail.jobfailurecard.complete_error")}
         </Button>
       ) : null}
       {detailError ? (

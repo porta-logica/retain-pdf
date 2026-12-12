@@ -11,6 +11,7 @@ import { useMemo } from "react";
 import { Input } from "@retainpdf/ui";
 
 import { parsePageSelection } from "../../domain/page-selection.js";
+import { t } from "@/platform/i18n/index.js";
 
 export type PageSpecInputProps = {
   value: string;
@@ -21,7 +22,7 @@ export type PageSpecInputProps = {
   id?: string;
 };
 
-export function PageSpecInput({ value, pageCount, onChange, label = "页码", id }: PageSpecInputProps) {
+export function PageSpecInput({ value, pageCount, onChange, label = t("book_detail.pagespecinput.page_number"), id }: PageSpecInputProps) {
   const preview = useMemo(
     () => (pageCount ? parsePageSelection(value, pageCount) : null),
     [value, pageCount],
@@ -37,12 +38,12 @@ export function PageSpecInput({ value, pageCount, onChange, label = "页码", id
           value={value}
           aria-label={label}
           aria-invalid={preview ? !preview.ok : undefined}
-          placeholder="如 1-5, 8, 12-14"
+          placeholder={t("book_detail.pagespecinput.see_pages_1_5_8")}
           onChange={(event) => onChange(event.target.value)}
           className="w-44"
           data-page-spec-input="true"
         />
-        <span className="text-[11px] text-muted-foreground/70">/ {pageCount || "?"} 页</span>
+        <span className="text-[11px] text-muted-foreground/70">{t("book_detail.page_spec.of_pages", { v0: pageCount || "?" })}</span>
       </div>
       {preview ? (
         <span
@@ -50,7 +51,7 @@ export function PageSpecInput({ value, pageCount, onChange, label = "页码", id
           data-page-spec-preview={preview.ok ? "ok" : "error"}
           role={preview.ok ? undefined : "alert"}
         >
-          {preview.ok ? `共 ${preview.pages.length} 页` : preview.error}
+          {preview.ok ? t("book_detail.pagespecinput.pages", { v0: preview.pages.length }) : preview.error}
         </span>
       ) : null}
     </div>

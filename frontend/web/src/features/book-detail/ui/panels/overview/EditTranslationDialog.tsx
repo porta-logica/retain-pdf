@@ -29,6 +29,7 @@ import {
 } from "@/platform/api/index.js";
 import { API_PREFIX } from "@/platform/config/api-constants.js";
 import { editableTranslation, issueText, replayOutcome } from "../../../domain/translation-edit-model.js";
+import { t } from "@/platform/i18n/index.js";
 
 export type TranslationEditPorts = {
   load: (jobId: string, itemId: string) => Promise<{ item?: Record<string, unknown> } | null>;
@@ -99,7 +100,7 @@ export function EditTranslationDialog({
         setDraft(translated);
       })
       .catch((cause: unknown) => {
-        if (!disposed) setStatus({ message: (cause as Error)?.message || "读取这段译文失败。", tone: "error" });
+        if (!disposed) setStatus({ message: (cause as Error)?.message || t("book_detail.edittranslationdialog.failed_to_read_the_following"), tone: "error" });
       })
       .finally(() => { if (!disposed) setLoading(false); });
     return () => { disposed = true; };
@@ -109,20 +110,20 @@ export function EditTranslationDialog({
 
   const replay = async () => {
     setBusy("replay");
-    setStatus({ message: "正在让模型重翻这一段（可能要一两分钟）…", tone: "pending" });
+    setStatus({ message: t("book_detail.edittranslationdialog.the_model_is_currently_re"), tone: "pending" });
     setIssues([]);
     try {
       const outcome = replayOutcome(await ports.replay(jobId, itemId) as Parameters<typeof replayOutcome>[0]);
       if (outcome.kind === "candidate") {
         setDraft(outcome.text);
-        setStatus({ message: "模型给的新译文已经填进框里，看看合不合适，可以再改，满意就保存。", tone: "valid" });
+        setStatus({ message: t("book_detail.edittranslationdialog.the_new_translation_provided_by"), tone: "valid" });
       } else if (outcome.kind === "keep_origin") {
-        setStatus({ message: "模型认为这一段应该保留原文，没有改编辑框。", tone: "valid" });
+        setStatus({ message: t("book_detail.edittranslationdialog.the_model_suggests_preserving_the"), tone: "valid" });
       } else {
         setStatus({ message: outcome.message, tone: "error" });
       }
     } catch (cause) {
-      setStatus({ message: (cause as Error)?.message || "重翻失败，请稍后再试。", tone: "error" });
+      setStatus({ message: (cause as Error)?.message || t("book_detail.edittranslationdialog.translation_failed_please_try_again"), tone: "error" });
     } finally {
       setBusy("");
     }
@@ -136,7 +137,7 @@ export function EditTranslationDialog({
       const result = await ports.revise(jobId, itemId, {
         translated_text: draft,
         source: "user",
-        reason: "在质量页手动修改",
+        reason: t("book_detail.edittranslationdialog.manually_modify_in_the_quality"),
         ...(expectedGeneration != null ? { expected_generation: expectedGeneration } : {}),
       }) as { generation?: number; changed?: boolean } | null;
       onSaved({
@@ -147,7 +148,7 @@ export function EditTranslationDialog({
       onClose();
     } catch (cause) {
       const error = cause as Error & { issues?: TranslationRevisionIssueView[] };
-      setStatus({ message: error?.message || "保存失败，请稍后再试。", tone: "error" });
+      setStatus({ message: error?.message || t("book_detail.edittranslationdialog.save_failed_please_try_again"), tone: "error" });
       setIssues((error?.issues || []).filter((issue) => issue?.severity !== "warning").map(issueText));
     } finally {
       setBusy("");
@@ -161,21 +162,21 @@ export function EditTranslationDialog({
       <DialogContent id="book-detail-edit-translation-dialog" level="nested" showCloseButton={false} size="wide">
         <DialogShell>
           <DialogHeader>
-            <DialogTitle>改这段译文</DialogTitle>
+            <DialogTitle>{t("book_detail.edittranslationdialog.please_revise_improve_this_translation")}</DialogTitle>
             <DialogCloseButton />
           </DialogHeader>
           <DialogBody>
             <DialogDescription>
-              第 {shown?.page || "?"} 页 · {shown?.problem || ""}。存好以后在质量页点「重新排版」，译文 PDF 才会更新。
+              {t("book_detail.edit_translation.page_problem_hint", { v0: shown?.page || "?", v1: shown?.problem || "" })}
             </DialogDescription>
-            {loading ? <p className="book-detail-edit-translation-note">正在读取这段译文…</p> : (
+            {loading ? <p className="book-detail-edit-translation-note">{t("book_detail.edittranslationdialog.reading_this_translation")}</p> : (
               <div className="book-detail-edit-translation-form">
-                <section aria-label="原文">
-                  <h4>原文</h4>
-                  <p className="book-detail-edit-translation-source" data-edit-translation-source="true">{source || "（没有原文）"}</p>
+                <section aria-label={t("book_detail.artifactquickdownloads.original")}>
+                  <h4>{t("book_detail.artifactquickdownloads.original")}</h4>
+                  <p className="book-detail-edit-translation-source" data-edit-translation-source="true">{source || t("book_detail.edittranslationdialog.no_original_text_available")}</p>
                 </section>
-                <section aria-label="译文">
-                  <h4>译文</h4>
+                <section aria-label={t("book_detail.artifactquickdownloads.translation")}>
+                  <h4>{t("book_detail.artifactquickdownloads.translation")}</h4>
                   <Textarea
                     id="book-detail-edit-translation-text"
                     rows={8}
@@ -183,7 +184,7 @@ export function EditTranslationDialog({
                     disabled={Boolean(busy)}
                     onChange={(event) => setDraft(event.target.value)}
                   />
-                  <p className="book-detail-edit-translation-note">公式按框里原来的写法保留，改坏了保存时会检查不过。</p>
+                  <p className="book-detail-edit-translation-note">{t("book_detail.edittranslationdialog.the_formulas_will_be_preserved")}</p>
                 </section>
               </div>
             )}
@@ -197,9 +198,9 @@ export function EditTranslationDialog({
           <DialogFooter>
             <Button variant="ghost" size="sm" id="book-detail-edit-translation-replay" disabled={loading || Boolean(busy)} pending={busy === "replay"} onClick={() => void replay()}>
               <Sparkles aria-hidden="true" />
-              重翻这一段
+              {t("book_detail.edittranslationdialog.please_re_translate_this_paragraph")}
             </Button>
-            <Button variant="ghost" size="sm" disabled={Boolean(busy)} onClick={onClose}>取消</Button>
+            <Button variant="ghost" size="sm" disabled={Boolean(busy)} onClick={onClose}>{t("book_detail.savetermsglossarydialog.cancel")}</Button>
             <Button
               variant="primary"
               size="sm"
@@ -208,7 +209,7 @@ export function EditTranslationDialog({
               pending={busy === "save"}
               onClick={() => void save()}
             >
-              保存
+              {t("book_detail.savetermsglossarydialog.save")}
             </Button>
           </DialogFooter>
         </DialogShell>

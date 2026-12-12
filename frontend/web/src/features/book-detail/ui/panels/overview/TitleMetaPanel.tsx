@@ -3,6 +3,7 @@
 
 import { Button, Field, Input } from "@retainpdf/ui";
 import { Check, X } from "lucide-react";
+import { t } from "@/platform/i18n/index.js";
 
 type TitleMetaPanelProps = {
   titleText: string;
@@ -21,7 +22,7 @@ export function TitleMetaPanel({
 }: TitleMetaPanelProps) {
   return (
     <div className="space-y-2.5">
-      <Field label="书名">
+      <Field label={t("book_detail.titlemetapanel.title")}>
         <Input
           id="book-detail-title-input"
           type="text"
@@ -30,12 +31,12 @@ export function TitleMetaPanel({
           onChange={(e) => onTitleChange(e.target.value)}
         />
       </Field>
-      <Field label="标签（逗号或顿号分隔）">
-        <Input type="text" placeholder="例如：化学、综述" />
+      <Field label={t("book_detail.titlemetapanel.tags_separated_by_commas_or")}>
+        <Input type="text" placeholder={t("book_detail.titlemetapanel.for_example_chemistry_review")} />
       </Field>
       <div className="flex justify-end gap-2">
         <Button variant="secondary" size="sm" disabled={busy === "meta"} onClick={onCancelEdit}>
-          <X aria-hidden="true" />取消
+          <X aria-hidden="true" />{t("book_detail.common.cancel")}
         </Button>
         <Button
           id="book-detail-save-btn"
@@ -44,7 +45,7 @@ export function TitleMetaPanel({
           onClick={onSave}
         >
           <Check aria-hidden="true" />
-          {busy === "meta" ? "保存中…" : "保存"}
+          {busy === "meta" ? t("book_detail.titlemetapanel.saving") : t("book_detail.savetermsglossarydialog.save")}
         </Button>
       </div>
     </div>

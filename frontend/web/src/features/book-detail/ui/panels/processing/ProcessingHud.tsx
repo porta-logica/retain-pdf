@@ -20,6 +20,7 @@ import {
 
 import type { ProcessingHudModel } from "../../tabs/processing-hud-model.js";
 import type { ProcessingHeaderTone } from "./ProcessingHeader.jsx";
+import { t } from "@/platform/i18n/index.js";
 
 function ToneIcon({ tone }: { tone: ProcessingHeaderTone }) {
   if (tone === "active") return <LoaderCircle className="animate-spin" aria-hidden="true" />;
@@ -60,14 +61,14 @@ export function ProcessingHud({
           </svg>
           <span className="book-detail-hud-ring-icon"><ToneIcon tone={tone} /></span>
         </span>
-        <span className="sr-only">{bootstrapping ? "正在读取" : gauge.title}</span>
+        <span className="sr-only">{bootstrapping ? t("book_detail.processinghud.reading") : gauge.title}</span>
         <span className="book-detail-hud-num" aria-hidden="true">{bootstrapping ? "…" : gauge.text}</span>
       </span>
 
       {ocrReuse && !bootstrapping ? (
-        <span className="book-detail-hud-item" data-ocr-reuse="true" title="复用已有 OCR">
+        <span className="book-detail-hud-item" data-ocr-reuse="true" title={t("book_detail.translation_coverage.reusing_existing_ocr_optical_character")}>
           <Recycle aria-hidden="true" />
-          <span className="sr-only">复用已有 OCR</span>
+          <span className="sr-only">{t("book_detail.translation_coverage.reusing_existing_ocr_optical_character")}</span>
         </span>
       ) : null}
 

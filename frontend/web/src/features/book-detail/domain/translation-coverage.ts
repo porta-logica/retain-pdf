@@ -9,6 +9,7 @@ import type {
   TranslationCoverageView,
 } from "@/platform/api/index.js";
 import { compactPageSpec } from "./page-selection.js";
+import { t } from "@/platform/i18n/index.js";
 
 /** 任务记录色块的深浅档位数：不同次翻译用墨色深浅区分（单色设计，不引入新颜色）。 */
 export const COVERAGE_SHADES = 4;
@@ -30,13 +31,13 @@ export type JobRow = {
   errorDetail: string;
 };
 
-const KIND_LABEL: Record<string, string> = { ocr: "OCR", book: "翻译", translate: "翻译", render: "重新排版" };
+const KIND_LABEL: Record<string, string> = { ocr: "OCR", book: t("book_detail.job_failure_model.translate"), translate: t("book_detail.job_failure_model.translate"), render: t("book_detail.translation_coverage.re_layout") };
 const STATUS: Record<string, [string, JobRow["statusTone"]]> = {
-  succeeded: ["完成", "done"],
-  running: ["进行中", "active"],
-  queued: ["排队中", "active"],
-  failed: ["失败", "failed"],
-  canceled: ["已取消", "idle"],
+  succeeded: [t("book_detail.assembly_line_model.completed"), "done"],
+  running: [t("book_detail.translation_coverage.in_progress"), "active"],
+  queued: [t("book_detail.translation_coverage.waiting_in_line"), "active"],
+  failed: [t("book_detail.translation_coverage.failure"), "failed"],
+  canceled: [t("book_detail.translation_coverage.cancelled"), "idle"],
 };
 
 /** 给参与合并的任务分墨色档位：最近的一次最深，往前依次变浅（超过档位数就循环）。 */
@@ -55,8 +56,8 @@ export function formatTime(iso: string | null | undefined, now: Date = new Date(
   if (!text || !Number.isFinite(ms)) return text;
   const date = new Date(ms);
   const pad = (value: number) => `${value}`.padStart(2, "0");
-  const label = `${date.getMonth() + 1}月${date.getDate()}日 ${pad(date.getHours())}:${pad(date.getMinutes())}`;
-  return date.getFullYear() === now.getFullYear() ? label : `${date.getFullYear()}年${label}`;
+  const label = t("book_detail.translation_coverage.text", { v0: date.getMonth() + 1, v1: date.getDate(), v2: pad(date.getHours()), v3: pad(date.getMinutes()) });
+  return date.getFullYear() === now.getFullYear() ? label : t("book_detail.translation_coverage.year", { v0: date.getFullYear(), v1: label });
 }
 
 /** 用时：「42 秒」「3 分 5 秒」「1 小时 2 分」。时间认不出返回空串。 */
@@ -65,41 +66,41 @@ export function formatDuration(startIso: string | null | undefined, endIso: stri
   const end = Date.parse(`${endIso || ""}`);
   if (!Number.isFinite(start) || !Number.isFinite(end) || end < start) return "";
   const seconds = Math.round((end - start) / 1000);
-  if (seconds < 60) return `${seconds} 秒`;
+  if (seconds < 60) return t("book_detail.assembly_line_model.seconds", { v0: seconds });
   const minutes = Math.floor(seconds / 60);
-  if (minutes < 60) return seconds % 60 ? `${minutes} 分 ${seconds % 60} 秒` : `${minutes} 分`;
+  if (minutes < 60) return seconds % 60 ? t("book_detail.assembly_line_model.minutes_seconds", { v0: minutes, v1: seconds % 60 }) : t("book_detail.assembly_line_model.points", { v0: minutes });
   const hours = Math.floor(minutes / 60);
-  return minutes % 60 ? `${hours} 小时 ${minutes % 60} 分` : `${hours} 小时`;
+  return minutes % 60 ? t("book_detail.assembly_line_model.hours_minutes", { v0: hours, v1: minutes % 60 }) : t("book_detail.assembly_line_model.hours", { v0: hours });
 }
 
 function pagesText(job: TranslationCoverageJob, pageCount: number): string {
   if (!job.pages.length) return "";
-  if (pageCount && job.pages.length >= pageCount) return `全部 ${pageCount} 页`;
-  return `第 ${compactPageSpec(job.pages).replace(/,/g, "、")} 页`;
+  if (pageCount && job.pages.length >= pageCount) return t("book_detail.translation_coverage.all_pages", { v0: pageCount });
+  return t("book_detail.quality_model.page", { v0: compactPageSpec(job.pages).replace(/,/g, "、") });
 }
 
 export function jobRows(view: TranslationCoverageView | null | undefined, now: Date = new Date()): JobRow[] {
   if (!view) return [];
   const shades = shadeByJob(view);
   return view.jobs.map((job) => {
-    const [statusLabel, statusTone] = STATUS[job.status] || [job.status || "未知", "idle"];
+    const [statusLabel, statusTone] = STATUS[job.status] || [job.status || t("book_detail.translation_coverage.unknown"), "idle"];
     const duration = job.status === "succeeded" ? formatDuration(job.created_at, job.finished_at) : "";
     const meta = [
       formatTime(job.created_at, now),
-      duration ? `用时 ${duration}` : "",
+      duration ? t("book_detail.translation_coverage.time_used", { v0: duration }) : "",
       job.model,
-      job.ocr_reused ? "复用 OCR" : "",
+      job.ocr_reused ? t("book_detail.translation_coverage.reusing_ocr") : "",
     ].filter(Boolean).join(" · ");
     const isTranslation = job.workflow !== "ocr";
     let suppliedText = "";
     if (isTranslation && job.status === "succeeded") {
       suppliedText = job.supplied_pages > 0
-        ? (job.supplied_pages < job.pages.length ? `采用 ${job.supplied_pages} 页（其余被之后的翻译替换）` : `采用 ${job.supplied_pages} 页`)
-        : "已被之后的翻译替换";
+        ? (job.supplied_pages < job.pages.length ? t("book_detail.translation_coverage.use_page_the_rest_of", { v0: job.supplied_pages }) : t("book_detail.translation_coverage.adopt_the_page", { v0: job.supplied_pages }))
+        : t("book_detail.translation_coverage.replaced_by_a_subsequent_translation");
     }
     return {
       jobId: job.job_id,
-      kind: KIND_LABEL[job.workflow] || job.workflow || "任务",
+      kind: KIND_LABEL[job.workflow] || job.workflow || t("book_detail.translation_coverage.job"),
       pagesText: pagesText(job, view.page_count),
       meta,
       statusLabel,
@@ -115,7 +116,7 @@ export function jobRows(view: TranslationCoverageView | null | undefined, now: D
 
 function keptOriginText(job: TranslationCoverageJob): string {
   const kept = Number(job.kept_origin_blocks || 0);
-  return job.status === "succeeded" && kept > 0 ? `${kept} 个内容块未能翻译` : "";
+  return job.status === "succeeded" && kept > 0 ? t("book_detail.translation_coverage.content_blocks_could_not_be", { v0: kept }) : "";
 }
 
 function errorDetailOf(job: TranslationCoverageJob): string {
@@ -135,7 +136,7 @@ function latestSucceeded(view: TranslationCoverageView, matches: (job: Translati
 
 /** 模型名；翻译 agent 跑的在前面写明（老后端没有 engine 字段，按现有流程算）。 */
 function modelText(job: TranslationCoverageJob): string {
-  return job.engine === "agent" ? ["翻译 agent", job.model].filter(Boolean).join(" · ") : job.model;
+  return job.engine === "agent" ? [t("book_detail.translation_coverage.translation_agent"), job.model].filter(Boolean).join(" · ") : job.model;
 }
 
 /** 这个任务有没有编辑部画面可看：翻译 agent 跑的（开翻前事件还没有，也要准备好轮询），或者已经有事件。 */
@@ -170,25 +171,25 @@ export function processingFacts(view: TranslationCoverageView | null | undefined
   const facts: string[] = [];
   if (view.page_count) {
     facts.push(view.translated_pages >= view.page_count
-      ? `已翻译全部 ${view.page_count} 页`
-      : `已翻译 ${view.translated_pages} / ${view.page_count} 页`);
+      ? t("book_detail.translation_coverage.all_pages_have_been_translated", { v0: view.page_count })
+      : t("book_detail.translation_coverage.translated_pages", { v0: view.translated_pages, v1: view.page_count }));
   }
   // 保留原文的块数不放在这一行：下面的提醒条和翻译站已经各说了一次。
-  if (view.contributing_jobs > 1) facts.push(`由 ${view.contributing_jobs} 次翻译拼成`);
+  if (view.contributing_jobs > 1) facts.push(t("book_detail.translation_coverage.composed_of_translations", { v0: view.contributing_jobs }));
   if (translation) {
-    facts.push(`最近 ${formatTime(translation.created_at, now)}`);
+    facts.push(t("book_detail.translation_coverage.recently", { v0: formatTime(translation.created_at, now) }));
     const duration = formatDuration(translation.created_at, translation.finished_at);
-    if (duration) facts.push(`用时 ${duration}`);
+    if (duration) facts.push(t("book_detail.translation_coverage.time_used", { v0: duration }));
     const model = modelText(translation);
     if (model) facts.push(model);
   }
 
   const stageMeta: ProcessingFacts["stageMeta"] = {};
   if (translation?.ocr_reused) {
-    stageMeta.ocr = "复用已有 OCR";
+    stageMeta.ocr = t("book_detail.translation_coverage.reusing_existing_ocr_optical_character");
   } else if (ocr) {
     const duration = formatDuration(ocr.created_at, ocr.finished_at);
-    stageMeta.ocr = [pagesText(ocr, view.page_count), duration ? `用时 ${duration}` : ""].filter(Boolean).join(" · ");
+    stageMeta.ocr = [pagesText(ocr, view.page_count), duration ? t("book_detail.translation_coverage.time_used", { v0: duration }) : ""].filter(Boolean).join(" · ");
   }
   // 翻译站不写用时：整本任务（workflow=book）的起止时间包含 OCR 和渲染，算成翻译用时会虚高。
   // 总用时放在顶部摘要里，写明是整次任务的。

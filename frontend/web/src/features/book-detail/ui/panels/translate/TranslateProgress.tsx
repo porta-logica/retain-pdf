@@ -12,6 +12,7 @@ import type { LibraryCardItem } from "@/platform/contracts/library-payloads.js";
 import { isLibraryOnlyItem } from "@/features/library/domain.js";
 import { isActiveJobStatus } from "@retainpdf/domain/job";
 import { useLibraryServices } from "@/features/library/index.js";
+import { t } from "@/platform/i18n/index.js";
 
 
 function resolveJobId(item: LibraryCardItem = {}) {
@@ -140,12 +141,12 @@ export function BookTranslateProgressPanel({
         <Button
           variant="primary"
           className="home-book-live-translation-entry"
-          title="在原 PDF 上逐页看译文，不用等全部完成"
+          title={t("book_detail.translateprogress.you_can_view_the_translation")}
           onClick={() => onOpenLiveReader(ownCardJobId || jobId)}
-          aria-label="在阅读器中查看实时译文"
+          aria-label={t("book_detail.translateprogress.view_the_real_time_translation")}
         >
           <Radio aria-hidden="true" />
-          实时译文
+          {t("book_detail.translateprogress.real_time_translation")}
         </Button>
       ) : null}
       <StatusCard

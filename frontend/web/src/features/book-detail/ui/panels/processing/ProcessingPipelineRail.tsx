@@ -35,14 +35,15 @@ import {
   type StationState,
 } from "../../../domain/assembly-line-model.js";
 import { AssemblyLineScene, STATION_ANCHORS } from "./AssemblyLineScene.jsx";
+import { t } from "@/platform/i18n/index.js";
 
 type StatusTone = { label?: string; tone?: string };
 
 const STEP_LABELS: Record<string, string> = {
-  done: "已完成",
-  active: "处理中",
-  failed: "失败",
-  cancelled: "已取消",
+  done: t("book_detail.processingpipelinerail.completed"),
+  active: t("book_detail.processingpipelinerail.processing"),
+  failed: t("book_detail.translation_coverage.failure"),
+  cancelled: t("book_detail.translation_coverage.cancelled"),
 };
 
 function toneOf(state: string): string {
@@ -137,14 +138,14 @@ export function ProcessingPipelineRail({
     (station) => station.state === "failed" || station.state === "cancelled",
   );
   const idleLabel: Partial<Record<StationKey, string>> = {
-    ocr: ocrStatus.label || "未执行",
-    translate: translationStatus.label || "未翻译",
+    ocr: ocrStatus.label || t("book_detail.processingpipelinerail.not_executed"),
+    translate: translationStatus.label || t("book_detail.processingpipelinerail.untranslated"),
   };
   const labelOf = (key: StationKey, state: StationState): string => {
-    if (loading) return "读取中…";
+    if (loading) return t("book_detail.jobfailurecard.reading");
     if (!hasTranslationJob && key !== "prepare" && key !== "done") return idleLabel[key] || "";
-    if (key === "prepare" && state === "active") return "排队中";
-    if (state === "pending") return anyActive ? "等待中" : jobEnded ? "未开始" : idleLabel[key] || "";
+    if (key === "prepare" && state === "active") return t("book_detail.translation_coverage.waiting_in_line");
+    if (state === "pending") return anyActive ? t("book_detail.processingpipelinerail.waiting") : jobEnded ? t("book_detail.processingpipelinerail.not_started") : idleLabel[key] || "";
     return STEP_LABELS[state] || "";
   };
   const metaOf = (key: StationKey): string => {
@@ -161,19 +162,19 @@ export function ProcessingPipelineRail({
   // 时间画成钟表 + 「1:28」；「已运行」「用时」「共」和「1 分 28 秒」的写法放在悬停和读屏里。
   const timeOf = (key: StationKey): { text: string; title: string } | null => {
     if (key === "done") {
-      return states.done === "done" && total !== null ? { text: clockText(total), title: `共用时 ${formatElapsed(total)}` } : null;
+      return states.done === "done" && total !== null ? { text: clockText(total), title: t("book_detail.processingpipelinerail.shared_time", { v0: formatElapsed(total) }) } : null;
     }
     const time = times[key];
     if (!time) return null;
     const full = formatElapsed(time.ms);
-    return { text: clockText(time.ms), title: time.running ? `已运行 ${full}` : `用时 ${full}` };
+    return { text: clockText(time.ms), title: time.running ? t("book_detail.processingpipelinerail.running_for", { v0: full }) : t("book_detail.translation_coverage.time_used", { v0: full }) };
   };
   const percent = model.progress;
 
   return (
     <section
       className="book-detail-pipeline"
-      aria-label="处理流程"
+      aria-label={t("book_detail.processingpipelinerail.processing_procedure")}
       data-translation-process="true"
       data-current-stage={model.currentStage}
       data-status={model.status}
@@ -181,9 +182,9 @@ export function ProcessingPipelineRail({
     >
       <div className="book-detail-line">
         <AssemblyLineScene states={states} running={jobActive} />
-        <ol className="book-detail-pipeline-track" aria-label="文档准备、OCR 识别、文本翻译、版面重建、完成">
+        <ol className="book-detail-pipeline-track" aria-label={t("book_detail.processingpipelinerail.document_preparation_ocr_recognition_text")}>
           {model.stations.map((station) => {
-            const label = station.key === "ocr" && model.ocrReused ? "OCR 复用" : station.label;
+            const label = station.key === "ocr" && model.ocrReused ? t("book_detail.processingpipelinerail.ocr_reuse") : station.label;
             const status = labelOf(station.key, station.state);
             const anchor = STATION_ANCHORS[station.key];
             const position = { "--line-left": `${anchor.left.toFixed(2)}%`, "--line-top": `${anchor.top.toFixed(2)}%` } as CSSProperties;
@@ -265,7 +266,7 @@ export function ProcessingPipelineRail({
         <div id="book-detail-station-panel" className="book-detail-station-panel" data-station-panel={opened}>
           <div className="book-detail-station-panel-head">
             <strong>{STATIONS.find((station) => station.key === opened)?.label}</strong>
-            <IconButton size="sm" label="收起" className="book-detail-station-panel-close" onClick={() => setOpenKey("")}>
+            <IconButton size="sm" label={t("book_detail.processingpipelinerail.collapse")} className="book-detail-station-panel-close" onClick={() => setOpenKey("")}>
               <X aria-hidden="true" />
             </IconButton>
           </div>

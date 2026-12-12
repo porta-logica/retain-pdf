@@ -13,6 +13,7 @@ import {
   resolveLibraryReadPresentation,
 } from "@/features/library/domain.js";
 import { isActiveJobStatus } from "@retainpdf/domain/job";
+import { t } from "@/platform/i18n/index.js";
 
 type StatusCardState = {
   status?: string;
@@ -22,15 +23,15 @@ type StatusCardState = {
 };
 
 function statusOf(item: LibraryCardItem) {
-  if (isLibraryOnlyItem(item)) return { label: "未翻译", tone: "muted" };
+  if (isLibraryOnlyItem(item)) return { label: t("book_detail.processingpipelinerail.untranslated"), tone: "muted" };
   if (isRecentJobActive(item)) return { label: recentJobStageLabel(item), tone: "active" };
   const status = `${item.status || ""}`.trim();
   if (status === "succeeded") {
     return isOcrOnlyItem(item)
-      ? { label: "OCR 完成", tone: "done" }
-      : { label: "已完成", tone: "done" };
+      ? { label: t("book_detail.use_book_detail_cover.ocr_completed"), tone: "done" }
+      : { label: t("book_detail.processingpipelinerail.completed"), tone: "done" };
   }
-  if (status === "failed") return { label: "失败", tone: "failed" };
+  if (status === "failed") return { label: t("book_detail.translation_coverage.failure"), tone: "failed" };
   return { label: recentJobStatusLabel(status), tone: "muted" };
 }
 

@@ -1,3 +1,4 @@
+import { t } from "@/platform/i18n/index.js";
 // 进度数值归一化：把后端可能给到的 null / "" / 字符串数字统一成 number | null。
 //
 // 关键点：Number(null) === 0、Number("") === 0，直接 Number() 会把「没有进度」
@@ -43,9 +44,9 @@ export function countFromProgress(progress: unknown): { current: number; total: 
 }
 
 const UNIT_LABELS: Record<string, string> = {
-  page: "页", pages: "页",
-  batch: "批", batches: "批",
-  block: "块", blocks: "块",
+  page: t("book_detail.progress_value.page"), pages: t("book_detail.progress_value.page"),
+  batch: t("book_detail.progress_value.batch"), batches: t("book_detail.progress_value.batch"),
+  block: t("book_detail.progress_value.block"), blocks: t("book_detail.progress_value.block"),
 };
 
 /** 进度的单位：「32/48」到底是页还是批。后端没给或认不出就是空串（不猜）。 */

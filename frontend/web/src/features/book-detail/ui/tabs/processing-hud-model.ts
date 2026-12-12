@@ -16,6 +16,7 @@ import {
   type StationKey,
 } from "../../domain/assembly-line-model.js";
 import type { ProcessingHeaderTone } from "../panels/processing/ProcessingHeader.jsx";
+import { t } from "@/platform/i18n/index.js";
 
 /** 流水线某站下面的一个小标签：图标 + 数（或标志 + 数），整句在悬停里。 */
 export type StationChip = { key: string; kind: "pages" | "model" | "tokens"; text: string; title: string; logo?: BrandLogo | null };
@@ -72,34 +73,34 @@ export function processingHudModel({
   if (jobActive) {
     const value = runningPercent === null ? 0.04 : runningPercent / 100;
     const text = liveCount || (runningPercent === null ? "…" : `${Math.round(runningPercent)}%`);
-    gauge = { value, tone, text, title: `进度 ${text}` };
+    gauge = { value, tone, text, title: t("book_detail.processing_hud_model.progress", { v0: text }) };
   } else if (tone === "failed" || tone === "stopped") {
-    gauge = { value: Math.min(1, stationsDone / 4), tone, text: stoppedAt || "—", title: stoppedAt ? `停在${stoppedAt}` : "任务停下了" };
+    gauge = { value: Math.min(1, stationsDone / 4), tone, text: stoppedAt || "—", title: stoppedAt ? t("book_detail.processing_hud_model.parked_at", { v0: stoppedAt }) : t("book_detail.hud.job_stopped") };
   } else if (tone === "done" || tone === "warn") {
     const value = pages ? Math.min(1, translated / pages) || 1 : 1;
     const text = pages ? `${translated || pages}/${pages}` : "✓";
-    gauge = { value, tone, text, title: pages ? `已翻译 ${translated || pages} / ${pages} 页` : "已完成" };
+    gauge = { value, tone, text, title: pages ? t("book_detail.translation_coverage.translated_pages", { v0: translated || pages, v1: pages }) : t("book_detail.processingpipelinerail.completed") };
   } else {
-    gauge = { value: 0, tone, text: pages ? `${pages} 页` : "—", title: pages ? `共 ${pages} 页` : "还没开始" };
+    gauge = { value: 0, tone, text: pages ? t("book_detail.bookdetailoverviewtab.page", { v0: pages }) : "—", title: pages ? t("book_detail.pagespecinput.pages", { v0: pages }) : t("book_detail.hud.not_started") };
   }
 
   // 耗时：总时间；各站分开的用时由流水线自己写在各站下面。
   const total = totalElapsedMs(timeline, { now, jobActive });
-  const time = total === null ? null : { text: clockText(total), title: `${jobActive ? "已运行" : "共用时"} ${formatElapsed(total)}` };
+  const time = total === null ? null : { text: clockText(total), title: t(jobActive ? "book_detail.hud.running_for" : "book_detail.hud.total_time", { v0: formatElapsed(total) }) };
 
   // 模型：这次任务用的；覆盖接口里还没有这次的就用最近一次翻完的。
   const job = coverage?.jobs.find((item) => item.job_id === translationJobId && item.model)
     || coverage?.jobs.find((item) => item.status === "succeeded" && item.model);
   const model = job?.model
-    ? { name: job.model, logo: modelLogo(job.model), agent: job.engine === "agent", title: `${job.engine === "agent" ? "翻译 agent · " : ""}模型 ${job.model}` }
+    ? { name: job.model, logo: modelLogo(job.model), agent: job.engine === "agent", title: t("book_detail.processing_hud_model.model", { v0: job.engine === "agent" ? t("book_detail.hud.translation_agent_prefix") : "", v1: job.model }) }
     : null;
 
   // token：这一次任务用了多少；在跑时数还在涨，不摆。
   const totalMetric = usage && !usage.empty ? usage.metrics.find((metric) => metric.key === "total") : null;
   const tokens = totalMetric && !jobActive
-    ? { text: totalMetric.value, title: `这次任务的模型用量 ${totalMetric.exact} token · ${totalMetric.note}` }
+    ? { text: totalMetric.value, title: t("book_detail.processing_hud_model.this_job_used_tokens_and", { v0: totalMetric.exact, v1: totalMetric.note }) }
     : null;
-  const cost = usage?.cost && !jobActive ? { text: usage.cost.text, title: `这次任务${usage.cost.title}` } : null;
+  const cost = usage?.cost && !jobActive ? { text: usage.cost.text, title: t("book_detail.processing_hud_model.this_job", { v0: usage.cost.title }) } : null;
 
   // 各站小标签。用量按环节分组：翻译和译前准备归翻译站；精修没有自己的站，不挂；助手不归哪一站。
   const stationChips: Partial<Record<StationKey, StationChip[]>> = {};
@@ -109,8 +110,8 @@ export function processingHudModel({
   const ocrPages = currentJob?.pages?.length || 0;
   if (pages && !jobActive) {
     push("ocr", ocrPages && ocrPages < pages
-      ? { key: "pages", kind: "pages", text: `${ocrPages}/${pages}`, title: `这次识别了 ${ocrPages} / ${pages} 页` }
-      : { key: "pages", kind: "pages", text: `${pages}`, title: `共 ${pages} 页` });
+      ? { key: "pages", kind: "pages", text: `${ocrPages}/${pages}`, title: t("book_detail.hud.ocr_pages", { v0: ocrPages, v1: pages }) }
+      : { key: "pages", kind: "pages", text: `${pages}`, title: t("book_detail.pagespecinput.pages", { v0: pages }) });
   }
   if (model) push("translate", { key: "model", kind: "model", text: model.name, title: model.title, logo: model.logo });
   const groupTokens = (keys: string[]) => (usage?.stageGroups || []).filter((group) => keys.includes(group.key));
@@ -122,7 +123,7 @@ export function processingHudModel({
         key: "tokens",
         kind: "tokens",
         text: formatTokenCount(sum),
-        title: `翻译这一站 ${formatTokenCountExact(sum)} token（${translateGroups.map((group) => `${group.label} ${group.value}`).join("、")}）`,
+        title: t("book_detail.hud.translate_tokens", { v0: formatTokenCountExact(sum), v1: translateGroups.map((group) => `${group.label} ${group.value}`).join(t("book_detail.common.list_separator")) }),
       });
     }
   }
