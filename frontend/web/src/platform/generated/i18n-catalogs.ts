@@ -61,6 +61,583 @@ export type I18nKey =
   | "auth.validation.new_password_too_short"
   | "auth.validation.password_length"
   | "auth.validation.password_mismatch"
+  | "book_detail.artifact_center.debug_files"
+  | "book_detail.artifact_center.download_failed"
+  | "book_detail.artifact_center.load_failed"
+  | "book_detail.artifact_center_sections.applied_version"
+  | "book_detail.artifact_center_sections.candidate_pdf"
+  | "book_detail.artifact_center_sections.original_pdf"
+  | "book_detail.artifact_classification.agent_version"
+  | "book_detail.artifact_classification.candidate_files_and_applied_versions"
+  | "book_detail.artifact_classification.compare_with_pdf"
+  | "book_detail.artifact_classification.complete_job_package"
+  | "book_detail.artifact_classification.diagnosis_and_report"
+  | "book_detail.artifact_classification.diagnosis_report"
+  | "book_detail.artifact_classification.event_log"
+  | "book_detail.artifact_classification.identification_report"
+  | "book_detail.artifact_classification.identify_the_main_text_markdown"
+  | "book_detail.artifact_classification.identify_the_raw_data"
+  | "book_detail.artifact_classification.job_artifacts"
+  | "book_detail.artifact_classification.layout_data"
+  | "book_detail.artifact_classification.markdown_job_package"
+  | "book_detail.artifact_classification.ocr_and_structured_data"
+  | "book_detail.artifact_classification.original_file"
+  | "book_detail.artifact_classification.processing_report"
+  | "book_detail.artifact_classification.processing_summary"
+  | "book_detail.artifact_classification.rendering_configuration"
+  | "book_detail.artifact_classification.structured_documents"
+  | "book_detail.artifact_classification.the_actual_processing_report_generated"
+  | "book_detail.artifact_classification.the_pdf_file_saved_during"
+  | "book_detail.artifact_classification.translation_and_reading"
+  | "book_detail.artifact_classification.translation_breakpoint"
+  | "book_detail.artifact_classification.translation_comparison_files_and_job"
+  | "book_detail.artifact_classification.translation_list"
+  | "book_detail.artifact_classification.translation_pdf"
+  | "book_detail.artifact_classification.translation_request_records"
+  | "book_detail.artifact_classification.word_layout_draft"
+  | "book_detail.artifactcenterview.attempt"
+  | "book_detail.artifactcenterview.debugging_files"
+  | "book_detail.artifactcenterview.download"
+  | "book_detail.artifactcenterview.downloadable"
+  | "book_detail.artifactcenterview.downloading"
+  | "book_detail.artifactcenterview.duplicates_the_content_of_translation"
+  | "book_detail.artifactcenterview.older_version"
+  | "book_detail.artifactcenterview.reading_job_artifact"
+  | "book_detail.artifactcenterview.the_job_has_been_recorded"
+  | "book_detail.artifactcenterview.the_markdown_and_structured_documents"
+  | "book_detail.artifactcenterview.this_job_does_not_have"
+  | "book_detail.artifactcenterview.view"
+  | "book_detail.artifactquickdownloads.background_image_clarity"
+  | "book_detail.artifactquickdownloads.commonly_used_file_downloads"
+  | "book_detail.artifactquickdownloads.comparison"
+  | "book_detail.artifactquickdownloads.download"
+  | "book_detail.artifactquickdownloads.export_settings"
+  | "book_detail.artifactquickdownloads.file_download"
+  | "book_detail.artifactquickdownloads.not_yet_generated"
+  | "book_detail.artifactquickdownloads.original"
+  | "book_detail.artifactquickdownloads.reading"
+  | "book_detail.artifactquickdownloads.reading_artifact"
+  | "book_detail.artifactquickdownloads.the_clarity_only_affects_the"
+  | "book_detail.artifactquickdownloads.the_layout_process_uses_the"
+  | "book_detail.artifactquickdownloads.translate_pdf"
+  | "book_detail.artifactquickdownloads.translation"
+  | "book_detail.assembly_line_model.completed"
+  | "book_detail.assembly_line_model.document_preparation"
+  | "book_detail.assembly_line_model.hours"
+  | "book_detail.assembly_line_model.hours_minutes"
+  | "book_detail.assembly_line_model.less_than_1_second"
+  | "book_detail.assembly_line_model.minutes_seconds"
+  | "book_detail.assembly_line_model.ocr_recognition"
+  | "book_detail.assembly_line_model.page_layout_reconstruction"
+  | "book_detail.assembly_line_model.points"
+  | "book_detail.assembly_line_model.seconds"
+  | "book_detail.assembly_line_model.text_translation"
+  | "book_detail.assemblylinescene.processing_pipeline_completed_stations_out"
+  | "book_detail.bookdetaildialog.document_overview"
+  | "book_detail.bookdetaildialog.document_progress"
+  | "book_detail.bookdetaildialog.file"
+  | "book_detail.bookdetaildialog.files_and_artifacts"
+  | "book_detail.bookdetaildialog.history"
+  | "book_detail.bookdetaildialog.job_records"
+  | "book_detail.bookdetaildialog.not_yet_executed"
+  | "book_detail.bookdetaildialog.not_yet_translated"
+  | "book_detail.bookdetaildialog.overview"
+  | "book_detail.bookdetaildialog.progress"
+  | "book_detail.bookdetailhistorytab.there_are_no_job_records"
+  | "book_detail.bookdetailoverviewtab.collection"
+  | "book_detail.bookdetailoverviewtab.dangerous_operation"
+  | "book_detail.bookdetailoverviewtab.deleting_this_book_will_also"
+  | "book_detail.bookdetailoverviewtab.document_information"
+  | "book_detail.bookdetailoverviewtab.page"
+  | "book_detail.bookdetailoverviewtab.page_number"
+  | "book_detail.bookdetailoverviewtab.receiving"
+  | "book_detail.bookdetailoverviewtab.size"
+  | "book_detail.bookdetailoverviewtab.view_progress"
+  | "book_detail.bookdetailprocessingtab.activities"
+  | "book_detail.bookdetailprocessingtab.block_not_translated"
+  | "book_detail.bookdetailprocessingtab.editorial_department"
+  | "book_detail.bookdetailprocessingtab.error"
+  | "book_detail.bookdetailprocessingtab.handling"
+  | "book_detail.bookdetailprocessingtab.page_numbers_to_be_processed"
+  | "book_detail.bookdetailprocessingtab.page_s"
+  | "book_detail.bookdetailprocessingtab.perform_ocr_translation_and_generate"
+  | "book_detail.bookdetailprocessingtab.re_identify_the_layout_and"
+  | "book_detail.bookdetailprocessingtab.reuse_existing_ocr_technology_and"
+  | "book_detail.bookdetailprocessingtab.reuse_existing_ocr_technology_directly"
+  | "book_detail.bookdetailprocessingtab.the_job_has_been_canceled"
+  | "book_detail.bookdetailprocessingtab.this_time_s_usage"
+  | "book_detail.bookdetailrighttabs.book_details_section"
+  | "book_detail.bookdetailrighttabs.page"
+  | "book_detail.bookdetailshell.book_details"
+  | "book_detail.bookdetailtermstab.according_to_processing_method"
+  | "book_detail.bookdetailtermstab.appeared_times"
+  | "book_detail.bookdetailtermstab.domain"
+  | "book_detail.bookdetailtermstab.during_the_translation_process_the"
+  | "book_detail.bookdetailtermstab.failed_to_read_the_terminology"
+  | "book_detail.bookdetailtermstab.glossary"
+  | "book_detail.bookdetailtermstab.go_and_revise_it"
+  | "book_detail.bookdetailtermstab.other_translations"
+  | "book_detail.bookdetailtermstab.preserve_the_original_text"
+  | "book_detail.bookdetailtermstab.reading_terms"
+  | "book_detail.bookdetailtermstab.reported"
+  | "book_detail.bookdetailtermstab.search_for_the_original_text"
+  | "book_detail.bookdetailtermstab.search_terms"
+  | "book_detail.bookdetailtermstab.starting_from_page"
+  | "book_detail.bookdetailtermstab.style_rules"
+  | "book_detail.bookdetailtermstab.terminology_conflicts"
+  | "book_detail.bookdetailtermstab.the_style_guide_for_this"
+  | "book_detail.bookdetailtermstab.the_translations_appearing_in_the"
+  | "book_detail.bookdetailtermstab.there_are_no_terms_that"
+  | "book_detail.bookdetailtermstab.there_is_a_conflict"
+  | "book_detail.bookdetailtermstab.this_book_was_translated_without"
+  | "book_detail.bookdetailtermstab.translation_guidelines"
+  | "book_detail.collectionspanel.there_is_no_collection_yet"
+  | "book_detail.common.all"
+  | "book_detail.common.cancel"
+  | "book_detail.common.list_separator"
+  | "book_detail.common.no"
+  | "book_detail.common.unknown"
+  | "book_detail.common.yes"
+  | "book_detail.coveractionspanel.compare_and_read"
+  | "book_detail.coveractionspanel.copied"
+  | "book_detail.coveractionspanel.copy_the_job_id"
+  | "book_detail.coveractionspanel.job_id"
+  | "book_detail.coveractionspanel.job_id_is_being_read"
+  | "book_detail.coveractionspanel.no_cover"
+  | "book_detail.coveractionspanel.unknown_author"
+  | "book_detail.coveractionspanel.untitled_document"
+  | "book_detail.coveractionspanel.view_the_original_version"
+  | "book_detail.deletefooterpanel.are_you_sure_you_want"
+  | "book_detail.deletefooterpanel.are_you_sure_you_want_2"
+  | "book_detail.deletefooterpanel.delete"
+  | "book_detail.deletefooterpanel.delete_books"
+  | "book_detail.deletefooterpanel.delete_this_book"
+  | "book_detail.dialog.document"
+  | "book_detail.document_jobs.load_status_failed"
+  | "book_detail.document_jobs_model.not_started_yet"
+  | "book_detail.edit_translation.page_problem_hint"
+  | "book_detail.edittranslationdialog.failed_to_read_the_following"
+  | "book_detail.edittranslationdialog.manually_modify_in_the_quality"
+  | "book_detail.edittranslationdialog.no_original_text_available"
+  | "book_detail.edittranslationdialog.please_re_translate_this_paragraph"
+  | "book_detail.edittranslationdialog.please_revise_improve_this_translation"
+  | "book_detail.edittranslationdialog.reading_this_translation"
+  | "book_detail.edittranslationdialog.save_failed_please_try_again"
+  | "book_detail.edittranslationdialog.the_formulas_will_be_preserved"
+  | "book_detail.edittranslationdialog.the_model_is_currently_re"
+  | "book_detail.edittranslationdialog.the_model_suggests_preserving_the"
+  | "book_detail.edittranslationdialog.the_new_translation_provided_by"
+  | "book_detail.edittranslationdialog.translation_failed_please_try_again"
+  | "book_detail.history.added_to_library"
+  | "book_detail.hud.job_stopped"
+  | "book_detail.hud.not_started"
+  | "book_detail.hud.ocr_pages"
+  | "book_detail.hud.running_for"
+  | "book_detail.hud.total_time"
+  | "book_detail.hud.translate_tokens"
+  | "book_detail.hud.translation_agent_prefix"
+  | "book_detail.job_failure_detail.desktop_version"
+  | "book_detail.job_failure_detail.web_version"
+  | "book_detail.job_failure_model.a_credential_was_rejected"
+  | "book_detail.job_failure_model.cannot_reach_the_upstream_service"
+  | "book_detail.job_failure_model.category"
+  | "book_detail.job_failure_model.check_that_this_computer_is"
+  | "book_detail.job_failure_model.code"
+  | "book_detail.job_failure_model.custom_endpoint"
+  | "book_detail.job_failure_model.failed_to_generate_the_final"
+  | "book_detail.job_failure_model.failed_while_normalizing_the_ocr"
+  | "book_detail.job_failure_model.failure_code"
+  | "book_detail.job_failure_model.go_to_settings"
+  | "book_detail.job_failure_model.go_to_settings_to_change"
+  | "book_detail.job_failure_model.go_to_settings_to_change_2"
+  | "book_detail.job_failure_model.go_to_the_settings_to"
+  | "book_detail.job_failure_model.if_the_balance_is_insufficient"
+  | "book_detail.job_failure_model.if_the_model_name_is"
+  | "book_detail.job_failure_model.if_the_source_file_cannot"
+  | "book_detail.job_failure_model.insufficient_balance_in_the_upstream"
+  | "book_detail.job_failure_model.internal_error_on_this_device"
+  | "book_detail.job_failure_model.job"
+  | "book_detail.job_failure_model.job_failure"
+  | "book_detail.job_failure_model.most_of_the_time_the"
+  | "book_detail.job_failure_model.nfull_error_n"
+  | "book_detail.job_failure_model.not_enough_memory_a_file"
+  | "book_detail.job_failure_model.provider_does_not_support_the"
+  | "book_detail.job_failure_model.rendering"
+  | "book_detail.job_failure_model.retry"
+  | "book_detail.job_failure_model.root_cause"
+  | "book_detail.job_failure_model.suggestion"
+  | "book_detail.job_failure_model.the_previously_translated_portions_have"
+  | "book_detail.job_failure_model.the_provider_does_not_provide"
+  | "book_detail.job_failure_model.the_request_is_too_frequent"
+  | "book_detail.job_failure_model.the_structure_of_the_ocr"
+  | "book_detail.job_failure_model.the_translation_is_still_there"
+  | "book_detail.job_failure_model.the_upstream_flow_has_been"
+  | "book_detail.job_failure_model.the_upstream_service_does_not"
+  | "book_detail.job_failure_model.the_upstream_services_were_unable"
+  | "book_detail.job_failure_model.there_s_a_problem_with"
+  | "book_detail.job_failure_model.this_device_features_ocr_optical"
+  | "book_detail.job_failure_model.this_document_itself_has_a"
+  | "book_detail.job_failure_model.this_failure_cannot_be_resolved"
+  | "book_detail.job_failure_model.this_usually_happens_when_the"
+  | "book_detail.job_failure_model.translate"
+  | "book_detail.job_failure_model.translation_interrupted"
+  | "book_detail.job_failure_model.translation_model"
+  | "book_detail.job_failure_model.translation_model_unavailable"
+  | "book_detail.job_failure_model.upstream"
+  | "book_detail.job_failure_model.usually_a_brief_conflict_from"
+  | "book_detail.job_failure_model.version"
+  | "book_detail.job_failure_model.waiting_for_upstream_timeout"
+  | "book_detail.job_failure_model.you_can_try_again_using"
+  | "book_detail.job_failure_model.zhipu"
+  | "book_detail.job_history.runs_total"
+  | "book_detail.job_resume_model.continue_from"
+  | "book_detail.job_resume_model.continue_from_where_you_left"
+  | "book_detail.job_resume_model.currently_it_is_not_possible"
+  | "book_detail.job_resume_model.currently_it_is_not_possible_2"
+  | "book_detail.job_resume_model.from_rendering_continue"
+  | "book_detail.job_resume_model.if_you_submitted_a_translation"
+  | "book_detail.job_resume_model.please_continue_with_the_translation"
+  | "book_detail.job_resume_model.resume_from_breakpoint"
+  | "book_detail.job_resume_model.the_job_is_still_running"
+  | "book_detail.job_resume_model.the_ocr_process_was_not"
+  | "book_detail.job_resume_model.this_translation_model_does_not"
+  | "book_detail.job_resume_model.use_the_existing_translation_only"
+  | "book_detail.job_resume_model.using_ocr_the_text_will"
+  | "book_detail.job_resume_model.we_will_reuse_the_ocr"
+  | "book_detail.jobfailurecard.complete_error"
+  | "book_detail.jobfailurecard.copy_diagnostic_information"
+  | "book_detail.jobfailurecard.failed_diagnosis"
+  | "book_detail.jobfailurecard.failed_to_read_the_complete"
+  | "book_detail.jobfailurecard.reading"
+  | "book_detail.jobfailurecard.retrying_often_works"
+  | "book_detail.jobfailurecard.retrying_will_not_solve_the"
+  | "book_detail.jobfailurecard.the_server_did_not_return"
+  | "book_detail.jobhistorypanel.original_error"
+  | "book_detail.ocr.start_failed"
+  | "book_detail.overview.edit_info"
+  | "book_detail.page_selection.has_start_and_end_reversed"
+  | "book_detail.page_selection.i_m_not_yet_sure"
+  | "book_detail.page_selection.is_out_of_scope_this"
+  | "book_detail.page_selection.page_does_not_exist_this"
+  | "book_detail.page_selection.please_specify_the_page_numbers"
+  | "book_detail.page_selection.unable_to_understand_the_page"
+  | "book_detail.page_spec.of_pages"
+  | "book_detail.pagespecinput.page_number"
+  | "book_detail.pagespecinput.pages"
+  | "book_detail.pagespecinput.see_pages_1_5_8"
+  | "book_detail.processing_hud_model.model"
+  | "book_detail.processing_hud_model.parked_at"
+  | "book_detail.processing_hud_model.progress"
+  | "book_detail.processing_hud_model.this_job"
+  | "book_detail.processing_hud_model.this_job_used_tokens_and"
+  | "book_detail.processing_station_actions.fees_have_been_recalculated"
+  | "book_detail.processing_station_actions.ocr_specify_page_number"
+  | "book_detail.processing_station_actions.page_numbers_to_be_processed"
+  | "book_detail.processing_station_actions.re_identify_the_layout_and"
+  | "book_detail.processing_station_actions.re_running_the_ocr_translation"
+  | "book_detail.processing_station_actions.this_needs_to_be_translated"
+  | "book_detail.processing_station_actions.translate_from_the_beginning"
+  | "book_detail.processing_station_actions.translate_the_entire_book_from"
+  | "book_detail.processing_summary.completed"
+  | "book_detail.processing_summary.not_translated"
+  | "book_detail.processing_summary_model.identifying_and_translating_now"
+  | "book_detail.processing_summary_model.in_ocr_optical_character_recognition"
+  | "book_detail.processing_summary_model.ocr_failed"
+  | "book_detail.processing_summary_model.ocr_processing_in_progress"
+  | "book_detail.processing_summary_model.provider_is_currently_unavailable"
+  | "book_detail.processing_summary_model.provider_rate_limiting"
+  | "book_detail.processing_summary_model.retry_in_approximately_seconds"
+  | "book_detail.processing_summary_model.stopped"
+  | "book_detail.processing_summary_model.the_provider_is_busy"
+  | "book_detail.processing_summary_model.waiting"
+  | "book_detail.processing_summary_model.waiting_2"
+  | "book_detail.processingdetails.progress_details"
+  | "book_detail.processingdetails.there_is_an_error"
+  | "book_detail.processingheader.content_blocks_could_not_be"
+  | "book_detail.processingheader.reading_and_processing_status"
+  | "book_detail.processingheadtools.cancel_ocr"
+  | "book_detail.processingheadtools.canceling"
+  | "book_detail.processingheadtools.job_details"
+  | "book_detail.processingheadtools.job_progress"
+  | "book_detail.processingheadtools.only_perform_ocr"
+  | "book_detail.processingheadtools.re_ocr"
+  | "book_detail.processingheadtools.specify_the_page_number"
+  | "book_detail.processingheadtools.submitting"
+  | "book_detail.processingheadtools.translate_the_entire_book"
+  | "book_detail.processingheadtools.translate_the_selected_page_number"
+  | "book_detail.processingheadtools.view_the_log"
+  | "book_detail.processinghud.reading"
+  | "book_detail.processingpipelinerail.collapse"
+  | "book_detail.processingpipelinerail.completed"
+  | "book_detail.processingpipelinerail.document_preparation_ocr_recognition_text"
+  | "book_detail.processingpipelinerail.not_executed"
+  | "book_detail.processingpipelinerail.not_started"
+  | "book_detail.processingpipelinerail.ocr_reuse"
+  | "book_detail.processingpipelinerail.processing"
+  | "book_detail.processingpipelinerail.processing_procedure"
+  | "book_detail.processingpipelinerail.running_for"
+  | "book_detail.processingpipelinerail.shared_time"
+  | "book_detail.processingpipelinerail.untranslated"
+  | "book_detail.processingpipelinerail.waiting"
+  | "book_detail.progress_value.batch"
+  | "book_detail.progress_value.block"
+  | "book_detail.progress_value.page"
+  | "book_detail.quality.list_limit"
+  | "book_detail.quality.page"
+  | "book_detail.quality.to_review"
+  | "book_detail.quality_list_loader.before_nafter"
+  | "book_detail.quality_list_loader.categories"
+  | "book_detail.quality_list_loader.exceeding_pt_font_size_pt"
+  | "book_detail.quality_list_loader.font_size_pt"
+  | "book_detail.quality_list_loader.format"
+  | "book_detail.quality_list_loader.left_to_confirm"
+  | "book_detail.quality_list_loader.misinterpretation"
+  | "book_detail.quality_list_loader.multiple_translations"
+  | "book_detail.quality_list_loader.numbers_and_units"
+  | "book_detail.quality_list_loader.original"
+  | "book_detail.quality_list_loader.overflow"
+  | "book_detail.quality_list_loader.proofreading_and_editing"
+  | "book_detail.quality_list_loader.reference_number"
+  | "book_detail.quality_list_loader.smooth_and_fluent"
+  | "book_detail.quality_list_loader.the_font_size_is_too"
+  | "book_detail.quality_list_loader.translation_failed"
+  | "book_detail.quality_list_loader.tried"
+  | "book_detail.quality_list_loader.writing_style"
+  | "book_detail.quality_list_loader.zoom_to"
+  | "book_detail.quality_model.adopt"
+  | "book_detail.quality_model.automatic_check"
+  | "book_detail.quality_model.buffer_overflow"
+  | "book_detail.quality_model.carefully_edited"
+  | "book_detail.quality_model.changed_places"
+  | "book_detail.quality_model.check_the_blocks_that_cannot"
+  | "book_detail.quality_model.does_not_fit_the_layout"
+  | "book_detail.quality_model.everything_fits"
+  | "book_detail.quality_model.figures_and_chapter_numbering"
+  | "book_detail.quality_model.formulas_could_not_be_rendered"
+  | "book_detail.quality_model.generally"
+  | "book_detail.quality_model.glossary_annotations"
+  | "book_detail.quality_model.glossary_incomplete_terms_are_included"
+  | "book_detail.quality_model.in_addition_blocks_will_be"
+  | "book_detail.quality_model.it_depends_on_the_problem"
+  | "book_detail.quality_model.layout"
+  | "book_detail.quality_model.minimum_size_scaling_down_to"
+  | "book_detail.quality_model.minor_often_related_to_formatting"
+  | "book_detail.quality_model.not_adopted"
+  | "book_detail.quality_model.numbers"
+  | "book_detail.quality_model.omission_mistranslation"
+  | "book_detail.quality_model.page"
+  | "book_detail.quality_model.page_of"
+  | "book_detail.quality_model.placeholder"
+  | "book_detail.quality_model.please_confirm"
+  | "book_detail.quality_model.please_refer_to_what_has"
+  | "book_detail.quality_model.problems_before_after"
+  | "book_detail.quality_model.punctuation"
+  | "book_detail.quality_model.reduced_by"
+  | "book_detail.quality_model.remaining_english_text"
+  | "book_detail.quality_model.see_the_pieces_that_haven"
+  | "book_detail.quality_model.see_what_has_been_changed"
+  | "book_detail.quality_model.severe"
+  | "book_detail.quality_model.skip"
+  | "book_detail.quality_model.terminology"
+  | "book_detail.quality_model.the_block_characters_are_too"
+  | "book_detail.quality_model.the_block_was_not_flipped"
+  | "book_detail.quality_model.the_font_size_was_reduced"
+  | "book_detail.quality_model.the_style_guide_for_this"
+  | "book_detail.quality_model.there_are_no_questions_to"
+  | "book_detail.quality_model.there_is_none"
+  | "book_detail.quality_model.to_review"
+  | "book_detail.quality_model.translation_failed_for_this_section"
+  | "book_detail.quality_model.untranslated"
+  | "book_detail.qualitypanel.after_the_translation_is_complete"
+  | "book_detail.qualitypanel.currently_it_is_not_possible"
+  | "book_detail.qualitypanel.failed_to_read_the_details"
+  | "book_detail.qualitypanel.failed_to_read_the_quality"
+  | "book_detail.qualitypanel.no_details_available"
+  | "book_detail.qualitypanel.reading"
+  | "book_detail.qualitypanel.reading_quality_check_results"
+  | "book_detail.qualitypanel.the_document_has_been_edited"
+  | "book_detail.qualitypanel.the_document_has_been_resubmitted"
+  | "book_detail.qualitypanel.the_layout_was_rearranged_unsuccessfully"
+  | "book_detail.qualitypanel.translation_quality"
+  | "book_detail.readingstatuspanel.after_reading"
+  | "book_detail.readingstatuspanel.reading"
+  | "book_detail.readingstatuspanel.reading_status"
+  | "book_detail.readingstatuspanel.unread"
+  | "book_detail.retranslate_model.approximately"
+  | "book_detail.retranslate_model.approximately_2"
+  | "book_detail.retranslate_model.in_use"
+  | "book_detail.retranslate_model.library_average"
+  | "book_detail.retranslate_model.model"
+  | "book_detail.retranslate_model.model_we_will_continue_to"
+  | "book_detail.retranslate_model_list.default_model"
+  | "book_detail.retranslate_quality.this_time_i_m_using"
+  | "book_detail.retranslate_quality.translation_consistent_terms"
+  | "book_detail.retranslate_quality.translation_keep_the_previous_one"
+  | "book_detail.retranslate_quality.translation_refined_translation_agent"
+  | "book_detail.retranslate_quality.translation_standard"
+  | "book_detail.retranslatemodellist.most_economical"
+  | "book_detail.retranslatemodellist.originally_we_used"
+  | "book_detail.retranslatemodellist.retrained_translation_model"
+  | "book_detail.retranslatemodellist.use_the_default_setting_in"
+  | "book_detail.retranslatemodelselect.the_model_used_for_re"
+  | "book_detail.save_terms.description"
+  | "book_detail.save_terms.free_hint"
+  | "book_detail.save_terms.this_book"
+  | "book_detail.save_terms.treatment_count"
+  | "book_detail.save_terms.will_save"
+  | "book_detail.savetermsglossarydialog.a_table_contains_at_most"
+  | "book_detail.savetermsglossarydialog.after_saving_you_can_add"
+  | "book_detail.savetermsglossarydialog.cancel"
+  | "book_detail.savetermsglossarydialog.items_have_no_translation_or"
+  | "book_detail.savetermsglossarydialog.save"
+  | "book_detail.savetermsglossarydialog.save_as_my_glossary"
+  | "book_detail.savetermsglossarydialog.saving_the_glossary_failed_please"
+  | "book_detail.savetermsglossarydialog.table_name"
+  | "book_detail.savetermsglossarydialog.what_should_be_stored"
+  | "book_detail.stage_actions.load_failed"
+  | "book_detail.stage_disabled_reason.missing_the_original_pdf_or"
+  | "book_detail.stage_disabled_reason.missing_the_original_text_pdf"
+  | "book_detail.stage_disabled_reason.temporarily_unavailable"
+  | "book_detail.stage_disabled_reason.the_original_pdf_is_missing"
+  | "book_detail.stage_disabled_reason.the_original_text_that_was"
+  | "book_detail.stage_disabled_reason.this_translation_belongs_to_an"
+  | "book_detail.stage_disabled_reason.this_translation_model_does_not"
+  | "book_detail.standalone_tabs.quality"
+  | "book_detail.standalone_tabs.terms_and_style"
+  | "book_detail.stopped_translation.cannot_read_the_resume_plan"
+  | "book_detail.stopped_translation.confirming_whether_the_series_can"
+  | "book_detail.stopped_translation.starting_over_with_ocr"
+  | "book_detail.stopped_translation.the_process_will_be_re"
+  | "book_detail.terms.conflicts_heading"
+  | "book_detail.terms.counts"
+  | "book_detail.terms.example"
+  | "book_detail.terms.glossary_partial"
+  | "book_detail.terms.list_limit"
+  | "book_detail.terms.not_determined"
+  | "book_detail.terms.reason"
+  | "book_detail.terms.saved_as_glossary"
+  | "book_detail.terms.subject"
+  | "book_detail.terms_model.abbreviation"
+  | "book_detail.terms_model.candidates"
+  | "book_detail.terms_model.common_words_not_included_in"
+  | "book_detail.terms_model.free_translation"
+  | "book_detail.terms_model.general_terms"
+  | "book_detail.terms_model.institution"
+  | "book_detail.terms_model.locked_translation"
+  | "book_detail.terms_model.names_of_people"
+  | "book_detail.terms_model.page"
+  | "book_detail.terms_model.professional_terminology"
+  | "book_detail.terms_model.publications"
+  | "book_detail.terms_model.retain_the_original_text"
+  | "book_detail.terms_model.review_and_approve"
+  | "book_detail.terms_model.specific_term"
+  | "book_detail.terms_model.terminology"
+  | "book_detail.terms_model.the_terminology_used_in_this"
+  | "book_detail.terms_model.the_user_provided"
+  | "book_detail.terms_model.there_is_still_a_disconnect"
+  | "book_detail.titlemetapanel.for_example_chemistry_review"
+  | "book_detail.titlemetapanel.saving"
+  | "book_detail.titlemetapanel.tags_separated_by_commas_or"
+  | "book_detail.titlemetapanel.title"
+  | "book_detail.translateprogress.real_time_translation"
+  | "book_detail.translateprogress.view_the_real_time_translation"
+  | "book_detail.translateprogress.you_can_view_the_translation"
+  | "book_detail.translation_coverage.adopt_the_page"
+  | "book_detail.translation_coverage.all_pages"
+  | "book_detail.translation_coverage.all_pages_have_been_translated"
+  | "book_detail.translation_coverage.cancelled"
+  | "book_detail.translation_coverage.composed_of_translations"
+  | "book_detail.translation_coverage.content_blocks_could_not_be"
+  | "book_detail.translation_coverage.failure"
+  | "book_detail.translation_coverage.in_progress"
+  | "book_detail.translation_coverage.job"
+  | "book_detail.translation_coverage.re_layout"
+  | "book_detail.translation_coverage.recently"
+  | "book_detail.translation_coverage.replaced_by_a_subsequent_translation"
+  | "book_detail.translation_coverage.reusing_existing_ocr_optical_character"
+  | "book_detail.translation_coverage.reusing_ocr"
+  | "book_detail.translation_coverage.text"
+  | "book_detail.translation_coverage.time_used"
+  | "book_detail.translation_coverage.translated_pages"
+  | "book_detail.translation_coverage.translation_agent"
+  | "book_detail.translation_coverage.unknown"
+  | "book_detail.translation_coverage.use_page_the_rest_of"
+  | "book_detail.translation_coverage.waiting_in_line"
+  | "book_detail.translation_coverage.year"
+  | "book_detail.translation_edit_model.a_mix_of_chinese_and"
+  | "book_detail.translation_edit_model.issue"
+  | "book_detail.translation_edit_model.it_does_not_use_the"
+  | "book_detail.translation_edit_model.no_new_translation"
+  | "book_detail.translation_edit_model.the_commands_in_the_formula"
+  | "book_detail.translation_edit_model.the_content_has_been_mixed"
+  | "book_detail.translation_edit_model.the_format_markers_were_mixed"
+  | "book_detail.translation_edit_model.the_model_did_not_provide"
+  | "book_detail.translation_edit_model.the_placeholders_formulas_citations_do"
+  | "book_detail.translation_edit_model.the_symbols_or_parentheses_in"
+  | "book_detail.translation_edit_model.the_translation_is_empty"
+  | "book_detail.translation_edit_model.there_are_placeholders_that_are"
+  | "book_detail.translation_edit_model.there_are_still_some_english"
+  | "book_detail.translation_edit_model.translation_is_like_being_truncated"
+  | "book_detail.translation_stage_actions.price_suffix"
+  | "book_detail.translation_stage_actions.this_time_uses"
+  | "book_detail.translation_versions_model.automatic_latest"
+  | "book_detail.translation_versions_model.modified_section"
+  | "book_detail.translation_versions_model.not_finished_translating"
+  | "book_detail.translation_versions_model.translating"
+  | "book_detail.translationstageactions.accept_the_risks_and_re"
+  | "book_detail.translationstageactions.confirming_availability"
+  | "book_detail.translationstageactions.confirming_the_re_translation"
+  | "book_detail.translationstageactions.engine_new_engine"
+  | "book_detail.translationstageactions.engine_typst_legacy"
+  | "book_detail.translationstageactions.engine_we_will_continue_to"
+  | "book_detail.translationstageactions.incurring_costs"
+  | "book_detail.translationstageactions.model"
+  | "book_detail.translationstageactions.no_fees_will_be_charged"
+  | "book_detail.translationstageactions.re_implementing_the_layout_engine"
+  | "book_detail.translationstageactions.re_layout_the_existing_translation"
+  | "book_detail.translationstageactions.re_rendering"
+  | "book_detail.translationstageactions.re_translate_the_entire_document"
+  | "book_detail.translationstageactions.re_translation"
+  | "book_detail.translationstageactions.re_translation_using_a_different"
+  | "book_detail.translationstageactions.reusing_the_existing_ocr_and"
+  | "book_detail.translationstageactions.start"
+  | "book_detail.translationstageactions.the_processing_failed_please_try"
+  | "book_detail.translationstageactions.translation_method"
+  | "book_detail.translationversionspanel.each_page_displays_the_most"
+  | "book_detail.translationversionspanel.hidden"
+  | "book_detail.translationversionspanel.hide"
+  | "book_detail.translationversionspanel.leave_this_field_blank_it"
+  | "book_detail.translationversionspanel.rename"
+  | "book_detail.translationversionspanel.renaming_hiding"
+  | "book_detail.translationversionspanel.resume"
+  | "book_detail.translationversionspanel.the_version_cannot_be_deleted"
+  | "book_detail.translationversionspanel.translation_version"
+  | "book_detail.translationversionspanel.use_this_version_for_the"
+  | "book_detail.translationversionspanel.version_name"
+  | "book_detail.translationversionspanel.which_translation_should_you_read"
+  | "book_detail.use_book_detail_artifact_center.download_failed_please_try_again"
+  | "book_detail.use_book_detail_cover.ocr_completed"
+  | "book_detail.use_book_detail_ocr.cancel_ocr_failure"
+  | "book_detail.use_book_detail_resume.submission_failed_please_try_again"
+  | "book_detail.use_book_detail_stage_actions.reprocessing_failed"
+  | "book_detail.use_book_detail_translate.translation_failed"
+  | "book_detail.use_translation_versions.hidden_failure"
+  | "book_detail.use_translation_versions.name_change_failed"
+  | "book_detail.use_translation_versions.restoring_failed"
+  | "book_detail.use_translation_versions.switching_to_the_translation_version"
+  | "book_detail.usedocumentcollections.update_collection_failed"
+  | "book_detail.usedocumentmeta.deletion_failed"
+  | "book_detail.usedocumentmeta.saving_failed"
+  | "book_detail.usedocumentmeta.update_reading_status_failed"
+  | "book_detail.versions.count"
+  | "book_detail.versions.newer"
+  | "book_detail.versions.switch_to_newest"
+  | "book_detail.word_export_settings.clear"
+  | "book_detail.word_export_settings.default_the_background_image_closely"
+  | "book_detail.word_export_settings.highest"
+  | "book_detail.word_export_settings.standard"
+  | "book_detail.word_export_settings.the_background_is_sharp_and"
+  | "book_detail.word_export_settings.the_file_size_is_minimal"
   | "common.language.label"
   | "domain.action.rerender"
   | "domain.action.rerun"
@@ -375,6 +952,583 @@ export const RESOURCES: Record<string, Record<string, string>> = {
     "auth.validation.new_password_too_short": "The new password must have at least {min} characters.",
     "auth.validation.password_length": "The password must have {min}–{max} characters.",
     "auth.validation.password_mismatch": "The two passwords do not match.",
+    "book_detail.artifact_center.debug_files": "{v0} · event logs, request records, raw OCR data and files of old jobs; only needed for troubleshooting",
+    "book_detail.artifact_center.download_failed": "Download failed. Please try again later.",
+    "book_detail.artifact_center.load_failed": "Could not load the job artifacts",
+    "book_detail.artifact_center_sections.applied_version": "Applied version",
+    "book_detail.artifact_center_sections.candidate_pdf": "Candidate PDF",
+    "book_detail.artifact_center_sections.original_pdf": "Original PDF",
+    "book_detail.artifact_classification.agent_version": "Agent Version",
+    "book_detail.artifact_classification.candidate_files_and_applied_versions": "Candidate files and applied versions",
+    "book_detail.artifact_classification.compare_with_pdf": "Compare with PDF",
+    "book_detail.artifact_classification.complete_job_package": "Complete job package",
+    "book_detail.artifact_classification.diagnosis_and_report": "Diagnosis and Report",
+    "book_detail.artifact_classification.diagnosis_report": "Diagnosis Report",
+    "book_detail.artifact_classification.event_log": "Event Log",
+    "book_detail.artifact_classification.identification_report": "Identification Report",
+    "book_detail.artifact_classification.identify_the_main_text_markdown": "Identify the main text, Markdown, tables, and structured data",
+    "book_detail.artifact_classification.identify_the_raw_data": "Identify the raw data",
+    "book_detail.artifact_classification.job_artifacts": "Job artifacts",
+    "book_detail.artifact_classification.layout_data": "Layout data",
+    "book_detail.artifact_classification.markdown_job_package": "Markdown job package",
+    "book_detail.artifact_classification.ocr_and_structured_data": "OCR and Structured Data",
+    "book_detail.artifact_classification.original_file": "Original file",
+    "book_detail.artifact_classification.processing_report": "Processing Report",
+    "book_detail.artifact_classification.processing_summary": "Processing Summary",
+    "book_detail.artifact_classification.rendering_configuration": "rendering configuration",
+    "book_detail.artifact_classification.structured_documents": "Structured documents",
+    "book_detail.artifact_classification.the_actual_processing_report_generated": "The actual processing report generated by the backend",
+    "book_detail.artifact_classification.the_pdf_file_saved_during": "The PDF file saved during the import process",
+    "book_detail.artifact_classification.translation_and_reading": "Translation and Reading",
+    "book_detail.artifact_classification.translation_breakpoint": "Translation breakpoint",
+    "book_detail.artifact_classification.translation_comparison_files_and_job": "translation, comparison files, and job packages",
+    "book_detail.artifact_classification.translation_list": "Translation List:",
+    "book_detail.artifact_classification.translation_pdf": "translation PDF",
+    "book_detail.artifact_classification.translation_request_records": "Translation Request Records",
+    "book_detail.artifact_classification.word_layout_draft": "Word layout: draft",
+    "book_detail.artifactcenterview.attempt": "Attempt {v0}",
+    "book_detail.artifactcenterview.debugging_files": "Debugging files",
+    "book_detail.artifactcenterview.download": "Download",
+    "book_detail.artifactcenterview.downloadable": "Downloadable",
+    "book_detail.artifactcenterview.downloading": "Downloading...",
+    "book_detail.artifactcenterview.duplicates_the_content_of_translation": "{v0} · Duplicates the content of \"Translation and Reading\"",
+    "book_detail.artifactcenterview.older_version": "{v0} · Older version",
+    "book_detail.artifactcenterview.reading_job_artifact": "Reading job artifact…",
+    "book_detail.artifactcenterview.the_job_has_been_recorded": "The job has been recorded, and there is currently no backend artifact available for download.",
+    "book_detail.artifactcenterview.the_markdown_and_structured_documents": "The Markdown and structured documents generated by OCR are the same as those listed under \"Translation and Reading\" below, and have been merged and displayed there.",
+    "book_detail.artifactcenterview.this_job_does_not_have": "This job does not have files that can be directly usage; the files used for troubleshooting are located in the \"Debugging Files\" section below.",
+    "book_detail.artifactcenterview.view": "View",
+    "book_detail.artifactquickdownloads.background_image_clarity": "Background image clarity",
+    "book_detail.artifactquickdownloads.commonly_used_file_downloads": "Commonly Used File Downloads",
+    "book_detail.artifactquickdownloads.comparison": "Comparison",
+    "book_detail.artifactquickdownloads.download": "Download {v0}",
+    "book_detail.artifactquickdownloads.export_settings": "Export Settings",
+    "book_detail.artifactquickdownloads.file_download": "File Download",
+    "book_detail.artifactquickdownloads.not_yet_generated": "{v0} Not yet generated",
+    "book_detail.artifactquickdownloads.original": "Original",
+    "book_detail.artifactquickdownloads.reading": "Reading {v0}",
+    "book_detail.artifactquickdownloads.reading_artifact": "Reading artifact",
+    "book_detail.artifactquickdownloads.the_clarity_only_affects_the": "The clarity only affects the background image and does not affect the text.",
+    "book_detail.artifactquickdownloads.the_layout_process_uses_the": "The layout process uses the original scanned image of each page as the background, and then overlays the translation onto the pre-determined positions according to the layout.",
+    "book_detail.artifactquickdownloads.translate_pdf": "Translate PDF",
+    "book_detail.artifactquickdownloads.translation": "Translation",
+    "book_detail.assembly_line_model.completed": "Completed",
+    "book_detail.assembly_line_model.document_preparation": "Document Preparation",
+    "book_detail.assembly_line_model.hours": "{v0} hours",
+    "book_detail.assembly_line_model.hours_minutes": "{v0} hours {v1} minutes",
+    "book_detail.assembly_line_model.less_than_1_second": "Less than 1 second",
+    "book_detail.assembly_line_model.minutes_seconds": "{v0} minutes {v1} seconds",
+    "book_detail.assembly_line_model.ocr_recognition": "OCR Recognition",
+    "book_detail.assembly_line_model.page_layout_reconstruction": "Page layout reconstruction",
+    "book_detail.assembly_line_model.points": "{v0} points",
+    "book_detail.assembly_line_model.seconds": "{v0} seconds",
+    "book_detail.assembly_line_model.text_translation": "Text translation",
+    "book_detail.assemblylinescene.processing_pipeline_completed_stations_out": "Processing pipeline: Completed {v0} stations out of five",
+    "book_detail.bookdetaildialog.document_overview": "Document Overview",
+    "book_detail.bookdetaildialog.document_progress": "Document progress",
+    "book_detail.bookdetaildialog.file": "File",
+    "book_detail.bookdetaildialog.files_and_artifacts": "Files and artifacts",
+    "book_detail.bookdetaildialog.history": "History",
+    "book_detail.bookdetaildialog.job_records": "job records",
+    "book_detail.bookdetaildialog.not_yet_executed": "Not yet executed",
+    "book_detail.bookdetaildialog.not_yet_translated": "Not yet translated",
+    "book_detail.bookdetaildialog.overview": "Overview",
+    "book_detail.bookdetaildialog.progress": "Progress",
+    "book_detail.bookdetailhistorytab.there_are_no_job_records": "There are no job records yet.",
+    "book_detail.bookdetailoverviewtab.collection": "collection",
+    "book_detail.bookdetailoverviewtab.dangerous_operation": "Dangerous Operation",
+    "book_detail.bookdetailoverviewtab.deleting_this_book_will_also": "Deleting this book will also delete its associated job and files, and it will be impossible to resume them.",
+    "book_detail.bookdetailoverviewtab.document_information": "Document Information",
+    "book_detail.bookdetailoverviewtab.page": "{v0} Page",
+    "book_detail.bookdetailoverviewtab.page_number": "Page number",
+    "book_detail.bookdetailoverviewtab.receiving": "Receiving",
+    "book_detail.bookdetailoverviewtab.size": "Size",
+    "book_detail.bookdetailoverviewtab.view_progress": "View progress",
+    "book_detail.bookdetailprocessingtab.activities": "Activities",
+    "book_detail.bookdetailprocessingtab.block_not_translated": "{v0} Block not translated",
+    "book_detail.bookdetailprocessingtab.editorial_department": "Editorial Department",
+    "book_detail.bookdetailprocessingtab.error": "Error",
+    "book_detail.bookdetailprocessingtab.handling": "Handling",
+    "book_detail.bookdetailprocessingtab.page_numbers_to_be_processed": "Page numbers to be processed",
+    "book_detail.bookdetailprocessingtab.page_s": "{v0} / {v1} page(s)",
+    "book_detail.bookdetailprocessingtab.perform_ocr_translation_and_generate": "Perform OCR, translation, and generate readable artifacts",
+    "book_detail.bookdetailprocessingtab.re_identify_the_layout_and": "Re-identify the layout and text.",
+    "book_detail.bookdetailprocessingtab.reuse_existing_ocr_technology_and": "Reuse existing OCR technology and directly translate the output",
+    "book_detail.bookdetailprocessingtab.reuse_existing_ocr_technology_directly": "Reuse existing OCR technology, directly translate, and generate reading artifacts",
+    "book_detail.bookdetailprocessingtab.the_job_has_been_canceled": "The job has been canceled",
+    "book_detail.bookdetailprocessingtab.this_time_s_usage": "This time's usage",
+    "book_detail.bookdetailrighttabs.book_details_section": "Book Details Section",
+    "book_detail.bookdetailrighttabs.page": "\"Page {v0}\"",
+    "book_detail.bookdetailshell.book_details": "Book Details",
+    "book_detail.bookdetailtermstab.according_to_processing_method": "According to processing method:",
+    "book_detail.bookdetailtermstab.appeared_times": "· Appeared {v0} times",
+    "book_detail.bookdetailtermstab.domain": "domain",
+    "book_detail.bookdetailtermstab.during_the_translation_process_the": "During the translation process, the suggested translations for each section were inconsistent. Ultimately, we decided to use the translation on the left",
+    "book_detail.bookdetailtermstab.failed_to_read_the_terminology": "Failed to read the terminology.",
+    "book_detail.bookdetailtermstab.glossary": "Glossary",
+    "book_detail.bookdetailtermstab.go_and_revise_it": "Go and revise it",
+    "book_detail.bookdetailtermstab.other_translations": "Other translations",
+    "book_detail.bookdetailtermstab.preserve_the_original_text": "(Preserve the original text.)",
+    "book_detail.bookdetailtermstab.reading_terms": "Reading terms...",
+    "book_detail.bookdetailtermstab.reported": "Reported",
+    "book_detail.bookdetailtermstab.search_for_the_original_text": "Search for the original text or the translation",
+    "book_detail.bookdetailtermstab.search_terms": "Search terms",
+    "book_detail.bookdetailtermstab.starting_from_page": "· Starting from page {v0}",
+    "book_detail.bookdetailtermstab.style_rules": "Style rules",
+    "book_detail.bookdetailtermstab.terminology_conflicts": "Terminology Conflicts",
+    "book_detail.bookdetailtermstab.the_style_guide_for_this": "The style guide for this book could not be generated successfully. The following are general rules.",
+    "book_detail.bookdetailtermstab.the_translations_appearing_in_the": "The translations appearing in the report are different from those in the glossary, and they are not automatically unified. The left side shows the entries in the table",
+    "book_detail.bookdetailtermstab.there_are_no_terms_that": "There are no terms that meet the conditions for a merge.",
+    "book_detail.bookdetailtermstab.there_is_a_conflict": " · There is a conflict",
+    "book_detail.bookdetailtermstab.this_book_was_translated_without": "This book was translated without extracting terminology. When you select \"Standardize Terminology\" and re-translate, the terminology will be generated.",
+    "book_detail.bookdetailtermstab.translation_guidelines": "Translation Guidelines:",
+    "book_detail.collectionspanel.there_is_no_collection_yet": "There is no collection yet",
+    "book_detail.common.all": "All",
+    "book_detail.common.cancel": "Cancel",
+    "book_detail.common.list_separator": ", ",
+    "book_detail.common.no": "no",
+    "book_detail.common.unknown": "(unknown)",
+    "book_detail.common.yes": "yes",
+    "book_detail.coveractionspanel.compare_and_read": "Compare and read",
+    "book_detail.coveractionspanel.copied": "Copied",
+    "book_detail.coveractionspanel.copy_the_job_id": "Copy the job ID",
+    "book_detail.coveractionspanel.job_id": "Job ID: {v0}",
+    "book_detail.coveractionspanel.job_id_is_being_read": "job ID is being read",
+    "book_detail.coveractionspanel.no_cover": "No cover",
+    "book_detail.coveractionspanel.unknown_author": "Unknown author",
+    "book_detail.coveractionspanel.untitled_document": "Untitled Document",
+    "book_detail.coveractionspanel.view_the_original_version": "View the original version",
+    "book_detail.deletefooterpanel.are_you_sure_you_want": "Are you sure you want to delete this book? All associated job and files will be deleted, and it will be impossible to resume them.",
+    "book_detail.deletefooterpanel.are_you_sure_you_want_2": "Are you sure you want to delete \"{v0}\"? The associated job and files will be deleted along with it, and it will not be possible to resume the job.",
+    "book_detail.deletefooterpanel.delete": "Delete",
+    "book_detail.deletefooterpanel.delete_books": "Delete books",
+    "book_detail.deletefooterpanel.delete_this_book": "Delete this book",
+    "book_detail.dialog.document": "Document",
+    "book_detail.document_jobs.load_status_failed": "Could not load the job status",
+    "book_detail.document_jobs_model.not_started_yet": "Not started yet",
+    "book_detail.edit_translation.page_problem_hint": "Page {v0} · {v1}. After saving, click “Re-layout” on the quality page so the translated PDF is updated.",
+    "book_detail.edittranslationdialog.failed_to_read_the_following": "Failed to read the following translation.",
+    "book_detail.edittranslationdialog.manually_modify_in_the_quality": "Manually modify in the quality settings page",
+    "book_detail.edittranslationdialog.no_original_text_available": "(No original text available.)",
+    "book_detail.edittranslationdialog.please_re_translate_this_paragraph": "Please re-translate this paragraph",
+    "book_detail.edittranslationdialog.please_revise_improve_this_translation": "Please revise/improve this translation",
+    "book_detail.edittranslationdialog.reading_this_translation": "Reading this translation…",
+    "book_detail.edittranslationdialog.save_failed_please_try_again": "Save failed. Please try again later.",
+    "book_detail.edittranslationdialog.the_formulas_will_be_preserved": "The formulas will be preserved in their original format within the boxes. If they are altered and you try to save, the system will check for errors.",
+    "book_detail.edittranslationdialog.the_model_is_currently_re": "The model is currently re-translating this section (this may take one to two minutes) …",
+    "book_detail.edittranslationdialog.the_model_suggests_preserving_the": "The model suggests preserving the original text in this section, without any modifications to the editing box.",
+    "book_detail.edittranslationdialog.the_new_translation_provided_by": "The new translation provided by the model has been entered into the box. Check if the merge function is suitable; if not, you can modify it further. Once you are satisfied, save the changes.",
+    "book_detail.edittranslationdialog.translation_failed_please_try_again": "Translation failed. Please try again later.",
+    "book_detail.history.added_to_library": "{v0} added to the library",
+    "book_detail.hud.job_stopped": "The job stopped",
+    "book_detail.hud.not_started": "Not started yet",
+    "book_detail.hud.ocr_pages": "This run recognized {v0} / {v1} pages",
+    "book_detail.hud.running_for": "Running for {v0}",
+    "book_detail.hud.total_time": "Total time {v0}",
+    "book_detail.hud.translate_tokens": "Translation stage: {v0} tokens ({v1})",
+    "book_detail.hud.translation_agent_prefix": "Translation agent · ",
+    "book_detail.job_failure_detail.desktop_version": "Desktop version {v0}",
+    "book_detail.job_failure_detail.web_version": "Web version",
+    "book_detail.job_failure_model.a_credential_was_rejected": "A credential was rejected",
+    "book_detail.job_failure_model.cannot_reach_the_upstream_service": "Cannot reach the upstream service",
+    "book_detail.job_failure_model.category": "Category: {v0} / {v1}",
+    "book_detail.job_failure_model.check_that_this_computer_is": "Check that this computer is online and the proxy works, then try again.",
+    "book_detail.job_failure_model.code": "Code {v0}",
+    "book_detail.job_failure_model.custom_endpoint": "Custom endpoint",
+    "book_detail.job_failure_model.failed_to_generate_the_final": "Failed to generate the final PDF",
+    "book_detail.job_failure_model.failed_while_normalizing_the_ocr": "Failed while normalizing the OCR results",
+    "book_detail.job_failure_model.failure_code": "Failure code: {v0}",
+    "book_detail.job_failure_model.go_to_settings": "Go to settings",
+    "book_detail.job_failure_model.go_to_settings_to_change": "Go to settings to change the key",
+    "book_detail.job_failure_model.go_to_settings_to_change_2": "Go to settings to change your provider",
+    "book_detail.job_failure_model.go_to_the_settings_to": "Go to the settings to modify this model",
+    "book_detail.job_failure_model.if_the_balance_is_insufficient": "If the balance is insufficient or there is an outstanding fee on the provider's side, retrying the process before topping up will also fail. First, recharge with the provider, or change to a Key with a sufficient balance in the settings, and then click \"retry.\"",
+    "book_detail.job_failure_model.if_the_model_name_is": "If the model name is misspelled, the specified model is not enabled for this key, or the endpoint address is incorrect, simply retrying will not work. After correcting the model in the settings, continue with the translation process; the OCR process will not be repeated.",
+    "book_detail.job_failure_model.if_the_source_file_cannot": "If the source file cannot be read or is corrupted, retrying may not solve the problem. Try using a different file, or use another tool to repair the PDF first.",
+    "book_detail.job_failure_model.insufficient_balance_in_the_upstream": "Insufficient balance in the upstream account",
+    "book_detail.job_failure_model.internal_error_on_this_device": "Internal error on this device",
+    "book_detail.job_failure_model.job": "job: {v0}",
+    "book_detail.job_failure_model.job_failure": "job failure",
+    "book_detail.job_failure_model.most_of_the_time_the": "Most of the time, the issue is due to a temporary problem on the other side. Usually, retrying after a short interval will resolve the issue. If you experience repeated failures, try switching to a different resolution.",
+    "book_detail.job_failure_model.nfull_error_n": "\nFull error:\n{v0}",
+    "book_detail.job_failure_model.not_enough_memory_a_file": "Not enough memory, a file path that is too long, missing permissions or damaged program files — retrying will not help. See the reason below: for memory, close other programs or translate fewer pages; for a long path, shorten the book title; for permissions, check the installation folder and antivirus software; for damaged files, reinstall.",
+    "book_detail.job_failure_model.provider_does_not_support_the": "provider does not support the current region",
+    "book_detail.job_failure_model.rendering": "rendering",
+    "book_detail.job_failure_model.retry": "Retry: {v0}",
+    "book_detail.job_failure_model.root_cause": "Root cause: {v0}",
+    "book_detail.job_failure_model.suggestion": "Suggestion: {v0}",
+    "book_detail.job_failure_model.the_previously_translated_portions_have": "The previously translated portions have been marked with breakpoints. I will only translate the remaining sections from those breakpoints, avoiding a complete re-translation of the entire text and preventing duplicate charges.",
+    "book_detail.job_failure_model.the_provider_does_not_provide": "The provider does not provide service to the region where the current network is located; changing the key will not help. Switch to a different network or change the translation provider in the settings, and then continue with the translation.",
+    "book_detail.job_failure_model.the_request_is_too_frequent": "The request is too frequent. Please wait a few minutes and try again. If this happens frequently, reduce the concurrency in the settings.",
+    "book_detail.job_failure_model.the_structure_of_the_ocr": "The structure of the OCR artifact is not as expected, and running the same process again is likely to produce the same result. It is recommended to try a different parsing method and redo the OCR.",
+    "book_detail.job_failure_model.the_translation_is_still_there": "The translation is still there. To continue from the breakpoint, only re-run the layout step, without using the model.",
+    "book_detail.job_failure_model.the_upstream_flow_has_been": "The upstream flow has been restricted",
+    "book_detail.job_failure_model.the_upstream_service_does_not": "The upstream service does not recognize this API key, and retrying without changes will not resolve the issue. Go to the settings and change to a valid key (make sure the quota has not been used up and the key is not expired), then click \"Retry\": the retry will use the new key from the settings.",
+    "book_detail.job_failure_model.the_upstream_services_were_unable": "The upstream services were unable to process this document",
+    "book_detail.job_failure_model.there_s_a_problem_with": "There's a problem with the environment on this computer",
+    "book_detail.job_failure_model.this_device_features_ocr_optical": "This device features OCR (Optical Character Recognition) functionality",
+    "book_detail.job_failure_model.this_document_itself_has_a": "This document itself has a problem",
+    "book_detail.job_failure_model.this_failure_cannot_be_resolved": "This failure cannot be resolved by retrying. Please copy the diagnostic information.",
+    "book_detail.job_failure_model.this_usually_happens_when_the": "This usually happens when the file is large or the network connection is slow. Just try again directly.",
+    "book_detail.job_failure_model.translate": "Translate",
+    "book_detail.job_failure_model.translation_interrupted": "Translation interrupted",
+    "book_detail.job_failure_model.translation_model": "Translation model: {v0}",
+    "book_detail.job_failure_model.translation_model_unavailable": "Translation model unavailable",
+    "book_detail.job_failure_model.upstream": "Upstream: {v0}",
+    "book_detail.job_failure_model.usually_a_brief_conflict_from": "Usually a brief conflict from concurrent writes to the same database; retrying is enough. If it keeps happening, please share the diagnostics.",
+    "book_detail.job_failure_model.version": "Version: {v0}",
+    "book_detail.job_failure_model.waiting_for_upstream_timeout": "Waiting for upstream timeout",
+    "book_detail.job_failure_model.you_can_try_again_using": "You can try again using the button below. If it still fails, please copy the diagnostic information.",
+    "book_detail.job_failure_model.zhipu": "Zhipu",
+    "book_detail.job_history.runs_total": "{v0} runs",
+    "book_detail.job_resume_model.continue_from": "Continue from {v0}",
+    "book_detail.job_resume_model.continue_from_where_you_left": "Continue from where you left off, building upon the work that has already been completed.",
+    "book_detail.job_resume_model.currently_it_is_not_possible": "Currently, it is not possible to resume from the breakpoint.",
+    "book_detail.job_resume_model.currently_it_is_not_possible_2": "Currently, it is not possible to resume execution from the breakpoint ({v0}).",
+    "book_detail.job_resume_model.from_rendering_continue": "From rendering, continue",
+    "book_detail.job_resume_model.if_you_submitted_a_translation": "If you submitted a translation request previously and didn't receive a result, submitting another request may result in duplicate charges. To proceed, please confirm and resubmit the translation request through the \"Retry\" option.",
+    "book_detail.job_resume_model.please_continue_with_the_translation": "Please continue with the translation",
+    "book_detail.job_resume_model.resume_from_breakpoint": "Resume from breakpoint",
+    "book_detail.job_resume_model.the_job_is_still_running": "The job is still running; it must be canceled before it can be processed again.",
+    "book_detail.job_resume_model.the_ocr_process_was_not": "The OCR process was not completed, and no usable results were obtained. Therefore, the OCR process must be restarted from the beginning.",
+    "book_detail.job_resume_model.this_translation_model_does_not": "This translation model does not support resuming from a breakpoint; it requires a complete re-translation.",
+    "book_detail.job_resume_model.use_the_existing_translation_only": "Use the existing translation, only re-layout it. No model is used, and there are no associated costs.",
+    "book_detail.job_resume_model.using_ocr_the_text_will": "Using OCR, the text will be re-translated and then layout. This will incur translation costs.",
+    "book_detail.job_resume_model.we_will_reuse_the_ocr": "We will reuse the OCR results and the portions that have already been translated, then translate the remaining parts, and finally, layout the document. Translation fees will apply to the remaining parts.",
+    "book_detail.jobfailurecard.complete_error": "Complete error",
+    "book_detail.jobfailurecard.copy_diagnostic_information": "Copy diagnostic information",
+    "book_detail.jobfailurecard.failed_diagnosis": "Failed Diagnosis",
+    "book_detail.jobfailurecard.failed_to_read_the_complete": "Failed to read the complete error message",
+    "book_detail.jobfailurecard.reading": "Reading…",
+    "book_detail.jobfailurecard.retrying_often_works": "Retrying often works",
+    "book_detail.jobfailurecard.retrying_will_not_solve_the": "Retrying will not solve the problem",
+    "book_detail.jobfailurecard.the_server_did_not_return": "(The server did not return any more information.)",
+    "book_detail.jobhistorypanel.original_error": "Original error",
+    "book_detail.ocr.start_failed": "Starting OCR failed",
+    "book_detail.overview.edit_info": "Edit details",
+    "book_detail.page_selection.has_start_and_end_reversed": "“{v0}” has start and end reversed; write {v1}-{v2}",
+    "book_detail.page_selection.i_m_not_yet_sure": "I'm not yet sure how many pages this book has. I'll try again later",
+    "book_detail.page_selection.is_out_of_scope_this": "\"{v0}\" is out of scope. This book has a total of {v1} pages",
+    "book_detail.page_selection.page_does_not_exist_this": "Page {v0} does not exist. This book has a total of {v1} pages",
+    "book_detail.page_selection.please_specify_the_page_numbers": "Please specify the page numbers you want to translate, for example, 1-5, 8, or 12-14",
+    "book_detail.page_selection.unable_to_understand_the_page": "Unable to understand \"{v0}\" – The page number is written as 3 or 3-7, separated by a comma",
+    "book_detail.page_spec.of_pages": "/ {v0} pages",
+    "book_detail.pagespecinput.page_number": "Page number",
+    "book_detail.pagespecinput.pages": "{v0} pages",
+    "book_detail.pagespecinput.see_pages_1_5_8": "See pages 1-5, 8, 12-14",
+    "book_detail.processing_hud_model.model": "{v0} Model {v1}",
+    "book_detail.processing_hud_model.parked_at": "Parked at {v0}",
+    "book_detail.processing_hud_model.progress": "Progress {v0}",
+    "book_detail.processing_hud_model.this_job": "This job{v0}",
+    "book_detail.processing_hud_model.this_job_used_tokens_and": "This job used {v0} tokens and {v1}",
+    "book_detail.processing_station_actions.fees_have_been_recalculated": "Fees have been recalculated",
+    "book_detail.processing_station_actions.ocr_specify_page_number": "OCR: Specify page number",
+    "book_detail.processing_station_actions.page_numbers_to_be_processed": "Page numbers to be processed with OCR",
+    "book_detail.processing_station_actions.re_identify_the_layout_and": "Re-identify the layout and text. After that, a new translation will be performed, and the new results will be applied.",
+    "book_detail.processing_station_actions.re_running_the_ocr_translation": "Re-running the OCR, translation, and layout processes will result in a recalculated cost.",
+    "book_detail.processing_station_actions.this_needs_to_be_translated": "This needs to be translated again later",
+    "book_detail.processing_station_actions.translate_from_the_beginning": "Translate from the beginning",
+    "book_detail.processing_station_actions.translate_the_entire_book_from": "Translate the entire book from the beginning",
+    "book_detail.processing_summary.completed": "Completed",
+    "book_detail.processing_summary.not_translated": "Not translated",
+    "book_detail.processing_summary_model.identifying_and_translating_now": "Identifying and translating now",
+    "book_detail.processing_summary_model.in_ocr_optical_character_recognition": "In OCR (Optical Character Recognition)",
+    "book_detail.processing_summary_model.ocr_failed": "OCR failed",
+    "book_detail.processing_summary_model.ocr_processing_in_progress": "OCR processing in progress",
+    "book_detail.processing_summary_model.provider_is_currently_unavailable": "provider is currently unavailable",
+    "book_detail.processing_summary_model.provider_rate_limiting": "provider Rate limiting",
+    "book_detail.processing_summary_model.retry_in_approximately_seconds": "Retry in approximately {v0} seconds",
+    "book_detail.processing_summary_model.stopped": "Stopped",
+    "book_detail.processing_summary_model.the_provider_is_busy": "The provider is busy",
+    "book_detail.processing_summary_model.waiting": "{v0}, Waiting",
+    "book_detail.processing_summary_model.waiting_2": "{v0}, Waiting ({v1})",
+    "book_detail.processingdetails.progress_details": "Progress Details",
+    "book_detail.processingdetails.there_is_an_error": "There is an error",
+    "book_detail.processingheader.content_blocks_could_not_be": "{v0} content blocks could not be translated. Retranslating them can complete the translation",
+    "book_detail.processingheader.reading_and_processing_status": "Reading and processing status...",
+    "book_detail.processingheadtools.cancel_ocr": "Cancel OCR",
+    "book_detail.processingheadtools.canceling": "Canceling...",
+    "book_detail.processingheadtools.job_details": "job details",
+    "book_detail.processingheadtools.job_progress": "job progress",
+    "book_detail.processingheadtools.only_perform_ocr": "Only perform OCR",
+    "book_detail.processingheadtools.re_ocr": "Re-OCR",
+    "book_detail.processingheadtools.specify_the_page_number": "Specify the page number",
+    "book_detail.processingheadtools.submitting": "Submitting...",
+    "book_detail.processingheadtools.translate_the_entire_book": "Translate the entire book",
+    "book_detail.processingheadtools.translate_the_selected_page_number": "Translate the selected page number",
+    "book_detail.processingheadtools.view_the_log": "View the log",
+    "book_detail.processinghud.reading": "Reading...",
+    "book_detail.processingpipelinerail.collapse": "Collapse",
+    "book_detail.processingpipelinerail.completed": "Completed",
+    "book_detail.processingpipelinerail.document_preparation_ocr_recognition_text": "Document preparation, OCR recognition, text translation, layout reconstruction, and completion",
+    "book_detail.processingpipelinerail.not_executed": "Not executed",
+    "book_detail.processingpipelinerail.not_started": "Not started",
+    "book_detail.processingpipelinerail.ocr_reuse": "OCR Reuse",
+    "book_detail.processingpipelinerail.processing": "Processing...",
+    "book_detail.processingpipelinerail.processing_procedure": "Processing Procedure",
+    "book_detail.processingpipelinerail.running_for": "Running for {v0}",
+    "book_detail.processingpipelinerail.shared_time": "Shared time: {v0}",
+    "book_detail.processingpipelinerail.untranslated": "Untranslated",
+    "book_detail.processingpipelinerail.waiting": "Waiting...",
+    "book_detail.progress_value.batch": "Batch",
+    "book_detail.progress_value.block": "Block",
+    "book_detail.progress_value.page": "Page",
+    "book_detail.quality.list_limit": "Showing the first {v0} of {v1}.",
+    "book_detail.quality.page": "Page {v0}",
+    "book_detail.quality.to_review": "{v0} to review",
+    "book_detail.quality_list_loader.before_nafter": "Before: {v0}\nAfter: {v1}",
+    "book_detail.quality_list_loader.categories": " ({v0})",
+    "book_detail.quality_list_loader.exceeding_pt_font_size_pt": "Exceeding {v0}pt, font size {v1}pt",
+    "book_detail.quality_list_loader.font_size_pt": "Font size: {v0}pt",
+    "book_detail.quality_list_loader.format": "Format",
+    "book_detail.quality_list_loader.left_to_confirm": "Left for you to confirm",
+    "book_detail.quality_list_loader.misinterpretation": "Misinterpretation",
+    "book_detail.quality_list_loader.multiple_translations": "Multiple translations",
+    "book_detail.quality_list_loader.numbers_and_units": "Numbers and Units",
+    "book_detail.quality_list_loader.original": "[original]: {v0}",
+    "book_detail.quality_list_loader.overflow": "Overflow",
+    "book_detail.quality_list_loader.proofreading_and_editing": "Proofreading and editing",
+    "book_detail.quality_list_loader.reference_number": "Reference Number:",
+    "book_detail.quality_list_loader.smooth_and_fluent": "Smooth and fluent",
+    "book_detail.quality_list_loader.the_font_size_is_too": "The font size is too small",
+    "book_detail.quality_list_loader.translation_failed": "Translation failed",
+    "book_detail.quality_list_loader.tried": "Tried: {v0}",
+    "book_detail.quality_list_loader.writing_style": "Writing style",
+    "book_detail.quality_list_loader.zoom_to": "{v0} (Zoom to {v1})",
+    "book_detail.quality_model.adopt": "Adopt {v0}",
+    "book_detail.quality_model.automatic_check": "Automatic check",
+    "book_detail.quality_model.buffer_overflow": "{v0} Buffer overflow ({v1})",
+    "book_detail.quality_model.carefully_edited": "Carefully edited",
+    "book_detail.quality_model.changed_places": "{v0} places changed",
+    "book_detail.quality_model.check_the_blocks_that_cannot": "Check the blocks that cannot be arranged",
+    "book_detail.quality_model.does_not_fit_the_layout": "Does not fit the layout",
+    "book_detail.quality_model.everything_fits": "Everything fits",
+    "book_detail.quality_model.figures_and_chapter_numbering": "Figures and Chapter Numbering",
+    "book_detail.quality_model.formulas_could_not_be_rendered": "{v0} Formulas could not be rendered",
+    "book_detail.quality_model.generally": "Generally {v0}",
+    "book_detail.quality_model.glossary_annotations": "Glossary annotations",
+    "book_detail.quality_model.glossary_incomplete_terms_are_included": "Glossary: Incomplete. {v0} terms are included, while {v1} terms have not been selected and included. The terminology for those unselected terms is not yet unified. A revised translation will include these terms.",
+    "book_detail.quality_model.in_addition_blocks_will_be": "In addition, {v0} blocks will be preserved as is (formulas, numbering, links, etc., and do not require translation)",
+    "book_detail.quality_model.it_depends_on_the_problem": "It depends on the problem you need to solve",
+    "book_detail.quality_model.layout": "Layout",
+    "book_detail.quality_model.minimum_size_scaling_down_to": "{v0}; Minimum size, scaling down to {v1}, {v2}pt",
+    "book_detail.quality_model.minor_often_related_to_formatting": "Minor {v0} (often related to formatting details)",
+    "book_detail.quality_model.not_adopted": "Not adopted {v0}",
+    "book_detail.quality_model.numbers": "Numbers",
+    "book_detail.quality_model.omission_mistranslation": "Omission/Mistranslation",
+    "book_detail.quality_model.page": "Page {v0}",
+    "book_detail.quality_model.page_of": "Page {v0} of {v1}",
+    "book_detail.quality_model.placeholder": "Placeholder",
+    "book_detail.quality_model.please_confirm": "Please confirm. {v0}",
+    "book_detail.quality_model.please_refer_to_what_has": "Please refer to what has been left for you to confirm",
+    "book_detail.quality_model.problems_before_after": "Issues {v0} → {v1}",
+    "book_detail.quality_model.punctuation": "Punctuation",
+    "book_detail.quality_model.reduced_by": " ({v0} fewer)",
+    "book_detail.quality_model.remaining_english_text": "Remaining English text",
+    "book_detail.quality_model.see_the_pieces_that_haven": "See the pieces that haven't been translated yet",
+    "book_detail.quality_model.see_what_has_been_changed": "See what has been changed",
+    "book_detail.quality_model.severe": "Severe {v0}",
+    "book_detail.quality_model.skip": "Skip {v0}",
+    "book_detail.quality_model.terminology": "Terminology",
+    "book_detail.quality_model.the_block_characters_are_too": "{v0} The block characters are too small (less than {v1})",
+    "book_detail.quality_model.the_block_was_not_flipped": "{v0} The block was not flipped",
+    "book_detail.quality_model.the_font_size_was_reduced": "{v0} The font size was reduced to fit within the original space, and all adjustments were within the normal scope",
+    "book_detail.quality_model.the_style_guide_for_this": "The style guide for this book was not generated successfully, so the translation used the default rules. A re-translation will redo the process.",
+    "book_detail.quality_model.there_are_no_questions_to": "There are no questions to be asked",
+    "book_detail.quality_model.there_is_none": "There is none",
+    "book_detail.quality_model.to_review": "{v0} to review",
+    "book_detail.quality_model.translation_failed_for_this_section": "{v0} Translation failed for this section, and the original text has been preserved.",
+    "book_detail.quality_model.untranslated": "Untranslated",
+    "book_detail.qualitypanel.after_the_translation_is_complete": "After the translation is complete, the results of the automatic check, refinement, and layout will be displayed here.",
+    "book_detail.qualitypanel.currently_it_is_not_possible": "Currently, it is not possible to re-layout (it may still be processing). Please check the \"Progress\" page to see the reason.",
+    "book_detail.qualitypanel.failed_to_read_the_details": "Failed to read the details.",
+    "book_detail.qualitypanel.failed_to_read_the_quality": "Failed to read the quality summary.",
+    "book_detail.qualitypanel.no_details_available": "No details available.",
+    "book_detail.qualitypanel.reading": "Reading…",
+    "book_detail.qualitypanel.reading_quality_check_results": "Reading quality check results…",
+    "book_detail.qualitypanel.the_document_has_been_edited": "The document has been edited in {v0} sections. The PDF translation will only be updated after the layout has been redone.",
+    "book_detail.qualitypanel.the_document_has_been_resubmitted": "The document has been resubmitted for layout. You can see the progress on the \"Progress\" page; the newly translation PDF is the updated version.",
+    "book_detail.qualitypanel.the_layout_was_rearranged_unsuccessfully": "The layout was rearranged unsuccessfully. Please try again later.",
+    "book_detail.qualitypanel.translation_quality": "translation Quality",
+    "book_detail.readingstatuspanel.after_reading": "After reading",
+    "book_detail.readingstatuspanel.reading": "Reading",
+    "book_detail.readingstatuspanel.reading_status": "Reading Status",
+    "book_detail.readingstatuspanel.unread": "Unread",
+    "book_detail.retranslate_model.approximately": "Approximately ¥{v0}–{v1}",
+    "book_detail.retranslate_model.approximately_2": "Approximately ¥{v0}",
+    "book_detail.retranslate_model.in_use": " (previously used)",
+    "book_detail.retranslate_model.library_average": "{v0} (library average)",
+    "book_detail.retranslate_model.model": "Model: {v0} · {v1}{v2}",
+    "book_detail.retranslate_model.model_we_will_continue_to": "Model: We will continue to use the original model",
+    "book_detail.retranslate_model_list.default_model": "Use the default model from the settings",
+    "book_detail.retranslate_quality.this_time_i_m_using": "This time, I'm using a translation agent. The process involves first reading the entire text to establish the terminology, then translating and proofreading page by page. The cost and time required are higher compared to a standard translation. Initially, it takes some time to read through the entire document, so the progress will initially be stuck at 0.",
+    "book_detail.retranslate_quality.translation_consistent_terms": "Translation: consistent terms",
+    "book_detail.retranslate_quality.translation_keep_the_previous_one": "Translation: keep the previous one",
+    "book_detail.retranslate_quality.translation_refined_translation_agent": "Translation: refined (translation agent)",
+    "book_detail.retranslate_quality.translation_standard": "Translation: standard",
+    "book_detail.retranslatemodellist.most_economical": "Most economical",
+    "book_detail.retranslatemodellist.originally_we_used": "Originally, we used...",
+    "book_detail.retranslatemodellist.retrained_translation_model": "Retrained translation model",
+    "book_detail.retranslatemodellist.use_the_default_setting_in": "Use the default setting ({v0}) in the settings",
+    "book_detail.retranslatemodelselect.the_model_used_for_re": "The model used for re-translation (the connection saved in the settings)",
+    "book_detail.save_terms.description": "Created from the terms extracted while translating “{v0}”",
+    "book_detail.save_terms.free_hint": ": the model translates these well by itself; usually no need to save them",
+    "book_detail.save_terms.this_book": "this book",
+    "book_detail.save_terms.treatment_count": "{v0} ({v1})",
+    "book_detail.save_terms.will_save": "{v0} entries will be saved",
+    "book_detail.savetermsglossarydialog.a_table_contains_at_most": "\"; A table contains at most 1000 entries. Entries that appear infrequently (less than {v0} times) are not included.\"",
+    "book_detail.savetermsglossarydialog.after_saving_you_can_add": "After saving, you can add, delete, or modify entries in \"Settings → Glossary.\" When translating, select it from the options, and the translation method will be consistent with that of this book.",
+    "book_detail.savetermsglossarydialog.cancel": "Cancel",
+    "book_detail.savetermsglossarydialog.items_have_no_translation_or": "；{v0} Items have no translation or are too long, skipping them",
+    "book_detail.savetermsglossarydialog.save": "Save",
+    "book_detail.savetermsglossarydialog.save_as_my_glossary": "Save as my glossary",
+    "book_detail.savetermsglossarydialog.saving_the_glossary_failed_please": "Saving the glossary failed. Please try again later.",
+    "book_detail.savetermsglossarydialog.table_name": "Table Name",
+    "book_detail.savetermsglossarydialog.what_should_be_stored": "What should be stored?",
+    "book_detail.stage_actions.load_failed": "Could not load the reprocessing options",
+    "book_detail.stage_disabled_reason.missing_the_original_pdf_or": "Missing the original PDF or OCR result, unable to re-translate.",
+    "book_detail.stage_disabled_reason.missing_the_original_text_pdf": "Missing the original text PDF or the translation, unable to re-render.",
+    "book_detail.stage_disabled_reason.temporarily_unavailable": "Temporarily unavailable.",
+    "book_detail.stage_disabled_reason.the_original_pdf_is_missing": "The original PDF is missing, and it needs to be re-uploaded.",
+    "book_detail.stage_disabled_reason.the_original_text_that_was": "The original text that was uploaded previously cannot be found, so it needs to be re-uploaded as a PDF.",
+    "book_detail.stage_disabled_reason.this_translation_belongs_to_an": "This translation belongs to an earlier translation job, and it needs to be processed within that job.",
+    "book_detail.stage_disabled_reason.this_translation_model_does_not": "This translation model does not support reprocessing.",
+    "book_detail.standalone_tabs.quality": "Quality",
+    "book_detail.standalone_tabs.terms_and_style": "Terms and style",
+    "book_detail.stopped_translation.cannot_read_the_resume_plan": "Cannot read the resume plan. Use the buttons on the pipeline stages to choose which steps to redo.",
+    "book_detail.stopped_translation.confirming_whether_the_series_can": "Confirming whether the series can be renewed…",
+    "book_detail.stopped_translation.starting_over_with_ocr": "Starting over with OCR",
+    "book_detail.stopped_translation.the_process_will_be_re": "The process will be re-executed, including OCR, translation, and layout, and the cost will be recalculated.",
+    "book_detail.terms.conflicts_heading": "Conflicting translations",
+    "book_detail.terms.counts": "{v0} terms · {v1} conflicts",
+    "book_detail.terms.example": "Example: {v0}",
+    "book_detail.terms.glossary_partial": "The glossary has {v0} terms; the first {v1} were loaded here.",
+    "book_detail.terms.list_limit": "Showing the first {v0} of {v1}; search to narrow it down.",
+    "book_detail.terms.not_determined": "not determined",
+    "book_detail.terms.reason": "Reason: {v0}",
+    "book_detail.terms.saved_as_glossary": "Saved as glossary “{v0}” with {v1} entries. Choose it in the translation options to use it.",
+    "book_detail.terms.subject": "Subject: {v0}",
+    "book_detail.terms_model.abbreviation": "Abbreviation",
+    "book_detail.terms_model.candidates": "Candidates",
+    "book_detail.terms_model.common_words_not_included_in": "Common words (not included in the table)",
+    "book_detail.terms_model.free_translation": "Free translation",
+    "book_detail.terms_model.general_terms": "General terms",
+    "book_detail.terms_model.institution": "Institution",
+    "book_detail.terms_model.locked_translation": "Locked translation",
+    "book_detail.terms_model.names_of_people": "Names of people",
+    "book_detail.terms_model.page": "(Page {v0})",
+    "book_detail.terms_model.professional_terminology": "Professional Terminology",
+    "book_detail.terms_model.publications": "Publications",
+    "book_detail.terms_model.retain_the_original_text": "Retain the original text",
+    "book_detail.terms_model.review_and_approve": "Review and approve",
+    "book_detail.terms_model.specific_term": "Specific term",
+    "book_detail.terms_model.terminology": "{v0} · Terminology",
+    "book_detail.terms_model.the_terminology_used_in_this": "The terminology used in this book",
+    "book_detail.terms_model.the_user_provided": "The user provided:",
+    "book_detail.terms_model.there_is_still_a_disconnect": "(There is still a disconnect between appearance and reality.)",
+    "book_detail.titlemetapanel.for_example_chemistry_review": "For example: Chemistry, Review",
+    "book_detail.titlemetapanel.saving": "Saving...",
+    "book_detail.titlemetapanel.tags_separated_by_commas_or": "Tags (separated by commas or em dashes)",
+    "book_detail.titlemetapanel.title": "Title:",
+    "book_detail.translateprogress.real_time_translation": "Real-time translation",
+    "book_detail.translateprogress.view_the_real_time_translation": "View the real-time translation in the reader",
+    "book_detail.translateprogress.you_can_view_the_translation": "You can view the translation page by page on the original PDF, without having to wait for the entire process to complete",
+    "book_detail.translation_coverage.adopt_the_page": "Adopt the {v0} page",
+    "book_detail.translation_coverage.all_pages": "All {v0} pages",
+    "book_detail.translation_coverage.all_pages_have_been_translated": "All {v0} pages have been translated",
+    "book_detail.translation_coverage.cancelled": "Cancelled",
+    "book_detail.translation_coverage.composed_of_translations": "Composed of {v0} translations",
+    "book_detail.translation_coverage.content_blocks_could_not_be": "{v0} content blocks could not be translated",
+    "book_detail.translation_coverage.failure": "Failure",
+    "book_detail.translation_coverage.in_progress": "In progress",
+    "book_detail.translation_coverage.job": "job",
+    "book_detail.translation_coverage.re_layout": "Re-layout",
+    "book_detail.translation_coverage.recently": "Recently {v0}",
+    "book_detail.translation_coverage.replaced_by_a_subsequent_translation": "Replaced by a subsequent translation",
+    "book_detail.translation_coverage.reusing_existing_ocr_optical_character": "Reusing existing OCR (Optical Character Recognition) technology",
+    "book_detail.translation_coverage.reusing_ocr": "Reusing OCR",
+    "book_detail.translation_coverage.text": "{v0}/{v1} {v2}:{v3}",
+    "book_detail.translation_coverage.time_used": "Time used: {v0}",
+    "book_detail.translation_coverage.translated_pages": "Translated {v0} / {v1} pages",
+    "book_detail.translation_coverage.translation_agent": "Translation agent",
+    "book_detail.translation_coverage.unknown": "Unknown",
+    "book_detail.translation_coverage.use_page_the_rest_of": "Use page {v0} (the rest of the pages will be replaced with subsequent translations)",
+    "book_detail.translation_coverage.waiting_in_line": "Waiting in line",
+    "book_detail.translation_coverage.year": "{v0} year {v1}",
+    "book_detail.translation_edit_model.a_mix_of_chinese_and": "A mix of Chinese and English",
+    "book_detail.translation_edit_model.issue": "Issue",
+    "book_detail.translation_edit_model.it_does_not_use_the": "It does not use the translation method specified in the glossary",
+    "book_detail.translation_edit_model.no_new_translation": "The model returned no new translation; try again or edit it by hand.",
+    "book_detail.translation_edit_model.the_commands_in_the_formula": "The commands in the formula are missing",
+    "book_detail.translation_edit_model.the_content_has_been_mixed": "The content has been mixed into other paragraphs",
+    "book_detail.translation_edit_model.the_format_markers_were_mixed": "The format markers were mixed into the model's output",
+    "book_detail.translation_edit_model.the_model_did_not_provide": "The model did not provide a new translation: {v0}",
+    "book_detail.translation_edit_model.the_placeholders_formulas_citations_do": "The placeholders (formulas, citations) do not match the original text, which may be due to deletion or corruption",
+    "book_detail.translation_edit_model.the_symbols_or_parentheses_in": "The '$' symbols or parentheses in the formula are not properly paired",
+    "book_detail.translation_edit_model.the_translation_is_empty": "The translation is empty",
+    "book_detail.translation_edit_model.there_are_placeholders_that_are": "There are placeholders that are not present in the original text",
+    "book_detail.translation_edit_model.there_are_still_some_english": "There are still some English texts that haven't been translated yet",
+    "book_detail.translation_edit_model.translation_is_like_being_truncated": "translation is like being truncated",
+    "book_detail.translation_stage_actions.price_suffix": ", {v0}",
+    "book_detail.translation_stage_actions.this_time_uses": "This time uses {v1} from {v0}{v2}.",
+    "book_detail.translation_versions_model.automatic_latest": "Automatic (latest)",
+    "book_detail.translation_versions_model.modified_section": "Modified section {v0}",
+    "book_detail.translation_versions_model.not_finished_translating": "Not finished translating",
+    "book_detail.translation_versions_model.translating": "Translating...",
+    "book_detail.translationstageactions.accept_the_risks_and_re": "Accept the risks and re-translate",
+    "book_detail.translationstageactions.confirming_availability": "Confirming availability",
+    "book_detail.translationstageactions.confirming_the_re_translation": "Confirming the re-translation",
+    "book_detail.translationstageactions.engine_new_engine": "Engine: New engine",
+    "book_detail.translationstageactions.engine_typst_legacy": "Engine: Typst (legacy)",
+    "book_detail.translationstageactions.engine_we_will_continue_to": "Engine: We will continue to use the original engine",
+    "book_detail.translationstageactions.incurring_costs": "Incurring costs",
+    "book_detail.translationstageactions.model": "Model",
+    "book_detail.translationstageactions.no_fees_will_be_charged": "No fees will be charged",
+    "book_detail.translationstageactions.re_implementing_the_layout_engine": "Re-implementing the layout engine for rendering",
+    "book_detail.translationstageactions.re_layout_the_existing_translation": "Re-layout the existing translation without using any models and without incurring any costs.",
+    "book_detail.translationstageactions.re_rendering": "Re-rendering",
+    "book_detail.translationstageactions.re_translate_the_entire_document": "Re-translate the entire document using existing OCR, and then layout it. The translation method can remain the same as before, or be changed to a standard, unified terminology, or a more precise translation (using a translation agent). You can also switch to other models that are saved in the settings. This will incur translation costs.",
+    "book_detail.translationstageactions.re_translation": "Re-translation",
+    "book_detail.translationstageactions.re_translation_using_a_different": "Re-translation using a different translation method",
+    "book_detail.translationstageactions.reusing_the_existing_ocr_and": "Reusing the existing OCR and re-translating the entire book, followed by layout, will trigger the translation endpoint again and incur costs. If you only want to continue from where you left off, please use the \"Resume from breakpoint\" option on the failed card.",
+    "book_detail.translationstageactions.start": "Start",
+    "book_detail.translationstageactions.the_processing_failed_please_try": "The processing failed. Please try again later.",
+    "book_detail.translationstageactions.translation_method": "Translation method",
+    "book_detail.translationversionspanel.each_page_displays_the_most": "Each page displays the most recently completed translation, and a new translation automatically replaces the previous one upon completion.",
+    "book_detail.translationversionspanel.hidden": "(Hidden)",
+    "book_detail.translationversionspanel.hide": "Hide",
+    "book_detail.translationversionspanel.leave_this_field_blank_it": "Leave this field blank; it will be automatically generated",
+    "book_detail.translationversionspanel.rename": "Rename",
+    "book_detail.translationversionspanel.renaming_hiding": "Renaming, hiding",
+    "book_detail.translationversionspanel.resume": "resume",
+    "book_detail.translationversionspanel.the_version_cannot_be_deleted": "The version cannot be deleted; it can only be hidden. When a version is hidden, the reading mode automatically reverts to \"automatic.\"",
+    "book_detail.translationversionspanel.translation_version": "translation version",
+    "book_detail.translationversionspanel.use_this_version_for_the": "Use this version for the fixed text; only a few pages are translated, and the rest are taken from the original source. For subsequent new translations, only a prompt will be provided, and the translation will not automatically switch.",
+    "book_detail.translationversionspanel.version_name": "Version Name",
+    "book_detail.translationversionspanel.which_translation_should_you_read": "Which translation should you read?",
+    "book_detail.use_book_detail_artifact_center.download_failed_please_try_again": "Download failed. Please try again later. ({v0})",
+    "book_detail.use_book_detail_cover.ocr_completed": "OCR completed",
+    "book_detail.use_book_detail_ocr.cancel_ocr_failure": "Cancel OCR failure",
+    "book_detail.use_book_detail_resume.submission_failed_please_try_again": "Submission failed. Please try again later.",
+    "book_detail.use_book_detail_stage_actions.reprocessing_failed": "Reprocessing failed",
+    "book_detail.use_book_detail_translate.translation_failed": "Translation failed",
+    "book_detail.use_translation_versions.hidden_failure": "Hidden failure.",
+    "book_detail.use_translation_versions.name_change_failed": "Name change failed.",
+    "book_detail.use_translation_versions.restoring_failed": "Restoring failed.",
+    "book_detail.use_translation_versions.switching_to_the_translation_version": "Switching to the translation version failed.",
+    "book_detail.usedocumentcollections.update_collection_failed": "Update collection failed",
+    "book_detail.usedocumentmeta.deletion_failed": "Deletion failed",
+    "book_detail.usedocumentmeta.saving_failed": "Saving failed",
+    "book_detail.usedocumentmeta.update_reading_status_failed": "Update reading status failed",
+    "book_detail.versions.count": "{v0} versions",
+    "book_detail.versions.newer": "New version: {v0}",
+    "book_detail.versions.switch_to_newest": "Switch to the newest",
+    "book_detail.word_export_settings.clear": "Clear",
+    "book_detail.word_export_settings.default_the_background_image_closely": "Default: The background image closely resembles the appearance of the original scanned document",
+    "book_detail.word_export_settings.highest": "Highest",
+    "book_detail.word_export_settings.standard": "Standard",
+    "book_detail.word_export_settings.the_background_is_sharp_and": "The background is sharp, and the file size is approximately three times the size of a standard file",
+    "book_detail.word_export_settings.the_file_size_is_minimal": "The file size is minimal, the main text is clear, but the background is slightly blurred",
     "common.language.label": "Language",
     "domain.action.rerender": "Render again",
     "domain.action.rerun": "Run again",
@@ -689,6 +1843,583 @@ export const RESOURCES: Record<string, Record<string, string>> = {
     "auth.validation.new_password_too_short": "Das neue Passwort muss mindestens {min} Zeichen haben.",
     "auth.validation.password_length": "Das Passwort muss {min}–{max} Zeichen haben.",
     "auth.validation.password_mismatch": "Die beiden Passwörter stimmen nicht überein.",
+    "book_detail.artifact_center.debug_files": "{v0} · Ereignisprotokolle, Anfragedaten, OCR-Rohdaten und Dateien alter Aufträge; nur zur Fehlersuche nötig",
+    "book_detail.artifact_center.download_failed": "Download fehlgeschlagen. Bitte später erneut versuchen.",
+    "book_detail.artifact_center.load_failed": "Auftragsergebnisse konnten nicht geladen werden",
+    "book_detail.artifact_center_sections.applied_version": "Angewendete Version",
+    "book_detail.artifact_center_sections.candidate_pdf": "Kandidatische PDF-Dateien",
+    "book_detail.artifact_center_sections.original_pdf": "Ursprüngliche PDF-Datei",
+    "book_detail.artifact_classification.agent_version": "Agent-Version",
+    "book_detail.artifact_classification.candidate_files_and_applied_versions": "Kandidaten-Dateien und bereits angewendete Versionen",
+    "book_detail.artifact_classification.compare_with_pdf": "Vergleich mit PDF",
+    "book_detail.artifact_classification.complete_job_package": "Vollständiges Aufgabenpaket",
+    "book_detail.artifact_classification.diagnosis_and_report": "Diagnose und Bericht",
+    "book_detail.artifact_classification.diagnosis_report": "Diagnosebericht",
+    "book_detail.artifact_classification.event_log": "Ereignisprotokolle",
+    "book_detail.artifact_classification.identification_report": "Identifizierungsbericht",
+    "book_detail.artifact_classification.identify_the_main_text_markdown": "Erkennung von Fließtext, Markdown, Tabellen und strukturierten Daten",
+    "book_detail.artifact_classification.identify_the_raw_data": "Erkennung von Rohdaten",
+    "book_detail.artifact_classification.job_artifacts": "Auftragsergebnisse",
+    "book_detail.artifact_classification.layout_data": "Layout-Daten",
+    "book_detail.artifact_classification.markdown_job_package": "Markdown-Aufgabenpaket",
+    "book_detail.artifact_classification.ocr_and_structured_data": "OCR und strukturierte Daten",
+    "book_detail.artifact_classification.original_file": "Originaldatei",
+    "book_detail.artifact_classification.processing_report": "Berichterstellung",
+    "book_detail.artifact_classification.processing_summary": "Verarbeitung von Zusammenfassungen",
+    "book_detail.artifact_classification.rendering_configuration": "Rendering-Konfiguration",
+    "book_detail.artifact_classification.structured_documents": "Strukturierte Dokumente",
+    "book_detail.artifact_classification.the_actual_processing_report_generated": "Der tatsächlich vom Backend generierte Bericht",
+    "book_detail.artifact_classification.the_pdf_file_saved_during": "Beim Einlagern gespeicherte PDF-Dateien",
+    "book_detail.artifact_classification.translation_and_reading": "Übersetzung und Lesen",
+    "book_detail.artifact_classification.translation_breakpoint": "Übersetzungspunkte",
+    "book_detail.artifact_classification.translation_comparison_files_and_job": "Übersetzung, Vergleichsdokumente und Aufgabenpakete",
+    "book_detail.artifact_classification.translation_list": "Übersetzungsliste",
+    "book_detail.artifact_classification.translation_pdf": "Übersetzung: PDF",
+    "book_detail.artifact_classification.translation_request_records": "Übersetzungsanfragen – Protokoll",
+    "book_detail.artifact_classification.word_layout_draft": "Word-Layout-Entwurf",
+    "book_detail.artifactcenterview.attempt": "Der {v0}. Versuch",
+    "book_detail.artifactcenterview.debugging_files": "Debug-Dateien",
+    "book_detail.artifactcenterview.download": "Download",
+    "book_detail.artifactcenterview.downloadable": "Herunterladbar",
+    "book_detail.artifactcenterview.downloading": "Herunterladen läuft",
+    "book_detail.artifactcenterview.duplicates_the_content_of_translation": "{v0} · Wiederholung von \"Übersetzung und Lesen\"",
+    "book_detail.artifactcenterview.older_version": "{v0} · Alte Version",
+    "book_detail.artifactcenterview.reading_job_artifact": "Lesen der Aufgabenprodukte…",
+    "book_detail.artifactcenterview.the_job_has_been_recorded": "Die Aufgabe wurde erfasst. Derzeit gibt es keine herunterladbaren Produkte im Backend.",
+    "book_detail.artifactcenterview.the_markdown_and_structured_documents": "Die mit OCR erstellten Markdown-Dateien, strukturierten Dokumente und ähnliche Inhalte sind dieselbe Datenmenge wie die, die sich im Abschnitt \"Übersetzung und Lesen\" unten befindet. Diese wurden zusammengeführt und werden dort angezeigt.",
+    "book_detail.artifactcenterview.this_job_does_not_have": "Für diese Aufgabe stehen keine direkt verwendbaren Dateien zur Verfügung. Die Dateien zur Fehlersuche befinden sich im Abschnitt „Debug-Dateien“ weiter unten.",
+    "book_detail.artifactcenterview.view": "Ansehen",
+    "book_detail.artifactquickdownloads.background_image_clarity": "Hintergrundbild-Schärfe",
+    "book_detail.artifactquickdownloads.commonly_used_file_downloads": "Häufig verwendete Dateien zum Download",
+    "book_detail.artifactquickdownloads.comparison": "Vergleich",
+    "book_detail.artifactquickdownloads.download": "Herunterladen {v0}",
+    "book_detail.artifactquickdownloads.export_settings": "Export-Einstellungen",
+    "book_detail.artifactquickdownloads.file_download": "Datei-Download",
+    "book_detail.artifactquickdownloads.not_yet_generated": "{v0} Noch nicht generiert",
+    "book_detail.artifactquickdownloads.original": "Original",
+    "book_detail.artifactquickdownloads.reading": "Das Lesen von {v0} wird fortgesetzt",
+    "book_detail.artifactquickdownloads.reading_artifact": "Das Produkt wird gerade gelesen",
+    "book_detail.artifactquickdownloads.the_clarity_only_affects_the": "Die Klarheit beeinflusst nur das Hintergrundbild und nicht den Text.",
+    "book_detail.artifactquickdownloads.the_layout_process_uses_the": "Word verwendet beim Layout die Original-Scans jeder Seite als Hintergrundbild und platziert den übersetzten Text dann an den Positionen, die im Layout-Layer festgelegt wurden.",
+    "book_detail.artifactquickdownloads.translate_pdf": "Übersetzung von PDF-Dateien",
+    "book_detail.artifactquickdownloads.translation": "Übersetzung",
+    "book_detail.assembly_line_model.completed": "Fertiggestellt",
+    "book_detail.assembly_line_model.document_preparation": "Dokumentvorbereitung",
+    "book_detail.assembly_line_model.hours": "{v0} Stunden",
+    "book_detail.assembly_line_model.hours_minutes": "{v0} Stunden {v1} Minuten",
+    "book_detail.assembly_line_model.less_than_1_second": "Weniger als 1 Sekunde",
+    "book_detail.assembly_line_model.minutes_seconds": "{v0} Minuten {v1} Sekunden",
+    "book_detail.assembly_line_model.ocr_recognition": "OCR-Erkennung",
+    "book_detail.assembly_line_model.page_layout_reconstruction": "Seitenlayout wiederherstellen",
+    "book_detail.assembly_line_model.points": "{v0} Punkte",
+    "book_detail.assembly_line_model.seconds": "{v0} Sekunden",
+    "book_detail.assembly_line_model.text_translation": "Textübersetzung",
+    "book_detail.assemblylinescene.processing_pipeline_completed_stations_out": "Bearbeitungsprozess: Die ersten {v0} Stationen werden in Werk 5 abgeschlossen",
+    "book_detail.bookdetaildialog.document_overview": "Dokumentübersicht",
+    "book_detail.bookdetaildialog.document_progress": "Dokumentenfortschritt",
+    "book_detail.bookdetaildialog.file": "Datei",
+    "book_detail.bookdetaildialog.files_and_artifacts": "Dokumente und Produkte",
+    "book_detail.bookdetaildialog.history": "Geschichte",
+    "book_detail.bookdetaildialog.job_records": "Aufgabenprotokoll",
+    "book_detail.bookdetaildialog.not_yet_executed": "Noch nicht ausgeführt",
+    "book_detail.bookdetaildialog.not_yet_translated": "Noch nicht übersetzt",
+    "book_detail.bookdetaildialog.overview": "Überblick",
+    "book_detail.bookdetaildialog.progress": "Fortschritt",
+    "book_detail.bookdetailhistorytab.there_are_no_job_records": "Es liegen noch keine Aufgabenprotokolle vor.",
+    "book_detail.bookdetailoverviewtab.collection": "Sammlung",
+    "book_detail.bookdetailoverviewtab.dangerous_operation": "Gefährliche Arbeiten",
+    "book_detail.bookdetailoverviewtab.deleting_this_book_will_also": "Das Löschen dieses Buches führt zum gleichzeitigen Löschen aller zugehörigen Aufgaben und Dateien, und es ist nicht möglich, diese wiederherzustellen.",
+    "book_detail.bookdetailoverviewtab.document_information": "Dokumentinformationen",
+    "book_detail.bookdetailoverviewtab.page": "{v0} Seite",
+    "book_detail.bookdetailoverviewtab.page_number": "Seitenanzahl",
+    "book_detail.bookdetailoverviewtab.receiving": "Einlagerung",
+    "book_detail.bookdetailoverviewtab.size": "Größe",
+    "book_detail.bookdetailoverviewtab.view_progress": "Fortschritt anzeigen",
+    "book_detail.bookdetailprocessingtab.activities": "Veranstaltungen",
+    "book_detail.bookdetailprocessingtab.block_not_translated": "{v0} Blöcke konnten nicht übersetzt werden",
+    "book_detail.bookdetailprocessingtab.editorial_department": "Redaktion",
+    "book_detail.bookdetailprocessingtab.error": "Fehler",
+    "book_detail.bookdetailprocessingtab.handling": "Verarbeitung",
+    "book_detail.bookdetailprocessingtab.page_numbers_to_be_processed": "Zu bearbeitende Seitenzahlen",
+    "book_detail.bookdetailprocessingtab.page_s": "{v0} / {v1} Seite",
+    "book_detail.bookdetailprocessingtab.perform_ocr_translation_and_generate": "Führen Sie OCR-Verarbeitung durch, übersetzen Sie den Text und erstellen Sie lesbare Inhalte",
+    "book_detail.bookdetailprocessingtab.re_identify_the_layout_and": "Die Seitenstruktur und die Texte werden neu erkannt.",
+    "book_detail.bookdetailprocessingtab.reuse_existing_ocr_technology_and": "Wiederverwendung bestehender OCR-Technologien, direkte Übersetzung",
+    "book_detail.bookdetailprocessingtab.reuse_existing_ocr_technology_directly": "Wiederverwendung bestehender OCR-Technologien, direkte Übersetzung und Erstellung von lesbaren Inhalten",
+    "book_detail.bookdetailprocessingtab.the_job_has_been_canceled": "Die Aufgabe wurde abgebrochen",
+    "book_detail.bookdetailprocessingtab.this_time_s_usage": "Die aktuelle Menge",
+    "book_detail.bookdetailrighttabs.book_details_section": "Buchdetails-Bereich",
+    "book_detail.bookdetailrighttabs.page": "„{v0}“ Seite",
+    "book_detail.bookdetailshell.book_details": "Buchdetails",
+    "book_detail.bookdetailtermstab.according_to_processing_method": "Nach Verarbeitungsweise",
+    "book_detail.bookdetailtermstab.appeared_times": "· Tritt {v0} Mal auf",
+    "book_detail.bookdetailtermstab.domain": "Bereich",
+    "book_detail.bookdetailtermstab.during_the_translation_process_the": "Bei der Übersetzung der einzelnen Abschnitte gab es unterschiedliche Vorschläge, letztendlich wurde jedoch die Variante auf der linken Seite gewählt",
+    "book_detail.bookdetailtermstab.failed_to_read_the_terminology": "Fehler beim Lesen der Fachbegriffe.",
+    "book_detail.bookdetailtermstab.glossary": "Glossar",
+    "book_detail.bookdetailtermstab.go_and_revise_it": "Gehen Sie zum Ändern",
+    "book_detail.bookdetailtermstab.other_translations": "Andere Übersetzungen",
+    "book_detail.bookdetailtermstab.preserve_the_original_text": "(Originaltext beibehalten)",
+    "book_detail.bookdetailtermstab.reading_terms": "Lesen der Fachbegriffe…",
+    "book_detail.bookdetailtermstab.reported": "Berichtet wurde:",
+    "book_detail.bookdetailtermstab.search_for_the_original_text": "Suchen Sie nach dem Originaltext oder der Übersetzung",
+    "book_detail.bookdetailtermstab.search_terms": "Suchbegriffe",
+    "book_detail.bookdetailtermstab.starting_from_page": "· Ab Seite {v0}",
+    "book_detail.bookdetailtermstab.style_rules": "Stilrichtlinien",
+    "book_detail.bookdetailtermstab.terminology_conflicts": "Terminologische Konflikte",
+    "book_detail.bookdetailtermstab.the_style_guide_for_this": "Die Stilrichtlinie für dieses Buch konnte nicht erstellt werden. Hier sind die allgemeinen Regeln.",
+    "book_detail.bookdetailtermstab.the_translations_appearing_in_the": "Bei der Übersetzung werden unterschiedliche Formulierungen und Fachbegriffe verwendet, es erfolgt keine automatische Vereinheitlichung. Die Begriffe in der Tabelle stehen links",
+    "book_detail.bookdetailtermstab.there_are_no_terms_that": "Es wurden keine passenden Begriffe gefunden.",
+    "book_detail.bookdetailtermstab.there_is_a_conflict": " · Es gibt Konflikte",
+    "book_detail.bookdetailtermstab.this_book_was_translated_without": "Bei dieser Übersetzung wurden keine Fachbegriffe extrahiert. Wenn Sie die Option \"Einheitliche Terminologie\" auswählen und die Übersetzung erneut durchführen, werden diese generiert.",
+    "book_detail.bookdetailtermstab.translation_guidelines": "Übersetzungshinweise",
+    "book_detail.collectionspanel.there_is_no_collection_yet": "Noch keine Sammlung",
+    "book_detail.common.all": "Alle",
+    "book_detail.common.cancel": "Abbrechen",
+    "book_detail.common.list_separator": ", ",
+    "book_detail.common.no": "nein",
+    "book_detail.common.unknown": "(unbekannt)",
+    "book_detail.common.yes": "ja",
+    "book_detail.coveractionspanel.compare_and_read": "Gleichzeitiges Lesen",
+    "book_detail.coveractionspanel.copied": "Kopiert",
+    "book_detail.coveractionspanel.copy_the_job_id": "Kopieren Sie die Aufgaben-ID",
+    "book_detail.coveractionspanel.job_id": "Auftrags-ID: {v0}",
+    "book_detail.coveractionspanel.job_id_is_being_read": "Aufgaben-ID wird gelesen",
+    "book_detail.coveractionspanel.no_cover": "Keine Umschlagseite",
+    "book_detail.coveractionspanel.unknown_author": "Unbekannter Autor",
+    "book_detail.coveractionspanel.untitled_document": "Unbenanntes Dokument",
+    "book_detail.coveractionspanel.view_the_original_version": "Betrachten Sie die Originalversion",
+    "book_detail.deletefooterpanel.are_you_sure_you_want": "Sind Sie sicher, dass Sie dieses Buch löschen möchten? Alle damit verbundenen Aufgaben und Dateien werden ebenfalls gelöscht und können nicht wiederhergestellt werden.",
+    "book_detail.deletefooterpanel.are_you_sure_you_want_2": "Möchten Sie den Eintrag „{v0}“ wirklich löschen? Verbundene Aufgaben und Dateien werden ebenfalls gelöscht und können nicht wiederhergestellt werden.",
+    "book_detail.deletefooterpanel.delete": "Löschen",
+    "book_detail.deletefooterpanel.delete_books": "Löschen von Büchern",
+    "book_detail.deletefooterpanel.delete_this_book": "Dieses Buch löschen",
+    "book_detail.dialog.document": "Dokument",
+    "book_detail.document_jobs.load_status_failed": "Auftragsstatus konnte nicht geladen werden",
+    "book_detail.document_jobs_model.not_started_yet": "Noch nicht begonnen",
+    "book_detail.edit_translation.page_problem_hint": "Seite {v0} · {v1}. Nach dem Speichern auf der Qualitätsseite „Neu setzen“ klicken, damit das übersetzte PDF aktualisiert wird.",
+    "book_detail.edittranslationdialog.failed_to_read_the_following": "Die Übersetzung dieses Textabschnitts konnte nicht geladen werden.",
+    "book_detail.edittranslationdialog.manually_modify_in_the_quality": "Manuelle Änderung auf der Qualitätsseite",
+    "book_detail.edittranslationdialog.no_original_text_available": "(Kein Originaltext vorhanden)",
+    "book_detail.edittranslationdialog.please_re_translate_this_paragraph": "Bitte übersetzen Sie diesen Abschnitt erneut",
+    "book_detail.edittranslationdialog.please_revise_improve_this_translation": "Überarbeiten Sie diese Übersetzung",
+    "book_detail.edittranslationdialog.reading_this_translation": "Ich lese gerade diese Übersetzung…",
+    "book_detail.edittranslationdialog.save_failed_please_try_again": "Speichern fehlgeschlagen. Bitte versuchen Sie es später erneut.",
+    "book_detail.edittranslationdialog.the_formulas_will_be_preserved": "Die Formeln werden so beibehalten, wie sie ursprünglich in den Feldern standen. Wenn sie verändert und gespeichert werden, wird beim Speichern geprüft, ob sie korrekt sind.",
+    "book_detail.edittranslationdialog.the_model_is_currently_re": "Ich lasse das Modell gerade diesen Abschnitt neu übersetzen (das dauert möglicherweise ein bis zwei Minuten) …",
+    "book_detail.edittranslationdialog.the_model_suggests_preserving_the": "Das Modell empfiehlt, diesen Abschnitt im Originaltext zu belassen, ohne Änderungen am Textfeld vorzunehmen.",
+    "book_detail.edittranslationdialog.the_new_translation_provided_by": "Die vom Modell vorgeschlagene Übersetzung wurde bereits in das Feld eingefügt. Überprüfen Sie, ob sie angemessen ist. Sie können sie bei Bedarf noch ändern. Wenn Sie zufrieden sind, speichern Sie sie.",
+    "book_detail.edittranslationdialog.translation_failed_please_try_again": "Die Übersetzung ist fehlgeschlagen. Bitte versuchen Sie es später erneut.",
+    "book_detail.history.added_to_library": "{v0} zur Bibliothek hinzugefügt",
+    "book_detail.hud.job_stopped": "Der Auftrag wurde angehalten",
+    "book_detail.hud.not_started": "Noch nicht gestartet",
+    "book_detail.hud.ocr_pages": "Dieser Lauf hat {v0} / {v1} Seiten erkannt",
+    "book_detail.hud.running_for": "Läuft seit {v0}",
+    "book_detail.hud.total_time": "Gesamtdauer {v0}",
+    "book_detail.hud.translate_tokens": "Übersetzungsphase: {v0} Token ({v1})",
+    "book_detail.hud.translation_agent_prefix": "Übersetzungs-Agent · ",
+    "book_detail.job_failure_detail.desktop_version": "Desktop-Version {v0}",
+    "book_detail.job_failure_detail.web_version": "Webversion",
+    "book_detail.job_failure_model.a_credential_was_rejected": "Die Eingabe wurde abgelehnt",
+    "book_detail.job_failure_model.cannot_reach_the_upstream_service": "Upstream-Dienst nicht erreichbar",
+    "book_detail.job_failure_model.category": "Kategorien: {v0} / {v1}",
+    "book_detail.job_failure_model.check_that_this_computer_is": "Prüfe, ob dieser Rechner online ist und der Proxy funktioniert, dann erneut versuchen.",
+    "book_detail.job_failure_model.code": "Code {v0}",
+    "book_detail.job_failure_model.custom_endpoint": "Benutzerdefinierte Schnittstellen",
+    "book_detail.job_failure_model.failed_to_generate_the_final": "Fehler beim Erstellen der endgültigen PDF-Datei",
+    "book_detail.job_failure_model.failed_while_normalizing_the_ocr": "Fehler beim Aufbereiten der OCR-Ergebnisse",
+    "book_detail.job_failure_model.failure_code": "Fehlercode: {v0}",
+    "book_detail.job_failure_model.go_to_settings": "Gehen Sie zu den Einstellungen",
+    "book_detail.job_failure_model.go_to_settings_to_change": "Gehen Sie zu den Einstellungen, um den Key zu ändern",
+    "book_detail.job_failure_model.go_to_settings_to_change_2": "Gehen Sie zu den Einstellungen, um den Anbieter zu wechseln",
+    "book_detail.job_failure_model.go_to_the_settings_to": "Gehen Sie zu den Einstellungen, um dieses Modell zu konfigurieren",
+    "book_detail.job_failure_model.if_the_balance_is_insufficient": "Wenn das Guthaben beim Dienstleister nicht ausreicht oder eine Rechnung aussteht, führt ein erneuter Versuch vor dem Aufladen weiterhin zum Fehlschlag. Laden Sie zuerst Guthaben beim Dienstleister auf oder wechseln Sie in den Einstellungen zu einem Key mit ausreichend Guthaben, und versuchen Sie es dann erneut.",
+    "book_detail.job_failure_model.if_the_model_name_is": "Modellname falsch geschrieben, dieser Schlüssel für das Modell nicht aktiviert, oder die Interface-Adresse falsch angegeben – ein einfaches Wiederholen des Vorgangs hilft nicht. Nachdem Sie das Modell in den Einstellungen korrekt konfiguriert haben, können Sie mit der Übersetzung fortfahren, ohne die OCR-Erkennung erneut durchführen zu müssen.",
+    "book_detail.job_failure_model.if_the_source_file_cannot": "Die Quelldatei kann nicht gelesen werden oder weist strukturelle Beschädigungen auf – ein erneuter Versuch löst das Problem nicht. Versuchen Sie, eine andere Datei zu verwenden, oder reparieren Sie diese PDF-Datei zuerst mit einem anderen Tool.",
+    "book_detail.job_failure_model.insufficient_balance_in_the_upstream": "Kontoguthaben im Upstream-Konto ist nicht ausreichend",
+    "book_detail.job_failure_model.internal_error_on_this_device": "Interner Fehler auf diesem Gerät",
+    "book_detail.job_failure_model.job": "Aufgabe: {v0}",
+    "book_detail.job_failure_model.job_failure": "Aufgabe fehlgeschlagen",
+    "book_detail.job_failure_model.most_of_the_time_the": "Meistens liegt das Problem an einer vorübergehenden Störung auf der anderen Seite. In der Regel funktioniert es, wenn man es nach einer Weile erneut versucht. Wenn die Fehler wiederholt auftreten, sollte man eine andere Auflösungsmethode verwenden.",
+    "book_detail.job_failure_model.nfull_error_n": "\nVollständiger Fehler:\n{v0}",
+    "book_detail.job_failure_model.not_enough_memory_a_file": "Zu wenig Speicher, ein zu langer Dateipfad, fehlende Berechtigungen oder beschädigte Programmdateien — ein erneuter Versuch hilft nicht. Siehe den Grund unten: bei Speichermangel andere Programme schließen oder weniger Seiten übersetzen; bei zu langem Pfad den Buchtitel kürzen; bei Berechtigungen Installationsordner und Virenschutz prüfen; bei beschädigten Dateien neu installieren.",
+    "book_detail.job_failure_model.provider_does_not_support_the": "Der Dienstleister unterstützt derzeit diese Region nicht",
+    "book_detail.job_failure_model.rendering": "Rendering",
+    "book_detail.job_failure_model.retry": "Wiederholungsversuch: {v0}",
+    "book_detail.job_failure_model.root_cause": "Ursache: {v0}",
+    "book_detail.job_failure_model.suggestion": "Vorschlag: {v0}",
+    "book_detail.job_failure_model.the_previously_translated_portions_have": "Die bereits übersetzten Abschnitte sind mit Lesezeichen versehen. Ich werde nur die verbleibenden Teile übersetzen, beginnend an den Lesezeichen. Es wird keine vollständige Neuübersetzung durchgeführt, und es wird keine wiederholte Bezahlung erfolgen.",
+    "book_detail.job_failure_model.the_provider_does_not_provide": "Der Dienstleister bietet keine Dienste für die Region an, in der sich das aktuelle Netzwerk befindet. Ein Wechsel des Schlüssels ist in diesem Fall nicht hilfreich. Wechseln Sie das Netzwerk oder wählen Sie in den Einstellungen einen anderen Übersetzungsdienstleister aus, und setzen Sie dann die Übersetzung fort.",
+    "book_detail.job_failure_model.the_request_is_too_frequent": "Die Anfrage ist zu häufig. Bitte warten Sie einige Minuten und versuchen Sie es erneut. Wenn das häufig vorkommt, reduzieren Sie die Anzahl der gleichzeitigen Anfragen in den Einstellungen.",
+    "book_detail.job_failure_model.the_structure_of_the_ocr": "Die Struktur des OCR-Ergebnisses entspricht nicht den Erwartungen, und es ist wahrscheinlich, dass ein erneuter Versuch mit demselben Dokument zu ähnlichen Ergebnissen führt. Es wird empfohlen, eine andere Parsing-Methode zu verwenden und die OCR-Verarbeitung erneut durchzuführen.",
+    "book_detail.job_failure_model.the_translation_is_still_there": "Die Übersetzung ist noch vorhanden. Um von dem Unterbrechungspunkt aus fortzufahren, wird nur der Layout-Prozess erneut ausgeführt, ohne den Einsatz eines Modells.",
+    "book_detail.job_failure_model.the_upstream_flow_has_been": "Es gab eine Begrenzung der Datenübertragung durch den vorgelagerten Dienst",
+    "book_detail.job_failure_model.the_upstream_service_does_not": "Der vorgelagerte Dienst erkennt diesen API-Schlüssel nicht – ein einfacher Wiederholungsversuch löst das Problem nicht. Gehen Sie zu den Einstellungen und ändern Sie den Schlüssel zu einem gültigen Schlüssel (stellen Sie sicher, dass das Kontingent nicht erschöpft ist und der Schlüssel nicht abgelaufen ist). Klicken Sie dann erneut auf \"Wiederholen\": Der Wiederholungsversuch verwendet den neuen Schlüssel aus den Einstellungen.",
+    "book_detail.job_failure_model.the_upstream_services_were_unable": "Die vorgelagerten Dienste konnten dieses Dokument nicht bearbeiten",
+    "book_detail.job_failure_model.there_s_a_problem_with": "Es gibt ein Problem mit der Umgebung auf diesem Computer",
+    "book_detail.job_failure_model.this_device_features_ocr_optical": "Dieses Gerät verfügt über eine OCR-Funktion",
+    "book_detail.job_failure_model.this_document_itself_has_a": "Dieses Dokument weist selbst Probleme auf",
+    "book_detail.job_failure_model.this_failure_cannot_be_resolved": "Dieser Fehler kann nicht durch einen Neustart behoben werden. Bitte kopieren Sie die Diagnoseinformationen.",
+    "book_detail.job_failure_model.this_usually_happens_when_the": "Dies geschieht, wenn die Datei groß ist oder die Netzwerkverbindung langsam ist. Versuchen Sie einfach, es erneut.",
+    "book_detail.job_failure_model.translate": "Übersetzen",
+    "book_detail.job_failure_model.translation_interrupted": "Übersetzungspausen",
+    "book_detail.job_failure_model.translation_model": "Übersetzungsmodell: {v0}",
+    "book_detail.job_failure_model.translation_model_unavailable": "Übersetzungsmodell nicht verfügbar",
+    "book_detail.job_failure_model.upstream": "Oberlauf: {v0}",
+    "book_detail.job_failure_model.usually_a_brief_conflict_from": "Meist ein kurzer Konflikt durch gleichzeitiges Schreiben in dieselbe Datenbank; ein erneuter Versuch genügt. Tritt es wiederholt auf, bitte die Diagnosedaten teilen.",
+    "book_detail.job_failure_model.version": "Version: {v0}",
+    "book_detail.job_failure_model.waiting_for_upstream_timeout": "Warten auf das Timeout des vorgelagerten Systems",
+    "book_detail.job_failure_model.you_can_try_again_using": "Sie können es zunächst mit der untenstehenden Schaltfläche erneut versuchen; falls es weiterhin fehlschlägt, kopieren Sie bitte die Diagnoseinformationen.",
+    "book_detail.job_failure_model.zhipu": "Zhipu",
+    "book_detail.job_history.runs_total": "{v0} Läufe",
+    "book_detail.job_resume_model.continue_from": "Von {v0} fortsetzen",
+    "book_detail.job_resume_model.continue_from_where_you_left": "Nutzen Sie die bereits erledigten Teile und setzen Sie die Bearbeitung dort fort, wo sie unterbrochen wurde.",
+    "book_detail.job_resume_model.currently_it_is_not_possible": "Es ist derzeit nicht möglich, die Ausführung an der Breakpoint-Position fortzusetzen.",
+    "book_detail.job_resume_model.currently_it_is_not_possible_2": "Die Fortsetzung ab dem Breakpoint ist vorübergehend nicht möglich ({v0}).",
+    "book_detail.job_resume_model.from_rendering_continue": "Von der Darstellung aus fortfahren",
+    "book_detail.job_resume_model.if_you_submitted_a_translation": "Nachdem eine Übersetzungsanfrage gesendet wurde, aber kein Ergebnis vorliegt, kann es zu einer wiederholten Abrechnung kommen, wenn der Vorgang erneut gestartet wird. Um die Übersetzung erneut zu beantragen, bestätigen Sie dies bitte im Bereich \"Neu starten\" und senden Sie die Anfrage erneut.",
+    "book_detail.job_resume_model.please_continue_with_the_translation": "Von der Übersetzung fortfahren",
+    "book_detail.job_resume_model.resume_from_breakpoint": "Von einem Haltepunkt aus fortfahren",
+    "book_detail.job_resume_model.the_job_is_still_running": "Die Aufgabe läuft noch. Sie muss zuerst abgebrochen werden, bevor sie erneut ausgeführt werden kann.",
+    "book_detail.job_resume_model.the_ocr_process_was_not": "Die Texterkennung (OCR) wurde nicht abgeschlossen, es liegen keine Ergebnisse vor, die weiterverarbeitet werden könnten. Der Vorgang muss von vorne mit der OCR-Erkennung neu gestartet werden.",
+    "book_detail.job_resume_model.this_translation_model_does_not": "Dieses Übersetzungsprogramm unterstützt keine Unterbrechungen und Wiederaufnahme des Übersetzungsprozesses; es muss immer von vorne neu gestartet werden.",
+    "book_detail.job_resume_model.use_the_existing_translation_only": "Die vorhandene Übersetzung wird beibehalten und lediglich neu formatiert. Es werden keine Modelle verwendet, und es entstehen keine Kosten.",
+    "book_detail.job_resume_model.using_ocr_the_text_will": "Die Übersetzung erfolgt unter Verwendung von OCR-Technologie, wobei der Text anschließend neu übersetzt und formatiert wird. Dies verursacht Übersetzungskosten.",
+    "book_detail.job_resume_model.we_will_reuse_the_ocr": "Wir verwenden die vorhandene OCR-Texterkennung und bereits übersetzte Abschnitte, übersetzen dann den restlichen Text und gestalten das Layout. Für die Übersetzung des verbleibenden Textes fallen Übersetzungskosten an.",
+    "book_detail.jobfailurecard.complete_error": "Vollständiger Fehler",
+    "book_detail.jobfailurecard.copy_diagnostic_information": "Kopieren Sie die Diagnoseinformationen",
+    "book_detail.jobfailurecard.failed_diagnosis": "Fehlerdiagnose",
+    "book_detail.jobfailurecard.failed_to_read_the_complete": "Fehler beim Lesen der vollständigen Fehlermeldung",
+    "book_detail.jobfailurecard.reading": "Wird gelesen…",
+    "book_detail.jobfailurecard.retrying_often_works": "Wiederholungen helfen meistens",
+    "book_detail.jobfailurecard.retrying_will_not_solve_the": "Wiederholte Versuche lösen das Problem nicht",
+    "book_detail.jobfailurecard.the_server_did_not_return": "(Der Server hat keine weiteren Informationen zurückgegeben.)",
+    "book_detail.jobhistorypanel.original_error": "Ursprünglicher Fehler",
+    "book_detail.ocr.start_failed": "OCR konnte nicht gestartet werden",
+    "book_detail.overview.edit_info": "Angaben bearbeiten",
+    "book_detail.page_selection.has_start_and_end_reversed": "„{v0}“ hat Anfang und Ende vertauscht; bitte {v1}-{v2} schreiben",
+    "book_detail.page_selection.i_m_not_yet_sure": "Ich weiß noch nicht, wie viele Seiten dieses Buch hat. Ich werde es später noch einmal versuchen",
+    "book_detail.page_selection.is_out_of_scope_this": "„{v0}“ liegt außerhalb des zulässigen Bereichs. Dieses Buch hat insgesamt {v1} Seiten",
+    "book_detail.page_selection.page_does_not_exist_this": "Seite {v0} existiert nicht. Dieses Buch hat insgesamt {v1} Seiten",
+    "book_detail.page_selection.please_specify_the_page_numbers": "Bitte geben Sie die Seitenzahlen ein, die Sie übersetzen möchten, zum Beispiel 1-5, 8, 12-14",
+    "book_detail.page_selection.unable_to_understand_the_page": "Kann die Angabe „{v0}“ nicht verstehen – die Seitenzahl wird als 3 oder 3-7 geschrieben, wobei ein Komma als Trennzeichen verwendet wird",
+    "book_detail.page_spec.of_pages": "/ {v0} Seiten",
+    "book_detail.pagespecinput.page_number": "Seitenzahl",
+    "book_detail.pagespecinput.pages": "{v0} Seiten",
+    "book_detail.pagespecinput.see_pages_1_5_8": "Wie in 1-5, 8, 12-14 angegeben",
+    "book_detail.processing_hud_model.model": "{v0} Modell {v1}",
+    "book_detail.processing_hud_model.parked_at": "Geparkt an Position {v0}",
+    "book_detail.processing_hud_model.progress": "Fortschritt {v0}",
+    "book_detail.processing_hud_model.this_job": "Diese Aufgabe {v0}",
+    "book_detail.processing_hud_model.this_job_used_tokens_and": "Diese Aufgabe verwendete folgendes Modell mit einem Umfang von: {v0} Token · {v1}",
+    "book_detail.processing_station_actions.fees_have_been_recalculated": "Kosten werden neu berechnet",
+    "book_detail.processing_station_actions.ocr_specify_page_number": "OCR: Spezifische Seitenzahl angeben",
+    "book_detail.processing_station_actions.page_numbers_to_be_processed": "Seitenangaben für die OCR-Verarbeitung",
+    "book_detail.processing_station_actions.re_identify_the_layout_and": "Die Layout- und Textstruktur wird neu erkannt. Anschließend muss die Übersetzung neu durchgeführt werden, damit die neuen Ergebnisse verwendet werden können.",
+    "book_detail.processing_station_actions.re_running_the_ocr_translation": "Die OCR-Verarbeitung, Übersetzung und das Layout werden erneut durchgeführt, und die Kosten werden neu berechnet.",
+    "book_detail.processing_station_actions.this_needs_to_be_translated": "Nachher muss es noch einmal übersetzt werden",
+    "book_detail.processing_station_actions.translate_from_the_beginning": "Vollständige Übersetzung",
+    "book_detail.processing_station_actions.translate_the_entire_book_from": "Vom Anfang bis zum Ende übersetze ich das gesamte Buch",
+    "book_detail.processing_summary.completed": "Abgeschlossen",
+    "book_detail.processing_summary.not_translated": "Nicht übersetzt",
+    "book_detail.processing_summary_model.identifying_and_translating_now": "Erkennung und Übersetzung im Gange",
+    "book_detail.processing_summary_model.in_ocr_optical_character_recognition": "In der optischen Zeichenerkennung (OCR)",
+    "book_detail.processing_summary_model.ocr_failed": "OCR-Fehler",
+    "book_detail.processing_summary_model.ocr_processing_in_progress": "OCR-Verarbeitung läuft",
+    "book_detail.processing_summary_model.provider_is_currently_unavailable": "Der Dienstleister ist derzeit nicht verfügbar",
+    "book_detail.processing_summary_model.provider_rate_limiting": "Dienstleister-Bandbreitenbegrenzung",
+    "book_detail.processing_summary_model.retry_in_approximately_seconds": "In etwa {v0} Sekunden wird ein neuer Versuch gestartet",
+    "book_detail.processing_summary_model.stopped": "Wurde eingestellt",
+    "book_detail.processing_summary_model.the_provider_is_busy": "Dienstleister sind stark ausgelastet",
+    "book_detail.processing_summary_model.waiting": "{v0}, Warten…",
+    "book_detail.processing_summary_model.waiting_2": "{v0}, Warten ({v1})",
+    "book_detail.processingdetails.progress_details": "Fortschrittsdetails",
+    "book_detail.processingdetails.there_is_an_error": "Es gibt einen Fehler",
+    "book_detail.processingheader.content_blocks_could_not_be": "{v0} Inhaltsblöcke konnten nicht übersetzt werden. Eine erneute Übersetzung kann die fehlenden Inhalte ergänzen",
+    "book_detail.processingheader.reading_and_processing_status": "Wird der Verarbeitungsstatus gelesen…",
+    "book_detail.processingheadtools.cancel_ocr": "OCR-Funktion deaktivieren",
+    "book_detail.processingheadtools.canceling": "Abbrechen wird gestartet...",
+    "book_detail.processingheadtools.job_details": "Aufgabenbeschreibung",
+    "book_detail.processingheadtools.job_progress": "Aufgabenfortschritt",
+    "book_detail.processingheadtools.only_perform_ocr": "Nur OCR-Funktionen",
+    "book_detail.processingheadtools.re_ocr": "Neuere OCR-Verarbeitung",
+    "book_detail.processingheadtools.specify_the_page_number": "Anzahl der angezeigten Seiten",
+    "book_detail.processingheadtools.submitting": "Absenden…",
+    "book_detail.processingheadtools.translate_the_entire_book": "Übersetzen Sie das gesamte Buch",
+    "book_detail.processingheadtools.translate_the_selected_page_number": "Übersetze die ausgewählte Seitenzahl",
+    "book_detail.processingheadtools.view_the_log": "Protokolle anzeigen",
+    "book_detail.processinghud.reading": "Wird gelesen...",
+    "book_detail.processingpipelinerail.collapse": "Zusammenklappen",
+    "book_detail.processingpipelinerail.completed": "Abgeschlossen",
+    "book_detail.processingpipelinerail.document_preparation_ocr_recognition_text": "Dokumentvorbereitung, OCR-Erkennung, Textübersetzung, Layout-Rekonstruktion, Fertigstellung",
+    "book_detail.processingpipelinerail.not_executed": "Noch nicht ausgeführt",
+    "book_detail.processingpipelinerail.not_started": "Noch nicht begonnen",
+    "book_detail.processingpipelinerail.ocr_reuse": "OCR-Wiederverwendung",
+    "book_detail.processingpipelinerail.processing": "Wird bearbeitet",
+    "book_detail.processingpipelinerail.processing_procedure": "Verfahrensablauf",
+    "book_detail.processingpipelinerail.running_for": "Läuft seit {v0}",
+    "book_detail.processingpipelinerail.shared_time": "Gemeinsame Nutzungsdauer: {v0}",
+    "book_detail.processingpipelinerail.untranslated": "Noch nicht übersetzt",
+    "book_detail.processingpipelinerail.waiting": "Warten…",
+    "book_detail.progress_value.batch": "Los",
+    "book_detail.progress_value.block": "Block",
+    "book_detail.progress_value.page": "Seite",
+    "book_detail.quality.list_limit": "Die ersten {v0} von {v1} werden angezeigt.",
+    "book_detail.quality.page": "Seite {v0}",
+    "book_detail.quality.to_review": "{v0} zu prüfen",
+    "book_detail.quality_list_loader.before_nafter": "Vorher: {v0}\nNachher: {v1}",
+    "book_detail.quality_list_loader.categories": " ({v0})",
+    "book_detail.quality_list_loader.exceeding_pt_font_size_pt": "Größer als {v0}pt, Schriftgröße {v1}pt",
+    "book_detail.quality_list_loader.font_size_pt": "Schriftgröße: {v0}pt",
+    "book_detail.quality_list_loader.format": "Formatierung",
+    "book_detail.quality_list_loader.left_to_confirm": "Zur Bestätigung offen",
+    "book_detail.quality_list_loader.misinterpretation": "Falsche Übersetzung",
+    "book_detail.quality_list_loader.multiple_translations": "Mehrsprachige Übersetzungen",
+    "book_detail.quality_list_loader.numbers_and_units": "Zahlen und Einheiten",
+    "book_detail.quality_list_loader.original": "Übersetzung: {v0}",
+    "book_detail.quality_list_loader.overflow": "Überlauf",
+    "book_detail.quality_list_loader.proofreading_and_editing": "Feinabstimmung und Korrektur",
+    "book_detail.quality_list_loader.reference_number": "Referenznummer",
+    "book_detail.quality_list_loader.smooth_and_fluent": "Fließend",
+    "book_detail.quality_list_loader.the_font_size_is_too": "Die Schrift ist zu klein",
+    "book_detail.quality_list_loader.translation_failed": "Übersetzung fehlgeschlagen",
+    "book_detail.quality_list_loader.tried": "Ausprobiert: {v0}",
+    "book_detail.quality_list_loader.writing_style": "Schreibstil",
+    "book_detail.quality_list_loader.zoom_to": "{v0} (Verkleinern auf {v1})",
+    "book_detail.quality_model.adopt": "Annehmen {v0}",
+    "book_detail.quality_model.automatic_check": "Automatische Prüfung",
+    "book_detail.quality_model.buffer_overflow": "{v0} Blocküberlauf ({v1})",
+    "book_detail.quality_model.carefully_edited": "Feinabstimmung",
+    "book_detail.quality_model.changed_places": "{v0} Stellen geändert",
+    "book_detail.quality_model.check_the_blocks_that_cannot": "Schauen Sie sich die Blöcke an, die nicht passen",
+    "book_detail.quality_model.does_not_fit_the_layout": "Passt nicht ins Layout",
+    "book_detail.quality_model.everything_fits": "Alles passt hinein",
+    "book_detail.quality_model.figures_and_chapter_numbering": "Abbildungen und Kapitelnummern",
+    "book_detail.quality_model.formulas_could_not_be_rendered": "{v0} Formeln konnten nicht dargestellt werden",
+    "book_detail.quality_model.generally": "Allgemein {v0}",
+    "book_detail.quality_model.glossary_annotations": "Begriffserklärungen",
+    "book_detail.quality_model.glossary_incomplete_terms_are_included": "Glossar ist unvollständig: {v0} Batches wurden bearbeitet, {v1} Batches wurden noch nicht ausgewertet, und die dazugehörigen Begriffe sind noch nicht einheitlich übersetzt. Eine Überarbeitung wird die fehlenden Einträge ergänzen.",
+    "book_detail.quality_model.in_addition_blocks_will_be": "Es gibt außerdem {v0} Abschnitte, die unverändert bleiben (Formeln, Nummern, Links usw. – keine Übersetzung erforderlich)",
+    "book_detail.quality_model.it_depends_on_the_problem": "Je nach Problemstellung",
+    "book_detail.quality_model.layout": "Layout",
+    "book_detail.quality_model.minimum_size_scaling_down_to": "{v0}; Minimalgröße: {v1}, {v2} Punkt",
+    "book_detail.quality_model.minor_often_related_to_formatting": "Geringfügig {v0} (meist Details im Format)",
+    "book_detail.quality_model.not_adopted": "Nicht akzeptiert {v0}",
+    "book_detail.quality_model.numbers": "Zahlen",
+    "book_detail.quality_model.omission_mistranslation": "Fehlerhafte Übersetzung",
+    "book_detail.quality_model.page": "Seite {v0}",
+    "book_detail.quality_model.page_of": "Seite {v0} von {v1}",
+    "book_detail.quality_model.placeholder": "Platzhalter",
+    "book_detail.quality_model.please_confirm": "Ich lasse es Ihnen zur Bestätigung liegen {v0}",
+    "book_detail.quality_model.please_refer_to_what_has": "Bitte überprüfen Sie die Informationen, die Ihnen zugesandt wurden",
+    "book_detail.quality_model.problems_before_after": "Probleme {v0} → {v1}",
+    "book_detail.quality_model.punctuation": "Interpunktion",
+    "book_detail.quality_model.reduced_by": " ({v0} weniger)",
+    "book_detail.quality_model.remaining_english_text": "Verbleibende englische Wörter",
+    "book_detail.quality_model.see_the_pieces_that_haven": "Was noch nicht übersetzt wurde",
+    "book_detail.quality_model.see_what_has_been_changed": "Schauen Sie, was geändert wurde",
+    "book_detail.quality_model.severe": "Schwer {v0}",
+    "book_detail.quality_model.skip": "Überspringen Sie {v0}",
+    "book_detail.quality_model.terminology": "Begriffe",
+    "book_detail.quality_model.the_block_characters_are_too": "{v0} Die Schriftzeichen sind zu klein dargestellt (weniger als {v1})",
+    "book_detail.quality_model.the_block_was_not_flipped": "{v0} Blöcke wurden nicht übersetzt",
+    "book_detail.quality_model.the_font_size_was_reduced": "{v0} Die Schriftgröße wurde reduziert, um in den ursprünglichen Platz zu passen, und liegt innerhalb des normalen Bereichs",
+    "book_detail.quality_model.the_style_guide_for_this": "Die Stilrichtlinie für dieses Buch konnte nicht erstellt werden, daher wurden bei der Übersetzung die Standardregeln verwendet. Eine erneute Übersetzung wird mit einer aktualisierten Stilrichtlinie durchgeführt.",
+    "book_detail.quality_model.there_are_no_questions_to": "Es gibt keine Fragen, die beantwortet werden müssen",
+    "book_detail.quality_model.there_is_none": "Keine",
+    "book_detail.quality_model.to_review": "{v0} zu prüfen",
+    "book_detail.quality_model.translation_failed_for_this_section": "{v0} Übersetzung fehlgeschlagen, der Originaltext wurde beibehalten.",
+    "book_detail.quality_model.untranslated": "Nicht übersetzt",
+    "book_detail.qualitypanel.after_the_translation_is_complete": "Nach Abschluss der Übersetzung werden hier die Ergebnisse der automatischen Prüfung, der Feinbearbeitung und der Formatierung angezeigt.",
+    "book_detail.qualitypanel.currently_it_is_not_possible": "Derzeit ist eine Neuanordnung nicht möglich (möglicherweise werden noch Arbeiten durchgeführt). Bitte besuchen Sie die Seite \"Fortschritt\", um die Ursache zu erfahren.",
+    "book_detail.qualitypanel.failed_to_read_the_details": "Fehler beim Lesen der Details.",
+    "book_detail.qualitypanel.failed_to_read_the_quality": "Fehler beim Lesen des Qualitätsberichts.",
+    "book_detail.qualitypanel.no_details_available": "Keine Details verfügbar.",
+    "book_detail.qualitypanel.reading": "Wird gelesen…",
+    "book_detail.qualitypanel.reading_quality_check_results": "Lesen der Qualitätsprüfungsergebnisse…",
+    "book_detail.qualitypanel.the_document_has_been_edited": "Es wurden {v0} Abschnitte geändert. Die PDF-Datei der Übersetzung wird erst nach der Neuanordnung aktualisiert.",
+    "book_detail.qualitypanel.the_document_has_been_resubmitted": "Die Neuausrichtung wurde eingereicht. Sie können den Fortschritt auf der Seite \"Fortschritt\" einsehen. Die übersetzte PDF-Datei ist die neue Version.",
+    "book_detail.qualitypanel.the_layout_was_rearranged_unsuccessfully": "Die Umformatierung ist fehlgeschlagen. Bitte versuchen Sie es später erneut.",
+    "book_detail.qualitypanel.translation_quality": "Übersetzungsk Qualität",
+    "book_detail.readingstatuspanel.after_reading": "Nachdem ich das gelesen habe:",
+    "book_detail.readingstatuspanel.reading": "Im Lesen",
+    "book_detail.readingstatuspanel.reading_status": "Lesestatus",
+    "book_detail.readingstatuspanel.unread": "Nicht gelesen",
+    "book_detail.retranslate_model.approximately": "Ungefähr ¥{v0}–{v1}",
+    "book_detail.retranslate_model.approximately_2": "Ungefähr ¥{v0}",
+    "book_detail.retranslate_model.in_use": " (bisher verwendet)",
+    "book_detail.retranslate_model.library_average": "{v0} (Bibliotheksdurchschnitt)",
+    "book_detail.retranslate_model.model": "Modell: {v0} · {v1}{v2}",
+    "book_detail.retranslate_model.model_we_will_continue_to": "Modell: Beibehaltung des ursprünglichen Modells",
+    "book_detail.retranslate_model_list.default_model": "Standardmodell aus den Einstellungen verwenden",
+    "book_detail.retranslate_quality.this_time_i_m_using": "Bei dieser Übersetzung wurde ein Übersetzungs-Agent verwendet: Zuerst wurde der gesamte Text gelesen, um die Fachbegriffe festzulegen, dann wurde Seite für Seite übersetzt und Korrektur gelesen. Die Kosten und der Zeitaufwand sind höher als bei einer normalen Übersetzung. Am Anfang dauert es eine Weile, bis der gesamte Text gelesen wurde, sodass der Fortschritt zunächst bei 0 liegen bleibt.",
+    "book_detail.retranslate_quality.translation_consistent_terms": "Übersetzung: einheitliche Begriffe",
+    "book_detail.retranslate_quality.translation_keep_the_previous_one": "Übersetzung: bisherige beibehalten",
+    "book_detail.retranslate_quality.translation_refined_translation_agent": "Übersetzung: verfeinert (Übersetzungs-Agent)",
+    "book_detail.retranslate_quality.translation_standard": "Übersetzung: Standard",
+    "book_detail.retranslatemodellist.most_economical": "Am sparsamsten",
+    "book_detail.retranslatemodellist.originally_we_used": "Ursprünglich verwendete",
+    "book_detail.retranslatemodellist.retrained_translation_model": "Neu übersetztes Modell",
+    "book_detail.retranslatemodellist.use_the_default_setting_in": "Verwenden Sie die Standardeinstellung ({v0}) in den Einstellungen",
+    "book_detail.retranslatemodelselect.the_model_used_for_re": "Neu übersetztes Modell (die Verbindungseinstellungen werden hier gespeichert)",
+    "book_detail.save_terms.description": "Erstellt aus den Begriffen, die beim Übersetzen von „{v0}“ gesammelt wurden",
+    "book_detail.save_terms.free_hint": ": das Modell übersetzt diese selbst gut; meist nicht nötig zu speichern",
+    "book_detail.save_terms.this_book": "dieses Buch",
+    "book_detail.save_terms.treatment_count": "{v0} ({v1})",
+    "book_detail.save_terms.will_save": "{v0} Einträge werden gespeichert",
+    "book_detail.savetermsglossarydialog.a_table_contains_at_most": "; Eine Tabelle enthält maximal 1000 Einträge. Einträge, die selten vorkommen ({v0}), wurden nicht aufgenommen",
+    "book_detail.savetermsglossarydialog.after_saving_you_can_add": "Nachdem Sie die Begriffe gespeichert haben, können Sie sie in \"Einstellungen → Glossar\" hinzufügen, bearbeiten oder löschen. Beim Übersetzen wählen Sie diese Option aus, und die Übersetzung erfolgt dann im Einklang mit diesem Glossar.",
+    "book_detail.savetermsglossarydialog.cancel": "Abbrechen",
+    "book_detail.savetermsglossarydialog.items_have_no_translation_or": "；{v0} Artikel enthalten keine Übersetzung oder sind zu lang, daher werden sie übersprungen",
+    "book_detail.savetermsglossarydialog.save": "Speichern",
+    "book_detail.savetermsglossarydialog.save_as_my_glossary": "Speichern Sie dies als meinen Glossar",
+    "book_detail.savetermsglossarydialog.saving_the_glossary_failed_please": "Der Versuch, das Glossar zu speichern, ist fehlgeschlagen. Bitte versuchen Sie es später erneut.",
+    "book_detail.savetermsglossarydialog.table_name": "Tabellenname",
+    "book_detail.savetermsglossarydialog.what_should_be_stored": "Welche Informationen werden gespeichert?",
+    "book_detail.stage_actions.load_failed": "Optionen zur erneuten Verarbeitung konnten nicht geladen werden",
+    "book_detail.stage_disabled_reason.missing_the_original_pdf_or": "Ohne die ursprüngliche PDF-Datei oder die Ergebnisse der optischen Zeichenerkennung (OCR) kann ich den Text nicht erneut übersetzen.",
+    "book_detail.stage_disabled_reason.missing_the_original_text_pdf": "Es fehlt die Original-PDF-Datei oder die Übersetzung, daher kann ich den Text nicht neu darstellen.",
+    "book_detail.stage_disabled_reason.temporarily_unavailable": "Derzeit nicht verfügbar.",
+    "book_detail.stage_disabled_reason.the_original_pdf_is_missing": "Die Original-PDF-Datei ist nicht mehr verfügbar und muss erneut hochgeladen werden.",
+    "book_detail.stage_disabled_reason.the_original_text_that_was": "Ich konnte den ursprünglich hochgeladenen Originaltext nicht finden und muss die PDF-Datei daher erneut hochladen.",
+    "book_detail.stage_disabled_reason.this_translation_belongs_to_an": "Diese Übersetzung gehört zu einer früheren Übersetzungsaufgabe und muss im Rahmen dieser Aufgabe bearbeitet werden.",
+    "book_detail.stage_disabled_reason.this_translation_model_does_not": "Dieses für die Übersetzung verwendete Modell unterstützt keine erneute Verarbeitung.",
+    "book_detail.standalone_tabs.quality": "Qualität",
+    "book_detail.standalone_tabs.terms_and_style": "Begriffe und Stil",
+    "book_detail.stopped_translation.cannot_read_the_resume_plan": "Der Fortsetzungsplan ist nicht lesbar. Mit den Schaltflächen an den Pipeline-Stationen lassen sich Schritte zum Wiederholen auswählen.",
+    "book_detail.stopped_translation.confirming_whether_the_series_can": "Es wird derzeit geprüft, ob die Serie verlängert werden kann…",
+    "book_detail.stopped_translation.starting_over_with_ocr": "Beginnen Sie die Texterkennung (OCR) von Neuem",
+    "book_detail.stopped_translation.the_process_will_be_re": "Die OCR-Verarbeitung, Übersetzung und Layoutgestaltung werden erneut durchgeführt, und die Kosten werden entsprechend neu berechnet.",
+    "book_detail.terms.conflicts_heading": "Widersprüchliche Übersetzungen",
+    "book_detail.terms.counts": "{v0} Begriffe · {v1} Konflikte",
+    "book_detail.terms.example": "Beispiel: {v0}",
+    "book_detail.terms.glossary_partial": "Das Glossar hat {v0} Begriffe; hier wurden die ersten {v1} geladen.",
+    "book_detail.terms.list_limit": "Die ersten {v0} von {v1} werden angezeigt; mit der Suche eingrenzen.",
+    "book_detail.terms.not_determined": "nicht bestimmt",
+    "book_detail.terms.reason": "Grund: {v0}",
+    "book_detail.terms.saved_as_glossary": "Als Glossar „{v0}“ mit {v1} Einträgen gespeichert. In den Übersetzungsoptionen auswählen, um es zu verwenden.",
+    "book_detail.terms.subject": "Fachgebiet: {v0}",
+    "book_detail.terms_model.abbreviation": "Abkürzung",
+    "book_detail.terms_model.candidates": "Kandidaten",
+    "book_detail.terms_model.common_words_not_included_in": "Allgemeine Begriffe (nicht in der Tabelle enthalten)",
+    "book_detail.terms_model.free_translation": "Freie Übersetzung",
+    "book_detail.terms_model.general_terms": "Allgemeine Begriffe",
+    "book_detail.terms_model.institution": "Institutionen",
+    "book_detail.terms_model.locked_translation": "Gesicherte Übersetzung",
+    "book_detail.terms_model.names_of_people": "Personennamen",
+    "book_detail.terms_model.page": "(Seite {v0})",
+    "book_detail.terms_model.professional_terminology": "Fachbegriffe",
+    "book_detail.terms_model.publications": "Veröffentlichungen",
+    "book_detail.terms_model.retain_the_original_text": "Behalten Sie den Originaltext bei",
+    "book_detail.terms_model.review_and_approve": "Überprüfung und Genehmigung",
+    "book_detail.terms_model.specific_term": "Fachbegriff",
+    "book_detail.terms_model.terminology": "{v0} · Terminologie",
+    "book_detail.terms_model.the_terminology_used_in_this": "Die Terminologie dieses Buches",
+    "book_detail.terms_model.the_user_provided": "Benutzerangaben:",
+    "book_detail.terms_model.there_is_still_a_disconnect": "(Noch keine Übereinstimmung zwischen Innen und Außen.)",
+    "book_detail.titlemetapanel.for_example_chemistry_review": "Zum Beispiel: Chemie, Übersicht",
+    "book_detail.titlemetapanel.saving": "Speichern…",
+    "book_detail.titlemetapanel.tags_separated_by_commas_or": "Tags (durch Komma oder Gedankenstrich getrennt)",
+    "book_detail.titlemetapanel.title": "Buchtitel:",
+    "book_detail.translateprogress.real_time_translation": "Echtzeit-Übersetzung",
+    "book_detail.translateprogress.view_the_real_time_translation": "Lesen Sie die Echtzeit-Übersetzung im Lesemodus",
+    "book_detail.translateprogress.you_can_view_the_translation": "Sie können die Übersetzung seitenweise in der Original-PDF-Datei ansehen, ohne auf die Fertigstellung des gesamten Dokuments warten zu müssen",
+    "book_detail.translation_coverage.adopt_the_page": "Verwendet {v0} Seite",
+    "book_detail.translation_coverage.all_pages": "Alle {v0} Seiten",
+    "book_detail.translation_coverage.all_pages_have_been_translated": "Alle {v0} Seiten wurden übersetzt",
+    "book_detail.translation_coverage.cancelled": "Abgesagt",
+    "book_detail.translation_coverage.composed_of_translations": "Von {v0} Übersetzungen zusammengesetzt",
+    "book_detail.translation_coverage.content_blocks_could_not_be": "{v0} Inhaltselemente konnten nicht übersetzt werden",
+    "book_detail.translation_coverage.failure": "Fehler",
+    "book_detail.translation_coverage.in_progress": "In Bearbeitung",
+    "book_detail.translation_coverage.job": "Aufgaben",
+    "book_detail.translation_coverage.re_layout": "Neugestaltung",
+    "book_detail.translation_coverage.recently": "In letzter Zeit {v0}",
+    "book_detail.translation_coverage.replaced_by_a_subsequent_translation": "Wurde durch eine spätere Übersetzung ersetzt",
+    "book_detail.translation_coverage.reusing_existing_ocr_optical_character": "Wiederverwendung bestehender OCR-Technologien",
+    "book_detail.translation_coverage.reusing_ocr": "Wiederverwendung von OCR",
+    "book_detail.translation_coverage.text": "{v1}.{v0}. {v2}:{v3}",
+    "book_detail.translation_coverage.time_used": "Benötigte Zeit: {v0}",
+    "book_detail.translation_coverage.translated_pages": "Bereits übersetzte {v0} / {v1} Seite(n)",
+    "book_detail.translation_coverage.translation_agent": "Übersetzungsagentur",
+    "book_detail.translation_coverage.unknown": "Unbekannt",
+    "book_detail.translation_coverage.use_page_the_rest_of": "Verwendet {v0} Seiten (die restlichen Seiten werden durch anschließende Übersetzungen ersetzt)",
+    "book_detail.translation_coverage.waiting_in_line": "In der Warteschlange",
+    "book_detail.translation_coverage.year": "{v0} Jahr {v1}",
+    "book_detail.translation_edit_model.a_mix_of_chinese_and": "Eine Mischung aus chinesischen und englischen Wörtern",
+    "book_detail.translation_edit_model.issue": "Problem",
+    "book_detail.translation_edit_model.it_does_not_use_the": "Die Übersetzung entspricht nicht den im Glossar festgelegten Konventionen",
+    "book_detail.translation_edit_model.no_new_translation": "Das Modell hat keine neue Übersetzung geliefert; erneut versuchen oder von Hand bearbeiten.",
+    "book_detail.translation_edit_model.the_commands_in_the_formula": "Die Befehle in der Formel fehlen",
+    "book_detail.translation_edit_model.the_content_has_been_mixed": "Der Inhalt wurde in andere Abschnitte eingefügt",
+    "book_detail.translation_edit_model.the_format_markers_were_mixed": "Die Formatierungszeichen haben sich in die Modellausgabe eingeschlichen",
+    "book_detail.translation_edit_model.the_model_did_not_provide": "Das Modell hat keine neue Übersetzung geliefert: {v0}",
+    "book_detail.translation_edit_model.the_placeholders_formulas_citations_do": "Platzhalter (Formeln, Zitate) stimmen möglicherweise nicht mit dem Originaltext überein, was darauf hindeuten könnte, dass sie gelöscht oder beschädigt wurden",
+    "book_detail.translation_edit_model.the_symbols_or_parentheses_in": "Formeln mit ungleichen Mengen an '$'-Zeichen oder nicht übereinstimmenden Klammern",
+    "book_detail.translation_edit_model.the_translation_is_empty": "Die Übersetzung ist leer",
+    "book_detail.translation_edit_model.there_are_placeholders_that_are": "Es gibt Platzhalter, die im Originaltext nicht vorhanden sind",
+    "book_detail.translation_edit_model.there_are_still_some_english": "Es gibt noch englische Texte, die noch nicht übersetzt wurden",
+    "book_detail.translation_edit_model.translation_is_like_being_truncated": "Die Übersetzung wirkt, als ob sie abgeschnitten wäre",
+    "book_detail.translation_stage_actions.price_suffix": ", {v0}",
+    "book_detail.translation_stage_actions.this_time_uses": "Diesmal mit {v1} von {v0}{v2}.",
+    "book_detail.translation_versions_model.automatic_latest": "Automatisch (neueste Version)",
+    "book_detail.translation_versions_model.modified_section": "Geänderter Abschnitt {v0}",
+    "book_detail.translation_versions_model.not_finished_translating": "Noch nicht vollständig übersetzt",
+    "book_detail.translation_versions_model.translating": "Übersetzung läuft",
+    "book_detail.translationstageactions.accept_the_risks_and_re": "Risiken akzeptieren und Übersetzung erneut durchführen",
+    "book_detail.translationstageactions.confirming_availability": "Bestätigung der Verfügbarkeit läuft",
+    "book_detail.translationstageactions.confirming_the_re_translation": "Bestätigen Sie die erneute Übersetzung",
+    "book_detail.translationstageactions.engine_new_engine": "Motor: Neuer Motor",
+    "book_detail.translationstageactions.engine_typst_legacy": "Engine: Typst (alte Version)",
+    "book_detail.translationstageactions.engine_we_will_continue_to": "Motor: Bleibt unverändert im Vergleich zum Vorgängermodell",
+    "book_detail.translationstageactions.incurring_costs": "Entstehung von Kosten",
+    "book_detail.translationstageactions.model": "Modell",
+    "book_detail.translationstageactions.no_fees_will_be_charged": "Keine Kosten entstehen",
+    "book_detail.translationstageactions.re_implementing_the_layout_engine": "Ein neues Layout-System für die erneute Darstellung",
+    "book_detail.translationstageactions.re_layout_the_existing_translation": "Die vorhandene Übersetzung wird neu formatiert, ohne dass ein Modell verwendet oder Kosten entstehen.",
+    "book_detail.translationstageactions.re_rendering": "Neu berechnen",
+    "book_detail.translationstageactions.re_translate_the_entire_document": "Die vorhandene OCR-Technologie wird wiederverwendet, um das gesamte Dokument neu zu übersetzen und anschließend neu zu formatieren. Die Übersetzungsmethode kann entweder die ursprüngliche Methode beibehalten oder durch eine Standardmethode, eine einheitliche Terminologie oder eine hochwertige Übersetzung (durch einen Übersetzungsdienst) ersetzt werden. Das Modell kann durch ein anderes Modell ersetzt werden, das in den Einstellungen gespeichert ist. Es entstehen Übersetzungskosten.",
+    "book_detail.translationstageactions.re_translation": "Neubearbeitung",
+    "book_detail.translationstageactions.re_translation_using_a_different": "Neu verwendete Übersetzungsmethode",
+    "book_detail.translationstageactions.reusing_the_existing_ocr_and": "Die Wiederverwendung der bestehenden OCR-Technologie, die Neuanordnung des gesamten Textes und die anschließende Übersetzung verursachen erneut Kosten, da die Übersetzungsschnittstelle erneut aufgerufen wird. Wenn Sie nur den Teil fortsetzen möchten, der beim letzten Mal nicht fertiggestellt wurde, verwenden Sie bitte die Option \"Von Breakpoint fortsetzen\" auf der Fehlermeldungskarte.",
+    "book_detail.translationstageactions.start": "Start",
+    "book_detail.translationstageactions.the_processing_failed_please_try": "Die Verarbeitung ist fehlgeschlagen. Bitte versuchen Sie es später erneut.",
+    "book_detail.translationstageactions.translation_method": "Übersetzungsmethode",
+    "book_detail.translationversionspanel.each_page_displays_the_most": "Jede Seite zeigt die aktuellste Übersetzung, und sobald eine neue Übersetzung fertiggestellt ist, wird sie automatisch auf der Seite angezeigt.",
+    "book_detail.translationversionspanel.hidden": "(Versteckt)",
+    "book_detail.translationversionspanel.hide": "Verbergen",
+    "book_detail.translationversionspanel.leave_this_field_blank_it": "Lassen Sie dieses Feld leer, es wird automatisch ein Name generiert",
+    "book_detail.translationversionspanel.rename": "Umbenennung",
+    "book_detail.translationversionspanel.renaming_hiding": "Namensänderung, Verbergen",
+    "book_detail.translationversionspanel.resume": "Wiederherstellung",
+    "book_detail.translationversionspanel.the_version_cannot_be_deleted": "Die Version kann nicht gelöscht werden, sondern nur ausgeblendet. Das Ausblenden gilt nur für die aktuell verwendete Version, wodurch die Leseeinstellungen automatisch auf \"automatisch\" zurückgesetzt werden.",
+    "book_detail.translationversionspanel.translation_version": "Übersetzungsvariante",
+    "book_detail.translationversionspanel.use_this_version_for_the": "Lesen Sie die feststehende Version; nur einige Seiten wurden übersetzt, der Rest stammt aus der Originalversion. Bei der Übersetzung neuer Textpassagen wird lediglich eine Hinweis angezeigt, es erfolgt keine automatische Umstellung.",
+    "book_detail.translationversionspanel.version_name": "Versionsname",
+    "book_detail.translationversionspanel.which_translation_should_you_read": "Welche Übersetzung soll ich verwenden?",
+    "book_detail.use_book_detail_artifact_center.download_failed_please_try_again": "Download fehlgeschlagen. Bitte versuchen Sie es später erneut. ({v0})",
+    "book_detail.use_book_detail_cover.ocr_completed": "OCR abgeschlossen",
+    "book_detail.use_book_detail_ocr.cancel_ocr_failure": "OCR-Fehler abgebrochen",
+    "book_detail.use_book_detail_resume.submission_failed_please_try_again": "Die Übermittlung ist fehlgeschlagen. Bitte versuchen Sie es später noch einmal.",
+    "book_detail.use_book_detail_stage_actions.reprocessing_failed": "Fehler beim erneuten Verarbeiten",
+    "book_detail.use_book_detail_translate.translation_failed": "Übersetzung konnte nicht gestartet werden",
+    "book_detail.use_translation_versions.hidden_failure": "Versteckter Fehler.",
+    "book_detail.use_translation_versions.name_change_failed": "Namensänderung fehlgeschlagen.",
+    "book_detail.use_translation_versions.restoring_failed": "Wiederherstellen fehlgeschlagen.",
+    "book_detail.use_translation_versions.switching_to_the_translation_version": "Die Umschaltung der Übersetzungsvariante ist fehlgeschlagen.",
+    "book_detail.usedocumentcollections.update_collection_failed": "Aktualisierung des Pakets fehlgeschlagen",
+    "book_detail.usedocumentmeta.deletion_failed": "Löschvorgang fehlgeschlagen",
+    "book_detail.usedocumentmeta.saving_failed": "Speichern fehlgeschlagen",
+    "book_detail.usedocumentmeta.update_reading_status_failed": "Aktualisierung des Lesestatus fehlgeschlagen",
+    "book_detail.versions.count": "{v0} Versionen",
+    "book_detail.versions.newer": "Neue Version: {v0}",
+    "book_detail.versions.switch_to_newest": "Zur neuesten wechseln",
+    "book_detail.word_export_settings.clear": "Klar",
+    "book_detail.word_export_settings.default_the_background_image_closely": "Standardmäßig. Das Hintergrundbild ähnelt dem Aussehen des Original-Scans",
+    "book_detail.word_export_settings.highest": "Höchststand",
+    "book_detail.word_export_settings.standard": "Standard",
+    "book_detail.word_export_settings.the_background_is_sharp_and": "Der Hintergrund ist sehr scharf, und die Dateigröße beträgt ungefähr das Dreifache einer Standarddatei",
+    "book_detail.word_export_settings.the_file_size_is_minimal": "Die Datei ist sehr klein, der Text ist klar, aber der Hintergrund ist leicht unscharf",
     "common.language.label": "Sprache",
     "domain.action.rerender": "Erneut rendern",
     "domain.action.rerun": "Erneut ausführen",
@@ -1003,6 +2734,583 @@ export const RESOURCES: Record<string, Record<string, string>> = {
     "auth.validation.new_password_too_short": "新密码至少 {min} 位。",
     "auth.validation.password_length": "密码要 {min}～{max} 位。",
     "auth.validation.password_mismatch": "两次输入的密码不一样。",
+    "book_detail.artifact_center.debug_files": "{v0} 个 · 事件日志、请求记录、OCR 原始数据和旧任务的文件，排查问题时才用得上",
+    "book_detail.artifact_center.download_failed": "下载失败，请稍后重试。",
+    "book_detail.artifact_center.load_failed": "读取任务产物失败",
+    "book_detail.artifact_center_sections.applied_version": "已应用版本",
+    "book_detail.artifact_center_sections.candidate_pdf": "候选 PDF",
+    "book_detail.artifact_center_sections.original_pdf": "原始 PDF",
+    "book_detail.artifact_classification.agent_version": "Agent 版本",
+    "book_detail.artifact_classification.candidate_files_and_applied_versions": "候选文件与已应用版本",
+    "book_detail.artifact_classification.compare_with_pdf": "对照 PDF",
+    "book_detail.artifact_classification.complete_job_package": "完整任务包",
+    "book_detail.artifact_classification.diagnosis_and_report": "诊断与报告",
+    "book_detail.artifact_classification.diagnosis_report": "诊断报告",
+    "book_detail.artifact_classification.event_log": "事件记录",
+    "book_detail.artifact_classification.identification_report": "识别报告",
+    "book_detail.artifact_classification.identify_the_main_text_markdown": "识别正文、Markdown、表格与结构化数据",
+    "book_detail.artifact_classification.identify_the_raw_data": "识别原始数据",
+    "book_detail.artifact_classification.job_artifacts": "任务产物",
+    "book_detail.artifact_classification.layout_data": "版式数据",
+    "book_detail.artifact_classification.markdown_job_package": "Markdown 任务包",
+    "book_detail.artifact_classification.ocr_and_structured_data": "OCR 与结构化",
+    "book_detail.artifact_classification.original_file": "原始文件",
+    "book_detail.artifact_classification.processing_report": "处理报告",
+    "book_detail.artifact_classification.processing_summary": "处理摘要",
+    "book_detail.artifact_classification.rendering_configuration": "渲染配置",
+    "book_detail.artifact_classification.structured_documents": "结构化文档",
+    "book_detail.artifact_classification.the_actual_processing_report_generated": "后端实际生成的处理报告",
+    "book_detail.artifact_classification.the_pdf_file_saved_during": "入库时保存的 PDF",
+    "book_detail.artifact_classification.translation_and_reading": "翻译与阅读",
+    "book_detail.artifact_classification.translation_breakpoint": "翻译断点",
+    "book_detail.artifact_classification.translation_comparison_files_and_job": "译文、对照文件与任务包",
+    "book_detail.artifact_classification.translation_list": "翻译清单",
+    "book_detail.artifact_classification.translation_pdf": "译文 PDF",
+    "book_detail.artifact_classification.translation_request_records": "翻译请求记录",
+    "book_detail.artifact_classification.word_layout_draft": "Word 排版稿",
+    "book_detail.artifactcenterview.attempt": "第 {v0} 次尝试",
+    "book_detail.artifactcenterview.debugging_files": "调试文件",
+    "book_detail.artifactcenterview.download": "下载",
+    "book_detail.artifactcenterview.downloadable": "可下载",
+    "book_detail.artifactcenterview.downloading": "下载中",
+    "book_detail.artifactcenterview.duplicates_the_content_of_translation": "{v0} · 与「翻译与阅读」重复",
+    "book_detail.artifactcenterview.older_version": "{v0} · 旧版本",
+    "book_detail.artifactcenterview.reading_job_artifact": "正在读取任务产物…",
+    "book_detail.artifactcenterview.the_job_has_been_recorded": "任务已记录，当前没有后端可下载产物。",
+    "book_detail.artifactcenterview.the_markdown_and_structured_documents": "OCR 产出的 Markdown、结构化文档等和下方「翻译与阅读」里的是同一批，已合并显示在那里。",
+    "book_detail.artifactcenterview.this_job_does_not_have": "这次任务没有可直接使用的文件，排查用的文件在下方「调试文件」里。",
+    "book_detail.artifactcenterview.view": "查看",
+    "book_detail.artifactquickdownloads.background_image_clarity": "背景图清晰度",
+    "book_detail.artifactquickdownloads.commonly_used_file_downloads": "常用文件下载",
+    "book_detail.artifactquickdownloads.comparison": "对照",
+    "book_detail.artifactquickdownloads.download": "下载{v0}",
+    "book_detail.artifactquickdownloads.export_settings": "导出设置",
+    "book_detail.artifactquickdownloads.file_download": "文件下载",
+    "book_detail.artifactquickdownloads.not_yet_generated": "{v0}尚未生成",
+    "book_detail.artifactquickdownloads.original": "原文",
+    "book_detail.artifactquickdownloads.reading": "正在读取{v0}",
+    "book_detail.artifactquickdownloads.reading_artifact": "正在读取产物",
+    "book_detail.artifactquickdownloads.the_clarity_only_affects_the": "清晰度只影响背景图，不影响文字。",
+    "book_detail.artifactquickdownloads.the_layout_process_uses_the": "Word 排版稿把每一页的原始扫描件作为背景图，再把译文按排版层算好的位置盖上去。",
+    "book_detail.artifactquickdownloads.translate_pdf": "翻译 PDF",
+    "book_detail.artifactquickdownloads.translation": "译文",
+    "book_detail.assembly_line_model.completed": "完成",
+    "book_detail.assembly_line_model.document_preparation": "文档准备",
+    "book_detail.assembly_line_model.hours": "{v0} 小时",
+    "book_detail.assembly_line_model.hours_minutes": "{v0} 小时 {v1} 分",
+    "book_detail.assembly_line_model.less_than_1_second": "不到 1 秒",
+    "book_detail.assembly_line_model.minutes_seconds": "{v0} 分 {v1} 秒",
+    "book_detail.assembly_line_model.ocr_recognition": "OCR 识别",
+    "book_detail.assembly_line_model.page_layout_reconstruction": "版面重建",
+    "book_detail.assembly_line_model.points": "{v0} 分",
+    "book_detail.assembly_line_model.seconds": "{v0} 秒",
+    "book_detail.assembly_line_model.text_translation": "文本翻译",
+    "book_detail.assemblylinescene.processing_pipeline_completed_stations_out": "处理流水线：五站里做完 {v0} 站",
+    "book_detail.bookdetaildialog.document_overview": "文档概览",
+    "book_detail.bookdetaildialog.document_progress": "文档进度",
+    "book_detail.bookdetaildialog.file": "文件",
+    "book_detail.bookdetaildialog.files_and_artifacts": "文件与产物",
+    "book_detail.bookdetaildialog.history": "历史",
+    "book_detail.bookdetaildialog.job_records": "任务记录",
+    "book_detail.bookdetaildialog.not_yet_executed": "尚未执行",
+    "book_detail.bookdetaildialog.not_yet_translated": "尚未翻译",
+    "book_detail.bookdetaildialog.overview": "概览",
+    "book_detail.bookdetaildialog.progress": "进度",
+    "book_detail.bookdetailhistorytab.there_are_no_job_records": "还没有任务记录。",
+    "book_detail.bookdetailoverviewtab.collection": "合集",
+    "book_detail.bookdetailoverviewtab.dangerous_operation": "危险操作",
+    "book_detail.bookdetailoverviewtab.deleting_this_book_will_also": "删除这本书会一并删除它的任务和文件，无法恢复。",
+    "book_detail.bookdetailoverviewtab.document_information": "文档信息",
+    "book_detail.bookdetailoverviewtab.page": "{v0} 页",
+    "book_detail.bookdetailoverviewtab.page_number": "页数",
+    "book_detail.bookdetailoverviewtab.receiving": "入库",
+    "book_detail.bookdetailoverviewtab.size": "大小",
+    "book_detail.bookdetailoverviewtab.view_progress": "查看进度",
+    "book_detail.bookdetailprocessingtab.activities": "活动",
+    "book_detail.bookdetailprocessingtab.block_not_translated": "{v0} 块未能翻译",
+    "book_detail.bookdetailprocessingtab.editorial_department": "编辑部",
+    "book_detail.bookdetailprocessingtab.error": "错误",
+    "book_detail.bookdetailprocessingtab.handling": "处理",
+    "book_detail.bookdetailprocessingtab.page_numbers_to_be_processed": "要处理的页码",
+    "book_detail.bookdetailprocessingtab.page_s": "{v0} / {v1} 页",
+    "book_detail.bookdetailprocessingtab.perform_ocr_translation_and_generate": "执行 OCR、翻译并生成阅读产物",
+    "book_detail.bookdetailprocessingtab.re_identify_the_layout_and": "重新识别版面和文字。",
+    "book_detail.bookdetailprocessingtab.reuse_existing_ocr_technology_and": "复用已有 OCR，直接翻译",
+    "book_detail.bookdetailprocessingtab.reuse_existing_ocr_technology_directly": "复用已有 OCR，直接翻译并生成阅读产物",
+    "book_detail.bookdetailprocessingtab.the_job_has_been_canceled": "任务已取消",
+    "book_detail.bookdetailprocessingtab.this_time_s_usage": "本次用量",
+    "book_detail.bookdetailrighttabs.book_details_section": "书籍详情分区",
+    "book_detail.bookdetailrighttabs.page": "「{v0}」页",
+    "book_detail.bookdetailshell.book_details": "书籍详情",
+    "book_detail.bookdetailtermstab.according_to_processing_method": "按处理方式",
+    "book_detail.bookdetailtermstab.appeared_times": " · 出现 {v0} 次",
+    "book_detail.bookdetailtermstab.domain": "领域",
+    "book_detail.bookdetailtermstab.during_the_translation_process_the": "抽取时各段给出的译法不一致，最后定了左边这个",
+    "book_detail.bookdetailtermstab.failed_to_read_the_terminology": "读取术语失败。",
+    "book_detail.bookdetailtermstab.glossary": "术语表",
+    "book_detail.bookdetailtermstab.go_and_revise_it": "去改",
+    "book_detail.bookdetailtermstab.other_translations": "其它译法",
+    "book_detail.bookdetailtermstab.preserve_the_original_text": "（保留原文）",
+    "book_detail.bookdetailtermstab.reading_terms": "正在读取术语…",
+    "book_detail.bookdetailtermstab.reported": "报上来的",
+    "book_detail.bookdetailtermstab.search_for_the_original_text": "搜原文或译文",
+    "book_detail.bookdetailtermstab.search_terms": "搜索术语",
+    "book_detail.bookdetailtermstab.starting_from_page": " · 第 {v0} 页起",
+    "book_detail.bookdetailtermstab.style_rules": "风格规则",
+    "book_detail.bookdetailtermstab.terminology_conflicts": "术语冲突",
+    "book_detail.bookdetailtermstab.the_style_guide_for_this": "这本书的风格指南没生成成功，下面是通用规则。",
+    "book_detail.bookdetailtermstab.the_translations_appearing_in_the": "翻译时报上来的译法和术语表不一样，没有自动统一；左边是表里的",
+    "book_detail.bookdetailtermstab.there_are_no_terms_that": "没有符合条件的术语。",
+    "book_detail.bookdetailtermstab.there_is_a_conflict": " · 有冲突",
+    "book_detail.bookdetailtermstab.this_book_was_translated_without": "这本书翻译时没有抽取术语。选「统一术语」重新翻译时会生成。",
+    "book_detail.bookdetailtermstab.translation_guidelines": "翻译指引",
+    "book_detail.collectionspanel.there_is_no_collection_yet": "还没有合集",
+    "book_detail.common.all": "全部",
+    "book_detail.common.cancel": "取消",
+    "book_detail.common.list_separator": "、",
+    "book_detail.common.no": "否",
+    "book_detail.common.unknown": "(未知)",
+    "book_detail.common.yes": "是",
+    "book_detail.coveractionspanel.compare_and_read": "对照阅读",
+    "book_detail.coveractionspanel.copied": "已复制",
+    "book_detail.coveractionspanel.copy_the_job_id": "复制任务 ID",
+    "book_detail.coveractionspanel.job_id": "任务 ID：{v0}",
+    "book_detail.coveractionspanel.job_id_is_being_read": "任务 ID 读取中",
+    "book_detail.coveractionspanel.no_cover": "无封面",
+    "book_detail.coveractionspanel.unknown_author": "未知作者",
+    "book_detail.coveractionspanel.untitled_document": "未命名文档",
+    "book_detail.coveractionspanel.view_the_original_version": "查看原版",
+    "book_detail.deletefooterpanel.are_you_sure_you_want": "确定删除这本书吗？关联的任务与文件将一并删除，无法恢复。",
+    "book_detail.deletefooterpanel.are_you_sure_you_want_2": "确定删除「{v0}」吗？关联的任务与文件将一并删除，无法恢复。",
+    "book_detail.deletefooterpanel.delete": "删除",
+    "book_detail.deletefooterpanel.delete_books": "删除书籍",
+    "book_detail.deletefooterpanel.delete_this_book": "删除这本书",
+    "book_detail.dialog.document": "文档",
+    "book_detail.document_jobs.load_status_failed": "读取任务状态失败",
+    "book_detail.document_jobs_model.not_started_yet": "尚未开始",
+    "book_detail.edit_translation.page_problem_hint": "第 {v0} 页 · {v1}。存好以后在质量页点「重新排版」，译文 PDF 才会更新。",
+    "book_detail.edittranslationdialog.failed_to_read_the_following": "读取这段译文失败。",
+    "book_detail.edittranslationdialog.manually_modify_in_the_quality": "在质量页手动修改",
+    "book_detail.edittranslationdialog.no_original_text_available": "（没有原文）",
+    "book_detail.edittranslationdialog.please_re_translate_this_paragraph": "重翻这一段",
+    "book_detail.edittranslationdialog.please_revise_improve_this_translation": "改这段译文",
+    "book_detail.edittranslationdialog.reading_this_translation": "正在读取这段译文…",
+    "book_detail.edittranslationdialog.save_failed_please_try_again": "保存失败，请稍后再试。",
+    "book_detail.edittranslationdialog.the_formulas_will_be_preserved": "公式按框里原来的写法保留，改坏了保存时会检查不过。",
+    "book_detail.edittranslationdialog.the_model_is_currently_re": "正在让模型重翻这一段（可能要一两分钟）…",
+    "book_detail.edittranslationdialog.the_model_suggests_preserving_the": "模型认为这一段应该保留原文，没有改编辑框。",
+    "book_detail.edittranslationdialog.the_new_translation_provided_by": "模型给的新译文已经填进框里，看看合不合适，可以再改，满意就保存。",
+    "book_detail.edittranslationdialog.translation_failed_please_try_again": "重翻失败，请稍后再试。",
+    "book_detail.history.added_to_library": "{v0} 加入书库",
+    "book_detail.hud.job_stopped": "任务停下了",
+    "book_detail.hud.not_started": "还没开始",
+    "book_detail.hud.ocr_pages": "这次识别了 {v0} / {v1} 页",
+    "book_detail.hud.running_for": "已运行 {v0}",
+    "book_detail.hud.total_time": "共用时 {v0}",
+    "book_detail.hud.translate_tokens": "翻译这一站 {v0} token（{v1}）",
+    "book_detail.hud.translation_agent_prefix": "翻译 agent · ",
+    "book_detail.job_failure_detail.desktop_version": "桌面版 {v0}",
+    "book_detail.job_failure_detail.web_version": "网页版",
+    "book_detail.job_failure_model.a_credential_was_rejected": "凭据被拒",
+    "book_detail.job_failure_model.cannot_reach_the_upstream_service": "连不上上游",
+    "book_detail.job_failure_model.category": "分类: {v0} / {v1}",
+    "book_detail.job_failure_model.check_that_this_computer_is": "先确认本机能上网、代理没挂。网络恢复后重试即可。",
+    "book_detail.job_failure_model.code": "码 {v0}",
+    "book_detail.job_failure_model.custom_endpoint": "自定义接口",
+    "book_detail.job_failure_model.failed_to_generate_the_final": "生成最终 PDF 时失败",
+    "book_detail.job_failure_model.failed_while_normalizing_the_ocr": "整理 OCR 结果时失败",
+    "book_detail.job_failure_model.failure_code": "失败码: {v0}",
+    "book_detail.job_failure_model.go_to_settings": "去设置",
+    "book_detail.job_failure_model.go_to_settings_to_change": "去设置换 Key",
+    "book_detail.job_failure_model.go_to_settings_to_change_2": "去设置换服务商",
+    "book_detail.job_failure_model.go_to_the_settings_to": "去设置改模型",
+    "book_detail.job_failure_model.if_the_balance_is_insufficient": "服务商那边余额不足或欠费，充值前原样重试会同样失败。先去服务商充值、或在设置里换一个有余额的 Key，再点重试。",
+    "book_detail.job_failure_model.if_the_model_name_is": "模型名写错、这个 Key 没开通该模型，或接口地址写错，原样重试没用。去设置里改好模型后从翻译继续，不会重做 OCR。",
+    "book_detail.job_failure_model.if_the_source_file_cannot": "源文件读不出来或结构损坏 —— 重试解决不了。换一份文件，或先用别的工具修一下这个 PDF。",
+    "book_detail.job_failure_model.insufficient_balance_in_the_upstream": "上游账户余额不足",
+    "book_detail.job_failure_model.internal_error_on_this_device": "本机内部错误",
+    "book_detail.job_failure_model.job": "任务: {v0}",
+    "book_detail.job_failure_model.job_failure": "任务失败",
+    "book_detail.job_failure_model.most_of_the_time_the": "多数是对方临时故障，隔一会儿重试通常能过。连续几次都失败再换解析方式。",
+    "book_detail.job_failure_model.nfull_error_n": "\n完整错误:\n{v0}",
+    "book_detail.job_failure_model.not_enough_memory_a_file": "内存不够、文件路径太长、没有权限或软件文件损坏 —— 重试解决不了。看下面的原因：内存不够就关掉别的程序或少翻几页；路径太长就把书名改短；没权限检查安装目录和杀毒软件；软件文件损坏就重新安装。",
+    "book_detail.job_failure_model.provider_does_not_support_the": "服务商不支持当前地区",
+    "book_detail.job_failure_model.rendering": "渲染",
+    "book_detail.job_failure_model.retry": "可重试: {v0}",
+    "book_detail.job_failure_model.root_cause": "根因: {v0}",
+    "book_detail.job_failure_model.suggestion": "建议: {v0}",
+    "book_detail.job_failure_model.the_previously_translated_portions_have": "已翻好的部分有断点记录，从断点继续只翻剩下的，不会整本重翻、不会重复付费。",
+    "book_detail.job_failure_model.the_provider_does_not_provide": "服务商不向当前网络所在的地区提供服务，换 Key 没用。换网络或在设置里换一个翻译服务商后，从翻译继续。",
+    "book_detail.job_failure_model.the_request_is_too_frequent": "请求太密。等几分钟再重试；如果经常这样，去设置里把并发调小。",
+    "book_detail.job_failure_model.the_structure_of_the_ocr": "OCR 产物的结构不是预期的样子，重跑同一份大概率还是这样。建议换一种解析方式重做 OCR。",
+    "book_detail.job_failure_model.the_translation_is_still_there": "译文还在，从断点继续只重跑排版这一步，不调用模型。",
+    "book_detail.job_failure_model.the_upstream_flow_has_been": "被上游限流了",
+    "book_detail.job_failure_model.the_upstream_service_does_not": "上游不认这个 API Key —— 原样重试解决不了。去设置里换一个有效的 Key（确认额度没用完、没过期），再点重试：重试会用设置里的新 Key。",
+    "book_detail.job_failure_model.the_upstream_services_were_unable": "上游服务没能处理这份文件",
+    "book_detail.job_failure_model.there_s_a_problem_with": "这台电脑上的环境出了问题",
+    "book_detail.job_failure_model.this_device_features_ocr_optical": "本机 OCR",
+    "book_detail.job_failure_model.this_document_itself_has_a": "这份文件本身有问题",
+    "book_detail.job_failure_model.this_failure_cannot_be_resolved": "这次失败重试解决不了，请复制诊断信息。",
+    "book_detail.job_failure_model.this_usually_happens_when_the": "文件大或网络慢时会这样，直接重试。",
+    "book_detail.job_failure_model.translate": "翻译",
+    "book_detail.job_failure_model.translation_interrupted": "翻译阶段中断",
+    "book_detail.job_failure_model.translation_model": "翻译模型: {v0}",
+    "book_detail.job_failure_model.translation_model_unavailable": "翻译模型不可用",
+    "book_detail.job_failure_model.upstream": "上游: {v0}",
+    "book_detail.job_failure_model.usually_a_brief_conflict_from": "通常是并发写同一个库导致的瞬时冲突，重试即可。反复出现请把诊断信息发出来。",
+    "book_detail.job_failure_model.version": "版本: {v0}",
+    "book_detail.job_failure_model.waiting_for_upstream_timeout": "等待上游超时",
+    "book_detail.job_failure_model.you_can_try_again_using": "可以先用下面的按钮再试一次；仍然失败请复制诊断信息。",
+    "book_detail.job_failure_model.zhipu": "智谱",
+    "book_detail.job_history.runs_total": "共 {v0} 次",
+    "book_detail.job_resume_model.continue_from": "从{v0}继续",
+    "book_detail.job_resume_model.continue_from_where_you_left": "沿用已经完成的部分，从中断的地方接着处理。",
+    "book_detail.job_resume_model.currently_it_is_not_possible": "暂时不能从断点继续。",
+    "book_detail.job_resume_model.currently_it_is_not_possible_2": "暂时不能从断点继续（{v0}）。",
+    "book_detail.job_resume_model.from_rendering_continue": "从渲染继续",
+    "book_detail.job_resume_model.if_you_submitted_a_translation": "上次有翻译请求发出后没收到结果，接着跑可能重复计费。要继续请在「重新处理」里确认后重新翻译。",
+    "book_detail.job_resume_model.please_continue_with_the_translation": "从翻译继续",
+    "book_detail.job_resume_model.resume_from_breakpoint": "从断点继续",
+    "book_detail.job_resume_model.the_job_is_still_running": "任务还在运行，先取消才能重新处理。",
+    "book_detail.job_resume_model.the_ocr_process_was_not": "OCR 没有完成，没有可以接着用的结果，只能从 OCR 重新开始。",
+    "book_detail.job_resume_model.this_translation_model_does_not": "这次翻译用的模型连接不支持断点续跑，只能重新翻译。",
+    "book_detail.job_resume_model.use_the_existing_translation_only": "沿用已有译文，只重新排版。不调用模型，不产生费用。",
+    "book_detail.job_resume_model.using_ocr_the_text_will": "沿用 OCR，重新翻译再排版。会产生翻译费用。",
+    "book_detail.job_resume_model.we_will_reuse_the_ocr": "沿用 OCR 和已经翻好的部分，接着翻译剩下的，再排版。剩下的部分会产生翻译费用。",
+    "book_detail.jobfailurecard.complete_error": "完整错误",
+    "book_detail.jobfailurecard.copy_diagnostic_information": "复制诊断信息",
+    "book_detail.jobfailurecard.failed_diagnosis": "失败诊断",
+    "book_detail.jobfailurecard.failed_to_read_the_complete": "读取完整错误失败",
+    "book_detail.jobfailurecard.reading": "读取中…",
+    "book_detail.jobfailurecard.retrying_often_works": "重试多半有用",
+    "book_detail.jobfailurecard.retrying_will_not_solve_the": "重试解决不了",
+    "book_detail.jobfailurecard.the_server_did_not_return": "（服务端没有返回更多信息）",
+    "book_detail.jobhistorypanel.original_error": "原始错误",
+    "book_detail.ocr.start_failed": "发起 OCR 失败",
+    "book_detail.overview.edit_info": "编辑信息",
+    "book_detail.page_selection.has_start_and_end_reversed": "「{v0}」起止颠倒了，应写成 {v1}-{v2}",
+    "book_detail.page_selection.i_m_not_yet_sure": "还不知道这本书有几页，稍后再试",
+    "book_detail.page_selection.is_out_of_scope_this": "「{v0}」超出范围，这本书共 {v1} 页",
+    "book_detail.page_selection.page_does_not_exist_this": "第 {v0} 页不存在，这本书共 {v1} 页",
+    "book_detail.page_selection.please_specify_the_page_numbers": "请填写要翻译的页码，比如 1-5, 8, 12-14",
+    "book_detail.page_selection.unable_to_understand_the_page": "看不懂「{v0}」—— 页码写成 3 或 3-7，用逗号分开",
+    "book_detail.page_spec.of_pages": "/ {v0} 页",
+    "book_detail.pagespecinput.page_number": "页码",
+    "book_detail.pagespecinput.pages": "共 {v0} 页",
+    "book_detail.pagespecinput.see_pages_1_5_8": "如 1-5, 8, 12-14",
+    "book_detail.processing_hud_model.model": "{v0}模型 {v1}",
+    "book_detail.processing_hud_model.parked_at": "停在{v0}",
+    "book_detail.processing_hud_model.progress": "进度 {v0}",
+    "book_detail.processing_hud_model.this_job": "这次任务{v0}",
+    "book_detail.processing_hud_model.this_job_used_tokens_and": "这次任务的模型用量 {v0} token · {v1}",
+    "book_detail.processing_station_actions.fees_have_been_recalculated": "费用重新计算",
+    "book_detail.processing_station_actions.ocr_specify_page_number": "OCR 指定页码",
+    "book_detail.processing_station_actions.page_numbers_to_be_processed": "要 OCR 的页码",
+    "book_detail.processing_station_actions.re_identify_the_layout_and": "重新识别版面和文字。之后要重新翻译，新结果才会用上。",
+    "book_detail.processing_station_actions.re_running_the_ocr_translation": "重新执行 OCR、翻译和排版，费用重新计算。",
+    "book_detail.processing_station_actions.this_needs_to_be_translated": "之后要重新翻译",
+    "book_detail.processing_station_actions.translate_from_the_beginning": "从头翻译",
+    "book_detail.processing_station_actions.translate_the_entire_book_from": "从头翻译整本",
+    "book_detail.processing_summary.completed": "已完成",
+    "book_detail.processing_summary.not_translated": "未翻译",
+    "book_detail.processing_summary_model.identifying_and_translating_now": "识别和翻译中",
+    "book_detail.processing_summary_model.in_ocr_optical_character_recognition": "OCR 识别中",
+    "book_detail.processing_summary_model.ocr_failed": "OCR 失败",
+    "book_detail.processing_summary_model.ocr_processing_in_progress": "OCR 排队中",
+    "book_detail.processing_summary_model.provider_is_currently_unavailable": "服务商暂不可用",
+    "book_detail.processing_summary_model.provider_rate_limiting": "服务商限流",
+    "book_detail.processing_summary_model.retry_in_approximately_seconds": "约 {v0} 秒后重试",
+    "book_detail.processing_summary_model.stopped": "已停止",
+    "book_detail.processing_summary_model.the_provider_is_busy": "服务商繁忙",
+    "book_detail.processing_summary_model.waiting": "{v0}，等待中",
+    "book_detail.processing_summary_model.waiting_2": "{v0}，等待中（{v1}）",
+    "book_detail.processingdetails.progress_details": "进度细节",
+    "book_detail.processingdetails.there_is_an_error": "有错误",
+    "book_detail.processingheader.content_blocks_could_not_be": "{v0} 个内容块没能翻译出来，重新翻译可以补齐",
+    "book_detail.processingheader.reading_and_processing_status": "正在读取处理状态…",
+    "book_detail.processingheadtools.cancel_ocr": "取消 OCR",
+    "book_detail.processingheadtools.canceling": "取消中…",
+    "book_detail.processingheadtools.job_details": "任务详情",
+    "book_detail.processingheadtools.job_progress": "任务进度",
+    "book_detail.processingheadtools.only_perform_ocr": "只做 OCR",
+    "book_detail.processingheadtools.re_ocr": "重新 OCR",
+    "book_detail.processingheadtools.specify_the_page_number": "指定页码",
+    "book_detail.processingheadtools.submitting": "提交中…",
+    "book_detail.processingheadtools.translate_the_entire_book": "翻译整本",
+    "book_detail.processingheadtools.translate_the_selected_page_number": "翻译选定页码",
+    "book_detail.processingheadtools.view_the_log": "查看日志",
+    "book_detail.processinghud.reading": "正在读取",
+    "book_detail.processingpipelinerail.collapse": "收起",
+    "book_detail.processingpipelinerail.completed": "已完成",
+    "book_detail.processingpipelinerail.document_preparation_ocr_recognition_text": "文档准备、OCR 识别、文本翻译、版面重建、完成",
+    "book_detail.processingpipelinerail.not_executed": "未执行",
+    "book_detail.processingpipelinerail.not_started": "未开始",
+    "book_detail.processingpipelinerail.ocr_reuse": "OCR 复用",
+    "book_detail.processingpipelinerail.processing": "处理中",
+    "book_detail.processingpipelinerail.processing_procedure": "处理流程",
+    "book_detail.processingpipelinerail.running_for": "已运行 {v0}",
+    "book_detail.processingpipelinerail.shared_time": "共用时 {v0}",
+    "book_detail.processingpipelinerail.untranslated": "未翻译",
+    "book_detail.processingpipelinerail.waiting": "等待中",
+    "book_detail.progress_value.batch": "批",
+    "book_detail.progress_value.block": "块",
+    "book_detail.progress_value.page": "页",
+    "book_detail.quality.list_limit": "只列出前 {v0} 条，共 {v1} 条。",
+    "book_detail.quality.page": "第 {v0} 页",
+    "book_detail.quality.to_review": "{v0} 处要看",
+    "book_detail.quality_list_loader.before_nafter": "原：{v0}\n改：{v1}",
+    "book_detail.quality_list_loader.categories": "（{v0}）",
+    "book_detail.quality_list_loader.exceeding_pt_font_size_pt": "超出 {v0}pt，字号 {v1}pt",
+    "book_detail.quality_list_loader.font_size_pt": "字号 {v0}pt",
+    "book_detail.quality_list_loader.format": "格式",
+    "book_detail.quality_list_loader.left_to_confirm": "留给你确认",
+    "book_detail.quality_list_loader.misinterpretation": "误译",
+    "book_detail.quality_list_loader.multiple_translations": "多译",
+    "book_detail.quality_list_loader.numbers_and_units": "数字与单位",
+    "book_detail.quality_list_loader.original": "原文：{v0}",
+    "book_detail.quality_list_loader.overflow": "溢出",
+    "book_detail.quality_list_loader.proofreading_and_editing": "精修改写",
+    "book_detail.quality_list_loader.reference_number": "引用编号",
+    "book_detail.quality_list_loader.smooth_and_fluent": "通顺",
+    "book_detail.quality_list_loader.the_font_size_is_too": "字缩得太小",
+    "book_detail.quality_list_loader.translation_failed": "翻译失败",
+    "book_detail.quality_list_loader.tried": "试过：{v0}",
+    "book_detail.quality_list_loader.writing_style": "文风",
+    "book_detail.quality_list_loader.zoom_to": "{v0}（缩到 {v1}）",
+    "book_detail.quality_model.adopt": "采纳 {v0}",
+    "book_detail.quality_model.automatic_check": "自动检查",
+    "book_detail.quality_model.buffer_overflow": "{v0} 块溢出（{v1}）",
+    "book_detail.quality_model.carefully_edited": "精修",
+    "book_detail.quality_model.changed_places": "改了 {v0} 处",
+    "book_detail.quality_model.check_the_blocks_that_cannot": "看排不下的块",
+    "book_detail.quality_model.does_not_fit_the_layout": "排版装不下",
+    "book_detail.quality_model.everything_fits": "都装得下",
+    "book_detail.quality_model.figures_and_chapter_numbering": "图表与章节编号",
+    "book_detail.quality_model.formulas_could_not_be_rendered": "{v0} 个公式没排出来",
+    "book_detail.quality_model.generally": "一般 {v0}",
+    "book_detail.quality_model.glossary_annotations": "术语括注",
+    "book_detail.quality_model.glossary_incomplete_terms_are_included": "术语表不完整：{v0} 批里有 {v1} 批没抽出来，那部分术语没统一。重新翻译会补上。",
+    "book_detail.quality_model.in_addition_blocks_will_be": "另有 {v0} 块按原样保留（公式、编号、链接等，不需要翻）",
+    "book_detail.quality_model.it_depends_on_the_problem": "看要处理的问题",
+    "book_detail.quality_model.layout": "排版",
+    "book_detail.quality_model.minimum_size_scaling_down_to": "{v0}；最小缩到 {v1}、{v2}pt",
+    "book_detail.quality_model.minor_often_related_to_formatting": "轻微 {v0}（多是格式细节）",
+    "book_detail.quality_model.not_adopted": "没采纳 {v0}",
+    "book_detail.quality_model.numbers": "数字",
+    "book_detail.quality_model.omission_mistranslation": "漏译",
+    "book_detail.quality_model.page": "第 {v0} 页",
+    "book_detail.quality_model.page_of": "第 {v0} 等 {v1} 页",
+    "book_detail.quality_model.placeholder": "占位符",
+    "book_detail.quality_model.please_confirm": "留给你确认 {v0}",
+    "book_detail.quality_model.please_refer_to_what_has": "看留给你确认的",
+    "book_detail.quality_model.problems_before_after": "问题 {v0} → {v1}",
+    "book_detail.quality_model.punctuation": "标点",
+    "book_detail.quality_model.reduced_by": "（少了 {v0}）",
+    "book_detail.quality_model.remaining_english_text": "残留英文",
+    "book_detail.quality_model.see_the_pieces_that_haven": "看没翻成的块",
+    "book_detail.quality_model.see_what_has_been_changed": "看改了哪些",
+    "book_detail.quality_model.severe": "严重 {v0}",
+    "book_detail.quality_model.skip": "跳过 {v0}",
+    "book_detail.quality_model.terminology": "术语",
+    "book_detail.quality_model.the_block_characters_are_too": "{v0} 块字缩得太小（不到 {v1}）",
+    "book_detail.quality_model.the_block_was_not_flipped": "{v0} 块没翻成",
+    "book_detail.quality_model.the_font_size_was_reduced": "{v0} 块缩了字号以装进原位置，都在正常范围",
+    "book_detail.quality_model.the_style_guide_for_this": "这本书的风格指南没生成成功，翻译时用的是通用规则。重新翻译会重做。",
+    "book_detail.quality_model.there_are_no_questions_to": "没有要看的问题",
+    "book_detail.quality_model.there_is_none": "没有",
+    "book_detail.quality_model.to_review": "{v0} 处要看",
+    "book_detail.quality_model.translation_failed_for_this_section": "{v0} 块翻译失败，保留了原文。",
+    "book_detail.quality_model.untranslated": "漏翻",
+    "book_detail.qualitypanel.after_the_translation_is_complete": "翻译完成后，这里会显示自动检查、精修和排版的结果。",
+    "book_detail.qualitypanel.currently_it_is_not_possible": "现在不能重新排版（可能还在处理），去「进度」页看看原因。",
+    "book_detail.qualitypanel.failed_to_read_the_details": "读取明细失败。",
+    "book_detail.qualitypanel.failed_to_read_the_quality": "读取质量摘要失败。",
+    "book_detail.qualitypanel.no_details_available": "没有明细。",
+    "book_detail.qualitypanel.reading": "正在读取…",
+    "book_detail.qualitypanel.reading_quality_check_results": "正在读取质量检查结果…",
+    "book_detail.qualitypanel.the_document_has_been_edited": "已改 {v0} 段。重新排版以后译文 PDF 才会更新。",
+    "book_detail.qualitypanel.the_document_has_been_resubmitted": "已提交重新排版，「进度」页能看到进度；排完译文 PDF 就是新的。",
+    "book_detail.qualitypanel.the_layout_was_rearranged_unsuccessfully": "重新排版失败，请稍后再试。",
+    "book_detail.qualitypanel.translation_quality": "译文质量",
+    "book_detail.readingstatuspanel.after_reading": "读完",
+    "book_detail.readingstatuspanel.reading": "在读",
+    "book_detail.readingstatuspanel.reading_status": "阅读状态",
+    "book_detail.readingstatuspanel.unread": "未读",
+    "book_detail.retranslate_model.approximately": "约 ¥{v0}–{v1}",
+    "book_detail.retranslate_model.approximately_2": "约 ¥{v0}",
+    "book_detail.retranslate_model.in_use": "（原来用的）",
+    "book_detail.retranslate_model.library_average": "{v0}（按书库平均）",
+    "book_detail.retranslate_model.model": "模型：{v0} · {v1}{v2}",
+    "book_detail.retranslate_model.model_we_will_continue_to": "模型：沿用原来的",
+    "book_detail.retranslate_model_list.default_model": "用设置里的默认模型",
+    "book_detail.retranslate_quality.this_time_i_m_using": "这次用翻译 agent：先通读全文定好术语，再逐页翻译并审校，费用和耗时都比普通高；开头通读要一会儿，进度会先停在 0。",
+    "book_detail.retranslate_quality.translation_consistent_terms": "翻译：统一术语",
+    "book_detail.retranslate_quality.translation_keep_the_previous_one": "翻译：沿用原来的",
+    "book_detail.retranslate_quality.translation_refined_translation_agent": "翻译：精翻（翻译 agent）",
+    "book_detail.retranslate_quality.translation_standard": "翻译：普通",
+    "book_detail.retranslatemodellist.most_economical": "最省",
+    "book_detail.retranslatemodellist.originally_we_used": "原来用的",
+    "book_detail.retranslatemodellist.retrained_translation_model": "重新翻译用的模型",
+    "book_detail.retranslatemodellist.use_the_default_setting_in": "用设置里的默认（{v0}）",
+    "book_detail.retranslatemodelselect.the_model_used_for_re": "重新翻译用的模型（设置里存的连接）",
+    "book_detail.save_terms.description": "从《{v0}》翻译时抽取的术语生成",
+    "book_detail.save_terms.free_hint": "：模型本来就能自己翻，一般不用存",
+    "book_detail.save_terms.this_book": "这本书",
+    "book_detail.save_terms.treatment_count": "{v0}（{v1}）",
+    "book_detail.save_terms.will_save": "将存 {v0} 条",
+    "book_detail.savetermsglossarydialog.a_table_contains_at_most": "；一张表最多 1000 条，出现次数少的 {v0} 条没放进去",
+    "book_detail.savetermsglossarydialog.after_saving_you_can_add": "存好以后在「设置 → 术语表」里可以增删改；翻译时在选项里选它，译法就和这本书一致。",
+    "book_detail.savetermsglossarydialog.cancel": "取消",
+    "book_detail.savetermsglossarydialog.items_have_no_translation_or": "；{v0} 条没有译文或太长，跳过",
+    "book_detail.savetermsglossarydialog.save": "保存",
+    "book_detail.savetermsglossarydialog.save_as_my_glossary": "存为我的术语表",
+    "book_detail.savetermsglossarydialog.saving_the_glossary_failed_please": "保存术语表失败，请稍后重试。",
+    "book_detail.savetermsglossarydialog.table_name": "表名",
+    "book_detail.savetermsglossarydialog.what_should_be_stored": "存哪些",
+    "book_detail.stage_actions.load_failed": "读取重新处理能力失败",
+    "book_detail.stage_disabled_reason.missing_the_original_pdf_or": "缺少原文 PDF 或 OCR 结果，无法重新翻译。",
+    "book_detail.stage_disabled_reason.missing_the_original_text_pdf": "缺少原文 PDF 或译文，无法重新渲染。",
+    "book_detail.stage_disabled_reason.temporarily_unavailable": "暂时不可用。",
+    "book_detail.stage_disabled_reason.the_original_pdf_is_missing": "原文 PDF 不在了，需要重新上传。",
+    "book_detail.stage_disabled_reason.the_original_text_that_was": "找不到当初上传的原文，需要重新上传 PDF。",
+    "book_detail.stage_disabled_reason.this_translation_belongs_to_an": "这次的译文属于更早的翻译任务，要在那个任务上处理。",
+    "book_detail.stage_disabled_reason.this_translation_model_does_not": "这次翻译用的模型连接不支持重新处理。",
+    "book_detail.standalone_tabs.quality": "质量",
+    "book_detail.standalone_tabs.terms_and_style": "术语与风格",
+    "book_detail.stopped_translation.cannot_read_the_resume_plan": "读不到续跑计划。可以点流水线各站上的按钮选择要重做的步骤。",
+    "book_detail.stopped_translation.confirming_whether_the_series_can": "正在确认能否续跑…",
+    "book_detail.stopped_translation.starting_over_with_ocr": "从 OCR 重新开始",
+    "book_detail.stopped_translation.the_process_will_be_re": "会重新执行 OCR、翻译和排版，费用重新计算。",
+    "book_detail.terms.conflicts_heading": "译法冲突",
+    "book_detail.terms.counts": "{v0} 个 · 冲突 {v1} 处",
+    "book_detail.terms.example": "例：{v0}",
+    "book_detail.terms.glossary_partial": "术语表共 {v0} 个，这里读了前 {v1} 个。",
+    "book_detail.terms.list_limit": "只列出前 {v0} 个，共 {v1} 个；可以搜索缩小范围。",
+    "book_detail.terms.not_determined": "未判断",
+    "book_detail.terms.reason": "理由：{v0}",
+    "book_detail.terms.saved_as_glossary": "已存为术语表「{v0}」，共 {v1} 条。翻译时在选项里选它就能用。",
+    "book_detail.terms.subject": "领域：{v0}",
+    "book_detail.terms_model.abbreviation": "缩写",
+    "book_detail.terms_model.candidates": "候选",
+    "book_detail.terms_model.common_words_not_included_in": "通用词（不入表）",
+    "book_detail.terms_model.free_translation": "自由翻译",
+    "book_detail.terms_model.general_terms": "通用词",
+    "book_detail.terms_model.institution": "机构",
+    "book_detail.terms_model.locked_translation": "锁定译法",
+    "book_detail.terms_model.names_of_people": "人名",
+    "book_detail.terms_model.page": "（第 {v0} 页）",
+    "book_detail.terms_model.professional_terminology": "专业术语",
+    "book_detail.terms_model.publications": "出版物",
+    "book_detail.terms_model.retain_the_original_text": "保留原文",
+    "book_detail.terms_model.review_and_approve": "审定",
+    "book_detail.terms_model.specific_term": "专名",
+    "book_detail.terms_model.terminology": "{v0} · 术语",
+    "book_detail.terms_model.the_terminology_used_in_this": "这本书的术语",
+    "book_detail.terms_model.the_user_provided": "用户给的",
+    "book_detail.terms_model.there_is_still_a_disconnect": "（表里还没有）",
+    "book_detail.titlemetapanel.for_example_chemistry_review": "例如：化学、综述",
+    "book_detail.titlemetapanel.saving": "保存中…",
+    "book_detail.titlemetapanel.tags_separated_by_commas_or": "标签（逗号或顿号分隔）",
+    "book_detail.titlemetapanel.title": "书名",
+    "book_detail.translateprogress.real_time_translation": "实时译文",
+    "book_detail.translateprogress.view_the_real_time_translation": "在阅读器中查看实时译文",
+    "book_detail.translateprogress.you_can_view_the_translation": "在原 PDF 上逐页看译文，不用等全部完成",
+    "book_detail.translation_coverage.adopt_the_page": "采用 {v0} 页",
+    "book_detail.translation_coverage.all_pages": "全部 {v0} 页",
+    "book_detail.translation_coverage.all_pages_have_been_translated": "已翻译全部 {v0} 页",
+    "book_detail.translation_coverage.cancelled": "已取消",
+    "book_detail.translation_coverage.composed_of_translations": "由 {v0} 次翻译拼成",
+    "book_detail.translation_coverage.content_blocks_could_not_be": "{v0} 个内容块未能翻译",
+    "book_detail.translation_coverage.failure": "失败",
+    "book_detail.translation_coverage.in_progress": "进行中",
+    "book_detail.translation_coverage.job": "任务",
+    "book_detail.translation_coverage.re_layout": "重新排版",
+    "book_detail.translation_coverage.recently": "最近 {v0}",
+    "book_detail.translation_coverage.replaced_by_a_subsequent_translation": "已被之后的翻译替换",
+    "book_detail.translation_coverage.reusing_existing_ocr_optical_character": "复用已有 OCR",
+    "book_detail.translation_coverage.reusing_ocr": "复用 OCR",
+    "book_detail.translation_coverage.text": "{v0}月{v1}日 {v2}:{v3}",
+    "book_detail.translation_coverage.time_used": "用时 {v0}",
+    "book_detail.translation_coverage.translated_pages": "已翻译 {v0} / {v1} 页",
+    "book_detail.translation_coverage.translation_agent": "翻译 agent",
+    "book_detail.translation_coverage.unknown": "未知",
+    "book_detail.translation_coverage.use_page_the_rest_of": "采用 {v0} 页（其余被之后的翻译替换）",
+    "book_detail.translation_coverage.waiting_in_line": "排队中",
+    "book_detail.translation_coverage.year": "{v0}年{v1}",
+    "book_detail.translation_edit_model.a_mix_of_chinese_and": "中英文混在一起",
+    "book_detail.translation_edit_model.issue": "问题",
+    "book_detail.translation_edit_model.it_does_not_use_the": "没用术语表规定的译法",
+    "book_detail.translation_edit_model.no_new_translation": "模型没给出新译文，可以再试一次或直接手改。",
+    "book_detail.translation_edit_model.the_commands_in_the_formula": "公式里的命令丢了",
+    "book_detail.translation_edit_model.the_content_has_been_mixed": "混进了别的段落的内容",
+    "book_detail.translation_edit_model.the_format_markers_were_mixed": "混进了模型输出的格式标记",
+    "book_detail.translation_edit_model.the_model_did_not_provide": "模型没给出新译文：{v0}",
+    "book_detail.translation_edit_model.the_placeholders_formulas_citations_do": "占位符（公式、引用）和原文对不上，可能删掉或改坏了",
+    "book_detail.translation_edit_model.the_symbols_or_parentheses_in": "公式的 $ 或括号不成对",
+    "book_detail.translation_edit_model.the_translation_is_empty": "译文是空的",
+    "book_detail.translation_edit_model.there_are_placeholders_that_are": "多出了原文里没有的占位符",
+    "book_detail.translation_edit_model.there_are_still_some_english": "还留着没翻的英文",
+    "book_detail.translation_edit_model.translation_is_like_being_truncated": "译文像是被截断了",
+    "book_detail.translation_stage_actions.price_suffix": "，{v0}",
+    "book_detail.translation_stage_actions.this_time_uses": "这次用 {v0} 的 {v1}{v2}。",
+    "book_detail.translation_versions_model.automatic_latest": "自动（最新）",
+    "book_detail.translation_versions_model.modified_section": "改过 {v0} 处",
+    "book_detail.translation_versions_model.not_finished_translating": "没翻完",
+    "book_detail.translation_versions_model.translating": "翻译中",
+    "book_detail.translationstageactions.accept_the_risks_and_re": "接受风险并重新翻译",
+    "book_detail.translationstageactions.confirming_availability": "正在确认可用性",
+    "book_detail.translationstageactions.confirming_the_re_translation": "确认重新翻译",
+    "book_detail.translationstageactions.engine_new_engine": "引擎：新引擎",
+    "book_detail.translationstageactions.engine_typst_legacy": "引擎：Typst（旧）",
+    "book_detail.translationstageactions.engine_we_will_continue_to": "引擎：沿用原来的",
+    "book_detail.translationstageactions.incurring_costs": "产生费用",
+    "book_detail.translationstageactions.model": "模型",
+    "book_detail.translationstageactions.no_fees_will_be_charged": "不产生费用",
+    "book_detail.translationstageactions.re_implementing_the_layout_engine": "重新渲染用的排版引擎",
+    "book_detail.translationstageactions.re_layout_the_existing_translation": "用现有译文重新排版，不调用模型、不产生费用。",
+    "book_detail.translationstageactions.re_rendering": "重新渲染",
+    "book_detail.translationstageactions.re_translate_the_entire_document": "复用已有 OCR 重新翻译整本，再排版；翻译方式可以沿用原来的，也可以换成普通、统一术语或精翻（翻译 agent）；模型可以换成设置里存的其他连接。会产生翻译费用。",
+    "book_detail.translationstageactions.re_translation": "重新翻译",
+    "book_detail.translationstageactions.re_translation_using_a_different": "重新翻译用的翻译方式",
+    "book_detail.translationstageactions.reusing_the_existing_ocr_and": "复用现有 OCR，重新翻译整本再排版，会重新调用翻译接口并产生费用。只想接着上次没做完的部分，请用失败卡片上的「从断点继续」。",
+    "book_detail.translationstageactions.start": "开始",
+    "book_detail.translationstageactions.the_processing_failed_please_try": "重新处理失败，请稍后重试。",
+    "book_detail.translationstageactions.translation_method": "翻译方式",
+    "book_detail.translationversionspanel.each_page_displays_the_most": "每页用最新翻好的译文，新译文翻完自动换上。",
+    "book_detail.translationversionspanel.hidden": "（已隐藏）",
+    "book_detail.translationversionspanel.hide": "隐藏",
+    "book_detail.translationversionspanel.leave_this_field_blank_it": "留空用自动生成的名字",
+    "book_detail.translationversionspanel.rename": "改名",
+    "book_detail.translationversionspanel.renaming_hiding": "改名、隐藏",
+    "book_detail.translationversionspanel.resume": "恢复",
+    "book_detail.translationversionspanel.the_version_cannot_be_deleted": "版本不能删，只能隐藏；隐藏的是正在用的那份时，阅读回到「自动」。",
+    "book_detail.translationversionspanel.translation_version": "译文版本",
+    "book_detail.translationversionspanel.use_this_version_for_the": "阅读固定用这一份；只翻了几页的版本，其余页用它的来源版本。之后再翻出新译文只提示，不自动换。",
+    "book_detail.translationversionspanel.version_name": "版本名",
+    "book_detail.translationversionspanel.which_translation_should_you_read": "阅读用哪一份译文",
+    "book_detail.use_book_detail_artifact_center.download_failed_please_try_again": "下载失败，请稍后重试。({v0})",
+    "book_detail.use_book_detail_cover.ocr_completed": "OCR 完成",
+    "book_detail.use_book_detail_ocr.cancel_ocr_failure": "取消 OCR 失败",
+    "book_detail.use_book_detail_resume.submission_failed_please_try_again": "提交失败，请稍后再试。",
+    "book_detail.use_book_detail_stage_actions.reprocessing_failed": "重新处理失败",
+    "book_detail.use_book_detail_translate.translation_failed": "发起翻译失败",
+    "book_detail.use_translation_versions.hidden_failure": "隐藏失败。",
+    "book_detail.use_translation_versions.name_change_failed": "改名失败。",
+    "book_detail.use_translation_versions.restoring_failed": "恢复失败。",
+    "book_detail.use_translation_versions.switching_to_the_translation_version": "切换译文版本失败。",
+    "book_detail.usedocumentcollections.update_collection_failed": "更新合集失败",
+    "book_detail.usedocumentmeta.deletion_failed": "删除失败",
+    "book_detail.usedocumentmeta.saving_failed": "保存失败",
+    "book_detail.usedocumentmeta.update_reading_status_failed": "更新阅读状态失败",
+    "book_detail.versions.count": "{v0} 份",
+    "book_detail.versions.newer": "有新版本：{v0}",
+    "book_detail.versions.switch_to_newest": "换到最新",
+    "book_detail.word_export_settings.clear": "清晰",
+    "book_detail.word_export_settings.default_the_background_image_closely": "默认。背景图接近原始扫描件的观感",
+    "book_detail.word_export_settings.highest": "最高",
+    "book_detail.word_export_settings.standard": "标准",
+    "book_detail.word_export_settings.the_background_is_sharp_and": "背景锐利，文件大小约为标准档的三倍",
+    "book_detail.word_export_settings.the_file_size_is_minimal": "文件最小，正文清楚，背景略糊",
     "common.language.label": "语言",
     "domain.action.rerender": "重新渲染",
     "domain.action.rerun": "重新执行",
@@ -1317,6 +3625,583 @@ export const RESOURCES: Record<string, Record<string, string>> = {
     "auth.validation.new_password_too_short": "[!! The new password must have at least {min} characters. !!]",
     "auth.validation.password_length": "[!! The password must have {min}–{max} characters. !!]",
     "auth.validation.password_mismatch": "[!! The two passwords do not match. !!]",
+    "book_detail.artifact_center.debug_files": "[!! {v0} · event logs, request records, raw OCR data and files of old jobs; only needed for troubleshooting !!]",
+    "book_detail.artifact_center.download_failed": "[!! Download failed. Please try again later. !!]",
+    "book_detail.artifact_center.load_failed": "[!! Could not load the job artifacts !!]",
+    "book_detail.artifact_center_sections.applied_version": "[!! Applied version !!]",
+    "book_detail.artifact_center_sections.candidate_pdf": "[!! Candidate PDF !!]",
+    "book_detail.artifact_center_sections.original_pdf": "[!! Original PDF !!]",
+    "book_detail.artifact_classification.agent_version": "[!! Agent Version !!]",
+    "book_detail.artifact_classification.candidate_files_and_applied_versions": "[!! Candidate files and applied versions !!]",
+    "book_detail.artifact_classification.compare_with_pdf": "[!! Compare with PDF !!]",
+    "book_detail.artifact_classification.complete_job_package": "[!! Complete job package !!]",
+    "book_detail.artifact_classification.diagnosis_and_report": "[!! Diagnosis and Report !!]",
+    "book_detail.artifact_classification.diagnosis_report": "[!! Diagnosis Report !!]",
+    "book_detail.artifact_classification.event_log": "[!! Event Log !!]",
+    "book_detail.artifact_classification.identification_report": "[!! Identification Report !!]",
+    "book_detail.artifact_classification.identify_the_main_text_markdown": "[!! Identify the main text, Markdown, tables, and structured data !!]",
+    "book_detail.artifact_classification.identify_the_raw_data": "[!! Identify the raw data !!]",
+    "book_detail.artifact_classification.job_artifacts": "[!! Job artifacts !!]",
+    "book_detail.artifact_classification.layout_data": "[!! Layout data !!]",
+    "book_detail.artifact_classification.markdown_job_package": "[!! Markdown job package !!]",
+    "book_detail.artifact_classification.ocr_and_structured_data": "[!! OCR and Structured Data !!]",
+    "book_detail.artifact_classification.original_file": "[!! Original file !!]",
+    "book_detail.artifact_classification.processing_report": "[!! Processing Report !!]",
+    "book_detail.artifact_classification.processing_summary": "[!! Processing Summary !!]",
+    "book_detail.artifact_classification.rendering_configuration": "[!! rendering configuration !!]",
+    "book_detail.artifact_classification.structured_documents": "[!! Structured documents !!]",
+    "book_detail.artifact_classification.the_actual_processing_report_generated": "[!! The actual processing report generated by the backend !!]",
+    "book_detail.artifact_classification.the_pdf_file_saved_during": "[!! The PDF file saved during the import process !!]",
+    "book_detail.artifact_classification.translation_and_reading": "[!! Translation and Reading !!]",
+    "book_detail.artifact_classification.translation_breakpoint": "[!! Translation breakpoint !!]",
+    "book_detail.artifact_classification.translation_comparison_files_and_job": "[!! translation, comparison files, and job packages !!]",
+    "book_detail.artifact_classification.translation_list": "[!! Translation List: !!]",
+    "book_detail.artifact_classification.translation_pdf": "[!! translation PDF !!]",
+    "book_detail.artifact_classification.translation_request_records": "[!! Translation Request Records !!]",
+    "book_detail.artifact_classification.word_layout_draft": "[!! Word layout: draft !!]",
+    "book_detail.artifactcenterview.attempt": "[!! Attempt {v0} !!]",
+    "book_detail.artifactcenterview.debugging_files": "[!! Debugging files !!]",
+    "book_detail.artifactcenterview.download": "[!! Download !!]",
+    "book_detail.artifactcenterview.downloadable": "[!! Downloadable !!]",
+    "book_detail.artifactcenterview.downloading": "[!! Downloading... !!]",
+    "book_detail.artifactcenterview.duplicates_the_content_of_translation": "[!! {v0} · Duplicates the content of \"Translation and Reading\" !!]",
+    "book_detail.artifactcenterview.older_version": "[!! {v0} · Older version !!]",
+    "book_detail.artifactcenterview.reading_job_artifact": "[!! Reading job artifact… !!]",
+    "book_detail.artifactcenterview.the_job_has_been_recorded": "[!! The job has been recorded, and there is currently no backend artifact available for download. !!]",
+    "book_detail.artifactcenterview.the_markdown_and_structured_documents": "[!! The Markdown and structured documents generated by OCR are the same as those listed under \"Translation and Reading\" below, and have been merged and displayed there. !!]",
+    "book_detail.artifactcenterview.this_job_does_not_have": "[!! This job does not have files that can be directly usage; the files used for troubleshooting are located in the \"Debugging Files\" section below. !!]",
+    "book_detail.artifactcenterview.view": "[!! View !!]",
+    "book_detail.artifactquickdownloads.background_image_clarity": "[!! Background image clarity !!]",
+    "book_detail.artifactquickdownloads.commonly_used_file_downloads": "[!! Commonly Used File Downloads !!]",
+    "book_detail.artifactquickdownloads.comparison": "[!! Comparison !!]",
+    "book_detail.artifactquickdownloads.download": "[!! Download {v0} !!]",
+    "book_detail.artifactquickdownloads.export_settings": "[!! Export Settings !!]",
+    "book_detail.artifactquickdownloads.file_download": "[!! File Download !!]",
+    "book_detail.artifactquickdownloads.not_yet_generated": "[!! {v0} Not yet generated !!]",
+    "book_detail.artifactquickdownloads.original": "[!! Original !!]",
+    "book_detail.artifactquickdownloads.reading": "[!! Reading {v0} !!]",
+    "book_detail.artifactquickdownloads.reading_artifact": "[!! Reading artifact !!]",
+    "book_detail.artifactquickdownloads.the_clarity_only_affects_the": "[!! The clarity only affects the background image and does not affect the text. !!]",
+    "book_detail.artifactquickdownloads.the_layout_process_uses_the": "[!! The layout process uses the original scanned image of each page as the background, and then overlays the translation onto the pre-determined positions according to the layout. !!]",
+    "book_detail.artifactquickdownloads.translate_pdf": "[!! Translate PDF !!]",
+    "book_detail.artifactquickdownloads.translation": "[!! Translation !!]",
+    "book_detail.assembly_line_model.completed": "[!! Completed !!]",
+    "book_detail.assembly_line_model.document_preparation": "[!! Document Preparation !!]",
+    "book_detail.assembly_line_model.hours": "[!! {v0} hours !!]",
+    "book_detail.assembly_line_model.hours_minutes": "[!! {v0} hours {v1} minutes !!]",
+    "book_detail.assembly_line_model.less_than_1_second": "[!! Less than 1 second !!]",
+    "book_detail.assembly_line_model.minutes_seconds": "[!! {v0} minutes {v1} seconds !!]",
+    "book_detail.assembly_line_model.ocr_recognition": "[!! OCR Recognition !!]",
+    "book_detail.assembly_line_model.page_layout_reconstruction": "[!! Page layout reconstruction !!]",
+    "book_detail.assembly_line_model.points": "[!! {v0} points !!]",
+    "book_detail.assembly_line_model.seconds": "[!! {v0} seconds !!]",
+    "book_detail.assembly_line_model.text_translation": "[!! Text translation !!]",
+    "book_detail.assemblylinescene.processing_pipeline_completed_stations_out": "[!! Processing pipeline: Completed {v0} stations out of five !!]",
+    "book_detail.bookdetaildialog.document_overview": "[!! Document Overview !!]",
+    "book_detail.bookdetaildialog.document_progress": "[!! Document progress !!]",
+    "book_detail.bookdetaildialog.file": "[!! File !!]",
+    "book_detail.bookdetaildialog.files_and_artifacts": "[!! Files and artifacts !!]",
+    "book_detail.bookdetaildialog.history": "[!! History !!]",
+    "book_detail.bookdetaildialog.job_records": "[!! job records !!]",
+    "book_detail.bookdetaildialog.not_yet_executed": "[!! Not yet executed !!]",
+    "book_detail.bookdetaildialog.not_yet_translated": "[!! Not yet translated !!]",
+    "book_detail.bookdetaildialog.overview": "[!! Overview !!]",
+    "book_detail.bookdetaildialog.progress": "[!! Progress !!]",
+    "book_detail.bookdetailhistorytab.there_are_no_job_records": "[!! There are no job records yet. !!]",
+    "book_detail.bookdetailoverviewtab.collection": "[!! collection !!]",
+    "book_detail.bookdetailoverviewtab.dangerous_operation": "[!! Dangerous Operation !!]",
+    "book_detail.bookdetailoverviewtab.deleting_this_book_will_also": "[!! Deleting this book will also delete its associated job and files, and it will be impossible to resume them. !!]",
+    "book_detail.bookdetailoverviewtab.document_information": "[!! Document Information !!]",
+    "book_detail.bookdetailoverviewtab.page": "[!! {v0} Page !!]",
+    "book_detail.bookdetailoverviewtab.page_number": "[!! Page number !!]",
+    "book_detail.bookdetailoverviewtab.receiving": "[!! Receiving !!]",
+    "book_detail.bookdetailoverviewtab.size": "[!! Size !!]",
+    "book_detail.bookdetailoverviewtab.view_progress": "[!! View progress !!]",
+    "book_detail.bookdetailprocessingtab.activities": "[!! Activities !!]",
+    "book_detail.bookdetailprocessingtab.block_not_translated": "[!! {v0} Block not translated !!]",
+    "book_detail.bookdetailprocessingtab.editorial_department": "[!! Editorial Department !!]",
+    "book_detail.bookdetailprocessingtab.error": "[!! Error !!]",
+    "book_detail.bookdetailprocessingtab.handling": "[!! Handling !!]",
+    "book_detail.bookdetailprocessingtab.page_numbers_to_be_processed": "[!! Page numbers to be processed !!]",
+    "book_detail.bookdetailprocessingtab.page_s": "[!! {v0} / {v1} page(s) !!]",
+    "book_detail.bookdetailprocessingtab.perform_ocr_translation_and_generate": "[!! Perform OCR, translation, and generate readable artifacts !!]",
+    "book_detail.bookdetailprocessingtab.re_identify_the_layout_and": "[!! Re-identify the layout and text. !!]",
+    "book_detail.bookdetailprocessingtab.reuse_existing_ocr_technology_and": "[!! Reuse existing OCR technology and directly translate the output !!]",
+    "book_detail.bookdetailprocessingtab.reuse_existing_ocr_technology_directly": "[!! Reuse existing OCR technology, directly translate, and generate reading artifacts !!]",
+    "book_detail.bookdetailprocessingtab.the_job_has_been_canceled": "[!! The job has been canceled !!]",
+    "book_detail.bookdetailprocessingtab.this_time_s_usage": "[!! This time's usage !!]",
+    "book_detail.bookdetailrighttabs.book_details_section": "[!! Book Details Section !!]",
+    "book_detail.bookdetailrighttabs.page": "[!! \"Page {v0}\" !!]",
+    "book_detail.bookdetailshell.book_details": "[!! Book Details !!]",
+    "book_detail.bookdetailtermstab.according_to_processing_method": "[!! According to processing method: !!]",
+    "book_detail.bookdetailtermstab.appeared_times": "[!! · Appeared {v0} times !!]",
+    "book_detail.bookdetailtermstab.domain": "[!! domain !!]",
+    "book_detail.bookdetailtermstab.during_the_translation_process_the": "[!! During the translation process, the suggested translations for each section were inconsistent. Ultimately, we decided to use the translation on the left !!]",
+    "book_detail.bookdetailtermstab.failed_to_read_the_terminology": "[!! Failed to read the terminology. !!]",
+    "book_detail.bookdetailtermstab.glossary": "[!! Glossary !!]",
+    "book_detail.bookdetailtermstab.go_and_revise_it": "[!! Go and revise it !!]",
+    "book_detail.bookdetailtermstab.other_translations": "[!! Other translations !!]",
+    "book_detail.bookdetailtermstab.preserve_the_original_text": "[!! (Preserve the original text.) !!]",
+    "book_detail.bookdetailtermstab.reading_terms": "[!! Reading terms... !!]",
+    "book_detail.bookdetailtermstab.reported": "[!! Reported !!]",
+    "book_detail.bookdetailtermstab.search_for_the_original_text": "[!! Search for the original text or the translation !!]",
+    "book_detail.bookdetailtermstab.search_terms": "[!! Search terms !!]",
+    "book_detail.bookdetailtermstab.starting_from_page": "[!! · Starting from page {v0} !!]",
+    "book_detail.bookdetailtermstab.style_rules": "[!! Style rules !!]",
+    "book_detail.bookdetailtermstab.terminology_conflicts": "[!! Terminology Conflicts !!]",
+    "book_detail.bookdetailtermstab.the_style_guide_for_this": "[!! The style guide for this book could not be generated successfully. The following are general rules. !!]",
+    "book_detail.bookdetailtermstab.the_translations_appearing_in_the": "[!! The translations appearing in the report are different from those in the glossary, and they are not automatically unified. The left side shows the entries in the table !!]",
+    "book_detail.bookdetailtermstab.there_are_no_terms_that": "[!! There are no terms that meet the conditions for a merge. !!]",
+    "book_detail.bookdetailtermstab.there_is_a_conflict": "[!!  · There is a conflict !!]",
+    "book_detail.bookdetailtermstab.this_book_was_translated_without": "[!! This book was translated without extracting terminology. When you select \"Standardize Terminology\" and re-translate, the terminology will be generated. !!]",
+    "book_detail.bookdetailtermstab.translation_guidelines": "[!! Translation Guidelines: !!]",
+    "book_detail.collectionspanel.there_is_no_collection_yet": "[!! There is no collection yet !!]",
+    "book_detail.common.all": "[!! All !!]",
+    "book_detail.common.cancel": "[!! Cancel !!]",
+    "book_detail.common.list_separator": "[!! ,  !!]",
+    "book_detail.common.no": "[!! no !!]",
+    "book_detail.common.unknown": "[!! (unknown) !!]",
+    "book_detail.common.yes": "[!! yes !!]",
+    "book_detail.coveractionspanel.compare_and_read": "[!! Compare and read !!]",
+    "book_detail.coveractionspanel.copied": "[!! Copied !!]",
+    "book_detail.coveractionspanel.copy_the_job_id": "[!! Copy the job ID !!]",
+    "book_detail.coveractionspanel.job_id": "[!! Job ID: {v0} !!]",
+    "book_detail.coveractionspanel.job_id_is_being_read": "[!! job ID is being read !!]",
+    "book_detail.coveractionspanel.no_cover": "[!! No cover !!]",
+    "book_detail.coveractionspanel.unknown_author": "[!! Unknown author !!]",
+    "book_detail.coveractionspanel.untitled_document": "[!! Untitled Document !!]",
+    "book_detail.coveractionspanel.view_the_original_version": "[!! View the original version !!]",
+    "book_detail.deletefooterpanel.are_you_sure_you_want": "[!! Are you sure you want to delete this book? All associated job and files will be deleted, and it will be impossible to resume them. !!]",
+    "book_detail.deletefooterpanel.are_you_sure_you_want_2": "[!! Are you sure you want to delete \"{v0}\"? The associated job and files will be deleted along with it, and it will not be possible to resume the job. !!]",
+    "book_detail.deletefooterpanel.delete": "[!! Delete !!]",
+    "book_detail.deletefooterpanel.delete_books": "[!! Delete books !!]",
+    "book_detail.deletefooterpanel.delete_this_book": "[!! Delete this book !!]",
+    "book_detail.dialog.document": "[!! Document !!]",
+    "book_detail.document_jobs.load_status_failed": "[!! Could not load the job status !!]",
+    "book_detail.document_jobs_model.not_started_yet": "[!! Not started yet !!]",
+    "book_detail.edit_translation.page_problem_hint": "[!! Page {v0} · {v1}. After saving, click “Re-layout” on the quality page so the translated PDF is updated. !!]",
+    "book_detail.edittranslationdialog.failed_to_read_the_following": "[!! Failed to read the following translation. !!]",
+    "book_detail.edittranslationdialog.manually_modify_in_the_quality": "[!! Manually modify in the quality settings page !!]",
+    "book_detail.edittranslationdialog.no_original_text_available": "[!! (No original text available.) !!]",
+    "book_detail.edittranslationdialog.please_re_translate_this_paragraph": "[!! Please re-translate this paragraph !!]",
+    "book_detail.edittranslationdialog.please_revise_improve_this_translation": "[!! Please revise/improve this translation !!]",
+    "book_detail.edittranslationdialog.reading_this_translation": "[!! Reading this translation… !!]",
+    "book_detail.edittranslationdialog.save_failed_please_try_again": "[!! Save failed. Please try again later. !!]",
+    "book_detail.edittranslationdialog.the_formulas_will_be_preserved": "[!! The formulas will be preserved in their original format within the boxes. If they are altered and you try to save, the system will check for errors. !!]",
+    "book_detail.edittranslationdialog.the_model_is_currently_re": "[!! The model is currently re-translating this section (this may take one to two minutes) … !!]",
+    "book_detail.edittranslationdialog.the_model_suggests_preserving_the": "[!! The model suggests preserving the original text in this section, without any modifications to the editing box. !!]",
+    "book_detail.edittranslationdialog.the_new_translation_provided_by": "[!! The new translation provided by the model has been entered into the box. Check if the merge function is suitable; if not, you can modify it further. Once you are satisfied, save the changes. !!]",
+    "book_detail.edittranslationdialog.translation_failed_please_try_again": "[!! Translation failed. Please try again later. !!]",
+    "book_detail.history.added_to_library": "[!! {v0} added to the library !!]",
+    "book_detail.hud.job_stopped": "[!! The job stopped !!]",
+    "book_detail.hud.not_started": "[!! Not started yet !!]",
+    "book_detail.hud.ocr_pages": "[!! This run recognized {v0} / {v1} pages !!]",
+    "book_detail.hud.running_for": "[!! Running for {v0} !!]",
+    "book_detail.hud.total_time": "[!! Total time {v0} !!]",
+    "book_detail.hud.translate_tokens": "[!! Translation stage: {v0} tokens ({v1}) !!]",
+    "book_detail.hud.translation_agent_prefix": "[!! Translation agent ·  !!]",
+    "book_detail.job_failure_detail.desktop_version": "[!! Desktop version {v0} !!]",
+    "book_detail.job_failure_detail.web_version": "[!! Web version !!]",
+    "book_detail.job_failure_model.a_credential_was_rejected": "[!! A credential was rejected !!]",
+    "book_detail.job_failure_model.cannot_reach_the_upstream_service": "[!! Cannot reach the upstream service !!]",
+    "book_detail.job_failure_model.category": "[!! Category: {v0} / {v1} !!]",
+    "book_detail.job_failure_model.check_that_this_computer_is": "[!! Check that this computer is online and the proxy works, then try again. !!]",
+    "book_detail.job_failure_model.code": "[!! Code {v0} !!]",
+    "book_detail.job_failure_model.custom_endpoint": "[!! Custom endpoint !!]",
+    "book_detail.job_failure_model.failed_to_generate_the_final": "[!! Failed to generate the final PDF !!]",
+    "book_detail.job_failure_model.failed_while_normalizing_the_ocr": "[!! Failed while normalizing the OCR results !!]",
+    "book_detail.job_failure_model.failure_code": "[!! Failure code: {v0} !!]",
+    "book_detail.job_failure_model.go_to_settings": "[!! Go to settings !!]",
+    "book_detail.job_failure_model.go_to_settings_to_change": "[!! Go to settings to change the key !!]",
+    "book_detail.job_failure_model.go_to_settings_to_change_2": "[!! Go to settings to change your provider !!]",
+    "book_detail.job_failure_model.go_to_the_settings_to": "[!! Go to the settings to modify this model !!]",
+    "book_detail.job_failure_model.if_the_balance_is_insufficient": "[!! If the balance is insufficient or there is an outstanding fee on the provider's side, retrying the process before topping up will also fail. First, recharge with the provider, or change to a Key with a sufficient balance in the settings, and then click \"retry.\" !!]",
+    "book_detail.job_failure_model.if_the_model_name_is": "[!! If the model name is misspelled, the specified model is not enabled for this key, or the endpoint address is incorrect, simply retrying will not work. After correcting the model in the settings, continue with the translation process; the OCR process will not be repeated. !!]",
+    "book_detail.job_failure_model.if_the_source_file_cannot": "[!! If the source file cannot be read or is corrupted, retrying may not solve the problem. Try using a different file, or use another tool to repair the PDF first. !!]",
+    "book_detail.job_failure_model.insufficient_balance_in_the_upstream": "[!! Insufficient balance in the upstream account !!]",
+    "book_detail.job_failure_model.internal_error_on_this_device": "[!! Internal error on this device !!]",
+    "book_detail.job_failure_model.job": "[!! job: {v0} !!]",
+    "book_detail.job_failure_model.job_failure": "[!! job failure !!]",
+    "book_detail.job_failure_model.most_of_the_time_the": "[!! Most of the time, the issue is due to a temporary problem on the other side. Usually, retrying after a short interval will resolve the issue. If you experience repeated failures, try switching to a different resolution. !!]",
+    "book_detail.job_failure_model.nfull_error_n": "[!! \nFull error:\n{v0} !!]",
+    "book_detail.job_failure_model.not_enough_memory_a_file": "[!! Not enough memory, a file path that is too long, missing permissions or damaged program files — retrying will not help. See the reason below: for memory, close other programs or translate fewer pages; for a long path, shorten the book title; for permissions, check the installation folder and antivirus software; for damaged files, reinstall. !!]",
+    "book_detail.job_failure_model.provider_does_not_support_the": "[!! provider does not support the current region !!]",
+    "book_detail.job_failure_model.rendering": "[!! rendering !!]",
+    "book_detail.job_failure_model.retry": "[!! Retry: {v0} !!]",
+    "book_detail.job_failure_model.root_cause": "[!! Root cause: {v0} !!]",
+    "book_detail.job_failure_model.suggestion": "[!! Suggestion: {v0} !!]",
+    "book_detail.job_failure_model.the_previously_translated_portions_have": "[!! The previously translated portions have been marked with breakpoints. I will only translate the remaining sections from those breakpoints, avoiding a complete re-translation of the entire text and preventing duplicate charges. !!]",
+    "book_detail.job_failure_model.the_provider_does_not_provide": "[!! The provider does not provide service to the region where the current network is located; changing the key will not help. Switch to a different network or change the translation provider in the settings, and then continue with the translation. !!]",
+    "book_detail.job_failure_model.the_request_is_too_frequent": "[!! The request is too frequent. Please wait a few minutes and try again. If this happens frequently, reduce the concurrency in the settings. !!]",
+    "book_detail.job_failure_model.the_structure_of_the_ocr": "[!! The structure of the OCR artifact is not as expected, and running the same process again is likely to produce the same result. It is recommended to try a different parsing method and redo the OCR. !!]",
+    "book_detail.job_failure_model.the_translation_is_still_there": "[!! The translation is still there. To continue from the breakpoint, only re-run the layout step, without using the model. !!]",
+    "book_detail.job_failure_model.the_upstream_flow_has_been": "[!! The upstream flow has been restricted !!]",
+    "book_detail.job_failure_model.the_upstream_service_does_not": "[!! The upstream service does not recognize this API key, and retrying without changes will not resolve the issue. Go to the settings and change to a valid key (make sure the quota has not been used up and the key is not expired), then click \"Retry\": the retry will use the new key from the settings. !!]",
+    "book_detail.job_failure_model.the_upstream_services_were_unable": "[!! The upstream services were unable to process this document !!]",
+    "book_detail.job_failure_model.there_s_a_problem_with": "[!! There's a problem with the environment on this computer !!]",
+    "book_detail.job_failure_model.this_device_features_ocr_optical": "[!! This device features OCR (Optical Character Recognition) functionality !!]",
+    "book_detail.job_failure_model.this_document_itself_has_a": "[!! This document itself has a problem !!]",
+    "book_detail.job_failure_model.this_failure_cannot_be_resolved": "[!! This failure cannot be resolved by retrying. Please copy the diagnostic information. !!]",
+    "book_detail.job_failure_model.this_usually_happens_when_the": "[!! This usually happens when the file is large or the network connection is slow. Just try again directly. !!]",
+    "book_detail.job_failure_model.translate": "[!! Translate !!]",
+    "book_detail.job_failure_model.translation_interrupted": "[!! Translation interrupted !!]",
+    "book_detail.job_failure_model.translation_model": "[!! Translation model: {v0} !!]",
+    "book_detail.job_failure_model.translation_model_unavailable": "[!! Translation model unavailable !!]",
+    "book_detail.job_failure_model.upstream": "[!! Upstream: {v0} !!]",
+    "book_detail.job_failure_model.usually_a_brief_conflict_from": "[!! Usually a brief conflict from concurrent writes to the same database; retrying is enough. If it keeps happening, please share the diagnostics. !!]",
+    "book_detail.job_failure_model.version": "[!! Version: {v0} !!]",
+    "book_detail.job_failure_model.waiting_for_upstream_timeout": "[!! Waiting for upstream timeout !!]",
+    "book_detail.job_failure_model.you_can_try_again_using": "[!! You can try again using the button below. If it still fails, please copy the diagnostic information. !!]",
+    "book_detail.job_failure_model.zhipu": "[!! Zhipu !!]",
+    "book_detail.job_history.runs_total": "[!! {v0} runs !!]",
+    "book_detail.job_resume_model.continue_from": "[!! Continue from {v0} !!]",
+    "book_detail.job_resume_model.continue_from_where_you_left": "[!! Continue from where you left off, building upon the work that has already been completed. !!]",
+    "book_detail.job_resume_model.currently_it_is_not_possible": "[!! Currently, it is not possible to resume from the breakpoint. !!]",
+    "book_detail.job_resume_model.currently_it_is_not_possible_2": "[!! Currently, it is not possible to resume execution from the breakpoint ({v0}). !!]",
+    "book_detail.job_resume_model.from_rendering_continue": "[!! From rendering, continue !!]",
+    "book_detail.job_resume_model.if_you_submitted_a_translation": "[!! If you submitted a translation request previously and didn't receive a result, submitting another request may result in duplicate charges. To proceed, please confirm and resubmit the translation request through the \"Retry\" option. !!]",
+    "book_detail.job_resume_model.please_continue_with_the_translation": "[!! Please continue with the translation !!]",
+    "book_detail.job_resume_model.resume_from_breakpoint": "[!! Resume from breakpoint !!]",
+    "book_detail.job_resume_model.the_job_is_still_running": "[!! The job is still running; it must be canceled before it can be processed again. !!]",
+    "book_detail.job_resume_model.the_ocr_process_was_not": "[!! The OCR process was not completed, and no usable results were obtained. Therefore, the OCR process must be restarted from the beginning. !!]",
+    "book_detail.job_resume_model.this_translation_model_does_not": "[!! This translation model does not support resuming from a breakpoint; it requires a complete re-translation. !!]",
+    "book_detail.job_resume_model.use_the_existing_translation_only": "[!! Use the existing translation, only re-layout it. No model is used, and there are no associated costs. !!]",
+    "book_detail.job_resume_model.using_ocr_the_text_will": "[!! Using OCR, the text will be re-translated and then layout. This will incur translation costs. !!]",
+    "book_detail.job_resume_model.we_will_reuse_the_ocr": "[!! We will reuse the OCR results and the portions that have already been translated, then translate the remaining parts, and finally, layout the document. Translation fees will apply to the remaining parts. !!]",
+    "book_detail.jobfailurecard.complete_error": "[!! Complete error !!]",
+    "book_detail.jobfailurecard.copy_diagnostic_information": "[!! Copy diagnostic information !!]",
+    "book_detail.jobfailurecard.failed_diagnosis": "[!! Failed Diagnosis !!]",
+    "book_detail.jobfailurecard.failed_to_read_the_complete": "[!! Failed to read the complete error message !!]",
+    "book_detail.jobfailurecard.reading": "[!! Reading… !!]",
+    "book_detail.jobfailurecard.retrying_often_works": "[!! Retrying often works !!]",
+    "book_detail.jobfailurecard.retrying_will_not_solve_the": "[!! Retrying will not solve the problem !!]",
+    "book_detail.jobfailurecard.the_server_did_not_return": "[!! (The server did not return any more information.) !!]",
+    "book_detail.jobhistorypanel.original_error": "[!! Original error !!]",
+    "book_detail.ocr.start_failed": "[!! Starting OCR failed !!]",
+    "book_detail.overview.edit_info": "[!! Edit details !!]",
+    "book_detail.page_selection.has_start_and_end_reversed": "[!! “{v0}” has start and end reversed; write {v1}-{v2} !!]",
+    "book_detail.page_selection.i_m_not_yet_sure": "[!! I'm not yet sure how many pages this book has. I'll try again later !!]",
+    "book_detail.page_selection.is_out_of_scope_this": "[!! \"{v0}\" is out of scope. This book has a total of {v1} pages !!]",
+    "book_detail.page_selection.page_does_not_exist_this": "[!! Page {v0} does not exist. This book has a total of {v1} pages !!]",
+    "book_detail.page_selection.please_specify_the_page_numbers": "[!! Please specify the page numbers you want to translate, for example, 1-5, 8, or 12-14 !!]",
+    "book_detail.page_selection.unable_to_understand_the_page": "[!! Unable to understand \"{v0}\" – The page number is written as 3 or 3-7, separated by a comma !!]",
+    "book_detail.page_spec.of_pages": "[!! / {v0} pages !!]",
+    "book_detail.pagespecinput.page_number": "[!! Page number !!]",
+    "book_detail.pagespecinput.pages": "[!! {v0} pages !!]",
+    "book_detail.pagespecinput.see_pages_1_5_8": "[!! See pages 1-5, 8, 12-14 !!]",
+    "book_detail.processing_hud_model.model": "[!! {v0} Model {v1} !!]",
+    "book_detail.processing_hud_model.parked_at": "[!! Parked at {v0} !!]",
+    "book_detail.processing_hud_model.progress": "[!! Progress {v0} !!]",
+    "book_detail.processing_hud_model.this_job": "[!! This job{v0} !!]",
+    "book_detail.processing_hud_model.this_job_used_tokens_and": "[!! This job used {v0} tokens and {v1} !!]",
+    "book_detail.processing_station_actions.fees_have_been_recalculated": "[!! Fees have been recalculated !!]",
+    "book_detail.processing_station_actions.ocr_specify_page_number": "[!! OCR: Specify page number !!]",
+    "book_detail.processing_station_actions.page_numbers_to_be_processed": "[!! Page numbers to be processed with OCR !!]",
+    "book_detail.processing_station_actions.re_identify_the_layout_and": "[!! Re-identify the layout and text. After that, a new translation will be performed, and the new results will be applied. !!]",
+    "book_detail.processing_station_actions.re_running_the_ocr_translation": "[!! Re-running the OCR, translation, and layout processes will result in a recalculated cost. !!]",
+    "book_detail.processing_station_actions.this_needs_to_be_translated": "[!! This needs to be translated again later !!]",
+    "book_detail.processing_station_actions.translate_from_the_beginning": "[!! Translate from the beginning !!]",
+    "book_detail.processing_station_actions.translate_the_entire_book_from": "[!! Translate the entire book from the beginning !!]",
+    "book_detail.processing_summary.completed": "[!! Completed !!]",
+    "book_detail.processing_summary.not_translated": "[!! Not translated !!]",
+    "book_detail.processing_summary_model.identifying_and_translating_now": "[!! Identifying and translating now !!]",
+    "book_detail.processing_summary_model.in_ocr_optical_character_recognition": "[!! In OCR (Optical Character Recognition) !!]",
+    "book_detail.processing_summary_model.ocr_failed": "[!! OCR failed !!]",
+    "book_detail.processing_summary_model.ocr_processing_in_progress": "[!! OCR processing in progress !!]",
+    "book_detail.processing_summary_model.provider_is_currently_unavailable": "[!! provider is currently unavailable !!]",
+    "book_detail.processing_summary_model.provider_rate_limiting": "[!! provider Rate limiting !!]",
+    "book_detail.processing_summary_model.retry_in_approximately_seconds": "[!! Retry in approximately {v0} seconds !!]",
+    "book_detail.processing_summary_model.stopped": "[!! Stopped !!]",
+    "book_detail.processing_summary_model.the_provider_is_busy": "[!! The provider is busy !!]",
+    "book_detail.processing_summary_model.waiting": "[!! {v0}, Waiting !!]",
+    "book_detail.processing_summary_model.waiting_2": "[!! {v0}, Waiting ({v1}) !!]",
+    "book_detail.processingdetails.progress_details": "[!! Progress Details !!]",
+    "book_detail.processingdetails.there_is_an_error": "[!! There is an error !!]",
+    "book_detail.processingheader.content_blocks_could_not_be": "[!! {v0} content blocks could not be translated. Retranslating them can complete the translation !!]",
+    "book_detail.processingheader.reading_and_processing_status": "[!! Reading and processing status... !!]",
+    "book_detail.processingheadtools.cancel_ocr": "[!! Cancel OCR !!]",
+    "book_detail.processingheadtools.canceling": "[!! Canceling... !!]",
+    "book_detail.processingheadtools.job_details": "[!! job details !!]",
+    "book_detail.processingheadtools.job_progress": "[!! job progress !!]",
+    "book_detail.processingheadtools.only_perform_ocr": "[!! Only perform OCR !!]",
+    "book_detail.processingheadtools.re_ocr": "[!! Re-OCR !!]",
+    "book_detail.processingheadtools.specify_the_page_number": "[!! Specify the page number !!]",
+    "book_detail.processingheadtools.submitting": "[!! Submitting... !!]",
+    "book_detail.processingheadtools.translate_the_entire_book": "[!! Translate the entire book !!]",
+    "book_detail.processingheadtools.translate_the_selected_page_number": "[!! Translate the selected page number !!]",
+    "book_detail.processingheadtools.view_the_log": "[!! View the log !!]",
+    "book_detail.processinghud.reading": "[!! Reading... !!]",
+    "book_detail.processingpipelinerail.collapse": "[!! Collapse !!]",
+    "book_detail.processingpipelinerail.completed": "[!! Completed !!]",
+    "book_detail.processingpipelinerail.document_preparation_ocr_recognition_text": "[!! Document preparation, OCR recognition, text translation, layout reconstruction, and completion !!]",
+    "book_detail.processingpipelinerail.not_executed": "[!! Not executed !!]",
+    "book_detail.processingpipelinerail.not_started": "[!! Not started !!]",
+    "book_detail.processingpipelinerail.ocr_reuse": "[!! OCR Reuse !!]",
+    "book_detail.processingpipelinerail.processing": "[!! Processing... !!]",
+    "book_detail.processingpipelinerail.processing_procedure": "[!! Processing Procedure !!]",
+    "book_detail.processingpipelinerail.running_for": "[!! Running for {v0} !!]",
+    "book_detail.processingpipelinerail.shared_time": "[!! Shared time: {v0} !!]",
+    "book_detail.processingpipelinerail.untranslated": "[!! Untranslated !!]",
+    "book_detail.processingpipelinerail.waiting": "[!! Waiting... !!]",
+    "book_detail.progress_value.batch": "[!! Batch !!]",
+    "book_detail.progress_value.block": "[!! Block !!]",
+    "book_detail.progress_value.page": "[!! Page !!]",
+    "book_detail.quality.list_limit": "[!! Showing the first {v0} of {v1}. !!]",
+    "book_detail.quality.page": "[!! Page {v0} !!]",
+    "book_detail.quality.to_review": "[!! {v0} to review !!]",
+    "book_detail.quality_list_loader.before_nafter": "[!! Before: {v0}\nAfter: {v1} !!]",
+    "book_detail.quality_list_loader.categories": "[!!  ({v0}) !!]",
+    "book_detail.quality_list_loader.exceeding_pt_font_size_pt": "[!! Exceeding {v0}pt, font size {v1}pt !!]",
+    "book_detail.quality_list_loader.font_size_pt": "[!! Font size: {v0}pt !!]",
+    "book_detail.quality_list_loader.format": "[!! Format !!]",
+    "book_detail.quality_list_loader.left_to_confirm": "[!! Left for you to confirm !!]",
+    "book_detail.quality_list_loader.misinterpretation": "[!! Misinterpretation !!]",
+    "book_detail.quality_list_loader.multiple_translations": "[!! Multiple translations !!]",
+    "book_detail.quality_list_loader.numbers_and_units": "[!! Numbers and Units !!]",
+    "book_detail.quality_list_loader.original": "[!! [original]: {v0} !!]",
+    "book_detail.quality_list_loader.overflow": "[!! Overflow !!]",
+    "book_detail.quality_list_loader.proofreading_and_editing": "[!! Proofreading and editing !!]",
+    "book_detail.quality_list_loader.reference_number": "[!! Reference Number: !!]",
+    "book_detail.quality_list_loader.smooth_and_fluent": "[!! Smooth and fluent !!]",
+    "book_detail.quality_list_loader.the_font_size_is_too": "[!! The font size is too small !!]",
+    "book_detail.quality_list_loader.translation_failed": "[!! Translation failed !!]",
+    "book_detail.quality_list_loader.tried": "[!! Tried: {v0} !!]",
+    "book_detail.quality_list_loader.writing_style": "[!! Writing style !!]",
+    "book_detail.quality_list_loader.zoom_to": "[!! {v0} (Zoom to {v1}) !!]",
+    "book_detail.quality_model.adopt": "[!! Adopt {v0} !!]",
+    "book_detail.quality_model.automatic_check": "[!! Automatic check !!]",
+    "book_detail.quality_model.buffer_overflow": "[!! {v0} Buffer overflow ({v1}) !!]",
+    "book_detail.quality_model.carefully_edited": "[!! Carefully edited !!]",
+    "book_detail.quality_model.changed_places": "[!! {v0} places changed !!]",
+    "book_detail.quality_model.check_the_blocks_that_cannot": "[!! Check the blocks that cannot be arranged !!]",
+    "book_detail.quality_model.does_not_fit_the_layout": "[!! Does not fit the layout !!]",
+    "book_detail.quality_model.everything_fits": "[!! Everything fits !!]",
+    "book_detail.quality_model.figures_and_chapter_numbering": "[!! Figures and Chapter Numbering !!]",
+    "book_detail.quality_model.formulas_could_not_be_rendered": "[!! {v0} Formulas could not be rendered !!]",
+    "book_detail.quality_model.generally": "[!! Generally {v0} !!]",
+    "book_detail.quality_model.glossary_annotations": "[!! Glossary annotations !!]",
+    "book_detail.quality_model.glossary_incomplete_terms_are_included": "[!! Glossary: Incomplete. {v0} terms are included, while {v1} terms have not been selected and included. The terminology for those unselected terms is not yet unified. A revised translation will include these terms. !!]",
+    "book_detail.quality_model.in_addition_blocks_will_be": "[!! In addition, {v0} blocks will be preserved as is (formulas, numbering, links, etc., and do not require translation) !!]",
+    "book_detail.quality_model.it_depends_on_the_problem": "[!! It depends on the problem you need to solve !!]",
+    "book_detail.quality_model.layout": "[!! Layout !!]",
+    "book_detail.quality_model.minimum_size_scaling_down_to": "[!! {v0}; Minimum size, scaling down to {v1}, {v2}pt !!]",
+    "book_detail.quality_model.minor_often_related_to_formatting": "[!! Minor {v0} (often related to formatting details) !!]",
+    "book_detail.quality_model.not_adopted": "[!! Not adopted {v0} !!]",
+    "book_detail.quality_model.numbers": "[!! Numbers !!]",
+    "book_detail.quality_model.omission_mistranslation": "[!! Omission/Mistranslation !!]",
+    "book_detail.quality_model.page": "[!! Page {v0} !!]",
+    "book_detail.quality_model.page_of": "[!! Page {v0} of {v1} !!]",
+    "book_detail.quality_model.placeholder": "[!! Placeholder !!]",
+    "book_detail.quality_model.please_confirm": "[!! Please confirm. {v0} !!]",
+    "book_detail.quality_model.please_refer_to_what_has": "[!! Please refer to what has been left for you to confirm !!]",
+    "book_detail.quality_model.problems_before_after": "[!! Issues {v0} → {v1} !!]",
+    "book_detail.quality_model.punctuation": "[!! Punctuation !!]",
+    "book_detail.quality_model.reduced_by": "[!!  ({v0} fewer) !!]",
+    "book_detail.quality_model.remaining_english_text": "[!! Remaining English text !!]",
+    "book_detail.quality_model.see_the_pieces_that_haven": "[!! See the pieces that haven't been translated yet !!]",
+    "book_detail.quality_model.see_what_has_been_changed": "[!! See what has been changed !!]",
+    "book_detail.quality_model.severe": "[!! Severe {v0} !!]",
+    "book_detail.quality_model.skip": "[!! Skip {v0} !!]",
+    "book_detail.quality_model.terminology": "[!! Terminology !!]",
+    "book_detail.quality_model.the_block_characters_are_too": "[!! {v0} The block characters are too small (less than {v1}) !!]",
+    "book_detail.quality_model.the_block_was_not_flipped": "[!! {v0} The block was not flipped !!]",
+    "book_detail.quality_model.the_font_size_was_reduced": "[!! {v0} The font size was reduced to fit within the original space, and all adjustments were within the normal scope !!]",
+    "book_detail.quality_model.the_style_guide_for_this": "[!! The style guide for this book was not generated successfully, so the translation used the default rules. A re-translation will redo the process. !!]",
+    "book_detail.quality_model.there_are_no_questions_to": "[!! There are no questions to be asked !!]",
+    "book_detail.quality_model.there_is_none": "[!! There is none !!]",
+    "book_detail.quality_model.to_review": "[!! {v0} to review !!]",
+    "book_detail.quality_model.translation_failed_for_this_section": "[!! {v0} Translation failed for this section, and the original text has been preserved. !!]",
+    "book_detail.quality_model.untranslated": "[!! Untranslated !!]",
+    "book_detail.qualitypanel.after_the_translation_is_complete": "[!! After the translation is complete, the results of the automatic check, refinement, and layout will be displayed here. !!]",
+    "book_detail.qualitypanel.currently_it_is_not_possible": "[!! Currently, it is not possible to re-layout (it may still be processing). Please check the \"Progress\" page to see the reason. !!]",
+    "book_detail.qualitypanel.failed_to_read_the_details": "[!! Failed to read the details. !!]",
+    "book_detail.qualitypanel.failed_to_read_the_quality": "[!! Failed to read the quality summary. !!]",
+    "book_detail.qualitypanel.no_details_available": "[!! No details available. !!]",
+    "book_detail.qualitypanel.reading": "[!! Reading… !!]",
+    "book_detail.qualitypanel.reading_quality_check_results": "[!! Reading quality check results… !!]",
+    "book_detail.qualitypanel.the_document_has_been_edited": "[!! The document has been edited in {v0} sections. The PDF translation will only be updated after the layout has been redone. !!]",
+    "book_detail.qualitypanel.the_document_has_been_resubmitted": "[!! The document has been resubmitted for layout. You can see the progress on the \"Progress\" page; the newly translation PDF is the updated version. !!]",
+    "book_detail.qualitypanel.the_layout_was_rearranged_unsuccessfully": "[!! The layout was rearranged unsuccessfully. Please try again later. !!]",
+    "book_detail.qualitypanel.translation_quality": "[!! translation Quality !!]",
+    "book_detail.readingstatuspanel.after_reading": "[!! After reading !!]",
+    "book_detail.readingstatuspanel.reading": "[!! Reading !!]",
+    "book_detail.readingstatuspanel.reading_status": "[!! Reading Status !!]",
+    "book_detail.readingstatuspanel.unread": "[!! Unread !!]",
+    "book_detail.retranslate_model.approximately": "[!! Approximately ¥{v0}–{v1} !!]",
+    "book_detail.retranslate_model.approximately_2": "[!! Approximately ¥{v0} !!]",
+    "book_detail.retranslate_model.in_use": "[!!  (previously used) !!]",
+    "book_detail.retranslate_model.library_average": "[!! {v0} (library average) !!]",
+    "book_detail.retranslate_model.model": "[!! Model: {v0} · {v1}{v2} !!]",
+    "book_detail.retranslate_model.model_we_will_continue_to": "[!! Model: We will continue to use the original model !!]",
+    "book_detail.retranslate_model_list.default_model": "[!! Use the default model from the settings !!]",
+    "book_detail.retranslate_quality.this_time_i_m_using": "[!! This time, I'm using a translation agent. The process involves first reading the entire text to establish the terminology, then translating and proofreading page by page. The cost and time required are higher compared to a standard translation. Initially, it takes some time to read through the entire document, so the progress will initially be stuck at 0. !!]",
+    "book_detail.retranslate_quality.translation_consistent_terms": "[!! Translation: consistent terms !!]",
+    "book_detail.retranslate_quality.translation_keep_the_previous_one": "[!! Translation: keep the previous one !!]",
+    "book_detail.retranslate_quality.translation_refined_translation_agent": "[!! Translation: refined (translation agent) !!]",
+    "book_detail.retranslate_quality.translation_standard": "[!! Translation: standard !!]",
+    "book_detail.retranslatemodellist.most_economical": "[!! Most economical !!]",
+    "book_detail.retranslatemodellist.originally_we_used": "[!! Originally, we used... !!]",
+    "book_detail.retranslatemodellist.retrained_translation_model": "[!! Retrained translation model !!]",
+    "book_detail.retranslatemodellist.use_the_default_setting_in": "[!! Use the default setting ({v0}) in the settings !!]",
+    "book_detail.retranslatemodelselect.the_model_used_for_re": "[!! The model used for re-translation (the connection saved in the settings) !!]",
+    "book_detail.save_terms.description": "[!! Created from the terms extracted while translating “{v0}” !!]",
+    "book_detail.save_terms.free_hint": "[!! : the model translates these well by itself; usually no need to save them !!]",
+    "book_detail.save_terms.this_book": "[!! this book !!]",
+    "book_detail.save_terms.treatment_count": "[!! {v0} ({v1}) !!]",
+    "book_detail.save_terms.will_save": "[!! {v0} entries will be saved !!]",
+    "book_detail.savetermsglossarydialog.a_table_contains_at_most": "[!! \"; A table contains at most 1000 entries. Entries that appear infrequently (less than {v0} times) are not included.\" !!]",
+    "book_detail.savetermsglossarydialog.after_saving_you_can_add": "[!! After saving, you can add, delete, or modify entries in \"Settings → Glossary.\" When translating, select it from the options, and the translation method will be consistent with that of this book. !!]",
+    "book_detail.savetermsglossarydialog.cancel": "[!! Cancel !!]",
+    "book_detail.savetermsglossarydialog.items_have_no_translation_or": "[!! ；{v0} Items have no translation or are too long, skipping them !!]",
+    "book_detail.savetermsglossarydialog.save": "[!! Save !!]",
+    "book_detail.savetermsglossarydialog.save_as_my_glossary": "[!! Save as my glossary !!]",
+    "book_detail.savetermsglossarydialog.saving_the_glossary_failed_please": "[!! Saving the glossary failed. Please try again later. !!]",
+    "book_detail.savetermsglossarydialog.table_name": "[!! Table Name !!]",
+    "book_detail.savetermsglossarydialog.what_should_be_stored": "[!! What should be stored? !!]",
+    "book_detail.stage_actions.load_failed": "[!! Could not load the reprocessing options !!]",
+    "book_detail.stage_disabled_reason.missing_the_original_pdf_or": "[!! Missing the original PDF or OCR result, unable to re-translate. !!]",
+    "book_detail.stage_disabled_reason.missing_the_original_text_pdf": "[!! Missing the original text PDF or the translation, unable to re-render. !!]",
+    "book_detail.stage_disabled_reason.temporarily_unavailable": "[!! Temporarily unavailable. !!]",
+    "book_detail.stage_disabled_reason.the_original_pdf_is_missing": "[!! The original PDF is missing, and it needs to be re-uploaded. !!]",
+    "book_detail.stage_disabled_reason.the_original_text_that_was": "[!! The original text that was uploaded previously cannot be found, so it needs to be re-uploaded as a PDF. !!]",
+    "book_detail.stage_disabled_reason.this_translation_belongs_to_an": "[!! This translation belongs to an earlier translation job, and it needs to be processed within that job. !!]",
+    "book_detail.stage_disabled_reason.this_translation_model_does_not": "[!! This translation model does not support reprocessing. !!]",
+    "book_detail.standalone_tabs.quality": "[!! Quality !!]",
+    "book_detail.standalone_tabs.terms_and_style": "[!! Terms and style !!]",
+    "book_detail.stopped_translation.cannot_read_the_resume_plan": "[!! Cannot read the resume plan. Use the buttons on the pipeline stages to choose which steps to redo. !!]",
+    "book_detail.stopped_translation.confirming_whether_the_series_can": "[!! Confirming whether the series can be renewed… !!]",
+    "book_detail.stopped_translation.starting_over_with_ocr": "[!! Starting over with OCR !!]",
+    "book_detail.stopped_translation.the_process_will_be_re": "[!! The process will be re-executed, including OCR, translation, and layout, and the cost will be recalculated. !!]",
+    "book_detail.terms.conflicts_heading": "[!! Conflicting translations !!]",
+    "book_detail.terms.counts": "[!! {v0} terms · {v1} conflicts !!]",
+    "book_detail.terms.example": "[!! Example: {v0} !!]",
+    "book_detail.terms.glossary_partial": "[!! The glossary has {v0} terms; the first {v1} were loaded here. !!]",
+    "book_detail.terms.list_limit": "[!! Showing the first {v0} of {v1}; search to narrow it down. !!]",
+    "book_detail.terms.not_determined": "[!! not determined !!]",
+    "book_detail.terms.reason": "[!! Reason: {v0} !!]",
+    "book_detail.terms.saved_as_glossary": "[!! Saved as glossary “{v0}” with {v1} entries. Choose it in the translation options to use it. !!]",
+    "book_detail.terms.subject": "[!! Subject: {v0} !!]",
+    "book_detail.terms_model.abbreviation": "[!! Abbreviation !!]",
+    "book_detail.terms_model.candidates": "[!! Candidates !!]",
+    "book_detail.terms_model.common_words_not_included_in": "[!! Common words (not included in the table) !!]",
+    "book_detail.terms_model.free_translation": "[!! Free translation !!]",
+    "book_detail.terms_model.general_terms": "[!! General terms !!]",
+    "book_detail.terms_model.institution": "[!! Institution !!]",
+    "book_detail.terms_model.locked_translation": "[!! Locked translation !!]",
+    "book_detail.terms_model.names_of_people": "[!! Names of people !!]",
+    "book_detail.terms_model.page": "[!! (Page {v0}) !!]",
+    "book_detail.terms_model.professional_terminology": "[!! Professional Terminology !!]",
+    "book_detail.terms_model.publications": "[!! Publications !!]",
+    "book_detail.terms_model.retain_the_original_text": "[!! Retain the original text !!]",
+    "book_detail.terms_model.review_and_approve": "[!! Review and approve !!]",
+    "book_detail.terms_model.specific_term": "[!! Specific term !!]",
+    "book_detail.terms_model.terminology": "[!! {v0} · Terminology !!]",
+    "book_detail.terms_model.the_terminology_used_in_this": "[!! The terminology used in this book !!]",
+    "book_detail.terms_model.the_user_provided": "[!! The user provided: !!]",
+    "book_detail.terms_model.there_is_still_a_disconnect": "[!! (There is still a disconnect between appearance and reality.) !!]",
+    "book_detail.titlemetapanel.for_example_chemistry_review": "[!! For example: Chemistry, Review !!]",
+    "book_detail.titlemetapanel.saving": "[!! Saving... !!]",
+    "book_detail.titlemetapanel.tags_separated_by_commas_or": "[!! Tags (separated by commas or em dashes) !!]",
+    "book_detail.titlemetapanel.title": "[!! Title: !!]",
+    "book_detail.translateprogress.real_time_translation": "[!! Real-time translation !!]",
+    "book_detail.translateprogress.view_the_real_time_translation": "[!! View the real-time translation in the reader !!]",
+    "book_detail.translateprogress.you_can_view_the_translation": "[!! You can view the translation page by page on the original PDF, without having to wait for the entire process to complete !!]",
+    "book_detail.translation_coverage.adopt_the_page": "[!! Adopt the {v0} page !!]",
+    "book_detail.translation_coverage.all_pages": "[!! All {v0} pages !!]",
+    "book_detail.translation_coverage.all_pages_have_been_translated": "[!! All {v0} pages have been translated !!]",
+    "book_detail.translation_coverage.cancelled": "[!! Cancelled !!]",
+    "book_detail.translation_coverage.composed_of_translations": "[!! Composed of {v0} translations !!]",
+    "book_detail.translation_coverage.content_blocks_could_not_be": "[!! {v0} content blocks could not be translated !!]",
+    "book_detail.translation_coverage.failure": "[!! Failure !!]",
+    "book_detail.translation_coverage.in_progress": "[!! In progress !!]",
+    "book_detail.translation_coverage.job": "[!! job !!]",
+    "book_detail.translation_coverage.re_layout": "[!! Re-layout !!]",
+    "book_detail.translation_coverage.recently": "[!! Recently {v0} !!]",
+    "book_detail.translation_coverage.replaced_by_a_subsequent_translation": "[!! Replaced by a subsequent translation !!]",
+    "book_detail.translation_coverage.reusing_existing_ocr_optical_character": "[!! Reusing existing OCR (Optical Character Recognition) technology !!]",
+    "book_detail.translation_coverage.reusing_ocr": "[!! Reusing OCR !!]",
+    "book_detail.translation_coverage.text": "[!! {v0}/{v1} {v2}:{v3} !!]",
+    "book_detail.translation_coverage.time_used": "[!! Time used: {v0} !!]",
+    "book_detail.translation_coverage.translated_pages": "[!! Translated {v0} / {v1} pages !!]",
+    "book_detail.translation_coverage.translation_agent": "[!! Translation agent !!]",
+    "book_detail.translation_coverage.unknown": "[!! Unknown !!]",
+    "book_detail.translation_coverage.use_page_the_rest_of": "[!! Use page {v0} (the rest of the pages will be replaced with subsequent translations) !!]",
+    "book_detail.translation_coverage.waiting_in_line": "[!! Waiting in line !!]",
+    "book_detail.translation_coverage.year": "[!! {v0} year {v1} !!]",
+    "book_detail.translation_edit_model.a_mix_of_chinese_and": "[!! A mix of Chinese and English !!]",
+    "book_detail.translation_edit_model.issue": "[!! Issue !!]",
+    "book_detail.translation_edit_model.it_does_not_use_the": "[!! It does not use the translation method specified in the glossary !!]",
+    "book_detail.translation_edit_model.no_new_translation": "[!! The model returned no new translation; try again or edit it by hand. !!]",
+    "book_detail.translation_edit_model.the_commands_in_the_formula": "[!! The commands in the formula are missing !!]",
+    "book_detail.translation_edit_model.the_content_has_been_mixed": "[!! The content has been mixed into other paragraphs !!]",
+    "book_detail.translation_edit_model.the_format_markers_were_mixed": "[!! The format markers were mixed into the model's output !!]",
+    "book_detail.translation_edit_model.the_model_did_not_provide": "[!! The model did not provide a new translation: {v0} !!]",
+    "book_detail.translation_edit_model.the_placeholders_formulas_citations_do": "[!! The placeholders (formulas, citations) do not match the original text, which may be due to deletion or corruption !!]",
+    "book_detail.translation_edit_model.the_symbols_or_parentheses_in": "[!! The '$' symbols or parentheses in the formula are not properly paired !!]",
+    "book_detail.translation_edit_model.the_translation_is_empty": "[!! The translation is empty !!]",
+    "book_detail.translation_edit_model.there_are_placeholders_that_are": "[!! There are placeholders that are not present in the original text !!]",
+    "book_detail.translation_edit_model.there_are_still_some_english": "[!! There are still some English texts that haven't been translated yet !!]",
+    "book_detail.translation_edit_model.translation_is_like_being_truncated": "[!! translation is like being truncated !!]",
+    "book_detail.translation_stage_actions.price_suffix": "[!! , {v0} !!]",
+    "book_detail.translation_stage_actions.this_time_uses": "[!! This time uses {v1} from {v0}{v2}. !!]",
+    "book_detail.translation_versions_model.automatic_latest": "[!! Automatic (latest) !!]",
+    "book_detail.translation_versions_model.modified_section": "[!! Modified section {v0} !!]",
+    "book_detail.translation_versions_model.not_finished_translating": "[!! Not finished translating !!]",
+    "book_detail.translation_versions_model.translating": "[!! Translating... !!]",
+    "book_detail.translationstageactions.accept_the_risks_and_re": "[!! Accept the risks and re-translate !!]",
+    "book_detail.translationstageactions.confirming_availability": "[!! Confirming availability !!]",
+    "book_detail.translationstageactions.confirming_the_re_translation": "[!! Confirming the re-translation !!]",
+    "book_detail.translationstageactions.engine_new_engine": "[!! Engine: New engine !!]",
+    "book_detail.translationstageactions.engine_typst_legacy": "[!! Engine: Typst (legacy) !!]",
+    "book_detail.translationstageactions.engine_we_will_continue_to": "[!! Engine: We will continue to use the original engine !!]",
+    "book_detail.translationstageactions.incurring_costs": "[!! Incurring costs !!]",
+    "book_detail.translationstageactions.model": "[!! Model !!]",
+    "book_detail.translationstageactions.no_fees_will_be_charged": "[!! No fees will be charged !!]",
+    "book_detail.translationstageactions.re_implementing_the_layout_engine": "[!! Re-implementing the layout engine for rendering !!]",
+    "book_detail.translationstageactions.re_layout_the_existing_translation": "[!! Re-layout the existing translation without using any models and without incurring any costs. !!]",
+    "book_detail.translationstageactions.re_rendering": "[!! Re-rendering !!]",
+    "book_detail.translationstageactions.re_translate_the_entire_document": "[!! Re-translate the entire document using existing OCR, and then layout it. The translation method can remain the same as before, or be changed to a standard, unified terminology, or a more precise translation (using a translation agent). You can also switch to other models that are saved in the settings. This will incur translation costs. !!]",
+    "book_detail.translationstageactions.re_translation": "[!! Re-translation !!]",
+    "book_detail.translationstageactions.re_translation_using_a_different": "[!! Re-translation using a different translation method !!]",
+    "book_detail.translationstageactions.reusing_the_existing_ocr_and": "[!! Reusing the existing OCR and re-translating the entire book, followed by layout, will trigger the translation endpoint again and incur costs. If you only want to continue from where you left off, please use the \"Resume from breakpoint\" option on the failed card. !!]",
+    "book_detail.translationstageactions.start": "[!! Start !!]",
+    "book_detail.translationstageactions.the_processing_failed_please_try": "[!! The processing failed. Please try again later. !!]",
+    "book_detail.translationstageactions.translation_method": "[!! Translation method !!]",
+    "book_detail.translationversionspanel.each_page_displays_the_most": "[!! Each page displays the most recently completed translation, and a new translation automatically replaces the previous one upon completion. !!]",
+    "book_detail.translationversionspanel.hidden": "[!! (Hidden) !!]",
+    "book_detail.translationversionspanel.hide": "[!! Hide !!]",
+    "book_detail.translationversionspanel.leave_this_field_blank_it": "[!! Leave this field blank; it will be automatically generated !!]",
+    "book_detail.translationversionspanel.rename": "[!! Rename !!]",
+    "book_detail.translationversionspanel.renaming_hiding": "[!! Renaming, hiding !!]",
+    "book_detail.translationversionspanel.resume": "[!! resume !!]",
+    "book_detail.translationversionspanel.the_version_cannot_be_deleted": "[!! The version cannot be deleted; it can only be hidden. When a version is hidden, the reading mode automatically reverts to \"automatic.\" !!]",
+    "book_detail.translationversionspanel.translation_version": "[!! translation version !!]",
+    "book_detail.translationversionspanel.use_this_version_for_the": "[!! Use this version for the fixed text; only a few pages are translated, and the rest are taken from the original source. For subsequent new translations, only a prompt will be provided, and the translation will not automatically switch. !!]",
+    "book_detail.translationversionspanel.version_name": "[!! Version Name !!]",
+    "book_detail.translationversionspanel.which_translation_should_you_read": "[!! Which translation should you read? !!]",
+    "book_detail.use_book_detail_artifact_center.download_failed_please_try_again": "[!! Download failed. Please try again later. ({v0}) !!]",
+    "book_detail.use_book_detail_cover.ocr_completed": "[!! OCR completed !!]",
+    "book_detail.use_book_detail_ocr.cancel_ocr_failure": "[!! Cancel OCR failure !!]",
+    "book_detail.use_book_detail_resume.submission_failed_please_try_again": "[!! Submission failed. Please try again later. !!]",
+    "book_detail.use_book_detail_stage_actions.reprocessing_failed": "[!! Reprocessing failed !!]",
+    "book_detail.use_book_detail_translate.translation_failed": "[!! Translation failed !!]",
+    "book_detail.use_translation_versions.hidden_failure": "[!! Hidden failure. !!]",
+    "book_detail.use_translation_versions.name_change_failed": "[!! Name change failed. !!]",
+    "book_detail.use_translation_versions.restoring_failed": "[!! Restoring failed. !!]",
+    "book_detail.use_translation_versions.switching_to_the_translation_version": "[!! Switching to the translation version failed. !!]",
+    "book_detail.usedocumentcollections.update_collection_failed": "[!! Update collection failed !!]",
+    "book_detail.usedocumentmeta.deletion_failed": "[!! Deletion failed !!]",
+    "book_detail.usedocumentmeta.saving_failed": "[!! Saving failed !!]",
+    "book_detail.usedocumentmeta.update_reading_status_failed": "[!! Update reading status failed !!]",
+    "book_detail.versions.count": "[!! {v0} versions !!]",
+    "book_detail.versions.newer": "[!! New version: {v0} !!]",
+    "book_detail.versions.switch_to_newest": "[!! Switch to the newest !!]",
+    "book_detail.word_export_settings.clear": "[!! Clear !!]",
+    "book_detail.word_export_settings.default_the_background_image_closely": "[!! Default: The background image closely resembles the appearance of the original scanned document !!]",
+    "book_detail.word_export_settings.highest": "[!! Highest !!]",
+    "book_detail.word_export_settings.standard": "[!! Standard !!]",
+    "book_detail.word_export_settings.the_background_is_sharp_and": "[!! The background is sharp, and the file size is approximately three times the size of a standard file !!]",
+    "book_detail.word_export_settings.the_file_size_is_minimal": "[!! The file size is minimal, the main text is clear, but the background is slightly blurred !!]",
     "common.language.label": "[!! Language !!]",
     "domain.action.rerender": "[!! Render again !!]",
     "domain.action.rerun": "[!! Run again !!]",

@@ -37,6 +37,7 @@ import { stationActionsOf } from "./processing-station-actions.jsx";
 import { useJobTimeline } from "../use-job-timeline.js";
 import { useStreamProgress } from "../use-stream-progress.js";
 import { EditorialLivePanel, useEditorialLive } from "@/features/editorial-room/index.js";
+import { t } from "@/platform/i18n/index.js";
 
 // resultActionsSlot：结果操作行（下载 / 对照阅读）由调用方注入。本组件保持纯展示——只读传入的
 // ocr/translation，不自己去取全局服务；那几个按钮要读 statusCard store（useStatusCardModel），一旦直接
@@ -52,14 +53,14 @@ function ocrStationState(tone: string): StationState {
 export function BookDetailProcessingTab({ ocr, translation, loading = false, error = "", resultActionsSlot = null, coverage = null, usage = null }: BookDetailProcessingTabProps) {
   const ocrJob = ocr?.job ?? null;
   const ocrActive = isDocumentJobActive(ocrJob);
-  const ocrStatus = documentJobPresentation(ocrJob, "尚未执行");
+  const ocrStatus = documentJobPresentation(ocrJob, t("book_detail.bookdetaildialog.not_yet_executed"));
   const ocrStatusLabel = ocrStatus.tone === "active"
-    ? "处理中"
+    ? t("book_detail.processingpipelinerail.processing")
     : ocrStatus.tone === "done"
-      ? "已完成"
+      ? t("book_detail.processingpipelinerail.completed")
       : ocrStatus.tone === "failed"
-        ? "失败"
-        : "未执行";
+        ? t("book_detail.translation_coverage.failure")
+        : t("book_detail.processingpipelinerail.not_executed");
   const facts = processingFacts(coverage);
   // 有任务在跑时，流水线每站只写「现在」的事：当前站写后端的实时说明（stage_detail），
   // 其它站不写 —— 覆盖接口给的是上一次跑完的结果，跑新任务时摆出来会让人以为是这次的。
@@ -136,7 +137,7 @@ export function BookDetailProcessingTab({ ocr, translation, loading = false, err
   const stopped = translationStopped
     ? stoppedTranslationAction({ resume: translation?.resume, onRestart: translation?.onTranslate, restarting: translation?.busy === "translate" })
     : { primary: null, notice: "" };
-  const ocrRetry = ocr?.onOcr ? { label: "重新 OCR", hint: "重新识别版面和文字。", onClick: ocr.onOcr, pending: Boolean(ocr?.pending) } : null;
+  const ocrRetry = ocr?.onOcr ? { label: t("book_detail.processingheadtools.re_ocr"), hint: t("book_detail.bookdetailprocessingtab.re_identify_the_layout_and"), onClick: ocr.onOcr, pending: Boolean(ocr?.pending) } : null;
   const ocrIsPrimary = !translationStopped && ocrFailureShown;
   const primary = ocrIsPrimary ? ocrRetry : stopped.primary;
   const actionError = translationStopped ? translation?.resume?.error || "" : "";
@@ -165,7 +166,7 @@ export function BookDetailProcessingTab({ ocr, translation, loading = false, err
     tone,
     jobActive,
     runningPercent,
-    liveCount: parallel && streamProgress ? `${streamProgress.current} / ${streamProgress.total} 页` : liveCountOf(ocr, translation),
+    liveCount: parallel && streamProgress ? t("book_detail.bookdetailprocessingtab.page_s", { v0: streamProgress.current, v1: streamProgress.total }) : liveCountOf(ocr, translation),
     stoppedAt,
     stationsDone: stations.stations.filter((station) => station.key !== "done" && station.state === "done").length,
     coverage,
@@ -217,24 +218,24 @@ export function BookDetailProcessingTab({ ocr, translation, loading = false, err
   const activityProps = { item: translationItem, timeline: jobTimeline.timeline, jobActive: translationActive, loading: bootstrapping };
   const sections: ProcessingDetailSection[] = [];
   if (failureBlocks.length) {
-    sections.push({ key: "errors", label: "错误", icon: <TriangleAlert aria-hidden="true" />, alert: true, content: <div className="book-detail-processing-errors">{failureBlocks}</div> });
+    sections.push({ key: "errors", label: t("book_detail.bookdetailprocessingtab.error"), icon: <TriangleAlert aria-hidden="true" />, alert: true, content: <div className="book-detail-processing-errors">{failureBlocks}</div> });
   }
   if (hasEditorial) {
     sections.push({
       key: "editorial",
-      label: "编辑部",
+      label: t("book_detail.bookdetailprocessingtab.editorial_department"),
       icon: <PenLine aria-hidden="true" />,
       content: <EditorialLivePanel live={editorialLive} active={translationActive} />,
     });
   }
   if (activityLinesOf(activityProps).length) {
-    sections.push({ key: "activity", label: "活动", icon: <Activity aria-hidden="true" />, content: <ProcessingActivity {...activityProps} /> });
+    sections.push({ key: "activity", label: t("book_detail.bookdetailprocessingtab.activities"), icon: <Activity aria-hidden="true" />, content: <ProcessingActivity {...activityProps} /> });
   }
   // 用量：这一次任务的（全书累计在「概览」的「花费」）。以前是右栏单独一个页签。读到了、有记录（或读失败要给重试）才摆。
   if (usage && (!usage.model.empty || usage.error)) {
     sections.push({
       key: "usage",
-      label: "本次用量",
+      label: t("book_detail.bookdetailprocessingtab.this_time_s_usage"),
       icon: <Coins aria-hidden="true" />,
       content: <UsageCompact model={usage.model} loading={usage.loading} error={usage.error} onRetry={usage.reload} />,
     });
@@ -245,7 +246,7 @@ export function BookDetailProcessingTab({ ocr, translation, loading = false, err
     <div className="book-detail-processing-range">
       <PageSpecInput
         id="book-detail-translate-pages"
-        label="要处理的页码"
+        label={t("book_detail.bookdetailprocessingtab.page_numbers_to_be_processed")}
         value={translation?.pageSpec ?? ""}
         pageCount={translation?.pageCount}
         onChange={(value) => {
@@ -266,7 +267,7 @@ export function BookDetailProcessingTab({ ocr, translation, loading = false, err
 
   return (
     <div className="book-detail-tab-processing" data-book-detail-tab="processing">
-      <section className="book-detail-processing-card" data-processing-capability="processing" aria-label="处理">
+      <section className="book-detail-processing-card" data-processing-capability="processing" aria-label={t("book_detail.bookdetailprocessingtab.handling")}>
         <ProcessingHeader
           headline={headline}
           tone={tone}
@@ -287,7 +288,7 @@ export function BookDetailProcessingTab({ ocr, translation, loading = false, err
               translationCancelled={translationCancelled}
               primary={primary}
               primaryIsOcr={ocrIsPrimary}
-              translateHint={translation?.ocrReuse ? "复用已有 OCR，直接翻译并生成阅读产物" : "执行 OCR、翻译并生成阅读产物"}
+              translateHint={translation?.ocrReuse ? t("book_detail.bookdetailprocessingtab.reuse_existing_ocr_technology_directly") : t("book_detail.bookdetailprocessingtab.perform_ocr_translation_and_generate")}
             />
           )}
         >
@@ -295,7 +296,7 @@ export function BookDetailProcessingTab({ ocr, translation, loading = false, err
           {translationCancelled && stopped.primary?.hint ? (
             <p className="book-detail-processing-note" data-job-cancelled="true">{stopped.primary.hint}</p>
           ) : translationCancelled ? (
-            <span className="sr-only" data-job-cancelled="true">任务已取消</span>
+            <span className="sr-only" data-job-cancelled="true">{t("book_detail.bookdetailprocessingtab.the_job_has_been_canceled")}</span>
           ) : null}
           {alerts.map((alert) => (
             <p key={alert.key} id={alert.id} className="book-detail-processing-alert" role="alert">
@@ -311,10 +312,10 @@ export function BookDetailProcessingTab({ ocr, translation, loading = false, err
           hasTranslationJob={hasTranslationJob}
           ocrStatus={{ ...ocrStatus, label: ocrStatusLabel }}
           translationStatus={translation.status}
-          translationDescription={translation?.ocrReuse ? "复用已有 OCR，直接翻译" : ""}
+          translationDescription={translation?.ocrReuse ? t("book_detail.bookdetailprocessingtab.reuse_existing_ocr_technology_and") : ""}
           stageMeta={stageMeta}
           // 有任务在跑时各站只说现在的事：上一次的「N 块保留原文」不挂。
-          translateWarning={!liveSource && facts.keptOriginBlocks > 0 ? `${facts.keptOriginBlocks} 块未能翻译` : ""}
+          translateWarning={!liveSource && facts.keptOriginBlocks > 0 ? t("book_detail.bookdetailprocessingtab.block_not_translated", { v0: facts.keptOriginBlocks }) : ""}
           loading={bootstrapping}
           timeline={jobTimeline.timeline}
           now={jobTimeline.now}

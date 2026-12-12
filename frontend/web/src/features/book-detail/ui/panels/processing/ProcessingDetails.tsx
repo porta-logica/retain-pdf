@@ -5,6 +5,7 @@
 
 import { useState, type ReactNode } from "react";
 import { SegmentedControl } from "@retainpdf/ui";
+import { t } from "@/platform/i18n/index.js";
 
 export type ProcessingDetailKey = "errors" | "editorial" | "activity" | "usage";
 
@@ -26,7 +27,7 @@ export function ProcessingDetails({ sections }: { sections: ProcessingDetailSect
       {sections.length > 1 ? (
         <SegmentedControl<ProcessingDetailKey>
           size="sm"
-          label="进度细节"
+          label={t("book_detail.processingdetails.progress_details")}
           className="book-detail-processing-details-switch"
           value={current.key}
           onChange={setPicked}
@@ -36,7 +37,7 @@ export function ProcessingDetails({ sections }: { sections: ProcessingDetailSect
               <>
                 {section.icon}
                 {section.label}
-                {section.alert ? <span className="book-detail-processing-details-dot" aria-label="有错误" /> : null}
+                {section.alert ? <span className="book-detail-processing-details-dot" aria-label={t("book_detail.processingdetails.there_is_an_error")} /> : null}
               </>
             ),
             props: { "data-processing-detail": section.key },

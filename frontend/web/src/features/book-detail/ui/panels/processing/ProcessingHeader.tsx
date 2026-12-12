@@ -9,6 +9,7 @@
 
 import type { ReactNode } from "react";
 import { Hourglass, TriangleAlert } from "lucide-react";
+import { t } from "@/platform/i18n/index.js";
 
 export type ProcessingHeaderTone = "active" | "done" | "warn" | "failed" | "stopped" | "idle";
 
@@ -43,7 +44,7 @@ export function ProcessingHeader({
       <header className="book-detail-processing-head" data-tone={shownTone}>
         <p className="book-detail-processing-head-title">
           <span className="book-detail-processing-unified-status" data-processing-unified-status="true">
-            {bootstrapping ? "正在读取处理状态…" : headline}
+            {bootstrapping ? t("book_detail.processingheader.reading_and_processing_status") : headline}
           </span>
         </p>
         {tools ? <div className="book-detail-processing-tools">{tools}</div> : null}
@@ -63,7 +64,7 @@ export function ProcessingHeader({
       {!bootstrapping && tone !== "active" && keptOriginBlocks > 0 ? (
         <p className="book-detail-processing-warning" role="note" data-kept-origin-blocks={keptOriginBlocks}>
           <TriangleAlert aria-hidden="true" />
-          {`${keptOriginBlocks} 个内容块没能翻译出来，重新翻译可以补齐`}
+          {t("book_detail.processingheader.content_blocks_could_not_be", { v0: keptOriginBlocks })}
         </p>
       ) : null}
     </>

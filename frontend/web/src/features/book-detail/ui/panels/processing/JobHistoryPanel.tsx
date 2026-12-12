@@ -3,6 +3,7 @@
 
 import type { TranslationCoverageView } from "@/platform/api/index.js";
 import { jobRows } from "../../../domain/translation-coverage.js";
+import { t } from "@/platform/i18n/index.js";
 
 export function hasJobHistory(coverage: TranslationCoverageView | null): boolean {
   return jobRows(coverage).length > 0;
@@ -13,10 +14,10 @@ export function JobHistoryPanel({ coverage, defaultOpen = false }: { coverage: T
   if (!rows.length) return null;
   return (
     // 「历史」页签里默认展开；别处嵌着用时默认收起，查账用的不必一直摊开。
-    <details className="book-detail-job-history" data-processing-region="history" aria-label="任务记录" open={defaultOpen}>
+    <details className="book-detail-job-history" data-processing-region="history" aria-label={t("book_detail.bookdetaildialog.job_records")} open={defaultOpen}>
       <summary className="book-detail-processing-section-head">
-        <span className="book-detail-processing-section-title">任务记录</span>
-        <span className="book-detail-processing-section-summary">共 {rows.length} 次</span>
+        <span className="book-detail-processing-section-title">{t("book_detail.bookdetaildialog.job_records")}</span>
+        <span className="book-detail-processing-section-summary">{t("book_detail.job_history.runs_total", { v0: rows.length })}</span>
       </summary>
       <ol className="book-detail-job-history-list">
         {rows.map((row) => (
@@ -46,7 +47,7 @@ export function JobHistoryPanel({ coverage, defaultOpen = false }: { coverage: T
                   {row.failureText ? <span>{row.failureText}</span> : null}
                   {row.errorDetail ? (
                     <details className="book-detail-job-history-error">
-                      <summary>原始错误</summary>
+                      <summary>{t("book_detail.jobhistorypanel.original_error")}</summary>
                       <code>{row.errorDetail}</code>
                     </details>
                   ) : null}

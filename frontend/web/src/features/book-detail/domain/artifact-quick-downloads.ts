@@ -6,6 +6,7 @@ import type {
   ArtifactCenterSection,
   ArtifactQuickDownloads,
 } from "./artifact-center-types.js";
+import { t } from "@/platform/i18n/index.js";
 
 function latestArtifact(items: ArtifactCenterItem[]): ArtifactCenterItem | null {
   if (!items.length) return null;
@@ -25,8 +26,8 @@ export function selectArtifactQuickDownloads(
   return {
     source: latestArtifact(items.filter((item) => item.group === "source" && item.kind === "PDF")),
     markdown: byLabel("Markdown") || latestArtifact(items.filter((item) => item.label.startsWith("Markdown"))),
-    translated: byLabel("译文 PDF"),
-    comparison: byLabel("对照 PDF"),
-    word: byLabel("Word 排版稿"),
+    translated: byLabel(t("book_detail.artifact_classification.translation_pdf")),
+    comparison: byLabel(t("book_detail.artifact_classification.compare_with_pdf")),
+    word: byLabel(t("book_detail.artifact_classification.word_layout_draft")),
   };
 }

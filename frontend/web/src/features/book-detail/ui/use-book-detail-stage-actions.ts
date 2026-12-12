@@ -13,6 +13,7 @@ import { connectionOverrides } from "../domain/retranslate-model.js";
 import type { TranslationConnection } from "@/platform/config/translation-connections.js";
 import type { LibraryController } from "@/features/library/index.js";
 import { isDocumentJobActive } from "./use-document-jobs.js";
+import { t } from "@/platform/i18n/index.js";
 
 type RetryBody = Record<string, unknown> & {
   overrides?: Record<string, unknown> & {
@@ -108,7 +109,7 @@ export function useBookDetailStageActions({
       if (request === requestRef.current) {
         setView(null);
         setResolvedJobId(jobId);
-        setError(`${(cause as Error)?.message || cause || "读取重新处理能力失败"}`);
+        setError(`${(cause as Error)?.message || cause || t("book_detail.stage_actions.load_failed")}`);
       }
       return null;
     } finally {
@@ -195,7 +196,7 @@ export function useBookDetailStageActions({
       }
       return result;
     } catch (cause) {
-      setError(describeActionError(cause, "重新处理失败"));
+      setError(describeActionError(cause, t("book_detail.use_book_detail_stage_actions.reprocessing_failed")));
       throw cause;
     } finally {
       setPendingStage("");

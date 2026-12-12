@@ -18,6 +18,7 @@ import { HomeStatusDetailContext } from "@/ui/context/home-services-context.js";
 import { BookTranslateProgressPanel } from "../translate/TranslateProgress.jsx";
 import { PrimaryActionButton, type JobFailurePrimaryAction } from "./stopped-translation.jsx";
 import type { BookDetailOcrPanelProps, BookDetailTranslationPanelProps } from "../../tabs/processing-tab-types.js";
+import { t } from "@/platform/i18n/index.js";
 
 export type ProcessingHeadToolsProps = {
   ocr: BookDetailOcrPanelProps;
@@ -78,7 +79,7 @@ export function ProcessingHeadTools({
   return (
     <>
       {showStatus ? (
-        <div id="book-detail-status-section" className="book-detail-status-section" aria-label="任务进度">
+        <div id="book-detail-status-section" className="book-detail-status-section" aria-label={t("book_detail.processingheadtools.job_progress")}>
           <BookTranslateProgressPanel
             item={translation?.item}
             active={translation?.tabActive ?? true}
@@ -93,7 +94,7 @@ export function ProcessingHeadTools({
         <IconButton
           id="book-detail-cancel-ocr-btn"
           className="book-detail-processing-stop"
-          label={ocr?.cancelling ? "取消中…" : "取消 OCR"}
+          label={ocr?.cancelling ? t("book_detail.processingheadtools.canceling") : t("book_detail.processingheadtools.cancel_ocr")}
           disabled={Boolean(ocr?.cancelling)}
           onClick={() => ocr?.onCancel?.(ocrJobId)}
         >
@@ -110,8 +111,8 @@ export function ProcessingHeadTools({
       ) : null}
       {translationStopped && openDetail ? (
         <>
-          <IconButton label="查看日志" onClick={() => openDetail("failure")}><FileText aria-hidden="true" /></IconButton>
-          <IconButton label="任务详情" onClick={() => openDetail("overview")}><Info aria-hidden="true" /></IconButton>
+          <IconButton label={t("book_detail.processingheadtools.view_the_log")} onClick={() => openDetail("failure")}><FileText aria-hidden="true" /></IconButton>
+          <IconButton label={t("book_detail.processingheadtools.job_details")} onClick={() => openDetail("overview")}><Info aria-hidden="true" /></IconButton>
         </>
       ) : null}
 
@@ -125,16 +126,16 @@ export function ProcessingHeadTools({
         >
           <Languages aria-hidden="true" />
           {busy === "translate"
-            ? "提交中…"
+            ? t("book_detail.processingheadtools.submitting")
             : rangeOn
-              ? "翻译选定页码"
-              : "翻译整本"}
+              ? t("book_detail.processingheadtools.translate_the_selected_page_number")
+              : t("book_detail.processingheadtools.translate_the_entire_book")}
         </Button>
       ) : null}
       {launch ? (
         <IconButton
           id="book-detail-start-ocr-btn"
-          label={bootstrapping ? "读取中…" : ocr?.pending ? "提交中…" : ocr?.job ? "重新 OCR" : "只做 OCR"}
+          label={bootstrapping ? t("book_detail.jobfailurecard.reading") : ocr?.pending ? t("book_detail.processingheadtools.submitting") : ocr?.job ? t("book_detail.processingheadtools.re_ocr") : t("book_detail.processingheadtools.only_perform_ocr")}
           disabled={bootstrapping || Boolean(ocr?.pending) || Boolean(busy)}
           onClick={ocr?.onOcr}
         >
@@ -144,7 +145,7 @@ export function ProcessingHeadTools({
       {launch && !bootstrapping ? (
         <IconButton
           id="book-detail-page-range-toggle"
-          label="指定页码"
+          label={t("book_detail.processingheadtools.specify_the_page_number")}
           aria-pressed={rangeOn}
           onClick={toggleRange}
         >

@@ -8,6 +8,7 @@
 import type { CSSProperties, ReactNode } from "react";
 
 import type { StationKey, StationState } from "../../../domain/assembly-line-model.js";
+import { t } from "@/platform/i18n/index.js";
 
 // 斜俯视投影：沿带子的方向 gx 往右、略往下；横穿带子的 gy 往左下；z 往上（像素）。
 const AX = 44;
@@ -181,7 +182,7 @@ export function AssemblyLineScene({ states, running }: { states: Record<StationK
       className={`book-detail-line-scene${running ? " is-running" : ""}`}
       viewBox={`0 0 ${LINE_VIEW_W} ${LINE_VIEW_H}`}
       role="img"
-      aria-label={`处理流水线：五站里做完 ${doneCount} 站`}
+      aria-label={t("book_detail.assemblylinescene.processing_pipeline_completed_stations_out", { v0: doneCount })}
       data-line-active={active || ""}
     >
       <polygon className="book-detail-line-floor" points={pts([at(-1.2, -0.8), at(12.6, -0.8), at(12.6, 3.0), at(-1.2, 3.0)])} />

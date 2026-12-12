@@ -22,6 +22,7 @@
 
 import type { JobFailureBrief } from "@/platform/contracts/library-payloads.js";
 import type { JobFailureFacts } from "./job-failure-detail.js";
+import { t } from "@/platform/i18n/index.js";
 
 export type FailureAdvice = {
   /** 一行标题：说清是谁的问题。 */
@@ -46,71 +47,71 @@ export type FailureAdvice = {
  */
 const BY_CATEGORY: Record<string, FailureAdvice> = {
   provider: {
-    title: "上游服务没能处理这份文件",
-    action: "多数是对方临时故障，隔一会儿重试通常能过。连续几次都失败再换解析方式。",
+    title: t("book_detail.job_failure_model.the_upstream_services_were_unable"),
+    action: t("book_detail.job_failure_model.most_of_the_time_the"),
     retryLikelyHelps: true,
   },
   timeout: {
-    title: "等待上游超时",
-    action: "文件大或网络慢时会这样，直接重试。",
+    title: t("book_detail.job_failure_model.waiting_for_upstream_timeout"),
+    action: t("book_detail.job_failure_model.this_usually_happens_when_the"),
     retryLikelyHelps: true,
   },
   translation: {
-    title: "翻译阶段中断",
-    action: "已翻好的部分有断点记录，从断点继续只翻剩下的，不会整本重翻、不会重复付费。",
+    title: t("book_detail.job_failure_model.translation_interrupted"),
+    action: t("book_detail.job_failure_model.the_previously_translated_portions_have"),
     retryLikelyHelps: true,
   },
   render: {
-    title: "生成最终 PDF 时失败",
-    action: "译文还在，从断点继续只重跑排版这一步，不调用模型。",
+    title: t("book_detail.job_failure_model.failed_to_generate_the_final"),
+    action: t("book_detail.job_failure_model.the_translation_is_still_there"),
     retryLikelyHelps: true,
   },
   internal: {
-    title: "本机内部错误",
-    action: "通常是并发写同一个库导致的瞬时冲突，重试即可。反复出现请把诊断信息发出来。",
+    title: t("book_detail.job_failure_model.internal_error_on_this_device"),
+    action: t("book_detail.job_failure_model.usually_a_brief_conflict_from"),
     retryLikelyHelps: true,
   },
 
   // 下面五类是补的。它们的共同点是：**重试不解决问题**，所以不能把用户往重试上引。
   auth: {
-    title: "凭据被拒",
-    action: "上游不认这个 API Key —— 原样重试解决不了。去设置里换一个有效的 Key（确认额度没用完、没过期），再点重试：重试会用设置里的新 Key。",
+    title: t("book_detail.job_failure_model.a_credential_was_rejected"),
+    action: t("book_detail.job_failure_model.the_upstream_service_does_not"),
     retryLikelyHelps: false,
-    settingsAction: "去设置换 Key",
+    settingsAction: t("book_detail.job_failure_model.go_to_settings_to_change"),
   },
   // 上游 HTTP 402（余额不足、欠费）。OCR 和翻译都可能。能不能从翻译接着跑看后端的 resume_from，
   // 状态行的主按钮照它显示，这里不写死「从翻译继续」。
   billing: {
-    title: "上游账户余额不足",
-    action: "服务商那边余额不足或欠费，充值前原样重试会同样失败。先去服务商充值、或在设置里换一个有余额的 Key，再点重试。",
+    title: t("book_detail.job_failure_model.insufficient_balance_in_the_upstream"),
+    action: t("book_detail.job_failure_model.if_the_balance_is_insufficient"),
     retryLikelyHelps: false,
-    settingsAction: "去设置",
+    settingsAction: t("book_detail.job_failure_model.go_to_settings"),
   },
   input: {
-    title: "这份文件本身有问题",
-    action: "源文件读不出来或结构损坏 —— 重试解决不了。换一份文件，或先用别的工具修一下这个 PDF。",
+    title: t("book_detail.job_failure_model.this_document_itself_has_a"),
+    action: t("book_detail.job_failure_model.if_the_source_file_cannot"),
     retryLikelyHelps: false,
   },
   rate_limit: {
-    title: "被上游限流了",
-    action: "请求太密。等几分钟再重试；如果经常这样，去设置里把并发调小。",
+    title: t("book_detail.job_failure_model.the_upstream_flow_has_been"),
+    action: t("book_detail.job_failure_model.the_request_is_too_frequent"),
     retryLikelyHelps: true,
   },
   network: {
-    title: "连不上上游",
-    action: "先确认本机能上网、代理没挂。网络恢复后重试即可。",
+    title: t("book_detail.job_failure_model.cannot_reach_the_upstream_service"),
+    action: t("book_detail.job_failure_model.check_that_this_computer_is"),
     retryLikelyHelps: true,
   },
   // 2026-11-23 后端加的：内存不够、路径太长、没有权限、软件运行环境坏了（out_of_memory、path_too_long、
   // local_permission_denied、runtime_environment_broken）。都是这台电脑上的事，原样重试没用。
   environment: {
-    title: "这台电脑上的环境出了问题",
-    action: "内存不够、文件路径太长、没有权限或软件文件损坏 —— 重试解决不了。看下面的原因：内存不够就关掉别的程序或少翻几页；路径太长就把书名改短；没权限检查安装目录和杀毒软件；软件文件损坏就重新安装。",
+    title: t("book_detail.job_failure_model.there_s_a_problem_with"),
+    action: t("book_detail.job_failure_model.not_enough_memory_a_file"),
     retryLikelyHelps: false,
   },
   normalization: {
-    title: "整理 OCR 结果时失败",
-    action: "OCR 产物的结构不是预期的样子，重跑同一份大概率还是这样。建议换一种解析方式重做 OCR。",
+    title: t("book_detail.job_failure_model.failed_while_normalizing_the_ocr"),
+    action: t("book_detail.job_failure_model.the_structure_of_the_ocr"),
     retryLikelyHelps: false,
   },
 };
@@ -120,22 +121,22 @@ const BY_CATEGORY: Record<string, FailureAdvice> = {
  * 这两个的分类都是 auth，按分类会说成「换 Key」，可换 Key 修不好。 */
 const BY_CODE: Record<string, FailureAdvice> = {
   upstream_model_unavailable: {
-    title: "翻译模型不可用",
-    action: "模型名写错、这个 Key 没开通该模型，或接口地址写错，原样重试没用。去设置里改好模型后从翻译继续，不会重做 OCR。",
+    title: t("book_detail.job_failure_model.translation_model_unavailable"),
+    action: t("book_detail.job_failure_model.if_the_model_name_is"),
     retryLikelyHelps: false,
-    settingsAction: "去设置改模型",
+    settingsAction: t("book_detail.job_failure_model.go_to_the_settings_to"),
   },
   upstream_region_unsupported: {
-    title: "服务商不支持当前地区",
-    action: "服务商不向当前网络所在的地区提供服务，换 Key 没用。换网络或在设置里换一个翻译服务商后，从翻译继续。",
+    title: t("book_detail.job_failure_model.provider_does_not_support_the"),
+    action: t("book_detail.job_failure_model.the_provider_does_not_provide"),
     retryLikelyHelps: false,
-    settingsAction: "去设置换服务商",
+    settingsAction: t("book_detail.job_failure_model.go_to_settings_to_change_2"),
   },
 };
 
 const FALLBACK: FailureAdvice = {
-  title: "任务失败",
-  action: "可以先用下面的按钮再试一次；仍然失败请复制诊断信息。",
+  title: t("book_detail.job_failure_model.job_failure"),
+  action: t("book_detail.job_failure_model.you_can_try_again_using"),
   retryLikelyHelps: true,
 };
 
@@ -149,7 +150,7 @@ export function failureAdvice(failure?: JobFailureBrief | null): FailureAdvice {
   // 不能盖成「请复制诊断信息」：Key 被拒（auth_failed）后端一律标不可重试，盖掉以后用户就不知道该去换 Key 了。
   if (!failure.retryable) {
     if (!base.retryLikelyHelps && base !== FALLBACK) return base;
-    return { ...base, retryLikelyHelps: false, action: "这次失败重试解决不了，请复制诊断信息。" };
+    return { ...base, retryLikelyHelps: false, action: t("book_detail.job_failure_model.this_failure_cannot_be_resolved") };
   }
   return base;
 }
@@ -157,7 +158,7 @@ export function failureAdvice(failure?: JobFailureBrief | null): FailureAdvice {
 /** 卡片上那行副标题：谁、哪一段。 */
 export function failureSubtitle(failure?: JobFailureBrief | null): string {
   if (!failure) return "";
-  const stage = { ocr: "OCR", translation: "翻译", render: "渲染" }[`${failure.stage || ""}`.trim()]
+  const stage = { ocr: "OCR", translation: t("book_detail.job_failure_model.translate"), render: t("book_detail.job_failure_model.rendering") }[`${failure.stage || ""}`.trim()]
     ?? failure.stage;
   const raw = `${failure.upstream?.provider || failure.provider || ""}`.trim();
   // 「OCR · ocr」「翻译 · translation」不提供信息，去掉；厂商编号换成用户在设置里看到的名字。
@@ -175,14 +176,14 @@ const PROVIDER_LABELS: Readonly<Record<string, string>> = Object.freeze({
   paddle: "PaddleOCR",
   mineru: "MinerU",
   glm_ocr: "GLM-OCR",
-  local: "本机 OCR",
+  local: t("book_detail.job_failure_model.this_device_features_ocr_optical"),
   openai: "OpenAI",
   anthropic: "Anthropic",
   deepseek: "DeepSeek",
-  zhipu: "智谱",
+  zhipu: t("book_detail.job_failure_model.zhipu"),
   qwen: "Qwen",
   opencode: "OpenCode Go",
-  custom: "自定义接口",
+  custom: t("book_detail.job_failure_model.custom_endpoint"),
 });
 
 /** 复制给排查用的那段文本。
@@ -203,23 +204,23 @@ export function failureDiagnosticText(input: {
   const detail = input.detail || facts?.detail || "";
   const upstream = [
     facts?.provider || failure?.provider,
-    facts?.providerCode ? `码 ${facts.providerCode}` : "",
+    facts?.providerCode ? t("book_detail.job_failure_model.code", { v0: facts.providerCode }) : "",
     facts?.upstreamHost,
   ].filter(Boolean).join(" · ");
   const lines = [
-    `任务: ${jobId || "(未知)"}`,
-    environment ? `版本: ${environment}` : "",
-    facts?.failureCode ? `失败码: ${facts.failureCode}` : "",
-    failure ? `分类: ${failure.category} / ${facts?.failedStage || failure.stage}` : "",
-    upstream ? `上游: ${upstream}` : "",
+    t("book_detail.job_failure_model.job", { v0: jobId || t("book_detail.common.unknown") }),
+    environment ? t("book_detail.job_failure_model.version", { v0: environment }) : "",
+    facts?.failureCode ? t("book_detail.job_failure_model.failure_code", { v0: facts.failureCode }) : "",
+    failure ? t("book_detail.job_failure_model.category", { v0: failure.category, v1: facts?.failedStage || failure.stage }) : "",
+    upstream ? t("book_detail.job_failure_model.upstream", { v0: upstream }) : "",
     facts?.ocrProvider ? `OCR: ${facts.ocrProvider}` : "",
     facts?.translationModel || facts?.translationHost
-      ? `翻译模型: ${[facts?.translationModel, facts?.translationHost].filter(Boolean).join(" @ ")}`
+      ? t("book_detail.job_failure_model.translation_model", { v0: [facts?.translationModel, facts?.translationHost].filter(Boolean).join(" @ ") })
       : "",
-    failure ? `可重试: ${failure.retryable ? "是" : "否"}` : "",
-    failure?.root_cause ? `根因: ${failure.root_cause}` : "",
-    facts?.recoveryHint ? `建议: ${facts.recoveryHint}` : "",
-    detail ? `\n完整错误:\n${detail}` : "",
+    failure ? t("book_detail.job_failure_model.retry", { v0: failure.retryable ? t("book_detail.common.yes") : t("book_detail.common.no") }) : "",
+    failure?.root_cause ? t("book_detail.job_failure_model.root_cause", { v0: failure.root_cause }) : "",
+    facts?.recoveryHint ? t("book_detail.job_failure_model.suggestion", { v0: facts.recoveryHint }) : "",
+    detail ? t("book_detail.job_failure_model.nfull_error_n", { v0: detail }) : "",
   ];
   return lines.filter(Boolean).join("\n");
 }

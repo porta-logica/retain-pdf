@@ -1,3 +1,4 @@
+import { t } from "@/platform/i18n/index.js";
 // 「术语」页签：这本书翻译时用的术语表（译前抽取 + 术语专员审过），冲突、风格规则、领域判断。
 // 数据来自通用取数接口的 terms / term_conflicts / style_rules / style_guide / domain_context。
 // 「剔除」的是通用词（术语专员判定不进术语表），默认不显示，免得 800 多条里一半是普通单词。
@@ -22,29 +23,29 @@ export type TermRow = {
 export type TreatmentFilter = "all" | "lock" | "keep_original" | "free" | "drop";
 
 export const TREATMENT_LABELS: Record<string, string> = {
-  lock: "锁定译法",
-  keep_original: "保留原文",
-  free: "自由翻译",
-  drop: "通用词（不入表）",
+  lock: t("book_detail.terms_model.locked_translation"),
+  keep_original: t("book_detail.terms_model.retain_the_original_text"),
+  free: t("book_detail.terms_model.free_translation"),
+  drop: t("book_detail.terms_model.common_words_not_included_in"),
 };
 
 export const CATEGORY_LABELS: Record<string, string> = {
-  technical: "专业术语",
-  common: "通用词",
-  organization: "机构",
-  publication: "出版物",
-  person: "人名",
+  technical: t("book_detail.terms_model.professional_terminology"),
+  common: t("book_detail.terms_model.general_terms"),
+  organization: t("book_detail.terms_model.institution"),
+  publication: t("book_detail.terms_model.publications"),
+  person: t("book_detail.terms_model.names_of_people"),
   // 翻译 agent 的类别
-  term: "术语",
-  abbr: "缩写",
-  name: "专名",
-  keep: "保留原文",
+  term: t("book_detail.quality_model.terminology"),
+  abbr: t("book_detail.terms_model.abbreviation"),
+  name: t("book_detail.terms_model.specific_term"),
+  keep: t("book_detail.terms_model.retain_the_original_text"),
 };
 
 export const AGENT_STATUS_LABELS: Record<string, string> = {
-  candidate: "候选",
-  approved: "审定",
-  locked: "用户给的",
+  candidate: t("book_detail.terms_model.candidates"),
+  approved: t("book_detail.terms_model.review_and_approve"),
+  locked: t("book_detail.terms_model.the_user_provided"),
 };
 
 type Row = Record<string, unknown>;
@@ -134,8 +135,8 @@ export function agentTicketRows(rows: readonly Row[] | null | undefined): Confli
     const page = text(row.page_label);
     return {
       source: text(row.source),
-      target: text(row.current) || "（表里还没有）",
-      candidates: text(row.proposed) ? `${text(row.proposed)}${page ? `（第 ${page} 页）` : ""}` : "",
+      target: text(row.current) || t("book_detail.terms_model.there_is_still_a_disconnect"),
+      candidates: text(row.proposed) ? `${text(row.proposed)}${page ? t("book_detail.terms_model.page", { v0: page }) : ""}` : "",
       why: text(row.why),
     };
   }).filter((row) => row.source);
@@ -211,5 +212,5 @@ export function glossaryEntriesFromTerms(
 export function defaultGlossaryName(title: string): string {
   const clean = `${title || ""}`.replace(/\s+/g, " ").trim();
   const short = [...clean].length > 40 ? `${[...clean].slice(0, 40).join("")}…` : clean;
-  return short ? `${short} · 术语` : "这本书的术语";
+  return short ? t("book_detail.terms_model.terminology", { v0: short }) : t("book_detail.terms_model.the_terminology_used_in_this");
 }

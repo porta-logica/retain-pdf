@@ -8,6 +8,7 @@ import { Tabs as TabsPrimitive } from "radix-ui";
 import { cn } from "@/ui/lib/utils";
 import { ErrorBoundary } from "@retainpdf/ui";
 import { sortBookDetailTabs, type BookDetailTab, type BookDetailTabContext } from "@/ui/book-detail/book-detail-tab.js";
+import { t } from "@/platform/i18n/index.js";
 
 /** 打开详情时默认停留的页签。 */
 const DEFAULT_TAB = "overview";
@@ -61,7 +62,7 @@ export function BookDetailRightTabs({
     >
       <TabsPrimitive.List
         className="book-detail-right-tabs-list"
-        aria-label="书籍详情分区"
+        aria-label={t("book_detail.bookdetailrighttabs.book_details_section")}
       >
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
@@ -96,7 +97,7 @@ export function BookDetailRightTabs({
           >
             {/* 一个页签出错只坏这一页，别的页签和左栏照常用；换了一本书（resetKey）自动恢复。 */}
             {mounted ? (
-              <ErrorBoundary scope="section" label={`「${tab.label}」页`} resetKeys={[resetKey]}>
+              <ErrorBoundary scope="section" label={t("book_detail.bookdetailrighttabs.page", { v0: tab.label })} resetKeys={[resetKey]}>
                 {tab.render(context)}
               </ErrorBoundary>
             ) : null}

@@ -3,6 +3,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { CollectionsController, CollectionsReloadSignal } from "@/features/collections/index.js";
+import { t } from "@/platform/i18n/index.js";
 
 type CollectionsCtl = Pick<
   CollectionsController,
@@ -165,7 +166,7 @@ export function useDocumentCollections({
       m.set(collectionId, nextMember);
       collectionsReload?.actions.bump();
     } catch (err) {
-      setError((err as { message?: string } | null)?.message || "更新合集失败");
+      setError((err as { message?: string } | null)?.message || t("book_detail.usedocumentcollections.update_collection_failed"));
     } finally {
       setCollectionsBusy("");
     }

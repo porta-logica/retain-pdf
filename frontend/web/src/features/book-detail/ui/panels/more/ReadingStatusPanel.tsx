@@ -3,11 +3,12 @@
 import { SegmentedControl } from "@retainpdf/ui";
 import { BookCheck, BookMarked, BookOpen } from "lucide-react";
 import type { DocumentReadingStatus } from "@/platform/api/index.js";
+import { t } from "@/platform/i18n/index.js";
 
 export const READING_STATUSES: ReadonlyArray<{ value: DocumentReadingStatus; label: string }> = [
-  { value: "unread", label: "未读" },
-  { value: "reading", label: "在读" },
-  { value: "done", label: "读完" },
+  { value: "unread", label: t("book_detail.readingstatuspanel.unread") },
+  { value: "reading", label: t("book_detail.readingstatuspanel.reading") },
+  { value: "done", label: t("book_detail.readingstatuspanel.after_reading") },
 ];
 
 // 每个选项前面一个小图标：未读合着的书签、在读翻开的书、读完打勾的书。
@@ -33,7 +34,7 @@ export function ReadingStatusPanel({ value, busy, onChange }: ReadingStatusPanel
     <div className="book-detail-reading-status-panel">
       <SegmentedControl
         size="sm"
-        label="阅读状态"
+        label={t("book_detail.readingstatuspanel.reading_status")}
         value={value as DocumentReadingStatus}
         options={READING_OPTIONS}
         disabled={busy === "reading"}

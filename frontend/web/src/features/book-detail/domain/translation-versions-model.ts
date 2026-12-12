@@ -2,6 +2,7 @@
 // 不选 = 自动（逐页取最新，新译文翻完自动跟上）；选了就停在那份，后面再翻出新的只提示「有新版本」。
 // 只重翻几页的版本，其余页后端自动用来源版本补齐，前端不用拼。纯函数，单测直接覆盖。
 import type { TranslationVersionView, TranslationVersionsView } from "@retainpdf/contracts/library-documents";
+import { t } from "@/platform/i18n/index.js";
 
 export type VersionOption = { value: string; label: string };
 
@@ -9,16 +10,16 @@ export type VersionOption = { value: string; label: string };
 export const AUTO_VERSION = "";
 
 const STATUS_NOTES: Record<string, string> = {
-  running: "翻译中",
-  failed: "没翻完",
-  canceled: "已取消",
+  running: t("book_detail.translation_versions_model.translating"),
+  failed: t("book_detail.translation_versions_model.not_finished_translating"),
+  canceled: t("book_detail.translation_coverage.cancelled"),
 };
 
 function shortDate(value: string): string {
   const parsed = new Date(value);
   if (!value || Number.isNaN(parsed.getTime())) return "";
   const pad = (n: number) => `${n}`.padStart(2, "0");
-  return `${parsed.getMonth() + 1}月${parsed.getDate()}日 ${pad(parsed.getHours())}:${pad(parsed.getMinutes())}`;
+  return t("book_detail.translation_coverage.text", { v0: parsed.getMonth() + 1, v1: parsed.getDate(), v2: pad(parsed.getHours()), v3: pad(parsed.getMinutes()) });
 }
 
 /** 一个版本在下拉、列表里的一行：名字 · 时间 · 改过 N 处 · 翻译中。 */
@@ -26,7 +27,7 @@ export function versionLabel(version: TranslationVersionView): string {
   const parts = [version.name || version.version_id];
   const date = shortDate(version.created_at);
   if (date) parts.push(date);
-  if (version.edited_blocks > 0) parts.push(`改过 ${version.edited_blocks} 处`);
+  if (version.edited_blocks > 0) parts.push(t("book_detail.translation_versions_model.modified_section", { v0: version.edited_blocks }));
   const note = STATUS_NOTES[version.status];
   if (note) parts.push(note);
   return parts.join(" · ");
@@ -38,7 +39,7 @@ export function versionOptions(view: TranslationVersionsView | null | undefined)
   const current = view?.current_version_id || "";
   const listed = versions.filter((version) => !version.hidden || version.version_id === current);
   return [
-    { value: AUTO_VERSION, label: "自动（最新）" },
+    { value: AUTO_VERSION, label: t("book_detail.translation_versions_model.automatic_latest") },
     ...[...listed].reverse().map((version) => ({ value: version.version_id, label: versionLabel(version) })),
   ];
 }

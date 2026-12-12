@@ -3,6 +3,7 @@
 import type { TranslationCoverageView } from "@/platform/api/index.js";
 import { formatDateTime } from "@/platform/utils/datetime.js";
 import { JobHistoryPanel, hasJobHistory } from "../panels/processing/JobHistoryPanel.js";
+import { t } from "@/platform/i18n/index.js";
 
 function addedText(value?: string | null): string {
   const raw = `${value || ""}`.trim();
@@ -24,9 +25,9 @@ export function BookDetailHistoryTab({
       {hasJobHistory(coverage) ? (
         <JobHistoryPanel coverage={coverage} defaultOpen />
       ) : (
-        <p className="book-detail-history-empty">还没有任务记录。</p>
+        <p className="book-detail-history-empty">{t("book_detail.bookdetailhistorytab.there_are_no_job_records")}</p>
       )}
-      {added ? <p className="book-detail-history-added">{added} 加入书库</p> : null}
+      {added ? <p className="book-detail-history-added">{t("book_detail.history.added_to_library", { v0: added })}</p> : null}
     </div>
   );
 }

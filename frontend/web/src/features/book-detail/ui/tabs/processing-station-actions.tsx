@@ -14,6 +14,7 @@ import { ReprocessCost, TranslationStageActions } from "../panels/translate/Tran
 import type { StationAction } from "../panels/processing/ProcessingPipelineRail.jsx";
 import type { StationKey } from "../../domain/assembly-line-model.js";
 import type { BookDetailOcrPanelProps, BookDetailTranslationPanelProps } from "./processing-tab-types.js";
+import { t } from "@/platform/i18n/index.js";
 
 export function stationActionsOf({
   ocr,
@@ -32,7 +33,7 @@ export function stationActionsOf({
     <div className="book-detail-ocr-range">
       <Checkbox
         className="book-detail-ocr-range-toggle"
-        label="OCR 指定页码"
+        label={t("book_detail.processing_station_actions.ocr_specify_page_number")}
         checked={Boolean(ocr?.rangeOn)}
         onChange={(event) => ocr?.onRangeOnChange?.(event.target.checked)}
       />
@@ -40,7 +41,7 @@ export function stationActionsOf({
         <div className="book-detail-ocr-range-inputs">
           <PageSpecInput
             id="book-detail-ocr-pages"
-            label="要 OCR 的页码"
+            label={t("book_detail.processing_station_actions.page_numbers_to_be_processed")}
             value={ocr?.pageSpec ?? ""}
             pageCount={ocr?.pageCount}
             onChange={(value) => ocr?.onPageSpecChange?.(value)}
@@ -51,9 +52,9 @@ export function stationActionsOf({
   );
   const ocrRow = (
     <li className="book-detail-reprocess-row" data-reprocess-stage="ocr">
-      <div className="book-detail-reprocess-copy" title="重新识别版面和文字。之后要重新翻译，新结果才会用上。">
-        <strong><ScanText aria-hidden="true" />重新 OCR</strong>
-        <ReprocessCost free={false} label="之后要重新翻译" />
+      <div className="book-detail-reprocess-copy" title={t("book_detail.processing_station_actions.re_identify_the_layout_and")}>
+        <strong><ScanText aria-hidden="true" />{t("book_detail.processingheadtools.re_ocr")}</strong>
+        <ReprocessCost free={false} label={t("book_detail.processing_station_actions.this_needs_to_be_translated")} />
         {ocrOptions}
       </div>
       <div className="book-detail-reprocess-controls">
@@ -64,7 +65,7 @@ export function stationActionsOf({
           onClick={ocr?.onOcr}
         >
           <ScanText aria-hidden="true" />
-          <span>{ocr?.pending ? "提交中…" : "开始"}</span>
+          <span>{ocr?.pending ? t("book_detail.processingheadtools.submitting") : t("book_detail.translationstageactions.start")}</span>
         </Button>
       </div>
     </li>
@@ -72,9 +73,9 @@ export function stationActionsOf({
   // 停下的任务多一行「从头再来」：OCR 都没成功时，阶段动作全不可用，只剩这条路。
   const restartRow = translationStopped ? (
     <li className="book-detail-reprocess-row" data-reprocess-stage="restart">
-      <div className="book-detail-reprocess-copy" title="重新执行 OCR、翻译和排版，费用重新计算。">
-        <strong><Languages aria-hidden="true" />从头翻译整本</strong>
-        <ReprocessCost free={false} label="费用重新计算" />
+      <div className="book-detail-reprocess-copy" title={t("book_detail.processing_station_actions.re_running_the_ocr_translation")}>
+        <strong><Languages aria-hidden="true" />{t("book_detail.processing_station_actions.translate_the_entire_book_from")}</strong>
+        <ReprocessCost free={false} label={t("book_detail.processing_station_actions.fees_have_been_recalculated")} />
       </div>
       <div className="book-detail-reprocess-controls">
         <Button
@@ -83,7 +84,7 @@ export function stationActionsOf({
           disabled={Boolean(translation?.busy) || Boolean(ocr?.pending)}
           onClick={translation?.onTranslate}
         >
-          <span>{translation?.busy === "translate" ? "提交中…" : "开始"}</span>
+          <span>{translation?.busy === "translate" ? t("book_detail.processingheadtools.submitting") : t("book_detail.translationstageactions.start")}</span>
         </Button>
       </div>
     </li>
@@ -108,9 +109,9 @@ export function stationActionsOf({
     />
   );
   return {
-    ocr: { label: "重新 OCR", content: stageSheet([], ocrRow) },
-    translate: { label: "重新翻译", content: stageSheet(["translation"]) },
-    render: { label: "重新渲染", content: stageSheet(["render"]) },
-    ...(restartRow ? { prepare: { label: "从头翻译", content: stageSheet([], restartRow) } } : {}),
+    ocr: { label: t("book_detail.processingheadtools.re_ocr"), content: stageSheet([], ocrRow) },
+    translate: { label: t("book_detail.translationstageactions.re_translation"), content: stageSheet(["translation"]) },
+    render: { label: t("book_detail.translationstageactions.re_rendering"), content: stageSheet(["render"]) },
+    ...(restartRow ? { prepare: { label: t("book_detail.processing_station_actions.translate_from_the_beginning"), content: stageSheet([], restartRow) } } : {}),
   };
 }

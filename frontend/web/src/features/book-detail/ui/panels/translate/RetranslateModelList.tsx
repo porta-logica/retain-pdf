@@ -9,6 +9,7 @@ import { Button } from "@retainpdf/ui";
 import { BrandLogo } from "@/ui/icons/BrandLogo.jsx";
 import { modelLogoFor, vendorLogoForBaseUrl } from "@/platform/config/brand-logos.js";
 import { KEEP_MODEL, type RetranslateModelOption } from "../../../domain/retranslate-model.js";
+import { t } from "@/platform/i18n/index.js";
 
 type Group = { key: string; label: string; baseUrl: string; options: RetranslateModelOption[] };
 
@@ -97,9 +98,9 @@ export function RetranslateModelList({
         <span className="book-detail-model-radio" aria-hidden="true">{selected ? <Check /> : null}</span>
         <span className="book-detail-model-name">{label}</span>
         {option.value && currentModel && option.connection?.model === currentModel
-          ? <span className="book-detail-model-tag is-current">原来用的</span>
+          ? <span className="book-detail-model-tag is-current">{t("book_detail.retranslatemodellist.originally_we_used")}</span>
           : null}
-        {pricedCount > 1 && cheapest.value === option.value ? <span className="book-detail-model-tag">最省</span> : null}
+        {pricedCount > 1 && cheapest.value === option.value ? <span className="book-detail-model-tag">{t("book_detail.retranslatemodellist.most_economical")}</span> : null}
         {price ? <span className="book-detail-model-price">{price}</span> : null}
       </Button>
     );
@@ -110,11 +111,11 @@ export function RetranslateModelList({
       ref={listRef}
       className="book-detail-model-list"
       role="radiogroup"
-      aria-label="重新翻译用的模型"
+      aria-label={t("book_detail.retranslatemodellist.retrained_translation_model")}
       data-retranslate-model-list="true"
       onKeyDown={move}
     >
-      {row(options.find((option) => option.value === KEEP_MODEL) || { value: KEEP_MODEL, label: "", connection: null }, settingsModel ? `用设置里的默认（${settingsModel}）` : "用设置里的默认模型")}
+      {row(options.find((option) => option.value === KEEP_MODEL) || { value: KEEP_MODEL, label: "", connection: null }, settingsModel ? t("book_detail.retranslatemodellist.use_the_default_setting_in", { v0: settingsModel }) : t("book_detail.retranslate_model_list.default_model"))}
       {groups.map((group) => (
         <div key={group.key} className="book-detail-model-group" role="presentation" data-model-group={group.label}>
           <div className="book-detail-model-group-head" aria-hidden="true">

@@ -9,6 +9,7 @@ import {
   type TranslationVersionsView,
 } from "@/platform/api/index.js";
 import { API_PREFIX } from "@/platform/config/api-constants.js";
+import { t } from "@/platform/i18n/index.js";
 
 export type TranslationVersionsApi = {
   list: (documentId: string) => Promise<TranslationVersionsView>;
@@ -86,8 +87,8 @@ export function useTranslationVersions({
     view: loaded?.documentId === id ? loaded.view : null,
     busy,
     error,
-    select: (versionId: string | null) => run(() => api.select(id, versionId), "切换译文版本失败。"),
-    rename: (versionId: string, label: string) => run(() => api.patch(id, versionId, { label }), "改名失败。"),
-    setHidden: (versionId: string, hidden: boolean) => run(() => api.patch(id, versionId, { hidden }), hidden ? "隐藏失败。" : "恢复失败。"),
+    select: (versionId: string | null) => run(() => api.select(id, versionId), t("book_detail.use_translation_versions.switching_to_the_translation_version")),
+    rename: (versionId: string, label: string) => run(() => api.patch(id, versionId, { label }), t("book_detail.use_translation_versions.name_change_failed")),
+    setHidden: (versionId: string, hidden: boolean) => run(() => api.patch(id, versionId, { hidden }), hidden ? t("book_detail.use_translation_versions.hidden_failure") : t("book_detail.use_translation_versions.restoring_failed")),
   };
 }

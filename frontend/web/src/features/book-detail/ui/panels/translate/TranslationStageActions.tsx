@@ -22,17 +22,18 @@ import { RetranslateModelSelect } from "./RetranslateModelSelect.jsx";
 import { RetranslateModelList } from "./RetranslateModelList.jsx";
 import { useRetranslateEstimates } from "../../use-retranslate-estimates.js";
 import type { UsageEstimateView } from "@/platform/api/index.js";
+import { t } from "@/platform/i18n/index.js";
 
 function labelOf(action: JobStageRetryActionView) {
-  if (action.stage === "translation") return "重新翻译";
-  if (action.stage === "render") return "重新渲染";
+  if (action.stage === "translation") return t("book_detail.translationstageactions.re_translation");
+  if (action.stage === "render") return t("book_detail.translationstageactions.re_rendering");
   return action.label;
 }
 
 // 清单形态（sheet）里每一项的说明：做什么、花不花钱。画面上只摆一个费用小标签，整句在悬停里。顺序按代价从小到大。
 const SHEET_HINTS: Record<string, string> = {
-  render: "用现有译文重新排版，不调用模型、不产生费用。",
-  translation: "复用已有 OCR 重新翻译整本，再排版；翻译方式可以沿用原来的，也可以换成普通、统一术语或精翻（翻译 agent）；模型可以换成设置里存的其他连接。会产生翻译费用。",
+  render: t("book_detail.translationstageactions.re_layout_the_existing_translation"),
+  translation: t("book_detail.translationstageactions.re_translate_the_entire_document"),
 };
 const SHEET_ORDER: Record<string, number> = { render: 0, translation: 1 };
 
@@ -41,7 +42,7 @@ export function ReprocessCost({ free, label }: { free: boolean; label?: string }
   return (
     <span className="book-detail-reprocess-cost" data-cost={free ? "free" : "paid"}>
       <Coins aria-hidden="true" />
-      {label || (free ? "不产生费用" : "产生费用")}
+      {label || (free ? t("book_detail.translationstageactions.no_fees_will_be_charged") : t("book_detail.translationstageactions.incurring_costs"))}
     </span>
   );
 }
@@ -52,9 +53,9 @@ function needsConfirm(action: JobStageRetryActionView) {
 }
 
 const CONFIRM_COPY = {
-  title: "确认重新翻译",
-  description: "复用现有 OCR，重新翻译整本再排版，会重新调用翻译接口并产生费用。只想接着上次没做完的部分，请用失败卡片上的「从断点继续」。",
-  confirmLabel: "接受风险并重新翻译",
+  title: t("book_detail.translationstageactions.confirming_the_re_translation"),
+  description: t("book_detail.translationstageactions.reusing_the_existing_ocr_and"),
+  confirmLabel: t("book_detail.translationstageactions.accept_the_risks_and_re"),
 };
 
 type RetryOptions = {
@@ -73,15 +74,15 @@ function StageIcon({ stage }: { stage: JobRetryStage }) {
 const LOADING_ACTIONS: JobStageRetryActionView[] = [
   {
     stage: "translation",
-    label: "重新翻译",
+    label: t("book_detail.translationstageactions.re_translation"),
     can_retry: false,
-    disabled_reason: "正在确认可用性",
+    disabled_reason: t("book_detail.translationstageactions.confirming_availability"),
   },
   {
     stage: "render",
-    label: "重新渲染",
+    label: t("book_detail.translationstageactions.re_rendering"),
     can_retry: false,
-    disabled_reason: "正在确认可用性",
+    disabled_reason: t("book_detail.translationstageactions.confirming_availability"),
   },
 ];
 
@@ -157,7 +158,7 @@ export function TranslationStageActions({
 
   function describeRetryError(cause: unknown): string {
     const message = `${(cause as Error)?.message || cause || ""}`.trim();
-    return message || "重新处理失败，请稍后重试。";
+    return message || t("book_detail.translationstageactions.the_processing_failed_please_try");
   }
 
   async function runRetry(stage: JobRetryStage, options?: RetryOptions) {
@@ -208,7 +209,7 @@ export function TranslationStageActions({
         {checking
           ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
           : <StageIcon stage={action.stage} />}
-        <span>{pending ? "提交中…" : sheet ? "开始" : labelOf(action)}</span>
+        <span>{pending ? t("book_detail.processingheadtools.submitting") : sheet ? t("book_detail.translationstageactions.start") : labelOf(action)}</span>
       </Button>
     );
   }
@@ -217,16 +218,16 @@ export function TranslationStageActions({
     <Select
       id="book-detail-render-engine"
       size={variant === "sheet" ? "md" : "sm"}
-      aria-label="重新渲染用的排版引擎"
-      title="重新渲染用的排版引擎"
+      aria-label={t("book_detail.translationstageactions.re_implementing_the_layout_engine")}
+      title={t("book_detail.translationstageactions.re_implementing_the_layout_engine")}
       className="book-detail-render-engine"
       value={renderEngine}
       disabled={Boolean(pendingStage)}
       onChange={(event) => setRenderEngine(event.target.value)}
     >
-      <option value="">引擎：沿用原来的</option>
-      <option value="rpr_fit">引擎：新引擎</option>
-      <option value="typst">引擎：Typst（旧）</option>
+      <option value="">{t("book_detail.translationstageactions.engine_we_will_continue_to")}</option>
+      <option value="rpr_fit">{t("book_detail.translationstageactions.engine_new_engine")}</option>
+      <option value="typst">{t("book_detail.translationstageactions.engine_typst_legacy")}</option>
     </Select>
   );
 
@@ -234,8 +235,8 @@ export function TranslationStageActions({
     <Select
       id="book-detail-translation-quality"
       size={variant === "sheet" ? "md" : "sm"}
-      aria-label="重新翻译用的翻译方式"
-      title="重新翻译用的翻译方式"
+      aria-label={t("book_detail.translationstageactions.re_translation_using_a_different")}
+      title={t("book_detail.translationstageactions.re_translation_using_a_different")}
       className="book-detail-translation-quality"
       value={translationQuality}
       disabled={Boolean(pendingStage)}
@@ -243,7 +244,7 @@ export function TranslationStageActions({
     >
       {RETRANSLATE_QUALITY_OPTIONS.map((option) => (
         // 上下排时前面已经有「翻译方式」几个字，选项里不再重复「翻译：」。
-        <option key={option.value} value={option.value}>{bare ? option.label.replace(/^翻译：/, "") : option.label}</option>
+        <option key={option.value} value={option.value}>{bare ? option.label.replace(/^[^:：]+[:：]\s*/, "") /* label without its "Translation:" prefix, in any language */ : option.label}</option>
       ))}
     </Select>
   );
@@ -261,7 +262,7 @@ export function TranslationStageActions({
     CONFIRM_COPY.description,
     translationQuality === "refined" ? RETRANSLATE_AGENT_NOTE : "",
     translationConnection
-      ? `这次用 ${translationConnection.label} 的 ${translationConnection.model}${priceOf(translationModel) ? `，${priceOf(translationModel)}` : ""}。`
+      ? t("book_detail.translation_stage_actions.this_time_uses", { v0: translationConnection.label, v1: translationConnection.model, v2: priceOf(translationModel) ? t("book_detail.translation_stage_actions.price_suffix", { v0: priceOf(translationModel) }) : "" })
       : "",
   ].join("");
 
@@ -289,11 +290,11 @@ export function TranslationStageActions({
                     {!action.can_retry && reason ? <span>{reason}</span> : <ReprocessCost free={false} />}
                   </div>
                   <div className="book-detail-reprocess-field">
-                    <span className="book-detail-reprocess-field-label">翻译方式</span>
+                    <span className="book-detail-reprocess-field-label">{t("book_detail.translationstageactions.translation_method")}</span>
                     {qualitySelect(true)}
                   </div>
                   <div className="book-detail-reprocess-field">
-                    <span className="book-detail-reprocess-field-label">模型</span>
+                    <span className="book-detail-reprocess-field-label">{t("book_detail.translationstageactions.model")}</span>
                     <RetranslateModelList
                       options={modelOptions}
                       value={translationModel}

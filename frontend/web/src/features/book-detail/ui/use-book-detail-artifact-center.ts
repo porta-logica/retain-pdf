@@ -22,11 +22,12 @@ import {
 import { isActiveJobStatus, jobOutputFilePath, resolveResourceUrl } from "@retainpdf/domain/job";
 import type { BookDetailCaches } from "../domain/book-detail-caches.js";
 import { buildMarkdownBundle } from "../domain/markdown-bundle.js";
+import { t } from "@/platform/i18n/index.js";
 
 /** 下一个产物：先把响应拿到手并确认成功，再问用户保存到哪（见 download 里的说明）。 */
 async function saveArtifact(item: ArtifactCenterItem): Promise<void> {
   const response = await fetchProtected(item.url);
-  if (!response.ok) throw new Error(`下载失败，请稍后重试。(${response.status})`);
+  if (!response.ok) throw new Error(t("book_detail.use_book_detail_artifact_center.download_failed_please_try_again", { v0: response.status }));
   // 文件名以后端响应头为准（统一的「类型前缀_书名_后缀」），「另存为」对话框也预填它。
   const filename = fileNameFromDisposition(
     response.headers.get("content-disposition") || "",
@@ -195,7 +196,7 @@ export function useBookDetailArtifactCenter({
           finishedTokens.add(token);
         } catch (cause) {
           if (cancelled || generation !== generationRef.current) return;
-          setError(`${(cause as Error)?.message || "读取任务产物失败"}`);
+          setError(`${(cause as Error)?.message || t("book_detail.artifact_center.load_failed")}`);
           setManifests((current) => ({ ...current, [jobId]: { items: [] } }));
           finishedTokens.add(token);
         } finally {
@@ -236,7 +237,7 @@ export function useBookDetailArtifactCenter({
       // "打开什么都没有的文档"——Word 导出在打包环境里失败时就是这么表现的。
       await saveArtifact(item);
     } catch (cause) {
-      setError(`${(cause as Error)?.message || "下载失败，请稍后重试。"}`);
+      setError(`${(cause as Error)?.message || t("book_detail.artifact_center.download_failed")}`);
     } finally {
       setDownloadingId("");
     }
@@ -258,7 +259,7 @@ export function useBookDetailArtifactCenter({
       if (target.kind === "aborted") return;
       await saveResponseDownload(new Response(bundle.blob), { target, filename: bundle.filename, onProgress: undefined });
     } catch (cause) {
-      setError(`${(cause as Error)?.message || "下载失败，请稍后重试。"}`);
+      setError(`${(cause as Error)?.message || t("book_detail.artifact_center.download_failed")}`);
     } finally {
       setDownloadingId("");
     }

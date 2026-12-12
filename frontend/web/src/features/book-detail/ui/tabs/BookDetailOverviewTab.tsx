@@ -29,6 +29,7 @@ import {
 } from "lucide-react";
 import { TitleMetaPanel } from "../panels/overview/TitleMetaPanel.jsx";
 import { formatDate as formatLocaleDate } from "@/platform/utils/datetime.js";
+import { t } from "@/platform/i18n/index.js";
 
 type OverviewStatus = {
   label: string;
@@ -118,8 +119,8 @@ export function BookDetailOverviewTab({
   dangerSlot,
   aiSlot = null,
   error = "",
-  ocrStatus = { label: "尚未执行", tone: "muted" },
-  translationStatus = { label: "尚未开始", tone: "muted" },
+  ocrStatus = { label: t("book_detail.bookdetaildialog.not_yet_executed"), tone: "muted" },
+  translationStatus = { label: t("book_detail.document_jobs_model.not_started_yet"), tone: "muted" },
   onOpenProcessing,
   editing,
   titleText,
@@ -143,11 +144,11 @@ export function BookDetailOverviewTab({
     >
       <section
         className="book-detail-overview-card book-detail-overview-info"
-        aria-label="文档信息"
+        aria-label={t("book_detail.bookdetailoverviewtab.document_information")}
         data-book-detail-section="management"
       >
         <div className="book-detail-overview-card-heading">
-          <h3><Info aria-hidden="true" />文档信息</h3>
+          <h3><Info aria-hidden="true" />{t("book_detail.bookdetailoverviewtab.document_information")}</h3>
           {!editing ? (
             <Button
               id="book-detail-edit-btn"
@@ -156,7 +157,7 @@ export function BookDetailOverviewTab({
               className="book-detail-overview-text-btn"
               onClick={onStartEdit}
             >
-              <Pencil aria-hidden="true" />编辑信息
+              <Pencil aria-hidden="true" />{t("book_detail.overview.edit_info")}
             </Button>
           ) : null}
         </div>
@@ -174,16 +175,16 @@ export function BookDetailOverviewTab({
         {error ? <p className="book-detail-overview-error" role="alert">{error}</p> : null}
 
         <dl className="book-detail-overview-facts">
-          <Fact id="pages" icon={FileStack} label="页数">{pageCount ? `${pageCount} 页` : "—"}</Fact>
-          <Fact id="size" icon={HardDrive} label="大小">{sizeText || "—"}</Fact>
-          <Fact id="added" icon={CalendarPlus} label="入库">{dateText || "—"}</Fact>
-          <Fact id="translation" icon={StatusIcon} label="翻译" tone={translationStatus.tone}>
+          <Fact id="pages" icon={FileStack} label={t("book_detail.bookdetailoverviewtab.page_number")}>{pageCount ? t("book_detail.bookdetailoverviewtab.page", { v0: pageCount }) : "—"}</Fact>
+          <Fact id="size" icon={HardDrive} label={t("book_detail.bookdetailoverviewtab.size")}>{sizeText || "—"}</Fact>
+          <Fact id="added" icon={CalendarPlus} label={t("book_detail.bookdetailoverviewtab.receiving")}>{dateText || "—"}</Fact>
+          <Fact id="translation" icon={StatusIcon} label={t("book_detail.job_failure_model.translate")} tone={translationStatus.tone}>
             <button
               id="book-detail-overview-process-btn"
               type="button"
               className={`book-detail-overview-status-link is-${translationStatus.tone}`}
               onClick={onOpenProcessing}
-              title="查看进度"
+              title={t("book_detail.bookdetailoverviewtab.view_progress")}
             >
               <span>{translationStatus.label}</span>
               <ChevronRight aria-hidden="true" />
@@ -193,8 +194,8 @@ export function BookDetailOverviewTab({
           {costSlot}
         </dl>
 
-        <Row icon={FolderHeart} label="合集">{collectionsSlot}</Row>
-        <Row icon={BookOpenCheck} label="阅读状态">{readingSlot}</Row>
+        <Row icon={FolderHeart} label={t("book_detail.bookdetailoverviewtab.collection")}>{collectionsSlot}</Row>
+        <Row icon={BookOpenCheck} label={t("book_detail.readingstatuspanel.reading_status")}>{readingSlot}</Row>
       </section>
 
       {versionsSlot}
@@ -202,10 +203,10 @@ export function BookDetailOverviewTab({
       {aiSlot ? <div className="book-detail-overview-ai" data-book-detail-section="ai">{aiSlot}</div> : null}
 
       {dangerSlot ? (
-        <section className="book-detail-overview-danger" aria-label="危险操作">
+        <section className="book-detail-overview-danger" aria-label={t("book_detail.bookdetailoverviewtab.dangerous_operation")}>
           <div>
-            <h3><TriangleAlert aria-hidden="true" />危险操作</h3>
-            <p>删除这本书会一并删除它的任务和文件，无法恢复。</p>
+            <h3><TriangleAlert aria-hidden="true" />{t("book_detail.bookdetailoverviewtab.dangerous_operation")}</h3>
+            <p>{t("book_detail.bookdetailoverviewtab.deleting_this_book_will_also")}</p>
           </div>
           {dangerSlot}
         </section>

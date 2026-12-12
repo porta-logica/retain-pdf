@@ -7,6 +7,7 @@ import { IconCompare, IconEye } from "./ui.jsx";
 import { BookCardProcessingOverlay } from "@/features/library/index.js";
 import { Check, Copy, Hash, UserRound } from "lucide-react";
 import { useState, type ReactNode } from "react";
+import { t } from "@/platform/i18n/index.js";
 
 type CoverActionsPanelProps = {
   coverUrl: string | null;
@@ -39,7 +40,7 @@ export function CoverActionsPanel({
   pageCount = 0,
   readingStatus = "unread",
   readerAvailable,
-  readerActionLabel = "对照阅读",
+  readerActionLabel = t("book_detail.coveractionspanel.compare_and_read"),
   documentId,
   jobId = "",
   busy,
@@ -48,8 +49,8 @@ export function CoverActionsPanel({
   onReadSource,
   quickDownloadsSlot,
 }: CoverActionsPanelProps) {
-  const compareReading = readerActionLabel === "对照阅读";
-  const authorText = authors.length ? authors.join("、") : "未知作者";
+  const compareReading = readerActionLabel === t("library.card.read_compare") /* the library's label, translated */;
+  const authorText = authors.length ? authors.join("、") : t("book_detail.coveractionspanel.unknown_author");
   const displayJobId = `${jobId || documentId || ""}`.trim();
   const [jobIdCopied, setJobIdCopied] = useState(false);
   const handleCopyJobId = async () => {
@@ -84,29 +85,29 @@ export function CoverActionsPanel({
             <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-paper/80 shadow-sm">
               <IconEye className="h-6 w-6" />
             </span>
-            <span className="text-xs tracking-wide">无封面</span>
+            <span className="text-xs tracking-wide">{t("book_detail.coveractionspanel.no_cover")}</span>
           </div>
         )}
         {processing ? <BookCardProcessingOverlay /> : null}
       </div>
       <div className="book-detail-cover-identity">
         {/* 书名前不放图标：h3 是 -webkit-box 两行截断，图标会被挤成单独一行，孤零零悬在书名上方。 */}
-        <h3 title={title ?? undefined}>{title || "未命名文档"}</h3>
+        <h3 title={title ?? undefined}>{title || t("book_detail.coveractionspanel.untitled_document")}</h3>
         <p title={`${authorText}${year ? ` · ${year}` : ""}`}>
           <UserRound aria-hidden="true" />
           <span>{authorText}{year ? ` · ${year}` : ""}</span>
         </p>
-        <p title={displayJobId ? `任务 ID：${displayJobId}` : "任务 ID 读取中"}>
+        <p title={displayJobId ? t("book_detail.coveractionspanel.job_id", { v0: displayJobId }) : t("book_detail.coveractionspanel.job_id_is_being_read")}>
           <Hash aria-hidden="true" />
-          <span>{displayJobId || "任务 ID 读取中"}</span>
+          <span>{displayJobId || t("book_detail.coveractionspanel.job_id_is_being_read")}</span>
           {displayJobId ? (
             <button
               id="book-detail-job-id-copy"
               type="button"
               className="ml-auto inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               onClick={() => void handleCopyJobId()}
-              title={jobIdCopied ? "已复制" : "复制任务 ID"}
-              aria-label={jobIdCopied ? "已复制" : "复制任务 ID"}
+              title={jobIdCopied ? t("book_detail.coveractionspanel.copied") : t("book_detail.coveractionspanel.copy_the_job_id")}
+              aria-label={jobIdCopied ? t("book_detail.coveractionspanel.copied") : t("book_detail.coveractionspanel.copy_the_job_id")}
             >
               {jobIdCopied
                 ? <Check aria-hidden="true" className="h-3 w-3" />
@@ -138,7 +139,7 @@ export function CoverActionsPanel({
           onClick={onReadSource}
         >
           <IconEye />
-          查看原版
+          {t("book_detail.coveractionspanel.view_the_original_version")}
         </Button>
       </div>
       {quickDownloadsSlot}

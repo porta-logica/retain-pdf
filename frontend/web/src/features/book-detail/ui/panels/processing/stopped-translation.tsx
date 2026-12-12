@@ -11,6 +11,7 @@ import { LoaderCircle, Play, RotateCcw } from "lucide-react";
 
 import { describeResume } from "../../../domain/job-resume-model.js";
 import type { BookDetailResumeState } from "../../use-book-detail-resume.js";
+import { t } from "@/platform/i18n/index.js";
 
 /** 主动作：翻译任务是「从断点继续」，单独的 OCR 任务是「重新 OCR」。 */
 export type JobFailurePrimaryAction = {
@@ -22,7 +23,7 @@ export type JobFailurePrimaryAction = {
   hint?: string;
 };
 
-const RESTART_HINT = "会重新执行 OCR、翻译和排版，费用重新计算。";
+const RESTART_HINT = t("book_detail.stopped_translation.the_process_will_be_re");
 
 export function stoppedTranslationAction({
   resume,
@@ -36,7 +37,7 @@ export function stoppedTranslationAction({
   if (!resume) return { primary: null, notice: "" };
   if (resume.loading) {
     return {
-      primary: { label: "从断点继续", onClick: () => {}, pending: true, pendingLabel: "正在确认能否续跑…" },
+      primary: { label: t("book_detail.job_resume_model.resume_from_breakpoint"), onClick: () => {}, pending: true, pendingLabel: t("book_detail.stopped_translation.confirming_whether_the_series_can") },
       notice: "",
     };
   }
@@ -48,7 +49,7 @@ export function stoppedTranslationAction({
         hint: described.hint,
         onClick: resume.resume,
         pending: resume.pending,
-        pendingLabel: "提交中…",
+        pendingLabel: t("book_detail.processingheadtools.submitting"),
       },
       notice: "",
     };
@@ -58,18 +59,18 @@ export function stoppedTranslationAction({
   if (noOcr && onRestart) {
     return {
       primary: {
-        label: "从 OCR 重新开始",
+        label: t("book_detail.stopped_translation.starting_over_with_ocr"),
         hint: `${described.unavailableReason}${RESTART_HINT}`,
         onClick: onRestart,
         pending: restarting,
-        pendingLabel: "提交中…",
+        pendingLabel: t("book_detail.processingheadtools.submitting"),
       },
       notice: "",
     };
   }
   return {
     primary: null,
-    notice: described.unavailableReason || "读不到续跑计划。可以点流水线各站上的按钮选择要重做的步骤。",
+    notice: described.unavailableReason || t("book_detail.stopped_translation.cannot_read_the_resume_plan"),
   };
 }
 
@@ -95,7 +96,7 @@ export function PrimaryActionButton({
       onClick={() => void action.onClick()}
     >
       {action.pending ? <LoaderCircle className="animate-spin" aria-hidden="true" /> : <Icon aria-hidden="true" />}
-      {action.pending ? action.pendingLabel || "提交中…" : action.label}
+      {action.pending ? action.pendingLabel || t("book_detail.processingheadtools.submitting") : action.label}
     </Button>
   );
 }

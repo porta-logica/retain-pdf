@@ -12,6 +12,7 @@ import type {
 import { GROUP_META, groupFor, isDebugArtifact, kindFor, labelFor, previewable } from "./artifact-classification.js";
 import { artifactKey, jobAttempt, numberOrNull, text, workflowOf } from "./artifact-values.js";
 import { DOWNLOAD_KIND_BY_ARTIFACT_KEY, downloadFileName } from "./download-names.js";
+import { t } from "@/platform/i18n/index.js";
 
 function buildJob(job: DocumentJobSummary): ArtifactCenterJob | null {
   const jobId = text(job.job_id);
@@ -35,8 +36,8 @@ function sourceItem(input: BuildArtifactCenterInput): ArtifactCenterItem | null 
   return {
     id: `source:${input.documentId}`,
     group: "source",
-    label: "原始 PDF",
-    filename: text(input.title) ? downloadFileName(text(input.title), "source") : text(source?.filename) || "原始 PDF",
+    label: t("book_detail.artifact_center_sections.original_pdf"),
+    filename: text(input.title) ? downloadFileName(text(input.title), "source") : text(source?.filename) || t("book_detail.artifact_center_sections.original_pdf"),
     kind: "PDF",
     url,
     sizeBytes: numberOrNull(source?.sizeBytes),
@@ -106,7 +107,7 @@ export function buildArtifactCenterSections(input: BuildArtifactCenterInput): Ar
     items.push({
       id: `agent:${operationId}:${text(operation.candidate?.version_id) || status}`,
       group: "agent",
-      label: status === "committed" ? "已应用版本" : "候选 PDF",
+      label: status === "committed" ? t("book_detail.artifact_center_sections.applied_version") : t("book_detail.artifact_center_sections.candidate_pdf"),
       filename: `${text(operation.candidate?.version_id) || operationId}.pdf`,
       kind: "PDF",
       url,

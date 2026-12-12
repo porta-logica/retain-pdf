@@ -4,6 +4,7 @@
 
 import { Button } from "@retainpdf/ui";
 import { Check, Plus } from "lucide-react";
+import { t } from "@/platform/i18n/index.js";
 
 type CollectionsPanelProps = {
   collections: Array<{ collection_id: string; name: string; member: boolean }>;
@@ -14,7 +15,7 @@ type CollectionsPanelProps = {
 
 export function CollectionsPanel({ collections, collectionsBusy, onToggle }: CollectionsPanelProps) {
   if (!collections?.length) {
-    return <span className="book-detail-collections-empty">还没有合集</span>;
+    return <span className="book-detail-collections-empty">{t("book_detail.collectionspanel.there_is_no_collection_yet")}</span>;
   }
 
   return (

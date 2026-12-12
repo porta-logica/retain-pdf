@@ -4,13 +4,14 @@
 import type { DocumentJobSummary } from "@/platform/contracts/library-payloads.js";
 import type { ArtifactCenterGroupId, ArtifactManifestItem } from "./artifact-center-types.js";
 import { artifactKey, text, workflowOf } from "./artifact-values.js";
+import { t } from "@/platform/i18n/index.js";
 
 export const GROUP_META: Record<ArtifactCenterGroupId, { label: string; description: string }> = {
-  source: { label: "原始文件", description: "入库时保存的 PDF" },
-  ocr: { label: "OCR 与结构化", description: "识别正文、Markdown、表格与结构化数据" },
-  translation: { label: "翻译与阅读", description: "译文、对照文件与任务包" },
-  diagnostics: { label: "诊断与报告", description: "后端实际生成的处理报告" },
-  agent: { label: "Agent 版本", description: "候选文件与已应用版本" },
+  source: { label: t("book_detail.artifact_classification.original_file"), description: t("book_detail.artifact_classification.the_pdf_file_saved_during") },
+  ocr: { label: t("book_detail.artifact_classification.ocr_and_structured_data"), description: t("book_detail.artifact_classification.identify_the_main_text_markdown") },
+  translation: { label: t("book_detail.artifact_classification.translation_and_reading"), description: t("book_detail.artifact_classification.translation_comparison_files_and_job") },
+  diagnostics: { label: t("book_detail.artifact_classification.diagnosis_and_report"), description: t("book_detail.artifact_classification.the_actual_processing_report_generated") },
+  agent: { label: t("book_detail.artifact_classification.agent_version"), description: t("book_detail.artifact_classification.candidate_files_and_applied_versions") },
 };
 
 export function isDiagnosticArtifact(item: ArtifactManifestItem): boolean {
@@ -40,28 +41,28 @@ export function groupFor(job: DocumentJobSummary, item: ArtifactManifestItem): A
 
 export function labelFor(item: ArtifactManifestItem): string {
   const key = `${artifactKey(item)} ${text(item.file_name || item.filename).toLowerCase()}`;
-  if (/layout.docx|\.docx$/.test(key)) return "Word 排版稿";
-  if (/side.by.side|comparison|bilingual/.test(key)) return "对照 PDF";
-  if (/translated.pdf|output.pdf|result.pdf|^pdf$/.test(key)) return "译文 PDF";
+  if (/layout.docx|\.docx$/.test(key)) return t("book_detail.artifact_classification.word_layout_draft");
+  if (/side.by.side|comparison|bilingual/.test(key)) return t("book_detail.artifact_classification.compare_with_pdf");
+  if (/translated.pdf|output.pdf|result.pdf|^pdf$/.test(key)) return t("book_detail.artifact_classification.translation_pdf");
   // 识别报告的文件名是 document.v1.report.json，必须先于「结构化文档」判断，否则会被 document.v1 吃掉。
-  if (/normalization.report|document\.v1\.report/.test(key)) return "识别报告";
-  if (/normalized.document|document\.v1/.test(key)) return "结构化文档";
+  if (/normalization.report|document\.v1\.report/.test(key)) return t("book_detail.artifact_classification.identification_report");
+  if (/normalized.document|document\.v1/.test(key)) return t("book_detail.artifact_classification.structured_documents");
   // OCR 服务商的原始返回（/files 里叫 ocr-provider/result.json、raw.zip），要先于「任务包」判断，否则 zip 会被当成完整任务包。
-  if (/provider.result|provider.bundle|ocr-provider\//.test(key)) return "识别原始数据";
-  if (/markdown.*bundle|bundle.*markdown/.test(key)) return "Markdown 任务包";
-  if (/bundle|archive|zip/.test(key)) return "完整任务包";
-  if (/translation.manifest/.test(key)) return "翻译清单";
-  if (/layout\.json/.test(key)) return "版式数据";
-  if (/events\.json/.test(key)) return "事件记录";
-  if (/paddle_result|paddle_raw|mineru_result|mineru_raw/.test(key)) return "识别原始数据";
-  if (/request.journal/.test(key)) return "翻译请求记录";
-  if (/translation.checkpoint/.test(key)) return "翻译断点";
-  if (/render.config/.test(key)) return "渲染配置";
+  if (/provider.result|provider.bundle|ocr-provider\//.test(key)) return t("book_detail.artifact_classification.identify_the_raw_data");
+  if (/markdown.*bundle|bundle.*markdown/.test(key)) return t("book_detail.artifact_classification.markdown_job_package");
+  if (/bundle|archive|zip/.test(key)) return t("book_detail.artifact_classification.complete_job_package");
+  if (/translation.manifest/.test(key)) return t("book_detail.artifact_classification.translation_list");
+  if (/layout\.json/.test(key)) return t("book_detail.artifact_classification.layout_data");
+  if (/events\.json/.test(key)) return t("book_detail.artifact_classification.event_log");
+  if (/paddle_result|paddle_raw|mineru_result|mineru_raw/.test(key)) return t("book_detail.artifact_classification.identify_the_raw_data");
+  if (/request.journal/.test(key)) return t("book_detail.artifact_classification.translation_request_records");
+  if (/translation.checkpoint/.test(key)) return t("book_detail.artifact_classification.translation_breakpoint");
+  if (/render.config/.test(key)) return t("book_detail.artifact_classification.rendering_configuration");
   if (/markdown/.test(key)) return "Markdown";
-  if (/diagnostic/.test(key)) return "诊断报告";
-  if (/report/.test(key)) return "处理报告";
-  if (/summary/.test(key)) return "处理摘要";
-  return text(item.file_name || item.filename) || text(item.artifact_key) || "任务产物";
+  if (/diagnostic/.test(key)) return t("book_detail.artifact_classification.diagnosis_report");
+  if (/report/.test(key)) return t("book_detail.artifact_classification.processing_report");
+  if (/summary/.test(key)) return t("book_detail.artifact_classification.processing_summary");
+  return text(item.file_name || item.filename) || text(item.artifact_key) || t("book_detail.artifact_classification.job_artifacts");
 }
 
 export function kindFor(item: ArtifactManifestItem): string {

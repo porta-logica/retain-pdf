@@ -23,7 +23,8 @@ test("书籍详情的页签：id、order 不重复，独立页签和别的功能
   const { qualityBookDetailTab, termsBookDetailTab } = await import("../../src/features/book-detail/ui/tabs/standalone-tabs.jsx");
   const { EXTRA_BOOK_DETAIL_TABS } = await import("../../src/app/home/shell/book-detail-tabs.js");
   const dialog = code("../../src/features/book-detail/ui/BookDetailDialog.tsx");
-  const inline = [...dialog.matchAll(/id: "([a-z-]+)", label: "[^"]+", title: "[^"]+", Icon: \w+, order: (\d+)/g)]
+  // Fork (porta-logica/retain-pdf): labels and titles may also be catalog lookups, t("…").
+  const inline = [...dialog.matchAll(/id: "([a-z-]+)", label: (?:"[^"]+"|t\("[^"]+"\)), title: (?:"[^"]+"|t\("[^"]+"\)), Icon: \w+, order: (\d+)/g)]
     .map((m) => ({ id: m[1], order: Number(m[2]) }));
   assert.deepEqual(inline.map((t) => t.id), ["overview", "processing", "artifacts", "history"], "BookDetailDialog 里就地拼的页签变了，同步改这条测试");
   const all = [...inline, qualityBookDetailTab, termsBookDetailTab, ...EXTRA_BOOK_DETAIL_TABS];

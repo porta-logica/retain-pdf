@@ -20,6 +20,7 @@ import {
   DialogShell,
   DialogTitle,
 } from "@retainpdf/ui";
+import { t } from "@/platform/i18n/index.js";
 
 type BookDetailShellProps = {
   open: boolean;
@@ -38,7 +39,7 @@ export function BookDetailShell({
   open,
   onOpenChange,
   onCloseAutoFocus,
-  title = "书籍详情",
+  title = t("book_detail.bookdetailshell.book_details"),
   left,
   right,
   contentClassName = "",

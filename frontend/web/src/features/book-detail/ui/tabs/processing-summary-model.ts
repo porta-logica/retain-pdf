@@ -14,6 +14,7 @@ import type {
   BookDetailTranslationPanelProps,
   ProgressSource,
 } from "./processing-tab-types.js";
+import { t } from "@/platform/i18n/index.js";
 
 export function progressOf(source: ProgressSource): { current?: number; total?: number; percent: number | null; unit: string } {
   const progress = source?.stage_snapshot?.progress || source?.progress || {};
@@ -31,18 +32,18 @@ export function processingHeadOf(
   { ocrTone, keptOriginBlocks, translationStatus }: { ocrTone: string; keptOriginBlocks: number; translationStatus: string },
 ): { headline: string; tone: ProcessingHeaderTone } {
   // OCR 和翻译并行（翻译跟着 OCR 一片片翻）：两件事同时在做。
-  if (ocr && isDocumentJobActive(ocr.job) && translation?.isActive) return { headline: "识别和翻译中", tone: "active" };
+  if (ocr && isDocumentJobActive(ocr.job) && translation?.isActive) return { headline: t("book_detail.processing_summary_model.identifying_and_translating_now"), tone: "active" };
   if (ocr && isDocumentJobActive(ocr.job)) {
-    return { headline: documentJobPresentation(ocr.job, "OCR 识别中").tone === "active" ? "OCR 识别中" : "OCR 排队中", tone: "active" };
+    return { headline: documentJobPresentation(ocr.job, t("book_detail.processing_summary_model.in_ocr_optical_character_recognition")).tone === "active" ? t("book_detail.processing_summary_model.in_ocr_optical_character_recognition") : t("book_detail.processing_summary_model.ocr_processing_in_progress"), tone: "active" };
   }
-  if (translation?.isActive) return { headline: "翻译中", tone: "active" };
-  if (translation?.busy === "translate") return { headline: "提交中…", tone: "active" };
-  if (translationStatus === "failed") return { headline: "翻译失败", tone: "failed" };
-  if (translationStatus === "canceled" || translationStatus === "cancelled") return { headline: "已停止", tone: "stopped" };
+  if (translation?.isActive) return { headline: t("book_detail.translation_versions_model.translating"), tone: "active" };
+  if (translation?.busy === "translate") return { headline: t("book_detail.processingheadtools.submitting"), tone: "active" };
+  if (translationStatus === "failed") return { headline: t("book_detail.quality_list_loader.translation_failed"), tone: "failed" };
+  if (translationStatus === "canceled" || translationStatus === "cancelled") return { headline: t("book_detail.processing_summary_model.stopped"), tone: "stopped" };
   const tone = `${translation?.status?.tone || ""}`;
-  if (ocrTone === "failed" && tone !== "done") return { headline: "OCR 失败", tone: "failed" };
-  if (tone === "done") return { headline: `${translation?.status?.label || "已完成"}`, tone: keptOriginBlocks > 0 ? "warn" : "done" };
-  return { headline: `${translation?.status?.label || "未翻译"}`, tone: "idle" };
+  if (ocrTone === "failed" && tone !== "done") return { headline: t("book_detail.processing_summary_model.ocr_failed"), tone: "failed" };
+  if (tone === "done") return { headline: `${translation?.status?.label || t("book_detail.processing_summary.completed")}`, tone: keptOriginBlocks > 0 ? "warn" : "done" };
+  return { headline: `${translation?.status?.label || t("book_detail.processing_summary.not_translated")}`, tone: "idle" };
 }
 
 /** 在跑的任务的「第几批 / 共几批」，状态行小字用；没有真实数字就是 null。 */
@@ -71,9 +72,9 @@ export function liveStageKey(item: ProgressSource): "ocr" | "translate" | "rende
 }
 
 const WAIT_REASONS: Readonly<Record<string, string>> = Object.freeze({
-  rate_limited: "服务商限流",
-  overloaded: "服务商繁忙",
-  unavailable: "服务商暂不可用",
+  rate_limited: t("book_detail.processing_summary_model.provider_rate_limiting"),
+  overloaded: t("book_detail.processing_summary_model.the_provider_is_busy"),
+  unavailable: t("book_detail.processing_summary_model.provider_is_currently_unavailable"),
 });
 
 /**
@@ -84,11 +85,11 @@ export function upstreamWaitNoticeOf(ocr: BookDetailOcrPanelProps, translation: 
   const source: ProgressSource = ocr && isDocumentJobActive(ocr.job) ? ocr.job : translation?.isActive ? translation.item : null;
   const wait = source?.stage_snapshot?.upstream_wait;
   if (!wait) return "";
-  const what = WAIT_REASONS[`${wait.reason || ""}`] || "服务商限流";
+  const what = WAIT_REASONS[`${wait.reason || ""}`] || t("book_detail.processing_summary_model.provider_rate_limiting");
   const name = providerLabel(`${wait.provider || ""}`.trim());
   const until = Date.parse(`${wait.until || ""}`);
   const seconds = Number.isFinite(until) ? Math.ceil((until - now) / 1000) : NaN;
-  const left = seconds > 0 ? `约 ${seconds} 秒后重试` : "";
+  const left = seconds > 0 ? t("book_detail.processing_summary_model.retry_in_approximately_seconds", { v0: seconds }) : "";
   const detail = [name, left].filter(Boolean).join("，");
-  return detail ? `${what}，等待中（${detail}）` : `${what}，等待中`;
+  return detail ? t("book_detail.processing_summary_model.waiting_2", { v0: what, v1: detail }) : t("book_detail.processing_summary_model.waiting", { v0: what });
 }

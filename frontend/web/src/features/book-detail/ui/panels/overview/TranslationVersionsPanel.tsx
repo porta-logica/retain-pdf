@@ -16,6 +16,7 @@ import {
   versionOptions,
 } from "../../../domain/translation-versions-model.js";
 import { useTranslationVersions, type TranslationVersionsApi } from "../../use-translation-versions.js";
+import { t } from "@/platform/i18n/index.js";
 
 export type TranslationVersionsPanelProps = {
   view: TranslationVersionsView | null;
@@ -39,15 +40,15 @@ export function TranslationVersionsPanel({ view, busy = false, error = "", onSel
   };
 
   return (
-    <section className="book-detail-overview-card book-detail-versions" aria-label="译文版本" data-book-detail-section="versions">
+    <section className="book-detail-overview-card book-detail-versions" aria-label={t("book_detail.translationversionspanel.translation_version")} data-book-detail-section="versions">
       <div className="book-detail-overview-card-heading">
-        <h3><Layers aria-hidden="true" />译文版本</h3>
-        <span className="book-detail-versions-sub">{view.versions.filter((v) => !v.hidden).length} 份</span>
+        <h3><Layers aria-hidden="true" />{t("book_detail.translationversionspanel.translation_version")}</h3>
+        <span className="book-detail-versions-sub">{t("book_detail.versions.count", { v0: view.versions.filter((v) => !v.hidden).length })}</span>
       </div>
       <Select
         id="book-detail-translation-version"
         size="sm"
-        aria-label="阅读用哪一份译文"
+        aria-label={t("book_detail.translationversionspanel.which_translation_should_you_read")}
         className="book-detail-versions-select"
         value={current}
         disabled={busy}
@@ -61,22 +62,22 @@ export function TranslationVersionsPanel({ view, busy = false, error = "", onSel
         {current === AUTO_VERSION ? <Wand2 aria-hidden="true" /> : <Pin aria-hidden="true" />}
         <span>
           {current === AUTO_VERSION
-            ? "每页用最新翻好的译文，新译文翻完自动换上。"
-            : "阅读固定用这一份；只翻了几页的版本，其余页用它的来源版本。之后再翻出新译文只提示，不自动换。"}
+            ? t("book_detail.translationversionspanel.each_page_displays_the_most")
+            : t("book_detail.translationversionspanel.use_this_version_for_the")}
         </span>
       </p>
       {newer ? (
         <p className="book-detail-versions-newer" role="status" data-versions-newer="true">
-          <span className="book-detail-versions-newer-text"><Sparkles aria-hidden="true" />有新版本：{newer.name}</span>
+          <span className="book-detail-versions-newer-text"><Sparkles aria-hidden="true" />{t("book_detail.versions.newer", { v0: newer.name })}</span>
           <Button variant="secondary" size="sm" disabled={busy} onClick={() => { void onSelect(null); }}>
-            换到最新<ArrowUpRight aria-hidden="true" />
+            {t("book_detail.versions.switch_to_newest")}<ArrowUpRight aria-hidden="true" />
           </Button>
         </p>
       ) : null}
       {error ? <p className="book-detail-versions-error" role="alert">{error}</p> : null}
 
       <details className="book-detail-versions-manage">
-        <summary><Settings2 aria-hidden="true" />改名、隐藏</summary>
+        <summary><Settings2 aria-hidden="true" />{t("book_detail.translationversionspanel.renaming_hiding")}</summary>
         <ol className="book-detail-versions-list">
           {[...view.versions].reverse().map((version) => {
             const isEditing = editing?.id === version.version_id;
@@ -89,21 +90,21 @@ export function TranslationVersionsPanel({ view, busy = false, error = "", onSel
                   >
                     <Input
                       size="sm"
-                      aria-label="版本名"
-                      placeholder="留空用自动生成的名字"
+                      aria-label={t("book_detail.translationversionspanel.version_name")}
+                      placeholder={t("book_detail.translationversionspanel.leave_this_field_blank_it")}
                       maxLength={VERSION_LABEL_MAX}
                       value={editing.draft}
                       autoFocus
                       onChange={(event) => setEditing({ id: version.version_id, draft: event.target.value })}
                     />
-                    <Button type="submit" size="sm" disabled={busy}>保存</Button>
-                    <Button type="button" variant="ghost" size="sm" onClick={() => setEditing(null)}>取消</Button>
+                    <Button type="submit" size="sm" disabled={busy}>{t("book_detail.savetermsglossarydialog.save")}</Button>
+                    <Button type="button" variant="ghost" size="sm" onClick={() => setEditing(null)}>{t("book_detail.savetermsglossarydialog.cancel")}</Button>
                   </form>
                 ) : (
                   <>
                     <span className="book-detail-versions-name">
                       {versionLabel(version)}
-                      {version.hidden ? <em>（已隐藏）</em> : null}
+                      {version.hidden ? <em>{t("book_detail.translationversionspanel.hidden")}</em> : null}
                     </span>
                     <span className="book-detail-versions-actions">
                       <Button
@@ -112,14 +113,14 @@ export function TranslationVersionsPanel({ view, busy = false, error = "", onSel
                         disabled={busy}
                         data-version-action="rename"
                         onClick={() => setEditing({ id: version.version_id, draft: version.label })}
-                      ><Pencil aria-hidden="true" />改名</Button>
+                      ><Pencil aria-hidden="true" />{t("book_detail.translationversionspanel.rename")}</Button>
                       <Button
                         variant="ghost"
                         size="sm"
                         disabled={busy}
                         data-version-action={version.hidden ? "unhide" : "hide"}
                         onClick={() => { void onSetHidden(version.version_id, !version.hidden); }}
-                      >{version.hidden ? <Eye aria-hidden="true" /> : <EyeOff aria-hidden="true" />}{version.hidden ? "恢复" : "隐藏"}</Button>
+                      >{version.hidden ? <Eye aria-hidden="true" /> : <EyeOff aria-hidden="true" />}{version.hidden ? t("book_detail.translationversionspanel.resume") : t("book_detail.translationversionspanel.hide")}</Button>
                     </span>
                   </>
                 )}
@@ -127,7 +128,7 @@ export function TranslationVersionsPanel({ view, busy = false, error = "", onSel
             );
           })}
         </ol>
-        <p className="book-detail-versions-hint">版本不能删，只能隐藏；隐藏的是正在用的那份时，阅读回到「自动」。</p>
+        <p className="book-detail-versions-hint">{t("book_detail.translationversionspanel.the_version_cannot_be_deleted")}</p>
       </details>
     </section>
   );

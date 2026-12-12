@@ -28,6 +28,7 @@ import {
   type ArtifactCenterItem,
   type ArtifactCenterSection,
 } from "../../../domain/artifact-center-model.js";
+import { t } from "@/platform/i18n/index.js";
 
 const SECTION_ICONS = {
   source: FileText,
@@ -50,7 +51,7 @@ function iconForKind(kind: string) {
 
 /** 尝试次数只在大于 1 时才有信息量（「第 1 次尝试」等于没说）。 */
 function attemptText(attempt: number | null | undefined): string {
-  return attempt != null && attempt > 1 ? `第 ${attempt} 次尝试` : "";
+  return attempt != null && attempt > 1 ? t("book_detail.artifactcenterview.attempt", { v0: attempt }) : "";
 }
 
 function metaParts(item: ArtifactCenterItem, withAttempt: boolean): string[] {
@@ -65,11 +66,11 @@ function jobMeta(section: ArtifactCenterSection): string {
   const job = section.jobs[0];
   if (!job) return "";
   const status = job.status === "succeeded"
-    ? "已完成"
+    ? t("book_detail.processingpipelinerail.completed")
     : job.status === "failed"
-      ? "失败"
+      ? t("book_detail.translation_coverage.failure")
       : job.status === "canceled" || job.status === "cancelled"
-        ? "已取消"
+        ? t("book_detail.translation_coverage.cancelled")
         : job.status;
   return [
     status,
@@ -108,7 +109,7 @@ function ArtifactRow({
           <span>{item.kind}</span>
         </div>
         <p title={item.filename}>
-          {detail.join(" · ") || "可下载"}
+          {detail.join(" · ") || t("book_detail.artifactcenterview.downloadable")}
         </p>
       </div>
       <div className="book-detail-artifact-actions">
@@ -119,17 +120,17 @@ function ArtifactRow({
             onClick={() => onPreview(item)}
           >
             <ExternalLink aria-hidden="true" />
-            <small>查看</small>
+            <small>{t("book_detail.artifactcenterview.view")}</small>
           </Button>
         ) : null}
         <Button
           variant="secondary" size="sm" className="book-detail-artifact-action"
           disabled={downloading}
-          aria-label={`下载${item.label}`}
+          aria-label={t("book_detail.artifactquickdownloads.download", { v0: item.label })}
           onClick={() => onDownload(item)}
         >
           <Download aria-hidden="true" />
-          <small>{downloading ? "下载中" : "下载"}</small>
+          <small>{downloading ? t("book_detail.artifactcenterview.downloading") : t("book_detail.artifactcenterview.download")}</small>
         </Button>
       </div>
     </li>
@@ -184,7 +185,7 @@ export function ArtifactCenterView({
                   onClick={() => onOpenJob(previewJob.jobId)}
                 >
                   <ExternalLink aria-hidden="true" />
-                  <small>查看</small>
+                  <small>{t("book_detail.artifactcenterview.view")}</small>
                 </Button>
               ) : null}
             </header>
@@ -203,10 +204,10 @@ export function ArtifactCenterView({
             ) : (
               <p className="book-detail-artifact-empty">
                 {section.mergedIntoTranslation
-                  ? "OCR 产出的 Markdown、结构化文档等和下方「翻译与阅读」里的是同一批，已合并显示在那里。"
+                  ? t("book_detail.artifactcenterview.the_markdown_and_structured_documents")
                   : layout.debug.length
-                    ? "这次任务没有可直接使用的文件，排查用的文件在下方「调试文件」里。"
-                    : "任务已记录，当前没有后端可下载产物。"}
+                    ? t("book_detail.artifactcenterview.this_job_does_not_have")
+                    : t("book_detail.artifactcenterview.the_job_has_been_recorded")}
               </p>
             )}
           </section>
@@ -217,8 +218,8 @@ export function ArtifactCenterView({
           <summary>
             <ChevronRight className="book-detail-artifact-debug-chevron" aria-hidden="true" />
             <Bug aria-hidden="true" />
-            <span>调试文件</span>
-            <small>{layout.debug.length} 个 · 事件日志、请求记录、OCR 原始数据和旧任务的文件，排查问题时才用得上</small>
+            <span>{t("book_detail.artifactcenterview.debugging_files")}</span>
+            <small>{t("book_detail.artifact_center.debug_files", { v0: layout.debug.length })}</small>
           </summary>
           <ul className="book-detail-artifact-items">
             {layout.debug.map(({ item, sectionLabel, superseded, duplicate }) => (
@@ -228,14 +229,14 @@ export function ArtifactCenterView({
                 downloading={downloadingId === item.id}
                 onPreview={preview}
                 onDownload={onDownload}
-                context={superseded ? `${sectionLabel} · 旧版本` : duplicate ? `${sectionLabel} · 与「翻译与阅读」重复` : sectionLabel}
+                context={superseded ? t("book_detail.artifactcenterview.older_version", { v0: sectionLabel }) : duplicate ? t("book_detail.artifactcenterview.duplicates_the_content_of_translation", { v0: sectionLabel }) : sectionLabel}
                 withAttempt
               />
             ))}
           </ul>
         </details>
       ) : null}
-      {loading ? <p className="text-[10px] text-muted-foreground" role="status">正在读取任务产物…</p> : null}
+      {loading ? <p className="text-[10px] text-muted-foreground" role="status">{t("book_detail.artifactcenterview.reading_job_artifact")}</p> : null}
       {error ? <p className="text-[10px] text-destructive" role="alert">{error}</p> : null}
     </div>
   );

@@ -1,3 +1,4 @@
+import { t } from "@/platform/i18n/index.js";
 // 失败 / 取消后的「从断点继续」：把后端续跑计划（GET /jobs/:id/resume-plan）翻成按钮上的话。
 //
 // 以前失败卡片上的「重试」接的是「翻译整本」：新建任务、从 OCR 起全部重跑。渲染失败点一下，
@@ -29,10 +30,10 @@ export type ResumeDescription = {
 
 const STAGE_LABEL: Record<string, string> = {
   ocr: "OCR",
-  translate: "翻译",
-  translation: "翻译",
-  render: "渲染",
-  rendering: "渲染",
+  translate: t("book_detail.job_failure_model.translate"),
+  translation: t("book_detail.job_failure_model.translate"),
+  render: t("book_detail.job_failure_model.rendering"),
+  rendering: t("book_detail.job_failure_model.rendering"),
 };
 
 function text(value: unknown): string {
@@ -46,18 +47,18 @@ export function resumeStageLabel(stage: unknown): string {
 function unavailableReasonOf(plan: JobResumePlan): string {
   const reason = text(plan.reason);
   if (!text(plan.from_stage)) {
-    return "OCR 没有完成，没有可以接着用的结果，只能从 OCR 重新开始。";
+    return t("book_detail.job_resume_model.the_ocr_process_was_not");
   }
   if (/rust model|execution_connection/i.test(reason)) {
-    return "这次翻译用的模型连接不支持断点续跑，只能重新翻译。";
+    return t("book_detail.job_resume_model.this_translation_model_does_not");
   }
   if (/recovery is blocked|retry polic/i.test(reason)) {
-    return "上次有翻译请求发出后没收到结果，接着跑可能重复计费。要继续请在「重新处理」里确认后重新翻译。";
+    return t("book_detail.job_resume_model.if_you_submitted_a_translation");
   }
   if (/queued or running/i.test(reason)) {
-    return "任务还在运行，先取消才能重新处理。";
+    return t("book_detail.job_resume_model.the_job_is_still_running");
   }
-  return reason ? `暂时不能从断点继续（${reason}）。` : "暂时不能从断点继续。";
+  return reason ? t("book_detail.job_resume_model.currently_it_is_not_possible_2", { v0: reason }) : t("book_detail.job_resume_model.currently_it_is_not_possible");
 }
 
 export function describeResume(plan: JobResumePlan | null | undefined): ResumeDescription {
@@ -72,26 +73,26 @@ export function describeResume(plan: JobResumePlan | null | undefined): ResumeDe
   if (stage === "render") {
     return {
       available: true,
-      label: "从渲染继续",
-      hint: "沿用已有译文，只重新排版。不调用模型，不产生费用。",
+      label: t("book_detail.job_resume_model.from_rendering_continue"),
+      hint: t("book_detail.job_resume_model.use_the_existing_translation_only"),
       unavailableReason: "",
     };
   }
   if (stage === "translate" || stage === "translation") {
     return {
       available: true,
-      label: "从翻译继续",
+      label: t("book_detail.job_resume_model.please_continue_with_the_translation"),
       hint: reuses.has("translation_checkpoint_json")
-        ? "沿用 OCR 和已经翻好的部分，接着翻译剩下的，再排版。剩下的部分会产生翻译费用。"
-        : "沿用 OCR，重新翻译再排版。会产生翻译费用。",
+        ? t("book_detail.job_resume_model.we_will_reuse_the_ocr")
+        : t("book_detail.job_resume_model.using_ocr_the_text_will"),
       unavailableReason: "",
     };
   }
   const label = resumeStageLabel(stage);
   return {
     available: true,
-    label: label ? `从${label}继续` : "从断点继续",
-    hint: "沿用已经完成的部分，从中断的地方接着处理。",
+    label: label ? t("book_detail.job_resume_model.continue_from", { v0: label }) : t("book_detail.job_resume_model.resume_from_breakpoint"),
+    hint: t("book_detail.job_resume_model.continue_from_where_you_left"),
     unavailableReason: "",
   };
 }
