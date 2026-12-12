@@ -1,5 +1,6 @@
 import { isJobTerminal } from "./core.js";
 import { clampPositiveMs, parseIsoTime, } from "./durations.js";
+import { dt } from "../i18n.js";
 export function summarizeStageName(stage, detail) {
     const detailText = `${detail || ""}`.trim();
     if (detailText) {
@@ -9,7 +10,7 @@ export function summarizeStageName(stage, detail) {
     if (normalizedStage.includes("upload")
         || normalizedStage.includes("submit")
         || normalizedStage.includes("queued")) {
-        return "上传 PDF";
+        return dt("domain.history.upload", "上传 PDF");
     }
     if (normalizedStage.includes("ocr_processing")
         || normalizedStage.includes("ocr")
@@ -18,39 +19,39 @@ export function summarizeStageName(stage, detail) {
         || normalizedStage.includes("parsing")
         || normalizedStage.includes("normalization")
         || normalizedStage.includes("normaliz")) {
-        return "云端 OCR / 标准化";
+        return dt("domain.history.ocr", "云端 OCR / 标准化");
     }
     if (normalizedStage.includes("translation_prepare")
         || normalizedStage.includes("continuation_review")
         || normalizedStage.includes("page_policies")
         || normalizedStage.includes("garbled")
         || normalizedStage.includes("translat")) {
-        return "翻译准备 / 跨栏跨页判断";
+        return dt("domain.history.translate_prep", "翻译准备 / 跨栏跨页判断");
     }
     if (normalizedStage.includes("render")
         || normalizedStage.includes("saving")
         || normalizedStage.includes("compile")
         || normalizedStage.includes("overlay")) {
-        return "渲染 PDF";
+        return dt("domain.history.render", "渲染 PDF");
     }
     switch (normalizedStage) {
         case "queued":
-            return "排队中";
+            return dt("domain.status.queued", "排队中");
         case "running":
-            return "处理中";
+            return dt("domain.status.running", "处理中");
         case "translating":
-            return "翻译";
+            return dt("domain.stage.translate", "翻译");
         case "parsing":
         case "ocr":
-            return "解析 / OCR";
+            return dt("domain.history.parse", "解析 / OCR");
         case "translation_prepare":
-            return "翻译准备";
+            return dt("domain.substage.translate_prepare", "翻译准备");
         case "rendering":
-            return "渲染";
+            return dt("domain.stage.render", "渲染");
         case "succeeded":
-            return "已完成";
+            return dt("domain.status.succeeded", "已完成");
         case "failed":
-            return "失败";
+            return dt("domain.status.failed", "失败");
         default:
             return `${stage || "-"}`.trim() || "-";
     }

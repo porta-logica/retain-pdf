@@ -1,26 +1,27 @@
+import { dt } from "../i18n.js";
 export const STATUS_STAGE_FLOW = Object.freeze(["ocr", "translate", "render", "done"]);
 
 export const STATUS_STAGE_LABELS = Object.freeze({
   ocr: "OCR",
-  translate: "翻译",
-  render: "渲染",
-  done: "完成",
+  get translate() { return dt("domain.stage.translate", "翻译"); },
+  get render() { return dt("domain.stage.render", "渲染"); },
+  get done() { return dt("domain.stage.done", "完成"); },
 });
 
 export function isStatusStageKey(stageKey = "") {
   return STATUS_STAGE_FLOW.includes(`${stageKey || ""}`.trim());
 }
 
-export function statusStageLabel(stageKey = "", fallback = "等待中") {
+export function statusStageLabel(stageKey = "", fallback = dt("domain.status.waiting", "等待中")) {
   const normalized = `${stageKey || ""}`.trim();
   if (STATUS_STAGE_LABELS[normalized]) {
     return STATUS_STAGE_LABELS[normalized];
   }
   if (normalized === "failed") {
-    return "失败";
+    return dt("domain.status.failed", "失败");
   }
   if (normalized === "canceled") {
-    return "已取消";
+    return dt("domain.status.canceled", "已取消");
   }
   return fallback;
 }

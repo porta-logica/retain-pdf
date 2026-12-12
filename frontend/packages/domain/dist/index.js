@@ -51,3 +51,5 @@ export { currentStageProgressViewModel } from "./job-status/stage-progress-view-
 // — host configuration ports —
 export { createArtifactRuntimePort, defaultArtifactRuntimePort } from "./job/artifact-runtime-port.js";
 export { createArtifactUrlConfigPort, defaultArtifactUrlConfigPort } from "./job/artifact-url-config.js";
+// Fork only: translator slot for the package's texts (see i18n.ts).
+export { setDomainTranslator } from "./i18n.js";

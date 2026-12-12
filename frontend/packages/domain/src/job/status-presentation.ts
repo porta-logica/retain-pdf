@@ -1,3 +1,4 @@
+import { dt } from "../i18n.js";
 // 任务状态 → 显示：状态归一、中文文字、颜色类别的唯一出处。
 //
 // 以前这件事在书架卡片、书籍详情、任务中心、任务详情、状态卡各写一份，结果各说各的：
@@ -37,11 +38,11 @@ const STATUS_ALIASES: Record<string, JobStatusKey> = {
 };
 
 export const JOB_STATUS_LABELS: Readonly<Record<JobStatusKey, string>> = Object.freeze({
-  queued: "排队中",
-  running: "处理中",
-  succeeded: "已完成",
-  failed: "失败",
-  canceled: "已取消",
+  get queued() { return dt("domain.status.queued", "排队中"); },
+  get running() { return dt("domain.status.running", "处理中"); },
+  get succeeded() { return dt("domain.status.succeeded", "已完成"); },
+  get failed() { return dt("domain.status.failed", "失败"); },
+  get canceled() { return dt("domain.status.canceled", "已取消"); },
 });
 
 const JOB_STATUS_TONES: Readonly<Record<JobStatusKey, JobStatusTone>> = Object.freeze({
@@ -86,7 +87,7 @@ export type JobStatusPresentationOptions = {
 
 export function jobStatusPresentation(
   value: unknown,
-  { idleLabel = "尚未开始", unknownLabel, succeededIsFinal = true }: JobStatusPresentationOptions = {},
+  { idleLabel = dt("domain.status.idle", "尚未开始"), unknownLabel, succeededIsFinal = true }: JobStatusPresentationOptions = {},
 ): JobStatusPresentation {
   const status = normalizeJobStatus(value);
   if (status === "") return { key: "", label: idleLabel, tone: "muted" };

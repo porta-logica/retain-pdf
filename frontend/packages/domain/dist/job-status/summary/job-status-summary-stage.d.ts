@@ -4,13 +4,13 @@ declare function stageKeyOf(payload: any): string;
 declare function stageSubtypeOf(payload: any): any;
 declare function stageFlowForKey(stageKey: any): {
     key: string;
-    label: string;
-    detail: string;
+    readonly label: string;
+    readonly detail: string;
     matches: string[];
 };
 declare function normalizedStageText(payload: any): string;
 declare function detailForPayload(payload: any, fallback: any): any;
-declare function successDetailForWorkflow(payload: any): "OCR/文档解析已完成" | "翻译 PDF 已生成";
+declare function successDetailForWorkflow(payload: any): string;
 declare function userStageFor(payload: any): {
     key: string;
     label: string;

@@ -1,3 +1,4 @@
+import { dt } from "../i18n.js";
 export function capRunningStagePercent(percent, stageKey = "", status = "") {
     const normalizedStageKey = `${stageKey || ""}`.trim();
     const normalizedStatus = `${status || ""}`.trim();
@@ -86,7 +87,7 @@ export function buildStatusCardProgressPresentation({ selected, selectedIsCurren
     const percent = cappedPercentOrNull(rawPercent, selected, status);
     const progressText = displayedCurrent === null || displayedCurrent >= Number(selectedProgress?.current)
         ? selectedProgress?.progressText || ""
-        : `第 ${displayedCurrent}/${total} 页`;
+        : dt("domain.progress.page", `第 ${displayedCurrent}/${total} 页`, { current: displayedCurrent, total: total });
     return {
         current,
         total,

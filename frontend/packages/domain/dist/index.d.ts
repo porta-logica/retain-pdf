@@ -32,3 +32,4 @@ export { buildSubstageViewModel } from "./job-status/substage-view-model.js";
 export { currentStageProgressViewModel } from "./job-status/stage-progress-view-model.js";
 export { createArtifactRuntimePort, defaultArtifactRuntimePort } from "./job/artifact-runtime-port.js";
 export { createArtifactUrlConfigPort, defaultArtifactUrlConfigPort } from "./job/artifact-url-config.js";
+export { setDomainTranslator, type DomainTranslator } from "./i18n.js";

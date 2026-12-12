@@ -29,6 +29,7 @@ import type {
   StageProgress,
   StageSnapshot,
 } from "./runtime-item-types.js";
+import { t } from "@/platform/i18n/index.js";
 
 function valueOrPrevious<T>(value: T | null | undefined | "", previousValue: T): T {
   return value === undefined || value === null || value === "" ? previousValue : value;
@@ -129,7 +130,7 @@ export function mergeLibraryJobItem(
   const summarizedDetail = stageSnapshot.detail;
   const stageDetail = isBackgroundPatch
     ? firstNonEmpty(previousItem.stage_detail, job.stage_detail)
-    : summarizedDetail && summarizedDetail !== "等待任务开始"
+    : summarizedDetail && summarizedDetail !== t("domain.summary.waiting_start") // the domain package's text, translated
     ? summarizedDetail
     : previousItem.stage_detail;
   const previousProgress = previousItem.progress && typeof previousItem.progress === "object"

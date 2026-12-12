@@ -1,4 +1,5 @@
 import { firstNonEmpty, isJobTerminal, } from "./core.js";
+import { dt } from "../i18n.js";
 function formatDurationMs(ms) {
     const num = Number(ms);
     if (!Number.isFinite(num) || num < 0) {
@@ -9,12 +10,12 @@ function formatDurationMs(ms) {
     const minutes = Math.floor((totalSeconds % 3600) / 60);
     const seconds = totalSeconds % 60;
     if (hours > 0) {
-        return `${hours}小时 ${minutes}分 ${seconds}秒`;
+        return dt("domain.duration.hms", `${hours}小时 ${minutes}分 ${seconds}秒`, { hours: hours, minutes: minutes, seconds: seconds });
     }
     if (minutes > 0) {
-        return `${minutes}分 ${seconds}秒`;
+        return dt("domain.duration.ms", `${minutes}分 ${seconds}秒`, { minutes: minutes, seconds: seconds });
     }
-    return `${seconds}秒`;
+    return dt("domain.duration.s", `${seconds}秒`, { seconds: seconds });
 }
 export function summarizeRuntimeField(value) {
     const text = firstNonEmpty(value);
@@ -82,12 +83,12 @@ export function formatJobDuration(payload) {
     const minutes = Math.floor((totalSeconds % 3600) / 60);
     const seconds = totalSeconds % 60;
     if (hours > 0) {
-        return `${hours}小时 ${minutes}分 ${seconds}秒`;
+        return dt("domain.duration.hms", `${hours}小时 ${minutes}分 ${seconds}秒`, { hours: hours, minutes: minutes, seconds: seconds });
     }
     if (minutes > 0) {
-        return `${minutes}分 ${seconds}秒`;
+        return dt("domain.duration.ms", `${minutes}分 ${seconds}秒`, { minutes: minutes, seconds: seconds });
     }
-    return `${seconds}秒`;
+    return dt("domain.duration.s", `${seconds}秒`, { seconds: seconds });
 }
 export function summarizeInvocationProtocol(payload) {
     const invocation = payload?.invocation || {};

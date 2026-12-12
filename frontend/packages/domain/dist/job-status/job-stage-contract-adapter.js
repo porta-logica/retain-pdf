@@ -4,6 +4,7 @@ import { summarizeStageDetail, summarizeStageKey, } from "./summary/job-status-s
 import { progressWithPercent, publicProgressOf, } from "./progress/job-stage-progress-adapter.js";
 import { normalizeSubstageKey, substageDetail, } from "./contract/job-stage-substage-contract.js";
 import { substageMatchesStage, } from "./presentation/job-stage-presentation-helpers.js";
+import { dt } from "../i18n.js";
 function publicStageName(stageKey = "") {
     return stageKey === "translate" ? "translation" : stageKey;
 }
@@ -32,7 +33,7 @@ function detailFromPayload(payload = {}, stageKey = "", { canonical = false } = 
         return canonicalDetailFromPayload(payload, stageKey);
     }
     const summarized = summarizeStageDetail(payload);
-    if (summarized && summarized !== "等待任务开始") {
+    if (summarized && summarized !== dt("domain.summary.waiting_start", "等待任务开始")) {
         return summarized;
     }
     return firstNonEmpty(payload.stage_detail, payload.payload?.stage_detail, stageKey);
