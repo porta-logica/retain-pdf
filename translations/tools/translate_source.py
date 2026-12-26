@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Translate source including Chinese literals and comments while preserving syntax.
 """
+import datetime
 import json
 import os
 import re
@@ -48,10 +49,16 @@ def translate_tokens(dict_lines: dict) -> dict:
           list(dict_lines.values())]  # a list (files) of lists (lines) of token lists [[[...]]]
     sl = sum(sum(list(ll), []), [])  # flatten into a simple list
     sorted_zh = sorted(set(sl), key=lambda x: len(x), reverse=True)
+    no_of_tokens = len(sorted_zh)
+    print(f"# of tokens: {no_of_tokens}")
+    k = 0
     for token_zh in sorted_zh:
+        k += 1
+        print(f"Progress: {k} / {no_of_tokens}")
         if token_zh not in tokens_dict:
             echo = subprocess.Popen(['echo', token_zh], stdout=subprocess.PIPE)
             tr_zh_en = subprocess.check_output(['tl', 'translate'], stdin=echo.stdout, text=True)
+            print(f"Time remaining: {datetime.timedelta(seconds = (no_of_tokens - k) * 15)}")
             tokens_dict[token_zh] = tr_zh_en.strip()
     return tokens_dict
 
@@ -74,7 +81,7 @@ def main(argv: list[str]) -> int:
         source_folder = os.path.join(REPO, path)
         target_folder = os.path.join(TMP, os.path.basename(path))
         fn_zh_lines = os.path.join(TMP, "zh_lines.json")
-        shutil.copytree(source_folder, target_folder, dirs_exist_ok=True)
+        shutil.copytree(source_folder, target_folder, dirs_exist_ok=True, ignore_dangling_symlinks=True)
     else:
         print("Usage: python3 translate_source <relative path to REPO>")
         return 1
