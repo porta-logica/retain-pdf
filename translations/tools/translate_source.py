@@ -58,7 +58,7 @@ def translate_tokens(dict_lines: dict) -> dict:
         if token_zh not in tokens_dict:
             echo = subprocess.Popen(['echo', token_zh], stdout=subprocess.PIPE)
             tr_zh_en = subprocess.check_output(['tl', 'translate'], stdin=echo.stdout, text=True)
-            print(f"Time remaining: {datetime.timedelta(seconds = (no_of_tokens - k) * 15)}")
+            print(f"Time remaining: {datetime.timedelta(seconds = (no_of_tokens - k) * 12)}")
             tokens_dict[token_zh] = tr_zh_en.strip()
     return tokens_dict
 

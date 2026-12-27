@@ -1,6 +1,5 @@
 > English translation of [backend/pipeline/README.md](../../../../backend/pipeline/README.md). The Chinese original is authoritative.
 
-```
 # Pipeline Overview
 
 The `pipeline/` directory contains the scripts for the entire "PDF -> OCR -> Translation -> Layout Preservation and Rendering" process.
