@@ -26,8 +26,7 @@ import { ProcessingTabWithUsage } from "./ProcessingTabWithUsage.jsx";
 import { DocumentCostFact } from "@/features/usage/index.js";
 import { BookDetailHistoryTab } from "./tabs/BookDetailHistoryTab.jsx";
 import { qualityBookDetailTab, termsBookDetailTab } from "./tabs/standalone-tabs.jsx";
-import { BookIcon, FileIcon, ProcessingIcon } from "./tabs/tab-icons.jsx";
-import { Clock3 } from "lucide-react";
+import { ClockIcon, ClosedBookIcon, SourceIcon, TranslatedIcon } from "@retainpdf/icons";
 import type { BookDetailTab } from "@/ui/book-detail/book-detail-tab.js";
 import { ReadingStatusPanel } from "./panels/more/ReadingStatusPanel.jsx";
 import { CollectionsPanel } from "./panels/more/CollectionsPanel.jsx";
@@ -277,7 +276,7 @@ export function BookDetailDialog({ extraTabs = [] }: BookDetailDialogProps = {})
           // extraTabs 是别的功能登记的。页签外壳按 order 排（见 ui/book-detail/book-detail-tab.ts）。
           tabs={[
             {
-              id: "overview", label: t("book_detail.bookdetaildialog.overview"), title: t("book_detail.bookdetaildialog.document_overview"), Icon: BookIcon, order: 10,
+              id: "overview", label: t("book_detail.bookdetaildialog.overview"), title: t("book_detail.bookdetaildialog.document_overview"), Icon: ClosedBookIcon, order: 10,
               render: ({ selectTab }) => (
                 <BookDetailOverviewTab
                   pageCount={docState.pageCount}
@@ -308,7 +307,7 @@ export function BookDetailDialog({ extraTabs = [] }: BookDetailDialogProps = {})
                       onToggle={docState.toggleCollection}
                     />
                   )}
-                  versionsSlot={<TranslationVersionsCard open={open} documentId={documentId} jobs={documentJobs.jobs} ready={!documentJobs.loading} />}
+                  versionsSlot={<TranslationVersionsCard open={open} documentId={documentId} jobs={documentJobs.jobs} ready={!documentJobs.loading} onRead={(studyJobId) => { actions.openJobReader(studyJobId, documentId); close(); }} />}
                   costSlot={<DocumentCostFact open={open && !documentJobs.loading} documentId={documentId} jobs={documentJobs.jobs} />}
                   dangerSlot={(
                     <DeleteFooterPanel
@@ -321,7 +320,7 @@ export function BookDetailDialog({ extraTabs = [] }: BookDetailDialogProps = {})
               ),
             },
             {
-              id: "processing", label: t("book_detail.bookdetaildialog.progress"), title: t("book_detail.bookdetaildialog.document_progress"), Icon: ProcessingIcon, order: 20,
+              id: "processing", label: t("book_detail.bookdetaildialog.progress"), title: t("book_detail.bookdetaildialog.document_progress"), Icon: TranslatedIcon, order: 20,
               render: ({ activeTab }) => (
                 <ProcessingTabWithUsage
                   documentId={documentId}
@@ -349,14 +348,14 @@ export function BookDetailDialog({ extraTabs = [] }: BookDetailDialogProps = {})
                     translationSucceeded,
                     canTranslate,
                     readerAvailable,
-                    documentJobIds,
+                    documentJobIds, agentByDefault: Boolean(actions?.translatesWithAgent?.()),
                     onOpenLiveReader: openPinnedJob,
                   })}
                 />
               ),
             },
             {
-              id: "artifacts", label: t("book_detail.bookdetaildialog.file"), title: t("book_detail.bookdetaildialog.files_and_artifacts"), Icon: FileIcon, order: 30,
+              id: "artifacts", label: t("book_detail.bookdetaildialog.file"), title: t("book_detail.bookdetaildialog.files_and_artifacts"), Icon: SourceIcon, order: 30,
               render: () => (
                 <BookDetailArtifactsTab
                   onOpenSource={openSource}
@@ -368,7 +367,7 @@ export function BookDetailDialog({ extraTabs = [] }: BookDetailDialogProps = {})
             qualityBookDetailTab,
             termsBookDetailTab,
             {
-              id: "history", label: t("book_detail.bookdetaildialog.history"), title: t("book_detail.bookdetaildialog.job_records"), Icon: Clock3, order: 60, lazy: true,
+              id: "history", label: t("book_detail.bookdetaildialog.history"), title: t("book_detail.bookdetaildialog.job_records"), Icon: ClockIcon, order: 60, lazy: true,
               render: () => <BookDetailHistoryTab coverage={coverage} addedAt={docState.doc?.added_at} />,
             },
             ...extraTabs,

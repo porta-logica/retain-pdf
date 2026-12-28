@@ -81,7 +81,24 @@
   （只追加，`seq` 从 1 起，每条记 `document_id` 和结构化出处，书删了置空）、`ask_memories`（`user` / `book` 层，书层挂 `item_files` 级联删，
   状态 active / superseded / deleted，出处的对话、消息删了置空）和它的全文索引 `ask_memories_fts`（trigram，三个触发器维护），
   以及 v41 的一行设置表 `ask_settings`（「让 AI 使用记忆」总开关，没有这一行就是默认开）。开着的主对话不能删（先归档）。全局数据，没有归属列，
-  接口多用户下关闭；不同步。比对工具导出 `ask_conversation`（连同全部消息）、`ask_memory` 两类。
+  接口多用户下关闭；对话、消息、记忆 v52 起进多设备同步，压缩摘要、设置不进。比对工具导出 `ask_conversation`（连同全部消息）、`ask_memory` 两类。
+- 后端托管的问答会话（v51，见 [后端托管的问答会话](../../ops/planning/reader-ask/20261224-后端托管的问答会话.md)，`db/ask_live.rs`）：`ask_conversation_messages`
+  加 `status`（`streaming` 是正在答的，不是定稿：上下文跳过，同步也跳过，定稿才发；以前的都是 `complete`）、`blocks_json`、`error_json`，回答只在 `streaming` 时
+  改得动；`ask_agent_sessions` 一个对话在一个 agent 那边的会话编号、听到了哪些话（`heard`，v52 起是内容的指纹，不用 `seq`）、用户选的设置项；`ask_agent_processes` 开着的 agent 进程
+  （pid 加启动时间，后端被强杀后下次启动照着清）。后两张是这台机器自己的，不同步，比对工具不导出。
+- 笔记的旧正文（v56，见 [笔记的版本和历史](../../ops/planning/reader-redesign/20261226-笔记的版本和历史-后端.md)，`db/item_note_versions.rs`）：
+  `item_note_versions` 一份一行，挂在 `item_notes` 上级联删。改 `item_notes.body` 的地方（接口的 `update_note`、同步的 `write_entity`）都要先调
+  `keep_replaced_body`；版本 `revision` 是正文的指纹，不存。只在本机，不同步，比对工具不导出。
+- 学习版的词（v54，见 [记录点击和见过几次](../../ops/planning/study-version/20261225-记录点击和见过.md)，`db/study_words.rs`）：
+  `study_word_clicks` 点一次一行，`study_word_sightings` 一处一天一行。只加不改；删书、删版本只把关联清空，记录留着；不同步，比对工具不导出。
+- 学习版的设置（v57，见 [自动生成的开关](../../ops/planning/study-version/20261226-自动生成的开关.md)，`db/study_settings.rs`）：`study_settings` 只有一行，
+  没有这一行就是默认（翻完自动生成）。只在本机，不同步，比对工具不导出。
+- 阅读页手写笔迹（v53，见 [手写笔迹存书库](../../ops/planning/reader-redesign/20261225-手写笔迹存书库-后端.md)，`db/reader_ink.rs`）：`reader_ink_strokes` 一笔一行，
+  主键（书，客户端给的编号），不是书库条目；只有加和真删，删书跟着删，不同步，比对工具不导出。
+- 多设备同步的数据库一侧在 `db/sync.rs`（机制写在文件开头），阅读页那几种（v52：笔记、高亮、对话、消息、记忆）写进本机时要多算的在
+  `db/sync/local_view.rs`。给同步的表加列默认会发出去：只在本机有意义的登记在 `local_only_columns`，指向本机可能没有的行的外键登记在
+  `soft_refs` 并照 v52 加两个触发器。加的列有默认值、默认值不是空的，在同步的 `sync/merge.rs` 的 `is_default` 里写明默认值
+  （例子是 v55 的 `important`），不然刚升级的设备会拿默认值盖掉别的设备真改过的。消息先后看 `order_key`，`seq` 只在本机有效。
 - `db/documents/*`：文档、搜索、回填和文档行读取。（AI 对话、AI 计算、AI 改写文档和收藏的表、模块 2026-11-20 删了，v31）
 - `db/pipeline/*`：pipeline attempt、dispatch、stage、unit、event 与事务写入；读取和迁移写入不得重新揉回一个大文件。
 

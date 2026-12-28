@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import { Button, ConfirmDialog } from "@retainpdf/ui";
-import { Trash2 } from "lucide-react";
+import { DeleteIcon } from "@retainpdf/icons";
 import { t } from "@/platform/i18n/index.js";
 
 type DeleteFooterPanelProps = {
@@ -30,7 +30,7 @@ export function DeleteFooterPanel({
           disabled={Boolean(busy)}
           onClick={() => setConfirmOpen(true)}
         >
-          <Trash2 aria-hidden="true" />
+          <DeleteIcon aria-hidden="true" />
           {t("book_detail.deletefooterpanel.delete_this_book")}
         </Button>
         <ConfirmDialog

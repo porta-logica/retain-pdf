@@ -6,19 +6,21 @@
 // 模型、OCR 都画各家的标志（2026-11-21 用户：模型多用图标）。
 // 选了什么，中间的文件卡片就叠上对应的效果（EnchantedFile）。仅 OCR 下只有 OCR 和页数。
 import { useState } from "react";
-import { Bot, Check, ChevronDown, Cpu, FileStack, Languages, ScanText } from "lucide-react";
+import { BotIcon, CaretIcon, DoneIcon, ModelIcon, OcrIcon, PagesIcon, TranslatedIcon } from "@retainpdf/icons";
 import { Popover, ToggleGroup } from "radix-ui";
 import { toast } from "sonner";
 
 import { Button, Input } from "@retainpdf/ui";
 import { useStoreSnapshot } from "@/ui/hooks/use-store.js";
 import { BrandLogo } from "@/ui/icons/BrandLogo.jsx";
-import { modelLogoFor, vendorLogoForBaseUrl, type BrandLogo as BrandLogoEntry } from "@/platform/config/brand-logos.js";
+import { modelLogoFor, RETAINPDF_LOGO, VENDOR_LOGOS, vendorLogoForBaseUrl, type BrandLogo as BrandLogoEntry } from "@/platform/config/brand-logos.js";
 import {
   connectionValue,
   savedDefaultTranslationModel,
   savedTranslationConnections,
 } from "@/platform/config/translation-connections.js";
+import { SUBSCRIPTION_LABEL } from "@/platform/config/subscription.js";
+import { useSubscriptionSelected } from "@/ui/hooks/use-subscription-selected.js";
 import { isAgentTranslation, qualityForEngine } from "../../../domain/workflow-preferences.js";
 import { useIngestServices, useIngestWorkflowView } from "../../workflow-view-context.js";
 
@@ -48,7 +50,7 @@ export function modelLogo(model: string, baseUrl = ""): BrandLogoEntry | null {
 }
 
 /** 按钮、选项前面的小图：有标志画标志，没有用线条图标。 */
-function ChoiceIcon({ logo, fallback }: { logo: BrandLogoEntry | null; fallback: typeof Cpu }) {
+function ChoiceIcon({ logo, fallback }: { logo: BrandLogoEntry | null; fallback: typeof ModelIcon }) {
   const Fallback = fallback;
   return logo ? <BrandLogo className="upload-enchant-logo" logo={logo} /> : <Fallback className="upload-enchant-logo" aria-hidden="true" />;
 }
@@ -70,29 +72,29 @@ function ModelPicker() {
     <Popover.Root open={open} onOpenChange={setOpen}>
       <Popover.Trigger asChild>
         <Button className="upload-enchant-chip" data-enchant="model" data-active={chosen ? "true" : undefined} title="这次用哪个模型翻译">
-          <ChoiceIcon logo={modelLogo(chosen || defaultModel)} fallback={Cpu} />
+          <ChoiceIcon logo={modelLogo(chosen || defaultModel)} fallback={ModelIcon} />
           <span>{label}</span>
-          <ChevronDown className="upload-enchant-caret" aria-hidden="true" />
+          <CaretIcon className="upload-enchant-caret" aria-hidden="true" />
         </Button>
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content className="upload-enchant-pop" side="top" align="start" sideOffset={8} aria-label="选翻译模型">
           <Button className="upload-enchant-option" data-selected={!chosen || undefined} onClick={() => pick("")}>
-            <ChoiceIcon logo={modelLogo(defaultModel)} fallback={Cpu} />
+            <ChoiceIcon logo={modelLogo(defaultModel)} fallback={ModelIcon} />
             <span>设置里的默认{defaultModel ? `（${shortModelName(defaultModel)}）` : ""}</span>
-            {!chosen ? <Check aria-hidden="true" /> : null}
+            {!chosen ? <DoneIcon aria-hidden="true" /> : null}
           </Button>
           {connections.map((connection) => {
             const value = connectionValue(connection);
             const selected = workflow.uploadModel === value;
             return (
               <Button key={value} className="upload-enchant-option" data-selected={selected || undefined} onClick={() => pick(value)}>
-                <ChoiceIcon logo={modelLogo(connection.model, connection.baseUrl)} fallback={Cpu} />
+                <ChoiceIcon logo={modelLogo(connection.model, connection.baseUrl)} fallback={ModelIcon} />
                 <span>
                   <small>{connection.label}</small>
                   {connection.model}
                 </span>
-                {selected ? <Check aria-hidden="true" /> : null}
+                {selected ? <DoneIcon aria-hidden="true" /> : null}
               </Button>
             );
           })}
@@ -105,6 +107,7 @@ function ModelPicker() {
 
 function EngineToggle() {
   const workflowView = useIngestWorkflowView();
+  const { features } = useIngestServices();
   const workflow = useStoreSnapshot(workflowView.store);
   const quality = workflow.preferences.translationQuality;
   const agent = isAgentTranslation(quality);
@@ -113,6 +116,8 @@ function EngineToggle() {
     const next = qualityForEngine(value, quality);
     if (next === quality) return;
     workflowView.setPreference("translationQuality", next);
+    // 走订阅时 agent 1 页扣 3 个：要扣几页那一句跟着重画。
+    features.workflowFeature?.refreshSubmitControls?.();
     if (next === "refined") {
       toast("Agent 翻译", {
         id: "upload-agent-hint",
@@ -123,11 +128,11 @@ function EngineToggle() {
   return (
     <ToggleGroup.Root type="single" value={agent ? "agent" : "standard"} onValueChange={choose} className="upload-enchant-engine" aria-label="翻译方式">
       <ToggleGroup.Item value="standard" className="upload-enchant-engine-item" aria-label="普通翻译" title="普通翻译：快、省">
-        <Languages aria-hidden="true" />
+        <TranslatedIcon aria-hidden="true" />
         <span>普通</span>
       </ToggleGroup.Item>
       <ToggleGroup.Item value="agent" className="upload-enchant-engine-item" data-engine="agent" aria-label="Agent 翻译" title="Agent 翻译：质量大幅提升，速度很慢，token 多">
-        <Bot aria-hidden="true" />
+        <BotIcon aria-hidden="true" />
         <span>Agent</span>
       </ToggleGroup.Item>
     </ToggleGroup.Root>
@@ -152,9 +157,9 @@ function OcrPicker() {
     <Popover.Root open={open} onOpenChange={setOpen}>
       <Popover.Trigger asChild>
         <Button className="upload-enchant-chip" data-enchant="ocr" data-active={active ? "true" : undefined} title="这次用哪家 OCR 识别">
-          <ChoiceIcon logo={current?.logo || null} fallback={ScanText} />
+          <ChoiceIcon logo={current?.logo || null} fallback={OcrIcon} />
           <span>{current?.label || "OCR"}</span>
-          <ChevronDown className="upload-enchant-caret" aria-hidden="true" />
+          <CaretIcon className="upload-enchant-caret" aria-hidden="true" />
         </Button>
       </Popover.Trigger>
       <Popover.Portal>
@@ -171,12 +176,12 @@ function OcrPicker() {
                 title={choice.ready ? undefined : "设置里还没填它的 Token"}
                 onClick={() => pick(choice.id)}
               >
-                <ChoiceIcon logo={choice.logo} fallback={ScanText} />
+                <ChoiceIcon logo={choice.logo} fallback={OcrIcon} />
                 <span>
                   {choice.label}
                   {choice.isDefault ? <small>设置里的默认</small> : !choice.ready ? <small>没设 Token</small> : null}
                 </span>
-                {selected ? <Check aria-hidden="true" /> : null}
+                {selected ? <DoneIcon aria-hidden="true" /> : null}
               </Button>
             );
           })}
@@ -200,9 +205,9 @@ function PagePicker() {
     <Popover.Root>
       <Popover.Trigger asChild>
         <Button className="upload-enchant-chip" data-enchant="pages" data-active={range ? "true" : undefined} title="翻译哪几页">
-          <FileStack aria-hidden="true" />
+          <PagesIcon aria-hidden="true" />
           <span>{range || "全部页"}</span>
-          <ChevronDown className="upload-enchant-caret" aria-hidden="true" />
+          <CaretIcon className="upload-enchant-caret" aria-hidden="true" />
         </Button>
       </Popover.Trigger>
       <Popover.Portal>
@@ -216,7 +221,7 @@ function PagePicker() {
           </div>
           <Button className="upload-enchant-option" data-selected={!range || undefined} onClick={() => { set("start", max ? "1" : ""); set("end", max ? `${max}` : ""); }}>
             <span>全部页{max ? `（${max} 页）` : ""}</span>
-            {!range ? <Check aria-hidden="true" /> : null}
+            {!range ? <DoneIcon aria-hidden="true" /> : null}
           </Button>
         </Popover.Content>
       </Popover.Portal>
@@ -224,7 +229,28 @@ function PagePicker() {
   );
 }
 
+/** 走订阅时模型和 OCR 由订阅定：按钮还在原处，灰着，悬停说去哪换。 */
+function SubscriptionChip({ kind, logo, label }: { kind: "model" | "ocr"; logo: BrandLogoEntry; label: string }) {
+  return (
+    <Button className="upload-enchant-chip" data-enchant={kind} disabled title={`翻译和 OCR 都走 ${SUBSCRIPTION_LABEL}；要用自己的 API，到设置里换。`}>
+      <ChoiceIcon logo={logo} fallback={ModelIcon} />
+      <span>{label}</span>
+    </Button>
+  );
+}
+
 export function UploadEnchantControls({ ocrOnly = false }: { ocrOnly?: boolean }) {
+  const subscribed = useSubscriptionSelected();
+  if (subscribed) {
+    return (
+      <div className="upload-enchant-controls" data-enchant-controls data-subscription>
+        {ocrOnly ? null : <SubscriptionChip kind="model" logo={RETAINPDF_LOGO} label={SUBSCRIPTION_LABEL} />}
+        {ocrOnly ? null : <EngineToggle />}
+        <SubscriptionChip kind="ocr" logo={VENDOR_LOGOS.zhipu} label="GLM-OCR" />
+        <PagePicker />
+      </div>
+    );
+  }
   return (
     <div className="upload-enchant-controls" data-enchant-controls>
       {ocrOnly ? null : <ModelPicker />}

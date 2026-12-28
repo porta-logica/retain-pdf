@@ -1,5 +1,5 @@
 /* 放大查看一块（components/react-pdf/ReaderZoomViewer.tsx）：盖在书上的大框，这一块按高分辨率重新画（pdf/RegionCanvas.tsx）。
- * 引用悬停预览（ReaderXrefPreview.tsx）是小号的同一套，「回到第 N 页」也在这里。
+ * 引用悬停预览（ReaderXrefPreview.tsx）是小号的同一套。
  * 颜色只用皮肤变量；深色文档时画布照书页一样反色（doc-theme.css 的变量）。 */
 
 .reader-zoom {
@@ -22,10 +22,10 @@
   flex-direction: column;
   width: min(1200px, 94vw);
   max-height: min(880px, 90vh);
-  border: 1px solid var(--line);
-  border-radius: var(--ui-radius-lg, 14px);
+  border: var(--reader-pop-edge);
+  border-radius: var(--reader-card-radius);
   background: var(--paper);
-  box-shadow: 0 24px 64px color-mix(in srgb, var(--shadow-color, var(--ink)) 30%, transparent);
+  box-shadow: var(--reader-pop-shadow);
   overflow: hidden;
 }
 
@@ -33,12 +33,15 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 12px 10px 16px;
-  border-bottom: 1px solid var(--line);
+  flex: none;
+  height: var(--reader-head-height);
+  padding: 0 8px 0 16px;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 7%, transparent);
   color: var(--ink);
 }
 
 .reader-zoom-title {
+  font-size: var(--ui-text-md, 13px);
   font-weight: 650;
 }
 
@@ -94,7 +97,7 @@
 .reader-region-canvas {
   position: relative;
   background: var(--reader-page, var(--paper));
-  box-shadow: 0 1px 4px color-mix(in srgb, var(--shadow-color, var(--ink)) 14%, transparent);
+  box-shadow: var(--ui-shadow-sm);
 }
 
 .reader-region-canvas canvas {
@@ -125,10 +128,10 @@
   position: fixed;
   z-index: calc(var(--z-hud, 36) + 4);
   padding: 8px;
-  border: 1px solid var(--line);
-  border-radius: var(--ui-radius-md, 10px);
+  border: var(--reader-pop-edge);
+  border-radius: var(--reader-menu-radius);
   background: var(--paper);
-  box-shadow: 0 12px 32px color-mix(in srgb, var(--shadow-color, var(--ink)) 22%, transparent);
+  box-shadow: var(--reader-pop-shadow);
   pointer-events: none;
 }
 
@@ -148,29 +151,31 @@
   font-weight: 400;
 }
 
-.reader-xref-back {
+/* 学习版：点了英文词，旁边写原来的中文（extensions/builtin/study.tsx）。 */
+.reader-study-meaning {
   position: fixed;
-  z-index: calc(var(--z-hud, 36) + 1);
-  left: 16px;
-  bottom: 20px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 34px;
-  padding: 0 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--ui-radius-pill, 999px);
+  z-index: calc(var(--z-hud, 36) + 4);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  max-width: 280px;
+  padding: 4px 10px;
+  border: var(--reader-pop-edge);
+  border-radius: var(--reader-menu-radius);
   background: var(--paper);
   color: var(--ink);
-  font: inherit;
-  font-size: var(--ui-text-sm, 12px);
-  white-space: nowrap;
-  cursor: var(--cursor-pointer, pointer);
-  box-shadow: 0 4px 14px color-mix(in srgb, var(--shadow-color, var(--ink)) 16%, transparent);
+  font-size: var(--ui-text-md, 13px);
+  box-shadow: var(--reader-pop-shadow);
+  pointer-events: none;
 }
 
-.reader-xref-back:hover {
-  background: color-mix(in srgb, var(--accent) 9%, var(--paper));
+.reader-study-meaning strong {
+  font-weight: 650;
+}
+
+.reader-study-meaning span {
+  color: var(--muted);
+  font-size: var(--ui-text-sm, 12px);
 }
 
 @media (max-width: 720px) {
@@ -194,4 +199,27 @@
 
 .reader-zoom-layout-page {
   position: absolute;
+}
+
+/* 点了「[12]」写出来的那条文献（extensions/builtin/refs.tsx）：写在页边，页边写不下时是号码旁边的一张小卡。 */
+.reader-ref-card {
+  position: fixed;
+  z-index: calc(var(--z-hud, 36) + 4);
+  box-sizing: border-box;
+  max-height: 40vh;
+  padding: 10px 12px;
+  overflow-y: auto;
+  border-radius: var(--ui-radius-md, 10px);
+}
+
+.reader-ref-entry {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--ui-text-sm, 12px);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.reader-ref-entry + .reader-ref-entry {
+  margin-top: 8px;
 }

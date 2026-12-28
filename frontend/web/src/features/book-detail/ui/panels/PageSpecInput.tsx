@@ -43,11 +43,11 @@ export function PageSpecInput({ value, pageCount, onChange, label = t("book_deta
           className="w-44"
           data-page-spec-input="true"
         />
-        <span className="text-[11px] text-muted-foreground/70">{t("book_detail.page_spec.of_pages", { v0: pageCount || "?" })}</span>
+        <span className="text-(length:--ui-text-xs) text-muted-foreground/70">{t("book_detail.page_spec.of_pages", { v0: pageCount || "?" })}</span>
       </div>
       {preview ? (
         <span
-          className={preview.ok ? "text-[11px] text-muted-foreground" : "text-[11px] text-destructive"}
+          className={preview.ok ? "text-(length:--ui-text-xs) text-muted-foreground" : "text-(length:--ui-text-xs) text-destructive"}
           data-page-spec-preview={preview.ok ? "ok" : "error"}
           role={preview.ok ? undefined : "alert"}
         >

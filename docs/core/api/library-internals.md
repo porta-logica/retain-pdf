@@ -85,6 +85,16 @@ OCR 阶段的 spec 里只有 `env:...` 这样的引用，不含凭据库引用�
 哪类任务开新版本、哪类并进源版本，见 [书与文档 · 译文版本](../../api/13-书库/01-书与文档.md#译文版本) 和
 [译文版本第一期](../../ops/planning/translation-versions/20261118-译文版本第一期.md)。读某个版本时，它自己的任务盖在底版本链上（自己的页总是优先）。
 
+学习版（`origin = study`，2026-12-25）：任务带 `render.study`，自动模式按任务设置排除它（`translation_version_jobs_not_in_auto`），
+要整段中文的地方（全文索引、书文件夹）用 `document_text_translation_version` 换成来源版本。生成入口 `retainpdf-library` 的 `study.rs`，
+换词在 Python `retainpdf_pipeline/study`。见 [学习版第一步](../../ops/planning/study-version/20261225-学习版第一步.md)。
+
+手机版（任务带 `render.phone`，2026-12-26）不是译文版本：归这本书所有、书的任务列表里有，但不上书卡、不进任何版本、不参与合并阅读和翻译覆盖、
+不进全文索引，也不能当学习版和重新排版的来源。判断一律问 `JobRecord::is_phone_layout()`。它的用量算进这本书，但不当估价的参照。
+接口在 `retainpdf-library` 的 `phone_layout.rs`：用 `merge/reading.rs` 的 `page_owners`（和阅读入口同一份合并计划）找出选的几页各属于哪个任务、
+是它的第几页，要都是一个任务。同一本书同时只许做一个：`Db::save_phone_layout_as_new_run` 在一个 `BEGIN IMMEDIATE` 事务里查、落库、写归属。
+见 [手机版接进后端](../../ops/planning/layout-agent/20261226-手机版接进后端.md)。
+
 ## 元数据建议的实现
 
 代码 `backend/packages/retainpdf-library/src/metadata_suggestions.rs` 和同名目录。

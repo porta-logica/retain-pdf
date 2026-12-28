@@ -1,5 +1,5 @@
 import { useLayoutEffect, useState, type ReactNode } from "react";
-import { Coins, Languages, LoaderCircle, RefreshCw } from "lucide-react";
+import { CostIcon, LoadingIcon, RestartIcon, TranslatedIcon } from "@retainpdf/icons";
 import { Button, ConfirmDialog, Select } from "@retainpdf/ui";
 import type {
   JobRetryStage,
@@ -17,6 +17,9 @@ import {
   savedTranslationConnections,
   type TranslationConnection,
 } from "@/platform/config/translation-connections.js";
+import { SUBSCRIPTION_LABEL } from "@/platform/config/subscription.js";
+import { useSubscriptionSelected } from "@/ui/hooks/use-subscription-selected.js";
+import { retranslateMode, subscriptionCostText } from "../../../domain/subscription-cost.js";
 import { CREDENTIALS_CHANGED_EVENT } from "@/platform/contracts/credentials-contract.js";
 import { RetranslateModelSelect } from "./RetranslateModelSelect.jsx";
 import { RetranslateModelList } from "./RetranslateModelList.jsx";
@@ -41,7 +44,7 @@ const SHEET_ORDER: Record<string, number> = { render: 0, translation: 1 };
 export function ReprocessCost({ free, label }: { free: boolean; label?: string }) {
   return (
     <span className="book-detail-reprocess-cost" data-cost={free ? "free" : "paid"}>
-      <Coins aria-hidden="true" />
+      <CostIcon aria-hidden="true" />
       {label || (free ? t("book_detail.translationstageactions.no_fees_will_be_charged") : t("book_detail.translationstageactions.incurring_costs"))}
     </span>
   );
@@ -67,8 +70,8 @@ type RetryOptions = {
 };
 
 function StageIcon({ stage }: { stage: JobRetryStage }) {
-  if (stage === "translation") return <Languages className="size-4" aria-hidden="true" />;
-  return <RefreshCw className="size-4" aria-hidden="true" />;
+  if (stage === "translation") return <TranslatedIcon className="size-4" aria-hidden="true" />;
+  return <RestartIcon className="size-4" aria-hidden="true" />;
 }
 
 const LOADING_ACTIONS: JobStageRetryActionView[] = [
@@ -97,6 +100,8 @@ export function TranslationStageActions({
   onRetry,
   estimate,
   currentModel = "",
+  currentAgent = false,
+  pageCount = 0,
 }: {
   actions?: JobStageRetryActionView[];
   /** inline：一排按钮（失败态和翻译按钮同排）；sheet：「重新处理」展开后的清单，每项一行。 */
@@ -114,6 +119,10 @@ export function TranslationStageActions({
   ) => Promise<unknown>;
   /** 这本书上次翻译用的模型；列表里同名那一行标「原来用的」。 */
   currentModel?: string;
+  /** 这本书现在的译文是翻译 agent 翻的：「沿用原来的」按 agent 扣页额度。 */
+  currentAgent?: boolean;
+  /** 这本书几页；算页额度用，不知道就不写。 */
+  pageCount?: number;
   /** 换成某个模型重新翻译大概要花多少；不给就不显示估价。 */
   estimate?: (baseUrl: string, model: string) => Promise<UsageEstimateView | null>;
 }) {
@@ -143,6 +152,12 @@ export function TranslationStageActions({
   const translationListed = actions.some((action) => action.stage === "translation" && action.can_retry)
     && (!stages || stages.includes("translation"));
   const priceOf = useRetranslateEstimates(modelOptions, estimate, translationListed && modelOptions.length > 1);
+  // 设置里选着「RetainPDF 订阅」、又没单独挑自己的模型：费用写成要扣几页额度。
+  const subscribed = useSubscriptionSelected();
+  const subscriptionCost = subscribed && !translationConnection
+    ? subscriptionCostText(pageCount, retranslateMode(translationQuality, currentAgent), true)
+    : "";
+  const settingsLabel = subscribed ? SUBSCRIPTION_LABEL : "";
   const translationChoice = {
     ...(translationQuality ? { translationQuality } : {}),
     ...(translationConnection ? { translationConnection } : {}),
@@ -207,7 +222,7 @@ export function TranslationStageActions({
         }}
       >
         {checking
-          ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
+          ? <LoadingIcon className="size-4 animate-spin" aria-hidden="true" />
           : <StageIcon stage={action.stage} />}
         <span>{pending ? t("book_detail.processingheadtools.submitting") : sheet ? t("book_detail.translationstageactions.start") : labelOf(action)}</span>
       </Button>
@@ -256,6 +271,7 @@ export function TranslationStageActions({
       disabled={Boolean(pendingStage)}
       size={variant === "sheet" ? "md" : "sm"}
       priceOf={priceOf}
+      settingsLabel={settingsLabel}
     />
   );
   const confirmDescription = [
@@ -263,7 +279,7 @@ export function TranslationStageActions({
     translationQuality === "refined" ? RETRANSLATE_AGENT_NOTE : "",
     translationConnection
       ? t("book_detail.translation_stage_actions.this_time_uses", { v0: translationConnection.label, v1: translationConnection.model, v2: priceOf(translationModel) ? t("book_detail.translation_stage_actions.price_suffix", { v0: priceOf(translationModel) }) : "" })
-      : "",
+      : subscriptionCost ? `这次走 ${SUBSCRIPTION_LABEL}，${subscriptionCost}。` : "",
   ].join("");
 
   const sheet = variant === "sheet";
@@ -287,7 +303,7 @@ export function TranslationStageActions({
                 <li key={action.stage} className="book-detail-reprocess-row is-stacked" data-reprocess-stage={action.stage}>
                   <div className="book-detail-reprocess-copy" title={SHEET_HINTS[action.stage] || undefined}>
                     <strong><StageIcon stage={action.stage} />{labelOf(action)}</strong>
-                    {!action.can_retry && reason ? <span>{reason}</span> : <ReprocessCost free={false} />}
+                    {!action.can_retry && reason ? <span>{reason}</span> : <ReprocessCost free={false} label={subscriptionCost || undefined} />}
                   </div>
                   <div className="book-detail-reprocess-field">
                     <span className="book-detail-reprocess-field-label">{t("book_detail.translationstageactions.translation_method")}</span>
@@ -303,6 +319,7 @@ export function TranslationStageActions({
                       priceOf={priceOf}
                       currentModel={currentModel}
                       settingsModel={settingsModel}
+                      settingsLabel={settingsLabel}
                     />
                   </div>
                   <div className="book-detail-reprocess-controls">{actionButton(action, true)}</div>
@@ -315,7 +332,7 @@ export function TranslationStageActions({
                   <strong><StageIcon stage={action.stage} />{labelOf(action)}</strong>
                   {!action.can_retry && reason && !checking
                     ? <span>{reason}</span>
-                    : <ReprocessCost free={action.stage === "render"} />}
+                    : <ReprocessCost free={action.stage === "render"} label={action.stage === "translation" && subscriptionCost ? subscriptionCost : undefined} />}
                 </div>
                 <div className="book-detail-reprocess-controls">
                   {action.stage === "render" && !checking ? engineSelect : null}

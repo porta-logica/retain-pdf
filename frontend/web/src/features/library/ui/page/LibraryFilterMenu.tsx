@@ -108,7 +108,7 @@ export function LibraryFilterMenu({
           role="dialog"
           aria-label={t("library.filter.aria")}
         >
-          <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{t("library.filter.status")}</p>
+          <p className="mb-2 text-(length:--ui-text-xs) font-semibold uppercase tracking-wide text-muted-foreground">{t("library.filter.status")}</p>
           <SegmentedControl
             size="sm"
             label={t("library.filter.status")}

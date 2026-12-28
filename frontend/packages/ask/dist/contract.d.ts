@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { AskLivePort, LiveBlock, LiveFailure, LiveStatus } from "./live/types.js";
 import type { ContentBlock, CreateElicitationRequest, CreateElicitationResponse, RequestPermissionRequest, RequestPermissionResponse, SessionUpdate, StopReason } from "@agentclientprotocol/sdk";
 /** 能用的 agent（RetainPDF 自带的、本机装了的 Claude Code / Codex / pi …）。 */
 export type AskAgent = {
@@ -99,6 +100,11 @@ export type AskPort = {
      * agent 自己会取前文（capabilities.conversation）时不调。不给就用窗口里看得到的前几轮拼。
      */
     conversationPreamble?: () => Promise<string>;
+    /**
+     * 后端托管的会话（2026-12-26）：给了就用它——关页、刷新 agent 照样答，回来接着看；问和答由后端存。
+     * 不给就照旧由窗口用 openSession 自己连（演示模式、没有对话可存的地方）。
+     */
+    live?: AskLivePort | null;
     /** 代装一个没装的 agent（installable 的），装好了回新的列表，没装上 reject（消息是原因）。不给就只给安装命令。 */
     installAgent?: (agentId: string) => Promise<AskAgent[]>;
 };
@@ -144,6 +150,11 @@ export type AskMessage = {
     id?: string;
     /** 问题问的是哪儿（只有问题有）。 */
     context?: AskMessageContext | null;
+    /** 回答的内容按出现的顺序（后端托管的会话存的）：有就照它画（工具卡片、计划都在），没有就只画 thought、text。 */
+    blocks?: readonly LiveBlock[] | null;
+    /** 回答写完没有；没有这一项的当写完了。error 是没写完的原因。 */
+    status?: LiveStatus;
+    error?: LiveFailure | null;
     /**
      * side_summary：副对话结束时回到主对话的结论卡片（画成卡片，能展开看副对话）；
      * compacted：这条之前的都压缩成了摘要（这条后面画一条分隔线）。
@@ -211,6 +222,15 @@ export type AskContext = {
     meta?: Record<string, unknown>;
     /** 另外几处出处（一段字）：认结构化出处的 agent 也照带（_meta 只放得下一处）。 */
     extra?: string;
+    /** 宿主自己认的记号，跟着这一问回到 onTurn 里（阅读页：页边正在问的那一处）；不发给 agent。 */
+    key?: string;
+};
+/** 宿主多给的一个常问：点了不发问，做宿主自己的事（阅读页「考考我」）。 */
+export type AskHostStarter = {
+    key: string;
+    label: string;
+    title?: string;
+    run: () => void;
 };
 /** 输入框上面问一句：已经带着出处时，宿主那边又选了一处（书页上新选的字），换成它还是再加上它。 */
 export type AskContextOffer = {

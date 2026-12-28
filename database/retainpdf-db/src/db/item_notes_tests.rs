@@ -1,4 +1,4 @@
-//! 阅读页笔记（v48）：建、列（按页和纵坐标排）、改、进回收站、上限、只在自己的书上、删书连笔记一起删；笔记不进同步。
+//! 阅读页笔记（v48）：建、列（按页和纵坐标排）、改、进回收站、上限、只在自己的书上、删书连笔记一起删。
 
 use super::*;
 use crate::db::documents::sha256_hex;
@@ -38,6 +38,7 @@ fn note<'a>(document_id: &'a str, page: u32, y: Option<f64>, body: &'a str) -> N
         body,
         conversation_id: Some("conv-missing"),
         message_id: None,
+        important: false,
     }
 }
 
@@ -45,6 +46,13 @@ fn created(result: NoteCreated) -> NoteRecord {
     match result {
         NoteCreated::Created(note) => note,
         _ => panic!("expected a note"),
+    }
+}
+
+fn updated(result: NoteUpdated) -> NoteRecord {
+    match result {
+        NoteUpdated::Updated(note) => note,
+        _ => panic!("expected the note to change"),
     }
 }
 
@@ -70,14 +78,15 @@ fn notes_are_items_under_the_book_listed_by_page_and_position() {
     assert_eq!(db.list_notes(&document).unwrap().iter().map(|n| n.body.as_str()).collect::<Vec<_>>(), order);
     assert!(db.list_notes(&other).unwrap().is_empty());
     assert!(db.get_note(&other, &late.note_id).unwrap().is_none(), "only on its own book");
-    // 主表一行，挂在这本书的文献条目下面；笔记不记同步
+    // 主表一行，挂在这本书的文献条目下面；笔记按自己的种类记同步，不当成书
     let conn = db.connect().unwrap();
     let (item_type, parent): (String, String) = conn
         .query_row("SELECT item_type, parent_item_id FROM library_items WHERE item_id = ?1", [&late.note_id], |row| Ok((row.get(0)?, row.get(1)?)))
         .unwrap();
     let book_item: String = conn.query_row("SELECT item_id FROM item_files WHERE file_id = ?1", [&document], |row| row.get(0)).unwrap();
     assert_eq!((item_type.as_str(), parent), ("note", book_item));
-    assert_eq!(dirty(&db), before, "notes are not synced");
+    let (marks, rest): (Vec<_>, Vec<_>) = dirty(&db).into_iter().partition(|(kind, _)| kind == "book_note");
+    assert_eq!((marks.len(), rest), (3, before), "notes are synced as notes, not as books");
     // 书库的书单照旧只有两本
     let books: i64 = conn.query_row("SELECT COUNT(*) FROM library_documents", [], |row| row.get(0)).unwrap();
     assert_eq!(books, 2);
@@ -98,7 +107,7 @@ fn notes_change_go_to_the_trash_and_respect_the_limit() {
         selected_text: Some(""),
         ..Default::default()
     };
-    let changed = db.update_note(&document, &first.note_id, &changes).unwrap().unwrap();
+    let changed = updated(db.update_note(&document, &first.note_id, &changes).unwrap());
     assert_eq!((changed.body.as_str(), changed.page, changed.pane.as_str(), changed.point, changed.item_id), ("改过", 3, "translated", None, None));
     assert!(changed.updated_at >= first.updated_at);
     created(db.create_note(&note(&document, 1, None, "第二条"), 2).unwrap());
@@ -108,7 +117,8 @@ fn notes_change_go_to_the_trash_and_respect_the_limit() {
     assert!(db.trash_note(&document, &first.note_id).unwrap());
     assert!(!db.trash_note(&document, &first.note_id).unwrap());
     assert!(db.get_note(&document, &first.note_id).unwrap().is_none());
-    assert!(db.update_note(&document, &first.note_id, &NoteChanges { body: Some("x"), ..Default::default() }).unwrap().is_none());
+    let gone = db.update_note(&document, &first.note_id, &NoteChanges { body: Some("x"), ..Default::default() }).unwrap();
+    assert!(matches!(gone, NoteUpdated::Missing));
     assert_eq!(db.list_notes(&document).unwrap().len(), 1);
     created(db.create_note(&note(&document, 1, None, "第三条"), 2).unwrap());
     let _ = std::fs::remove_dir_all(root);
@@ -127,5 +137,31 @@ fn deleting_the_book_takes_its_notes_with_it() {
     assert_eq!(count("SELECT COUNT(*) FROM item_notes"), 1);
     assert_eq!(count("SELECT COUNT(*) FROM library_items WHERE item_type = 'note'"), 1, "no orphan note items");
     assert_eq!(db.list_notes(&kept).unwrap()[0].body, "留着");
+    let _ = std::fs::remove_dir_all(root);
+}
+
+/// v54 的库升上来:以前的笔记、高亮都不是重点,能标上。
+#[test]
+fn marks_from_before_v55_are_not_important() {
+    let (root, db) = fixture("important");
+    let document = book(&db, "u1");
+    let old = created(db.create_note(&note(&document, 1, Some(0.2), "旧的"), 10).unwrap());
+    {
+        let conn = db.connect().unwrap();
+        conn.execute_batch(
+            "ALTER TABLE item_notes DROP COLUMN important; ALTER TABLE item_annotations DROP COLUMN important; PRAGMA user_version = 54;",
+        )
+        .unwrap();
+    }
+    let db = Db::new(root.join("db.sqlite"), root.join("data"));
+    db.init().unwrap();
+    assert_eq!(db.list_notes(&document).unwrap(), [old.clone()]);
+    assert!(!old.important);
+    let marked = updated(db.update_note(&document, &old.note_id, &NoteChanges { important: Some(true), ..Default::default() }).unwrap());
+    assert!(marked.important);
+    let edited = updated(db.update_note(&document, &old.note_id, &NoteChanges { body: Some("改正文"), ..Default::default() }).unwrap());
+    assert!(edited.important, "not given, not changed");
+    let new = NewNote { important: true, ..note(&document, 2, None, "新的") };
+    assert!(created(db.create_note(&new, 10).unwrap()).important);
     let _ = std::fs::remove_dir_all(root);
 }

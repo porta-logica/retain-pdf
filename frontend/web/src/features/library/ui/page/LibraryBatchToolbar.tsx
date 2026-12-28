@@ -5,10 +5,9 @@
 // 批量模式下占用搜索框原来的底部居中位置(RecentJobsLibrary 切换时隐藏
 // LibrarySearchDock,两者不会同时出现)。按钮和「加入合集」菜单用 @retainpdf/ui。
 
-import type { SVGProps } from "react";
 import { Button, Menu } from "@retainpdf/ui";
 import type { CollectionRecord } from "@retainpdf/contracts/library-documents";
-import { t } from "@/platform/i18n/index.js";
+import { AddToFolderIcon, DeleteIcon, ITEM_ICON } from "@retainpdf/icons";
 
 type LibraryBatchToolbarProps = {
   count: number;
@@ -22,22 +21,6 @@ type LibraryBatchToolbarProps = {
   onAddToCollection?: (collectionId: CollectionRecord["collection_id"]) => void;
   busy?: boolean;
 };
-
-function IconTrash(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="14" height="14" {...props}>
-      <path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m-9 0 1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-function IconFolderPlus(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="14" height="14" {...props}>
-      <path d="M3 7a1 1 0 0 1 1-1h4l2 2h10a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7Z" strokeLinejoin="round" />
-      <path d="M12 11v5m-2.5-2.5h5" strokeLinecap="round" />
-    </svg>
-  );
-}
 
 export function LibraryBatchToolbar({
   count,
@@ -53,26 +36,26 @@ export function LibraryBatchToolbar({
   const hasSelection = count > 0;
 
   return (
-    <div className="library-search-dock" aria-label={t("library.batch.toolbar_aria")}>
+    <div className="library-search-dock" aria-label="批量操作工具栏">
       <div className="library-search-batchbar">
-        <Button variant="ghost" size="sm" className="text-muted-foreground" onClick={onCancel}>{t("library.batch.cancel")}</Button>
+        <Button variant="ghost" size="sm" className="text-muted-foreground" onClick={onCancel}>取消</Button>
 
         <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
-          {Number.isFinite(totalSelectable) ? t("library.batch.selected_of", { count, total: totalSelectable }) : t("library.batch.selected", { count })}
+          已选 {count}{Number.isFinite(totalSelectable) ? ` / ${totalSelectable}` : ""}
         </span>
 
         <Button variant="secondary" size="sm" disabled={busy || !totalSelectable} onClick={onSelectAll}>
-          {allSelected ? t("library.batch.deselect_all") : Number.isFinite(totalSelectable) ? t("library.batch.select_loaded_count", { total: totalSelectable }) : t("library.batch.select_loaded")}
+          {allSelected ? "取消全选" : `全选已加载${Number.isFinite(totalSelectable) ? `(${totalSelectable})` : ""}`}
         </Button>
 
         <div className="ml-auto flex shrink-0 items-center gap-2">
           <Menu
             align="end"
-            label={t("library.batch.choose_collection")}
+            label="选择合集"
             trigger={(
               <Button variant="secondary" size="sm" disabled={busy || !hasSelection || collections.length === 0}>
-                <IconFolderPlus className="opacity-70" />
-                {t("library.batch.add_to_collection")}
+                <AddToFolderIcon {...ITEM_ICON} className="opacity-70" />
+                加入合集
               </Button>
             )}
             items={collections.map((c) => ({
@@ -83,8 +66,8 @@ export function LibraryBatchToolbar({
           />
 
           <Button variant="danger" size="sm" disabled={busy || !hasSelection} onClick={onDelete}>
-            <IconTrash />
-            {t("library.batch.delete")}
+            <DeleteIcon {...ITEM_ICON} />
+            删除
           </Button>
         </div>
       </div>

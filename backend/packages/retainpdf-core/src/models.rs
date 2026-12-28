@@ -37,6 +37,7 @@ pub use input::{
     RefineOverride, OcrInput, RenderInput, ResolvedJobSpec,
     ResolvedSourceSpec, RuntimeInput, TranslationInput, DEFAULT_RENDER_ENGINE,
     DEFAULT_SOURCE_CLEANUP_STRATEGY, RENDER_ENGINES, SOURCE_CLEANUP_STRATEGIES,
+    PhoneInput, PHONE_LAYOUT_MAX_PAGES, StudyInput, DEFAULT_STUDY_LEVEL, STUDY_LEVELS, TRANSLATION_VERSION_ORIGIN_STUDY,
     TRANSLATION_CONTEXT_MODES,
     TRANSLATION_GLOSSARY_MODES,
     TRANSLATION_MATH_MODES,
@@ -67,5 +68,5 @@ pub use ocr::{
 pub use public_contract::{
     public_request_payload, PublicOcrInput, PublicResolvedJobSpec, PublicTranslationInput,
 };
-pub use redaction::{redact_json_value, redact_optional_text, redact_text, sensitive_values};
+pub use redaction::{redact_json_value, redact_key_patterns, redact_optional_text, redact_text, sensitive_values};
 pub use view::{to_absolute_url, JobEventProgressView, JobEventRawView, JobEventRecord};

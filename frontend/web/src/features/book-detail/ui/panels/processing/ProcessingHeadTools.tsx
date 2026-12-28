@@ -11,14 +11,15 @@
 // book-detail-retry-failed-btn、book-detail-resume-cancelled-btn、book-detail-status-section。
 
 import { useContext } from "react";
-import { FileText, Hash, Info, Languages, LoaderCircle, ScanText, Square } from "lucide-react";
+import { InfoIcon, LoadingIcon, LogIcon, NumberIcon, OcrIcon, StopIcon, TranslatedIcon } from "@retainpdf/icons";
 import { Button, IconButton } from "@retainpdf/ui";
 
+import { useSubscriptionSelected } from "@/ui/hooks/use-subscription-selected.js";
 import { HomeStatusDetailContext } from "@/ui/context/home-services-context.js";
+import { pagesToProcess, subscriptionCostText, translateCostText } from "../../../domain/subscription-cost.js";
 import { BookTranslateProgressPanel } from "../translate/TranslateProgress.jsx";
 import { PrimaryActionButton, type JobFailurePrimaryAction } from "./stopped-translation.jsx";
 import type { BookDetailOcrPanelProps, BookDetailTranslationPanelProps } from "../../tabs/processing-tab-types.js";
-import { t } from "@/platform/i18n/index.js";
 
 export type ProcessingHeadToolsProps = {
   ocr: BookDetailOcrPanelProps;
@@ -68,6 +69,14 @@ export function ProcessingHeadTools({
   const canTranslate = launch && !bootstrapping && Boolean(translation?.canTranslate);
   const rangeOn = Boolean(translation?.rangeOn);
 
+  // 走「RetainPDF 订阅」：按钮旁写要扣几页额度。这里没有翻译方式可挑，照设置里的那种。
+  const subscribed = useSubscriptionSelected();
+  const translateCost = subscribed && canTranslate
+    ? translateCostText(translation)
+    : "";
+  const ocrCost = subscribed ? subscriptionCostText(pagesToProcess(ocr || {}), "ocr") : "";
+  const ocrLabel = `${ocr?.job ? "重新 OCR" : "只做 OCR"}${ocrCost ? `，${ocrCost}` : ""}`;
+
   const toggleRange = () => {
     const next = !rangeOn;
     translation?.onRangeOnChange?.(next);
@@ -79,7 +88,7 @@ export function ProcessingHeadTools({
   return (
     <>
       {showStatus ? (
-        <div id="book-detail-status-section" className="book-detail-status-section" aria-label={t("book_detail.processingheadtools.job_progress")}>
+        <div id="book-detail-status-section" className="book-detail-status-section" aria-label="任务进度">
           <BookTranslateProgressPanel
             item={translation?.item}
             active={translation?.tabActive ?? true}
@@ -94,11 +103,11 @@ export function ProcessingHeadTools({
         <IconButton
           id="book-detail-cancel-ocr-btn"
           className="book-detail-processing-stop"
-          label={ocr?.cancelling ? t("book_detail.processingheadtools.canceling") : t("book_detail.processingheadtools.cancel_ocr")}
+          label={ocr?.cancelling ? "取消中…" : "取消 OCR"}
           disabled={Boolean(ocr?.cancelling)}
           onClick={() => ocr?.onCancel?.(ocrJobId)}
         >
-          {ocr?.cancelling ? <LoaderCircle className="animate-spin" aria-hidden="true" /> : <Square aria-hidden="true" />}
+          {ocr?.cancelling ? <LoadingIcon className="animate-spin" aria-hidden="true" /> : <StopIcon aria-hidden="true" />}
         </IconButton>
       ) : null}
 
@@ -111,11 +120,12 @@ export function ProcessingHeadTools({
       ) : null}
       {translationStopped && openDetail ? (
         <>
-          <IconButton label={t("book_detail.processingheadtools.view_the_log")} onClick={() => openDetail("failure")}><FileText aria-hidden="true" /></IconButton>
-          <IconButton label={t("book_detail.processingheadtools.job_details")} onClick={() => openDetail("overview")}><Info aria-hidden="true" /></IconButton>
+          <IconButton label="查看日志" onClick={() => openDetail("failure")}><LogIcon aria-hidden="true" /></IconButton>
+          <IconButton label="任务详情" onClick={() => openDetail("overview")}><InfoIcon aria-hidden="true" /></IconButton>
         </>
       ) : null}
 
+      {translateCost ? <span className="book-detail-processing-cost" data-subscription-cost>{translateCost}</span> : null}
       {canTranslate ? (
         <Button
           id="book-detail-translate-btn"
@@ -124,32 +134,32 @@ export function ProcessingHeadTools({
           disabled={Boolean(busy)}
           onClick={translation?.onTranslate}
         >
-          <Languages aria-hidden="true" />
+          <TranslatedIcon aria-hidden="true" />
           {busy === "translate"
-            ? t("book_detail.processingheadtools.submitting")
+            ? "提交中…"
             : rangeOn
-              ? t("book_detail.processingheadtools.translate_the_selected_page_number")
-              : t("book_detail.processingheadtools.translate_the_entire_book")}
+              ? "翻译选定页码"
+              : "翻译整本"}
         </Button>
       ) : null}
       {launch ? (
         <IconButton
           id="book-detail-start-ocr-btn"
-          label={bootstrapping ? t("book_detail.jobfailurecard.reading") : ocr?.pending ? t("book_detail.processingheadtools.submitting") : ocr?.job ? t("book_detail.processingheadtools.re_ocr") : t("book_detail.processingheadtools.only_perform_ocr")}
+          label={bootstrapping ? "读取中…" : ocr?.pending ? "提交中…" : ocrLabel}
           disabled={bootstrapping || Boolean(ocr?.pending) || Boolean(busy)}
           onClick={ocr?.onOcr}
         >
-          {ocr?.pending ? <LoaderCircle className="animate-spin" aria-hidden="true" /> : <ScanText aria-hidden="true" />}
+          {ocr?.pending ? <LoadingIcon className="animate-spin" aria-hidden="true" /> : <OcrIcon aria-hidden="true" />}
         </IconButton>
       ) : null}
       {launch && !bootstrapping ? (
         <IconButton
           id="book-detail-page-range-toggle"
-          label={t("book_detail.processingheadtools.specify_the_page_number")}
+          label="指定页码"
           aria-pressed={rangeOn}
           onClick={toggleRange}
         >
-          <Hash aria-hidden="true" />
+          <NumberIcon aria-hidden="true" />
         </IconButton>
       ) : null}
     </>

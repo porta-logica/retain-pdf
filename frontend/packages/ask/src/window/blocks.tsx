@@ -1,55 +1,27 @@
 /** 提问窗往 assistant-ui 的 Thread 里塞的几块（AskWindow 用）：工具调用一行一个、工具分组的图标、计划、子 agent、
  * 「在想…」、回答底下的用量（图标）、空白时的几个常问。图标多、字少，细节放悬停提示。
  */
-import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ComponentType, type PropsWithChildren, type ReactElement } from "react";
-import { SimpleImageAttachmentAdapter, useAuiState, type DataMessagePartProps, type ToolCallMessagePartProps } from "@assistant-ui/react";
-import {
-  Activity,
-  ArrowDown,
-  ArrowUp,
-  BookOpen,
-  BarChart3,
-  Check,
-  Clock,
-  Coins,
-  Cpu,
-  DatabaseZap,
-  Eye,
-  Gauge,
-  Globe,
-  HardDriveUpload,
-  Image as ImageIcon,
-  Languages,
-  Loader2,
-  Pencil,
-  PieChart,
-  Search,
-  Sigma,
-  Sparkles,
-  Terminal,
-  Timer,
-  Wrench,
-  X,
-} from "lucide-react";
+import { useContext, useEffect, useState, useSyncExternalStore, type ComponentType, type PropsWithChildren, type ReactElement } from "react";
+import { useAuiState, type DataMessagePartProps, type ToolCallMessagePartProps } from "@assistant-ui/react";
+import { ArrowDownIcon, ArrowUpIcon, BookIcon, CacheReadIcon, CacheWriteIcon, ChartIcon, ClockIcon, CloseIcon, ContextIcon, CostIcon, DeepIcon, DoneIcon, EditIcon, SumIcon, HtmlPageIcon, ITEM_ICON, LoadingIcon, LookIcon, ModelIcon, PictureIcon, SMALL_ICON, SearchIcon, SpeedIcon, TerminalIcon, TimerIcon, ToolIcon, TraceIcon, TranslatedIcon, type Icon as IconType } from "@retainpdf/icons";
 import { Button } from "@retainpdf/ui";
 
 import { turnFooterItems, type AskSubagent, type AskToolCall, type AskTurn, type FooterItem } from "../acp/parts.js";
 import type { AskContext } from "../contract.js";
 import { AskPageText } from "./AskPageLink.js";
 import { EditConfirm, EditDiff } from "./edit-diff.js";
+import { PermissionContext } from "./permission-context.js";
+import { ProcessFlatContext } from "./process-group.js";
 import { QuestionToolCard, toolQuestions } from "./question-tool.js";
 import { AskSendContext } from "./ask-send.js";
 import { AskConversationContext } from "./conversation.js";
 import { BrandIcon, brandFor } from "./BrandIcon.js";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/shadcn/popover.js";
-import type { PermissionStore } from "../acp/adapter.js";
 import { ToolFallback } from "../ui/elements/tool-fallback.aui.js";
 import { ToolGroupContent, ToolGroupRoot, ToolGroupTrigger } from "../ui/elements/tool-group.aui.js";
 import { TodoList, type TodoItem } from "../ui/elements/todo-list.js";
 import { AgentStatus, type AgentState } from "../ui/elements/agent-status.js";
 import type { ThreadGroupPart } from "../ui/elements/thread.aui.js";
-
-export const PermissionContext = createContext<PermissionStore | null>(null);
 
 const ACP_TO_AUI_KIND: Record<string, string> = {
   allow_once: "allow-once",
@@ -58,18 +30,17 @@ const ACP_TO_AUI_KIND: Record<string, string> = {
   reject_always: "reject-always",
 };
 
-type IconType = ComponentType<{ size?: number; className?: string; "aria-hidden"?: boolean }>;
 
 /** ACP 工具的 kind → 图标。自带 agent 的「看第 N 页的图」也是 fetch，看标题里有没有「页」。 */
 export function toolIcon(kind: string, title: string): IconType {
   switch (kind) {
-    case "read": return BookOpen;
-    case "search": return Search;
-    case "fetch": return /页/.test(title) ? Eye : Globe;
-    case "edit": return Pencil;
-    case "execute": return Terminal;
-    case "think": return Sparkles;
-    default: return Wrench;
+    case "read": return BookIcon;
+    case "search": return SearchIcon;
+    case "fetch": return /页/.test(title) ? LookIcon : HtmlPageIcon;
+    case "edit": return EditIcon;
+    case "execute": return TerminalIcon;
+    case "think": return DeepIcon;
+    default: return ToolIcon;
   }
 }
 
@@ -139,11 +110,11 @@ export function ToolCard(props: ToolCallMessagePartProps): ReactElement {
   return (
     <details className="ask-tool" data-status={status}>
       <summary title={title}>
-        <Icon size={13} className="ask-tool-icon" aria-hidden />
+        <Icon {...ITEM_ICON} className="ask-tool-icon" aria-hidden />
         <span className="ask-tool-title"><AskPageText text={title} /></span>
         {summary && summary !== title ? <span className="ask-tool-sum"><AskPageText text={summary} /></span> : null}
         <span className="ask-tool-state" aria-label={status === "failed" ? "失败" : status === "completed" ? "完成" : "进行中"}>
-          {status === "failed" ? <X size={12} aria-hidden /> : status === "completed" ? <Check size={12} aria-hidden /> : <Loader2 size={12} className="ask-spin" aria-hidden />}
+          {status === "failed" ? <CloseIcon {...SMALL_ICON} aria-hidden /> : status === "completed" ? <DoneIcon {...SMALL_ICON} aria-hidden /> : <LoadingIcon {...SMALL_ICON} className="ask-spin" aria-hidden />}
         </span>
         {seconds(timing) ? <span className="ask-tool-time">{seconds(timing)}</span> : null}
       </summary>
@@ -156,6 +127,7 @@ export function ToolCard(props: ToolCallMessagePartProps): ReactElement {
 export function AskToolGroup({ group, children }: PropsWithChildren<{ group: ThreadGroupPart }>): ReactElement {
   const parts = useAuiState((state) => state.message.parts) as readonly { type: string; artifact?: AskToolCall["artifact"]; toolName?: string; args?: unknown; argsText?: string }[];
   const [open, setOpen] = useState(false);
+  const flat = useContext(ProcessFlatContext);
   const tools = group.indices.map((index) => parts[index]).filter((part) => part?.type === "tool-call");
   const running = group.status.type === "running";
   const current = running ? tools.find((part) => part.artifact?.status !== "completed" && part.artifact?.status !== "failed") || tools[tools.length - 1] : null;
@@ -165,7 +137,8 @@ export function AskToolGroup({ group, children }: PropsWithChildren<{ group: Thr
     return [Icon, Icon] as const;
   })).values()].slice(0, 4);
   // 只有一个工具（子 agent、计划夹在中间时 assistant-ui 会把每个工具单独分一组）：直接画那一行，不套一层「用了 1 个工具」。
-  if (tools.length <= 1) return <>{children}</>;
+  // 摊开收成一行的过程时也直接画：点一下就看到每一步。
+  if (tools.length <= 1 || flat) return <>{children}</>;
   const text = current?.artifact?.title || current?.toolName || "";
   const label = (
     <span className="ask-toolgroup" title={`用了 ${tools.length} 个工具`}>
@@ -207,33 +180,21 @@ export function SubagentBlock({ data }: DataMessagePartProps<AskSubagent>): Reac
   );
 }
 
+export { PermissionContext } from "./permission-context.js";
 export { ASK_SLOW_HINT_MS, AskPhaseContext, Waiting } from "./waiting.js";
-
-/** 自带 agent 只认 png / jpeg / webp / gif，单张最好 4MB 以内（Anthropic 单张约 5MB 上限，一条 WebSocket 消息最大 32MB；后端 11-26 说的）。 */
-export const ASK_IMAGE_TYPES = "image/png,image/jpeg,image/webp,image/gif";
-export const ASK_IMAGE_MAX_BYTES = 4 * 1024 * 1024;
-
-export class AskImageAttachmentAdapter extends SimpleImageAttachmentAdapter {
-  public override accept = ASK_IMAGE_TYPES;
-
-  public override async add(state: { file: File }) {
-    if (!ASK_IMAGE_TYPES.split(",").includes(state.file.type)) throw new Error("只能贴 PNG、JPEG、WebP、GIF 图片");
-    if (state.file.size > ASK_IMAGE_MAX_BYTES) throw new Error("图片太大（超过 4MB），先压一下再贴");
-    return super.add(state);
-  }
-}
+export { ASK_IMAGE_MAX_BYTES, ASK_IMAGE_TYPES, AskImageAttachmentAdapter } from "./image-attachments.js";
 
 const FOOTER_ICONS: Record<FooterItem["key"], IconType> = {
-  model: Cpu,
-  input: ArrowUp,
-  output: ArrowDown,
-  cacheRead: DatabaseZap,
-  cacheWrite: HardDriveUpload,
-  context: PieChart,
-  cost: Coins,
-  speed: Gauge,
-  firstToken: Timer,
-  elapsed: Clock,
+  model: ModelIcon,
+  input: ArrowUpIcon,
+  output: ArrowDownIcon,
+  cacheRead: CacheReadIcon,
+  cacheWrite: CacheWriteIcon,
+  context: ContextIcon,
+  cost: CostIcon,
+  speed: SpeedIcon,
+  firstToken: TimerIcon,
+  elapsed: ClockIcon,
 };
 
 /** 回答底下的用量（Thread 的 MessageFooter 插槽，和复制、重新回答在同一排）：只一个图标，点开看模型、token、缓存、速度、用时。Extra 跟在后面（深挖……）。 */
@@ -250,14 +211,14 @@ export function makeMessageFooter(agentName: () => string, Extra?: ComponentType
       <Popover>
         <PopoverTrigger className="ask-icon ask-usage-trigger" aria-label="这一轮的用量" title={["用量", model?.title, elapsed?.title].filter(Boolean).join(" · ")}>
           {/* 2026-11-28 收口回黑白：不再用模型厂商的彩色标志，一个灰的图标；哪个模型写在点开的小表里。 */}
-          <Activity size={13} aria-hidden />
+          <TraceIcon {...ITEM_ICON} aria-hidden />
         </PopoverTrigger>
         <PopoverContent align="start" side="top" className="ask-usage-panel">
           {items.map((item) => {
             const Icon = FOOTER_ICONS[item.key];
             return (
               <div key={item.key} className="ask-usage-row" data-key={item.key}>
-                {item.key === "model" ? <BrandIcon brand={brandFor(item.text, item.title)} size={13} /> : <Icon size={13} aria-hidden />}
+                {item.key === "model" ? <BrandIcon brand={brandFor(item.text, item.title)} size={13} /> : <Icon {...ITEM_ICON} aria-hidden />}
                 <span>{item.title}</span>
               </div>
             );
@@ -272,12 +233,12 @@ export function makeMessageFooter(agentName: () => string, Extra?: ComponentType
 
 export type Starter = { icon: IconType; text: string; prompt: string };
 
-const PARAGRAPH: Starter = { icon: BookOpen, text: "讲讲这段", prompt: "用中文讲讲这一段在说什么。" };
-const DERIVE: Starter = { icon: Sigma, text: "式子怎么来的", prompt: "这里的式子是怎么推出来的？一步一步写。" };
-const CHECK_TRANSLATION: Starter = { icon: Languages, text: "译文准不准", prompt: "对照原文看看这段译文准不准，哪里要改。" };
-const PICTURE: Starter = { icon: ImageIcon, text: "图里是什么", prompt: "这张图里是什么？讲讲关键的地方。" };
-const PAGE: Starter = { icon: BookOpen, text: "讲讲这页", prompt: "用中文讲讲这一页在说什么。" };
-const PAGE_FIGURES: Starter = { icon: BarChart3, text: "这页的图表", prompt: "这一页的图、表各说明了什么？" };
+const PARAGRAPH: Starter = { icon: BookIcon, text: "讲讲这段", prompt: "用中文讲讲这一段在说什么。" };
+const DERIVE: Starter = { icon: SumIcon, text: "式子怎么来的", prompt: "这里的式子是怎么推出来的？一步一步写。" };
+const CHECK_TRANSLATION: Starter = { icon: TranslatedIcon, text: "译文准不准", prompt: "对照原文看看这段译文准不准，哪里要改。" };
+const PICTURE: Starter = { icon: PictureIcon, text: "图里是什么", prompt: "这张图里是什么？讲讲关键的地方。" };
+const PAGE: Starter = { icon: BookIcon, text: "讲讲这页", prompt: "用中文讲讲这一页在说什么。" };
+const PAGE_FIGURES: Starter = { icon: ChartIcon, text: "这页的图表", prompt: "这一页的图、表各说明了什么？" };
 
 /**
  * 常问按当时带的东西换（2026-11-29，以前写死三句）：输入框里有图（截了一块、带上这一页）先问图；带着一段字是讲讲、推式子，
@@ -302,7 +263,7 @@ function StarterButtons({ send, starters }: { send: (text: string) => void; star
     <>
       {starters.map(({ icon: Icon, text, prompt }) => (
         <Button key={text} className="ask-starter" title={prompt} onClick={() => send(prompt)}>
-          <Icon size={13} aria-hidden />
+          <Icon {...ITEM_ICON} aria-hidden />
           {text}
         </Button>
       ))}
@@ -315,17 +276,18 @@ function StarterButtons({ send, starters }: { send: (text: string) => void; star
  * 点一下带这处直接问，问完出处清掉、这排跟着没了。对话一直延续（主对话），空白时的常问只在第一次看得到，所以挪到这里。
  */
 export function PendingStarters(): ReactElement | null {
-  const { pending } = useContext(AskConversationContext);
+  const { pending, starters: hosts } = useContext(AskConversationContext);
   const send = useContext(AskSendContext);
   const empty = useAuiState((state) => !state.composer.text.trim());
   const hasImage = useAuiState((state) => state.composer.attachments.some((attachment) => attachment.type === "image"));
-  const running = useAuiState((state) => state.thread.isRunning);
+  const running = useAuiState((state) => state.thread.isRunning && !state.thread.capabilities.queue);
   // 只带着页码（没选字，2026-11-29 起一直有）不出这一排：省地方，空对话时下面的欢迎处有。
   const hasQuote = Boolean(pending?.quote);
   if (!(hasQuote || hasImage) || !send || !empty || running) return null;
   return (
     <div className="ask-starters ask-pending-starters" role="group" aria-label="常问">
       <StarterButtons send={send} starters={startersFor(pending, hasImage)} />
+      {hosts?.map(({ key, label, title, run }) => <Button key={key} className="ask-starter" title={title} onClick={run}>{label}</Button>)}
     </div>
   );
 }

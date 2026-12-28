@@ -12,6 +12,268 @@
 
 ---
 
+## 识别得不好的页：同一句话被重复写了很多遍（2026-12-27，fix/ocr-repeated-text）
+
+只增不改，不接也不受影响：重复的字后端已经收成一遍，不会再送去翻译。
+
+- 任务详情 `normalization_summary` 多一个 `repeated_text_pages`（页号从 1 数，如 `[22]`），没有这种页就不出现这个键。契约 `job-status.v1`，
+  生成的类型在 `contracts/src/job-status.ts`。
+- `frontend/packages/domain/src/job/normalize.ts` 是逐个字段抄的，要用得加上这个字段。
+
+要做的：任务详情里有这个键时提示一句，例如「第 22 页识别得不好，建议对照原文看一下」，点页号打开阅读页的那一页。
+
+## 自动生成学习版的开关（2026-12-26，feat/study-auto-setting）
+
+只增不改，不接也不受影响（默认开着，和现在一样）。用户要在界面上能关。接口见 [书与文档 · 学习版](../../api/13-书库/01-书与文档.md#学习版)，契约 `library-documents.v1`。
+
+- 旧写法：没有接口，只能用环境变量关。
+- 新写法：`GET /study-settings` → `{auto_generate, updated_at}`；`PATCH /study-settings`，请求体 `{"auto_generate": false}`，返回改完的设置，马上生效。
+
+要做的：
+
+1. 契约里两个接口还没有 `client_name`，接的时候加上，重新生成 `frontend/packages/api`；`contracts/tests/endpoint-client-names.test.mjs` 的名单、
+   登记表 `backend/api/src/app/router/study_words.rs` 的 `by(none)`（改成 `by(web)`）跟着改，再 `UPDATE_ROUTES=1` 生成接口目录。
+2. 设置里加一个开关「翻译完自动生成学习版」。说明可以写：不调用模型、不花钱；关掉后仍可在阅读页手动生成。
+3. 状态从 `GET` 读，不要存浏览器。改失败了开关退回原样。
+
+## 手机版：选几页排成手机上看的单栏 PDF（2026-12-26，feat/phone-layout-api）
+
+新功能，旧接口不变，不接也不受影响。用户在书里选几页译好的，后端调模型排成一份单栏 PDF，**花用户自己 key 的钱**。
+接口、字段、每种错误见 [书与文档 · 手机版](../../api/13-书库/01-书与文档.md#手机版)，契约 `library-documents.v1`。
+
+**要做的**
+
+1. 契约里两个接口还没有 `client_name`，接的时候加上，重新生成 `frontend/packages/api`。`contracts/tests/endpoint-client-names.test.mjs` 的名单、
+   登记表 `backend/api/src/app/router/documents.rs` 的 `by(none)`（改成 `by(web)`）跟着改，再 `UPDATE_ROUTES=1` 生成接口目录。
+2. 书里加「排成手机版」，最多选 6 页。点下去前说明会调用模型、花自己的 key 的钱。
+3. `POST /documents/:document_id/phone-layouts`，每次点击生成一个新的 `Idempotency-Key`。被拒时按 `error.details.reason` 说：
+
+   | `reason` | 怎么说、怎么办 |
+   |---|---|
+   | `too_many_pages` | 最多选 6 页 |
+   | `not_translated` | 第几页还没翻好（`details.pages`） |
+   | `pages_from_several_jobs` | 这几页是分几次翻的，要分开做；按 `details.page_groups` 给出每一组 |
+   | `phone_layout_running` | 这本书已经有一个在做，带去看 `details.active_job_id` |
+   | `subscription_not_supported`、`connection_unavailable` | 让用户另选一个存好的连接，带上 `connection` 再发 |
+
+4. 进度用任务已有的接口，显示文字，不显示百分比。取消、删除也用任务已有的。
+5. 书的详情里单独列「手机版」，数据来自 `GET /documents/:document_id/phone-layouts`。`notice` 不是 `null` 就显示它；`missing` 有内容时提示
+   「第 4 页可能有内容没排进去」。失败原因是 `phone_layout_model_no_vision` 时，也让用户换一个连接。
+6. 打开 `pdf_url` 就是一份普通 PDF（在页面里看带 `?watermark=0`）。不要当译文版本打开，不能和原文左右对照。
+
+**已有的地方要跟着改的**
+
+| 地方 | 旧写法 | 新写法 |
+|---|---|---|
+| 任务列表、完成提示 | 每个做完的任务都说翻译好了 | 列表项带 `phone_layout: true` 的（契约 `JobListItemView`，别的任务没有这个键）说「手机版做好了」，或者不弹 |
+| 「重试」「继续」 | 按任务状态显示 | 手机版回 409 `phone_layout_unsupported`，换成「再做一次」，走第 3 条。`jobs-actions.ts` 的 `ACTION_CONFLICT_MESSAGES` 没有这一条时会显示后端的英文原话，建议加上 |
+| 下载菜单 | 对照版、Word、整包 | 手机版没有这三样，`/jobs/:job_id/files` 里 `ready` 是 `false` |
+
+**顺带的，不用改**：从别的任务的产物建出来的任务（重新排版、续跑、学习版），列表的 `display_name` 和下载文件名以前是任务号，现在是书名。
+
+## 任务列表标出 OCR 子任务（2026-12-26，fix/ocr-token-and-child-jobs）
+
+只增不改。翻译任务识别时另有一个 `{job_id}-ocr` 子任务，`GET /jobs`、`GET /documents/:document_id/jobs` 有意列出它
+（书籍详情的识别进度要用），所以识别失败会看到两条失败的任务。
+
+- 旧写法：完成、失败提示对列表里每个任务各弹一条，识别失败时弹两条。
+- 新写法：列表项带 `parent_job_id`（契约 `JobListItemView`，可省略）的就是子任务，提示跳过它，只报父任务。不用按编号后缀 `-ocr` 认。
+
+前端已接（2026-12-26，`fix/notify-ocr-child`）：带 `parent_job_id` 的完成、失败都不弹。
+
+## 翻完自动生成学习版（2026-12-26，feat/study-auto）
+
+译文做完后后端自己生成学习版，不用前端发请求。接口只多了任务列表项里的 `study`。见 [翻完自动生成](../../ops/planning/study-version/20261226-翻完自动生成.md)。
+要看的两处（可做可不做）：
+
+- 任务列表、完成提示：每翻完一次会多一个 `workflow = render` 的任务。旧写法：列表项里认不出它；新写法：它的列表项带 `study: true`
+  （别的任务没有这个键，契约 `JobListItemView`），看见就跳过，不弹「做好了」。
+- 重翻几页后，学习版的 `version_id` 不变、`base_version_id` 换成新的译文版本。
+
+前端已接（2026-12-26，`feat/subscription-qr-expired`）：带 `study` 的任务跑完、没跑成都不弹；第二处不用改。
+
+## 译文版本失败过、后来重做好了，状态是成功（fix/version-status-after-retry）
+
+2026-12-26，字段没变，**前端不用改**。`GET /documents/:document_id/translation-versions` 每个版本的 `status`：以前只要有一个任务失败过就一直是
+`failed`，重做成功了也不变；现在失败的那些页后来都有能读的译文了就是 `succeeded`，还缺页的照旧 `failed`。书重新打开时学习版认得出来，
+「对比版本」里也列得出重试成功的版本。学习版换难度没生成成时，状态还是 `succeeded`、名字还是上一次的（读到的就是上一次的）；
+这一次成没成看这次返回的 `job_ids`。
+
+## 笔记和高亮标成「重点」（feat/note-highlight-important）
+
+2026-12-26，只增不改，不接也不受影响。字段名就用前端提的 `important`。说明见 [阅读页笔记](../../api/13-书库/06-阅读页笔记.md)、
+[阅读页选中高亮](../../api/13-书库/07-阅读页选中高亮.md)。
+
+| 地方 | 旧写法 | 新写法 |
+|---|---|---|
+| 笔记、高亮的记录（列表、新建、修改的返回） | 没有 | 多一个布尔 `important`，以前的都是 `false` |
+| `createReaderNote`、`createReaderHighlight` | 没有 | 可以带 `important`，不给是 `false`；撤销删除重新建时照原来的带上 |
+| `updateReaderNote` | 没有 | 可以带 `important`，给了才改 |
+| 标高亮 | 没有接口 | `PATCH /documents/:document_id/highlights/:highlight_id`，请求 `{"important": true}`，返回改后的那条高亮 |
+
+前端已接（2026-12-26，`feat/reader-important`，见 [重点](../../ops/planning/reader-redesign/20261226-重点.md)）：契约加了 `client_name: "updateReaderHighlight"`，
+登记表里这条也改成了 `by(web)`。
+
+## 桌面安装包带上订阅中转地址（fix/title-hint-resume）
+
+2026-12-25，用户要的。后端不用改，桌面壳起后端时多传一个环境变量。
+
+| 地方 | 旧写法 | 新写法 |
+|---|---|---|
+| `frontend/desktop/src/main/backend-env.js` 的 `buildBackendEnv` | 没有这一项，`GET /api/v1/subscription` 的 `available` 是 `false` | `RUST_API_SUBSCRIPTION_RELAY_URL` 默认 `https://api.retainpdf.wxyhgk.com`，环境变量里给了就用给的 |
+| `backend-env.test.mjs` | — | 默认值、环境变量优先各一条 |
+
+带上后设置里会出现「RetainPDF 订阅」。
+
+## 订阅：续跑只扣剩下的、不用确认重复计费，全来自缓存的不扣（feat/subscription-resume-price）
+
+2026-12-25，只增不改。`GET /jobs/:job_id/actions/resume` 多一个字段 `subscription_charge`（契约 `job-actions.v1` 的 `ResumeSubscriptionCharge`，
+可以是 `null`）：`credits` 这次最多扣多少、`already_charged` 没做完的那几次已经扣的、`full_price` 一次跑完的价、`settling` 上一次还没结完。
+
+| 地方 | 旧写法 | 新写法 |
+|---|---|---|
+| 续跑按钮的说明 | 「要扣 N 页额度，已经翻好的也算在内」，N 是页面自己算的 | 有 `subscription_charge` 时写「最多再扣 `credits` 页额度」，可以补一句已经扣了 `already_charged`；`settling` 是 `true` 时隔一两秒再取一次 |
+| 重新翻译前的提示 | 「要扣 N 页额度」 | 「最多扣 N 页额度」：译文全来自本机缓存的不扣 |
+| 取消后不能续、写着可能重复计费 | 走订阅的也会 | 走订阅的直接 `can_resume: true`，不用改；用自己 key 的照旧。「重新翻译」（`retry-stage`）走订阅时照旧要确认，没改 |
+
+前端已接（2026-12-25，`feat/subscription-resume-charge`）：续跑说明照 `subscription_charge` 写；原来用自己 key、现在改走订阅的任务这个字段是 `null`，仍由页面算，写「要扣 N 页额度」。
+「从 OCR 重新开始」也改成「最多扣」。`settling` 时每 1.5 秒重读一次，最多 16 次。
+
+## 手写笔迹存书库（feat/reader-ink）
+
+2026-12-25，只增不改：`GET /documents/:document_id/ink`、`POST /documents/:document_id/ink/changes`，契约 `reader-ink.v1`
+（`@retainpdf/contracts/reader-ink`），接口说明 [阅读页手写笔迹](../../api/13-书库/08-阅读页手写笔迹.md)。**不接也不受影响**，笔迹照旧存在浏览器里。要接的话：
+
+- `frontend/packages/reader/src/hooks/use-reader-ink.ts`：旧写法是 `load` / `save` 整本读写 `localStorage`；新写法是打开书时按 `next_cursor` 取完，
+  画、擦、撤销排成一条队，一批一批送 `ink/changes`，上一批回来再送下一批，失败整批重发。取没取完只看 `next_cursor`（笔数、点数都会断开）。
+- 浏览器里旧的笔迹搬一次：`translated` 的 `translation_version_id` 送 `null`，`compare` 的留在浏览器里。
+- 接的时候在契约两份里给两个端点加 `client_name`，和生成的客户端一起合；登记表 `backend/api/src/app/router/documents.rs` 里这两条的 `by(none)` 改成
+  `by(web)` 由后端改，说一声就行。
+
+## 笔记、高亮、对话、记忆进多设备同步（feat/sync-notes-and-ask）
+
+2026-12-24。接口的请求、返回都没改，**不改也能用**。开着同步时后台随时可能改这些内容，前端可以做：
+
+- `frontend/packages/reader/src/ask/use-ask-conversation.ts`：往前翻页按 `seq` 接，翻页中途同步进来几条时会重几条：合并时按 `message_id` 去重。
+- 后端托管的会话问一个被同步归档的对话照样能问，不会 `409`；下次打开这本书时取到的是现在开着的那个主对话。
+- 同一个文件，追加一轮的返回里 `conversation.status` 是 `archived` 时（主对话被同步归档了，这一轮已经存好），下一问前重新取一次这本书的主对话。
+- 笔记列表里 `note_id` 带 `-c<16 位>` 结尾、正文以「（同步冲突副本：」开头的，是两台设备同时改过正文留下的另一份，可以画个标记。
+- 后端收到别的设备的改动时不通知前端：笔记、高亮、对话要重新取才看得到。要实时的话再说。
+
+## 阅读页提问换成后端托管的会话（feat/ask-live-sessions）
+
+2026-12-24，只增不改：新接口 `/api/v1/ai/ask-sessions`，契约 `ask-sessions.v1`（`@retainpdf/contracts/ask-sessions`），接口说明
+[后端托管的问答会话](../../api/16-AI/04-后端托管的问答会话.md)。旧的 WebSocket 桥和 `POST …/messages` 照旧能用，**前端不换也不受影响**。换过来得到的：
+关页、刷新、断网 agent 照样答完；几个窗口能同时看、都能操作；停止一定停得下来；没存上的回答没有了。
+
+ACP 从此在后端，前端不再说 ACP：`@agentclientprotocol/sdk`、`packages/ask/src/acp/socket.ts` 最后可以删。
+
+### 旧写法 → 新写法
+
+| 文件 | 现在 | 换成 |
+|---|---|---|
+| `frontend/web/src/features/reader/domain/ask-port.ts` 的 `openSession` | 拼 `ws://…/ai/agents/{id}/acp?api_key&model&…`，`openAcpWebSocketSession` | `POST /ai/ask-sessions` `{conversation_id, agent_id, job_id, connection}`，回快照。`connection` 就是现在拼进查询串的 `model`、`base_url`、`api_protocol`、`thinking`、`credential_ref`（`ensureAskCredential` 照用）。`conversation_id` 必填 |
+| 同上，`reopenOnConfigChange`、换 agent 关掉重开 | 关 WebSocket 再开一个 | 同一个 `POST` 带 `switch: true`；正在答 `409 ask_session_busy` |
+| `packages/ask/src/acp/socket.ts` 的 `initialize`、`session/new`、`capabilities` | 前端握手，看 `_meta.retainpdf` 决定带不带出处那段字、前文 | 不用握手。出处那段字（`context.preamble`）总是放进 `preamble`，结构化的放 `meta`，后端按 agent 认不认挑一个 |
+| `packages/ask/src/acp/adapter.ts` 的 `run` | `session.prompt(blocks, meta)`，等它返回 | `POST …/prompts` `{client_message_id, text, blocks, preamble, meta, document_id, selection, extra_selections, edited_from}`，回 `202`；内容从事件来，`turn_finished` 是答完 |
+| `adapter.ts` 的 `conversationPreamble` / `historyText`、`sentHistory`、`sessionSeen`、`renew()` | 新会话第一问前面拼前文；压缩、改问以后重开会话 | 删掉，都不用管：后端自己判断接着用还是新开、带前文 |
+| `adapter.ts` 的 `imageBlocks` | `{type: "image", mimeType, data}` | `{type: "image", mime_type, data}` |
+| `ask-conversations-port.ts` 答完 `POST …/messages` | 前端存一问一答 | **不要再存**（会存两份）。后端已经存好：编号在 `turn.user_message_id`、`turn.answer_message_id` |
+| 追加返回的 `compaction_due` | 是 `true` 就 `POST …/compactions` | 看 `notices` 里有没有 `code: "compaction_due"` |
+| `packages/ask/src/acp/parts.ts` 的 `applySessionUpdate` | 从 ACP 更新拼一轮 | 按事件拼（下表）；块的样子后端已经整理好 |
+| `packages/ask/src/acp/permissions.ts` | 按 `toolCallId` 记着 `resolve` 回调 | `requests` 列表；点了 `POST …/requests/{request_id}` `{option_id, client_id}`，反问 `{action, content}`。`409 ask_request_already_answered` 不是错：别的窗口先答了，照 `details.resolution` 画 |
+| `session.cancel()` | `session/cancel` | `POST …/cancel`；`turn.phase` 是 `cancelling` 时按钮写「正在停」，最多 10 秒 |
+| `setConfigOption` | `session/set_config_option` | `POST …/config` `{config_id, value}`，回整份设置项（`current_value`；分组已摊平，每个选项带 `group`） |
+| `packages/ask/src/acp/errors.ts` 的 `describeAcpError` | 从 JSON-RPC 错误、关闭原因里挖 | `turn.error` `{reason, message}`，`message` 直接显示，按 `reason` 给下一步（没登录 → 怎么登录……，对照表在接口说明里） |
+
+### 事件怎么处理
+
+订阅用 `fetch` 读流（要带 `X-API-Key` 请求头，`EventSource` 带不了；`packages/api` 里边翻边看的流已经是这么读的）。先画快照，再从快照的 `seq` 订阅；
+断了带最后的 `seq` 重连；收到 `reset` 重取快照；`404` 就重新 `POST /ai/ask-sessions`。状态只由快照和事件来，按钮点了不要自己先改。
+
+| 事件 | 对应现在的 |
+|---|---|
+| `turn_started` | 新的一问一答出现在对话里（别的窗口问的也会来）；`turn.client_message_id` 认自己发的 |
+| `turn_phase` | 等回答时的提示：`starting` = 现在的 `connecting`，`asking` 照旧，`cancelling` 是新的 |
+| `block_added` / `block_delta` / `block_updated` | `parts`：`text` → `text`；`thought` → `reasoning`（`started_at`、`ended_at` 换成 `timing`）；`tool_call` → `tool-call`（`tool_call_id`、`name` → `toolName`、`input` → `args`、`output` → `result`、`content` 里的 `text` 拼成 `artifact.output`、`diff` → `artifact.diffs`（`old_text` / `new_text`）、`memory` → `artifact.memory`、`locations`）；`plan`、`subagent` → 两个 `data` 部件 |
+| `usage_updated` | `turn.usage`：键就是 `AskUsage` 的键，结束时另有 `elapsedMs`、`firstTokenMs`、`thoughtMs`（和 `storedUsage` 存的一样）；出字速度要的话前端按收到的字自己算 |
+| `context_updated` | 上下文百分比（整个会话的） |
+| `request_opened` / `request_resolved` | `PermissionStore` 的加、删 |
+| `queue_changed` | 新的：排队的几问；`paused` 时给「接着发」（`POST …/resume`）和一条条「撤回」 |
+| `config_changed` | `onConfig` |
+| `turn_finished` | 一轮结束，刷新消息列表、书上的「?」；`status` 不是 `complete` 时照 `error` 画 |
+| `agent_blocked` | 新的：agent 连着退出，给「重试」（`POST …/resume`） |
+| `notice` | 新的：一行小字，照 `message` 显示；`compaction_due` 不显示、去压缩 |
+| `closed` | 会话没了：下次提问前重新打开 |
+
+### 顺带的
+
+- 消息（`AskConversationMessageRecord`，`ask-conversations.v1`）多了 `status`、`blocks`、`error`（契约里不是必填，旧的造数据不用改）。历史消息有 `blocks`
+  就能把工具卡片、计划原样画出来，不再只剩正文和思考；`status` 不是 `complete` 的标一下「没答完」。`streaming` 的是正在答的，别当历史画两遍。
+- `retainpdf-pi` 没有 `memory` 块，「已记住」照旧答完后查 `GET /ai/memories?source_conversation_id=…&created_after=<turn.started_at>`。
+- 改后重问：先 `POST …/messages/{id}/supersede`（正在答先停掉），再提问带 `edited_from`。
+- 打开窗口时设置项给上次记下的；**从没用过这个 agent 时是空的**，第一问起了 agent 才有（现在的 `prepare()` 会提前起 agent，新接口不起）。
+- 契约里没写 `client_name`（单加会让 `generate-client.mjs --check` 红）：前端接时起名，和生成的请求函数同一次合并进来。登记表里的 `by(none)` 也一起改成 `by(web)`。
+- 演示模式的假 agent 照旧在前端，要么也按快照加事件写一份，要么留着旧端口。
+
+**2026-12-26 前端接上了**（`feat/ask-live-window`，[方案](../../ops/planning/reader-ask/20261226-提问窗接后端托管的会话.md)）：契约里起了 10 个 `client_name`。
+网页用着的 9 个：打开、快照、事件流、提问、撤回排队、停止、`resume`、答请求、改设置——登记表里这 9 个该改成 `by(web)`（后端改）；列会话、关会话还没用。
+「考考我」、白板和演示模式照旧走 WebSocket 桥，`packages/ask/src/acp/` 先不删。
+
+---
+## 数据库坏了也能恢复备份（fix/restore-corrupt-db）
+
+`POST /backups/{id}/restore` 在当前的库坏了时不再 `500`：坏库改名留着，选中的备份换到原位。只加字段，**不改也能用**。
+
+- 恢复的返回多了 `damaged_database`（坏库现在的完整路径，没坏为 `null`）、`sync_reset`（同步设置没读出来，同步已关掉）；
+  `status.last_restore` 也有 `damaged_database`。库坏了时 `safety_backup` 是空字符串。
+- `409` 的 `reason` 多一个 `database_not_replaced`；`restore_blocked` 多一种情况（还有进程在用坏库）。`message` 都能直接显示。
+
+前端可以做（`frontend/web/src/features/backup/ui/BackupPanel.tsx`）：以前不看 `restoreBackupApi` 的返回，现在
+`damaged_database` 有值时显示「原来的数据库已损坏，文件留在 …」，`sync_reset` 为 `true` 时提醒去检查同步设置再打开。
+
+## 阅读页版面里公式的高：`h` 是总高（fix/reader-layout-math-height）
+
+2026-12-07，数据没改，改的是文档写错的那句，见 [阅读接口](../../api/12-阅读/01-阅读接口.md)。版面页里公式
+`{x, tex, display, w, h, d, svg}` 的 `h` 一直是**总高**（排版引擎 MathJax 量的 `heightEm`，含基线以下的 `d`），
+文档以前写成「基线以上 `h`、以下 `d`」，HTML 译文栏照它画，带下标、分式的行内公式被竖着拉长 `(h + d) / h` 倍
+（例：`e^{2}/4\pi \varepsilon_{0} r_{ij}`，`h` 1.128、`d` 0.294，拉长 26%）。译文 PDF 是对的。旧任务的版面也是同一个意思，前端改了就都好。
+
+| 文件 | 现在 | 要改成 |
+|---|---|---|
+| `frontend/packages/reader/src/pdf/LayoutPageLayer.tsx`（画公式那段约第 238 行，文件头第 4 行的注释同） | `y = baseline - h * size`，`height = (h + d) * size` | `y = baseline - (h - d) * size`，`height = h * size`（底边仍在基线下 `d`） |
+| 别处把公式 `h` 当基线以上用的（行高、碰撞，如果有） | 基线以上按 `h` | 基线以上是 `h - d` |
+
+## RetainPDF 订阅：订阅任务（feat/subscription-jobs）
+
+> 前端已接（2026-12-25，`feat/subscription-ui`），怎么接的见 [前端怎么接](../../ops/planning/translation-subscription/20261225-前端怎么接.md)。
+
+2026-12-04，只增不改，见 [RetainPDF 订阅](../../api/17-订阅/01-订阅账号.md#选订阅提交任务)。契约 `create-job.v1`（`library-documents.v1` 抄的那份同步改了）的
+`TranslationInput` 加了 `subscription`（布尔，默认 false），`OcrInput` 加了 `glm_api_url`（只有后端填，前端不用管）。
+
+| 文件 | 现在 | 要改成 |
+|---|---|---|
+| 建任务的请求（`features/ingest/domain/workflow/payload.ts` 一带） | 按设置里的服务商带 `translation.model`、`base_url`、`api_key` / `credential_ref`，OCR 带服务商和 token | 设置里选了「RetainPDF 订阅」时带 `"translation": {"subscription": true, "engine": ...}`，不带翻译的 key、模型、地址和 OCR 的 token（带了也会被换掉）。只做 OCR 的任务也一样带 |
+| 提交前的提示 | 没有 | 「要扣 N 页额度」：普通 1 页 1 个、agent 1 页 3 个、只做 OCR 每 3 页 1 个（向上取整）；N 用选的页数算，和后端一致。只做 OCR 时写「最多扣 N 页额度」：本机已经识别过的页不扣（2026-12-25）。额度不够后端回 402 `insufficient_credits` |
+| 提交失败的提示 | — | 409 `subscription_not_activated`「先在设置里激活订阅」、`device_revoked`「这台设备已被解绑，请重新激活」、`too_many_open_orders`「订阅同时最多跑 3 个任务」；402 `insufficient_credits`「本月页额度不够」、`no_subscription`「订阅已到期」；502 `relay_unreachable`「连不上订阅服务」 |
+| 剩余额度的显示 | 激活后显示一次 | 任务结束后（成功扣、失败按用量退，后端 20 秒内结）再查一次 `GET /api/v1/subscription` |
+| 重试、续跑（2026-12-25） | 只带换过的 key | 现在设置里选了订阅：`overrides.translation.subscription: true`，retry-stage 和 resume 都认。选了自己的 key：retry-stage 带 `subscription: false` 加完整的连接（地址、模型、协议、key；`stage=ocr` 还要 OCR 的），只带 key 不带 `subscription` 的话，原来走订阅的任务还走订阅；resume 不能从订阅换回自己的 key（400），要换走 retry-stage。对照表见 [重试、续跑时换来换去](../../api/17-订阅/01-订阅账号.md#重试续跑时换来换去) |
+
+## RetainPDF 订阅：账号（feat/subscription-account）
+
+> 前端已接（2026-12-25，`feat/subscription-ui`），见上一节。
+
+2026-12-04，只增不改，见 [RetainPDF 订阅：账号](../../api/17-订阅/01-订阅账号.md)，方案
+[按页卖翻译的订阅](../../ops/planning/translation-subscription/README.md)（2026-12-04 用户定的客户端接入规则在 PR #288 的决定记录里）。
+用户定的：订阅在设置里**当一个服务商选**（选了它提交的翻译都走订阅，OCR 也跟着走中转；换回自己的 key 就是再选别的服务商），
+不在每次提交时单独选。选订阅提交任务（开单、按页结算）见下一节「订阅任务」。
+契约 `subscription.v1`（三条的 `client_name` 2026-12-25 加了：`getSubscription`、`activateSubscription`、`deactivateSubscription`）。
+
+| 文件 | 现在 | 要改成 |
+|---|---|---|
+| 设置的服务商列表 | 只有自带 key 的服务商 | `GET /api/v1/subscription` 的 `available` 为 true 时多一个「RetainPDF 订阅」；false 时不显示（这个版本没配订阅服务） |
+| 「RetainPDF 订阅」的设置 | 没有 | 没激活（`activated: false`）：填邀请码，`POST /api/v1/subscription/activate {invite_code, device_name?}`；错误看 `error.details.reason`：`invalid_invite`「邀请码不对」、`invite_already_bound`「邀请码已经绑在别的设备上」、`subscription_already_activated`、`relay_unreachable`「连不上订阅服务」。激活后显示档位 `account.plan`、本期到期 `account.period_ends_at`、剩余 `account.credits_left` / `account.credits_total`；`error.code` 是 `device_revoked` 时提示「这台设备已被解绑，请重新激活」。「解绑这台设备」调 `DELETE /api/v1/subscription` |
+
 ## AI 控制树第一期：改译文的确认卡片、「改译文前问我」（feat/ai-control-tree）
 
 > 前端已接（2026-11-29，`feat/ask-control-tree`，合进 main 的 923cacb21）：本机 agent 连桥带 `job_id` 和 `conversation_id`；确认卡片逐字比对旧译文和新译文；「记忆和设置」里加了「改译文前问我」。
@@ -2415,3 +2677,50 @@ PaddleOCR 返回 `max_file_bytes = 104857600`（100MB）和 `limits.chunked_uplo
 最多等 2 秒让在途请求回来、写上终态再退出；连接都没建成的请求记 `failed_not_sent`，不算结果不明。效果是退出再打开、断网以后，
 落 `translation_request_ambiguous` 要用户确认的任务变少。**前端不用改**：没有新字段、新状态（「待确认」状态是第 1 步的事），
 桌面壳给后端的 10 秒退出时限没变（`frontend/desktop/src/main/graceful-stop.js`），后端在 7 秒左右收完。
+
+## 学习版：读中文译文顺带学英语（feat/study-version、feat/study-clicks）
+
+**前端已接**（2026-12-25，feat/reader-study，见 [前端怎么接](../../ops/planning/study-version/20261225-前端怎么接.md)）。
+
+2026-12-25，只增不改。译文里换进一部分原文的英文词，做成单独的译文版本。说明见
+[书与文档 · 学习版](../../api/13-书库/01-书与文档.md#学习版)、[学习版的词](../../api/13-书库/09-学习版的词.md)。要接的话：
+
+- **生成**：书有翻好的译文时给入口，选难度（四级起、六级起、雅思起，默认六级）和换哪些词（通用词、专业词）。调
+  `POST /documents/:id/study-version`，等 `job_ids` 都成功，再 `PUT …/translation-version` 切到 `version_id`。409 看 `error.details.reason`：
+  `not_translated`、`study_version_running`。
+- **译文版本列表**：`TranslationVersionView.origin` 多一种 `study`，名字后端给好了（「学习版 · 六级起」）。`has_newer` 不会因为学习版变成 true。
+- **点词看意思**：`reader/regions` 的块多 `study_words`，`range` 是在这一块译文里的 UTF-16 起止，`zh` 是原来的中文。英文后面不带中文，点了才显示。
+- **送回来**：每点一次送一条 `clicks`（`click_id` 自己生成）；页面真的停下来看过，才把这页的词送 `seen`，一批一批送，失败整批重发。
+- `client_name` 已经在契约两份里加上（`createStudyVersion`、`recordStudyWords`）。登记表里这两条也是 `by(web)` 了；取汇总、取点击明细的两个前端还没用。
+
+## AI 能交「只翻这些页」（2026-12-26，feat/agent-translate-pages）
+
+AI 控制树多了六个任务节点（`jobs.translate`、`jobs.list`、`jobs.show`、`jobs.wait`、`jobs.cancel`、`jobs.resume`），
+说明见 [AI 控制树 · 任务](../../api/16-AI/03-AI控制树.md#任务指哪翻哪)。**前端不用改**：没有新接口、新字段，工具卡片的标题照旧是后端给的
+（「翻译第 12-15 页」「等任务 …」）。
+
+可选：AI 交的任务超了额度会挂着（任务的 `hold` 有值），现在只能在终端里同意。阅读页、任务列表给一个「同意开跑」按钮就调
+`POST /jobs/{job_id}/actions/approve`。
+
+## 笔记的版本、历史和跨书搜索（2026-12-26，feat/retainnote-core）
+
+**第 1、2 条后端做好了**（2026-12-26，`feat/note-history`，PR #371，数据库 v56）：字段、规则见
+[阅读页笔记](../../api/13-书库/06-阅读页笔记.md) 的「别处改过就不盖掉」「旧正文」，要接的写在
+[方案](../../ops/planning/reader-redesign/20261226-笔记的版本和历史-后端.md) 末尾（两个新端点的 `client_name` 由前端接的时候加）。第 3、4 条没做。
+
+**前端接上了**（`feat/note-versions`）：两份契约里起了 `listReaderNoteVersions`、`getReaderNoteVersion`，见
+[看旧的笔记，和两边同时改](../../ops/planning/reader-redesign/20261226-看旧的笔记和两边同时改.md)。**后端要改的一处**：
+`backend/api/src/app/router/documents.rs` 里这两条的 `by(none)` 改成 `by(web)`、重新生成接口清单。**第 4 条不用做了**：
+用户 2026-12-26 定，长文章、不钉在书上的笔记放在 RetainNote 里。
+
+前端提给后端的，只增不改；前端没有它们也照常用。笔记换上了排版编辑器（见
+[笔记用上 RetainNote 的编辑器](../../ops/planning/reader-redesign/20261226-笔记用上RetainNote的编辑器.md)），存的还是 Markdown，现在的四个接口不用改。
+按建议的先后：
+
+1. **改的时候带版本**：`GET` 的每条多一个 `revision`，`PATCH /documents/{document_id}/notes/{note_id}` 多一个可选的 `expected_revision`，
+   对不上回 `409`（`error.details.reason = note_changed`，`details` 带现在的整条）。现在是后存的盖掉先存的，两台设备、AI 和人同时改会丢字。
+   不带照旧直接改。要跟着接的前端：`frontend/web/src/features/reader/domain/reader-notes-port.ts`、`packages/reader/src/annotations/use-annotation-saver.ts`。
+2. **旧版本**：正文改掉之前留一份（同一条 10 分钟内只留一份，留多少份后端定），加两条：列旧版本、取一份旧正文。恢复就是用 `PATCH` 写回去。
+3. **所有书的笔记一起搜**：`item_notes.body`、高亮上的批注进全文索引（`tokenize='trigram'`，和 `blocks_fts` 一样），一个跨书的查询：
+   给几个字，回 `note_id`、`document_id`、书名、页码、命中的那一行。
+4. **不钉在书上的笔记**：现在 `file_id`、`pane`、`page` 必填。先不动，等用户定长文章放不放在 RetainPDF 里。

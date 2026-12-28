@@ -1,4 +1,4 @@
-import type { AskAgent, AskHandlers, AskMessage, AskSession } from "@retainpdf/ask";
+import type { AskAgent, AskHandlers, AskLivePort, AskMessage, AskSession } from "@retainpdf/ask";
 import type { AppendAskMessagesView, AskConversationMessageInput, AskConversationMessageRecord, AskConversationRecord, AskMemoryCreatedView, AskMemoryRecord, AskMessagePageView, AskSettingsRecord, CloseAskConversationView, CreateAskMemoryInput, CreateAskSideConversationInput, ListAskMemoriesQuery, PatchAskMemoryInput, SupersedeAskMessagesView } from "@retainpdf/api/ai";
 /** 能用的 agent。和提问窗的 AskAgent 是同一个东西。 */
 export type ReaderAskAgent = AskAgent;
@@ -17,6 +17,15 @@ export type ReaderAskPort = {
         conversationId?: string;
         config?: Readonly<Record<string, string | boolean>>;
     }, handlers: ReaderAskHandlers) => Promise<ReaderAskSession>;
+    /**
+     * 一个对话的后端会话（2026-12-26，docs/api/16-AI/04-后端托管的问答会话.md）：关页、刷新 agent 照样答，问和答由后端存。
+     * 给了、又有 conversations，提问窗就用它；不给照旧走 openSession，答完由阅读页追加。
+     */
+    openLive?: (bound: {
+        conversationId: string;
+        documentId: string;
+        jobId: string;
+    }) => AskLivePort;
     /** 以前按书存的问答记录（2026-11-26 起只读：书页上照旧画、能点开看，不再往里写）。 */
     threads?: ReaderAskThreadsPort | null;
     /** 全局主对话、副对话、记忆（2026-11-26，docs/api/16-AI/02-主对话和记忆.md）。不给就只记在这次打开里。 */
@@ -189,12 +198,27 @@ export type ReaderNote = {
     documentId: string;
     anchor: ReaderNoteAnchor;
     body: string;
+    /** 用户标成了重点。 */
+    important: boolean;
     source?: {
         conversationId: string;
         messageId: string;
     } | null;
     createdAt: string;
     updatedAt: string;
+    /** 正文是哪一版（只比一样不一样）；旧后端没有。 */
+    revision?: string;
+};
+/** 被换下来的一份正文。replacedAt 是换下来的时候，不是写的时候。 */
+export type ReaderNoteVersion = {
+    id: string;
+    replacedAt: string;
+    chars: number;
+    preview: string;
+};
+/** current 是现在的样子。 */
+export type ReaderNoteChangedError = Error & {
+    current: ReaderNote;
 };
 /** 笔记存库（后端接口到了以前，网页只有演示模式给）。 */
 export type ReaderNotesPort = {
@@ -204,12 +228,20 @@ export type ReaderNotesPort = {
         anchor: ReaderNoteAnchor;
         body: string;
         source?: ReaderNote["source"];
+        important?: boolean;
     }) => Promise<ReaderNote>;
+    /** 带了 expectedRevision、正文已经被别处改过：什么都不改，抛 ReaderNoteChangedError。 */
     update: (documentId: string, noteId: string, patch: {
         body?: string;
         anchor?: ReaderNoteAnchor;
+        important?: boolean;
+        expectedRevision?: string;
     }) => Promise<ReaderNote>;
     /** 删掉（后端是进回收站）。 */
     remove: (documentId: string, noteId: string) => Promise<void>;
+    /** 留着的旧正文，新的在前；看不了的宿主不给。 */
+    versions?: (documentId: string, noteId: string) => Promise<ReaderNoteVersion[]>;
+    /** 一份旧正文的全文。 */
+    version?: (documentId: string, noteId: string, versionId: string) => Promise<string>;
 };
 //# sourceMappingURL=ask.d.ts.map

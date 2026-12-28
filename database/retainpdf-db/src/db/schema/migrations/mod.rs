@@ -256,6 +256,46 @@ pub(super) const MIGRATIONS: &[Migration] = &[
         name: "agent_submissions",
         sql: include_str!("v49_agent_submissions.sql"),
     },
+    Migration {
+        version: 50,
+        name: "item_annotations",
+        sql: include_str!("v50_item_annotations.sql"),
+    },
+    Migration {
+        version: 51,
+        name: "ask_live_turns",
+        sql: include_str!("v51_ask_live_turns.sql"),
+    },
+    Migration {
+        version: 52,
+        name: "sync_notes_and_ask",
+        sql: include_str!("v52_sync_notes_and_ask.sql"),
+    },
+    Migration {
+        version: 53,
+        name: "reader_ink_strokes",
+        sql: include_str!("v53_reader_ink_strokes.sql"),
+    },
+    Migration {
+        version: 54,
+        name: "study_word_records",
+        sql: include_str!("v54_study_word_records.sql"),
+    },
+    Migration {
+        version: 55,
+        name: "mark_important",
+        sql: include_str!("v55_mark_important.sql"),
+    },
+    Migration {
+        version: 56,
+        name: "item_note_versions",
+        sql: include_str!("v56_item_note_versions.sql"),
+    },
+    Migration {
+        version: 57,
+        name: "study_settings",
+        sql: include_str!("v57_study_settings.sql"),
+    },
 ];
 
 #[cfg(test)]

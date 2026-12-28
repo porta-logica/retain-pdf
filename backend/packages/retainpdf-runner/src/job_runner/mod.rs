@@ -10,6 +10,7 @@ mod execution_queue;
 mod lifecycle;
 mod ocr_flow;
 mod ocr_stream;
+mod phone_layout;
 mod pipeline_plan;
 mod process_contract;
 mod process_runner;
@@ -19,7 +20,6 @@ mod render_prepare;
 mod revision_publication;
 mod runtime_credentials;
 mod runtime_deps;
-mod runtime_owner;
 mod runtime_state;
 mod shutdown_workers;
 mod source_document;
@@ -43,7 +43,8 @@ pub use driverless_sweep::{
 pub use lifecycle::{fail_unlaunched_job, launch_job, spawn_job};
 pub(crate) use process_runner::{execute_process_job, execute_process_job_stage, ProcessStageKind};
 pub use runtime_deps::{JobPersistDeps, ProcessRuntimeDeps};
-pub use runtime_owner::{acquire_runtime_owner_lock, runtime_owner_lock_path, RuntimeOwnerLock};
+// 锁本身在数据库包里：换掉损坏的库文件之前也要看它（`retainpdf-db` 的 `backup/damaged.rs`，2026-12-24 挪过去）。
+pub use retainpdf_data::db::runtime_owner::{acquire_runtime_owner_lock, runtime_owner_lock_path, RuntimeOwnerLock};
 pub(crate) use runtime_state::{
     attach_job_paths, attach_job_provider_failure, clear_canceled_runtime_artifacts,
     clear_job_failure, job_artifacts_mut, ocr_provider_diagnostics_mut, refresh_job_failure,

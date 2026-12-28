@@ -7,11 +7,10 @@
  *   - 计划还在读 → 按钮转圈占位，不让人先点了整本重翻。
  * 以前失败卡片的「重试」不分情况一律是「翻译整本」。 */
 import { Button } from "@retainpdf/ui";
-import { LoaderCircle, Play, RotateCcw } from "lucide-react";
+import { LoadingIcon, PlayIcon, RestartIcon } from "@retainpdf/icons";
 
 import { describeResume } from "../../../domain/job-resume-model.js";
 import type { BookDetailResumeState } from "../../use-book-detail-resume.js";
-import { t } from "@/platform/i18n/index.js";
 
 /** 主动作：翻译任务是「从断点继续」，单独的 OCR 任务是「重新 OCR」。 */
 export type JobFailurePrimaryAction = {
@@ -23,25 +22,31 @@ export type JobFailurePrimaryAction = {
   hint?: string;
 };
 
-const RESTART_HINT = t("book_detail.stopped_translation.the_process_will_be_re");
+const restartHint = (cost: string) => `会重新执行 OCR、翻译和排版，${cost || "费用重新计算"}。`;
 
 export function stoppedTranslationAction({
   resume,
   onRestart,
   restarting = false,
+  restartCost = "",
+  resumeCost = "",
 }: {
   resume?: BookDetailResumeState | null;
   onRestart?: () => void | Promise<unknown>;
   restarting?: boolean;
+  /** 走订阅时从头来要扣几页额度；不走订阅是空串。 */
+  restartCost?: string;
+  /** 原来用自己的 Key、现在走订阅接着翻要扣几页额度；原来就走订阅的由续跑计划给。 */
+  resumeCost?: string;
 }): { primary: JobFailurePrimaryAction | null; notice: string } {
   if (!resume) return { primary: null, notice: "" };
   if (resume.loading) {
     return {
-      primary: { label: t("book_detail.job_resume_model.resume_from_breakpoint"), onClick: () => {}, pending: true, pendingLabel: t("book_detail.stopped_translation.confirming_whether_the_series_can") },
+      primary: { label: "从断点继续", onClick: () => {}, pending: true, pendingLabel: "正在确认能否续跑…" },
       notice: "",
     };
   }
-  const described = describeResume(resume.plan);
+  const described = describeResume(resume.plan, resumeCost);
   if (described.available) {
     return {
       primary: {
@@ -49,7 +54,7 @@ export function stoppedTranslationAction({
         hint: described.hint,
         onClick: resume.resume,
         pending: resume.pending,
-        pendingLabel: t("book_detail.processingheadtools.submitting"),
+        pendingLabel: "提交中…",
       },
       notice: "",
     };
@@ -59,18 +64,18 @@ export function stoppedTranslationAction({
   if (noOcr && onRestart) {
     return {
       primary: {
-        label: t("book_detail.stopped_translation.starting_over_with_ocr"),
-        hint: `${described.unavailableReason}${RESTART_HINT}`,
+        label: "从 OCR 重新开始",
+        hint: `${described.unavailableReason}${restartHint(restartCost)}`,
         onClick: onRestart,
         pending: restarting,
-        pendingLabel: t("book_detail.processingheadtools.submitting"),
+        pendingLabel: "提交中…",
       },
       notice: "",
     };
   }
   return {
     primary: null,
-    notice: described.unavailableReason || t("book_detail.stopped_translation.cannot_read_the_resume_plan"),
+    notice: described.unavailableReason || "读不到续跑计划。可以点流水线各站上的按钮选择要重做的步骤。",
   };
 }
 
@@ -86,7 +91,7 @@ export function PrimaryActionButton({
   kind?: "retry" | "resume";
   variant?: "primary" | "secondary";
 }) {
-  const Icon = kind === "resume" ? Play : RotateCcw;
+  const Icon = kind === "resume" ? PlayIcon : RestartIcon;
   return (
     <Button
       id={id}
@@ -95,8 +100,8 @@ export function PrimaryActionButton({
       title={action.hint || undefined}
       onClick={() => void action.onClick()}
     >
-      {action.pending ? <LoaderCircle className="animate-spin" aria-hidden="true" /> : <Icon aria-hidden="true" />}
-      {action.pending ? action.pendingLabel || t("book_detail.processingheadtools.submitting") : action.label}
+      {action.pending ? <LoadingIcon className="animate-spin" aria-hidden="true" /> : <Icon aria-hidden="true" />}
+      {action.pending ? action.pendingLabel || "提交中…" : action.label}
     </Button>
   );
 }

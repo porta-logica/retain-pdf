@@ -21,6 +21,10 @@ use serde_json::{json, Value};
 use super::registry::{self, AgentKind, AgentView};
 use super::{model_settings, AcpConfig, AcpConnectQuery, AgentProcess, AskBook, ModelSettings, ASK_ENV_API_KEY, ASK_ENV_MODEL};
 
+/// 模型报错写到哪个文件（2026-12-25）：pi-acp 0.0.35 把模型的报错吞掉、照样报「正常结束」，连 pi 的 stderr 也不转。
+/// 我们的 pi 扩展（`extension/errors.ts`）把最后一次的报错写进这次连接私有的目录，后端托管的会话（`live`）收尾时读。
+pub const PI_ERROR_FILE_ENV: &str = "RETAIN_PI_ERROR_FILE";
+
 pub const PI_AGENT_ID: &str = "retainpdf-pi";
 /// 登记表里的 pi 适配器（找它和它要的 pi）。
 const PI_ACP_ID: &str = "pi-acp";
@@ -32,9 +36,13 @@ const ASK_PROMPTS_DIR: &str = "ask-agent/retainpdf_ask_agent/prompts";
 const ASK_PROMPT_FILES: [&str; 3] = ["ask_system.txt", "ask_tools.txt", "ask_memory.txt"];
 /// models.json 里的服务商名（`--model retainpdf/<模型>`）。
 pub(super) const PI_PROVIDER: &str = "retainpdf";
-/// 读书的三个和互动块的两个（互动块的只在桥给了说明文件时由扩展注册，白名单里一直有）。
-pub(super) const PI_TOOLS: [&str; 7] =
-    ["read_pages", "search_book", "view_page", "openui_spec", "openui_check", "remember", "search_memories"];
+/// 读书的三个、互动块的两个、记忆的两个、控制树的四个（用不上的扩展不注册，白名单里一直有）。
+/// 包装脚本 `retainpdf-pi` 的 `--tools` 是同一份，`backend/pi-agent/tests/control.test.ts` 比对：控制树的四个 2026-12-26 才补上，
+/// 之前扩展注册了、这里和脚本没放行，pi 改不了译文。
+pub(super) const PI_TOOLS: [&str; 11] = [
+    "read_pages", "search_book", "view_page", "openui_spec", "openui_check", "remember", "search_memories",
+    "control_list", "control_read", "control_invoke", "control_write",
+];
 /// 没被连接结束时删掉的私有配置目录，多久以后扫掉。
 const STALE_CONNECTION_AGE: Duration = Duration::from_secs(2 * 24 * 3600);
 /// 和 Python 版 `__main__.py` 一样估上下文窗口。
@@ -406,6 +414,7 @@ pub(super) fn pi_process(
         ("RETAIN_PI_THINKING".into(), thinking.into()),
         ("RETAIN_PI_SESSION_DIR".into(), path(&sessions)),
         ("PI_CODING_AGENT_DIR".into(), path(&agent_dir)),
+        (PI_ERROR_FILE_ENV.into(), path(&agent_dir.join("last-model-error.json"))),
         ("PI_CODING_AGENT_SESSION_DIR".into(), path(&sessions)),
         ("PI_OFFLINE".into(), "1".into()),
         ("PI_SKIP_VERSION_CHECK".into(), "1".into()),
@@ -425,6 +434,7 @@ pub(super) fn pi_process(
         program: install.pi_acp,
         args: install.pi_acp_args,
         env,
+        env_remove: vec![],
         cwd: Some(cwd.to_path_buf()),
         scratch_dir: Some(agent_dir),
     })

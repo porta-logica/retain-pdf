@@ -3,7 +3,7 @@
 // 展示组件：只收 props 发回调。按钮都是 type="button"——外层是单本提交用的 #job-form。
 
 import type { ReactNode } from "react";
-import { Bot, Languages, Loader2, ScanSearch, SlidersHorizontal } from "lucide-react";
+import { BotIcon, LoadingIcon, OcrIcon, SettingsIcon, TranslatedIcon } from "@retainpdf/icons";
 import { summarizeBatch, type BatchItem, type BatchState } from "../../../domain/upload/batch-session.js";
 
 type BatchUploadPanelProps = {
@@ -17,6 +17,8 @@ type BatchUploadPanelProps = {
   optionsSlot: ReactNode;
   /** 选了 Agent 翻译：主按钮写「Agent 翻译（N 本）」。 */
   agent?: boolean;
+  /** 走「RetainPDF 订阅」时这几本一共要扣多少页额度；不走订阅是空串。 */
+  costNote?: string;
 };
 
 function statusText(item: BatchItem): string {
@@ -54,6 +56,7 @@ export function BatchUploadPanel({
   onReset,
   optionsSlot,
   agent = false,
+  costNote = "",
 }: BatchUploadPanelProps) {
   const summary = summarizeBatch(batch);
   const busy = batch.submitting;
@@ -97,6 +100,7 @@ export function BatchUploadPanel({
       <p className="batch-upload-hint">
         每本都整本处理，用同一套选项。传上的书已经在书库里了，点「仅收藏」就先不处理。
       </p>
+      {costNote ? <p className="batch-upload-hint" data-batch-cost>{costNote}</p> : null}
 
       <div className="upload-action-group">
         <button
@@ -107,7 +111,7 @@ export function BatchUploadPanel({
           onClick={onToggleOptions}
           data-batch-action="options"
         >
-          <SlidersHorizontal aria-hidden="true" />
+          <SettingsIcon aria-hidden="true" />
           选项
         </button>
         <button
@@ -128,7 +132,7 @@ export function BatchUploadPanel({
           data-batch-action="submit"
           {...(busy ? { "data-busy": "1" } : {})}
         >
-          {busy ? <Loader2 className="animate-spin" aria-hidden="true" /> : ocrOnly ? <ScanSearch aria-hidden="true" /> : agent ? <Bot aria-hidden="true" /> : <Languages aria-hidden="true" />}
+          {busy ? <LoadingIcon className="animate-spin" aria-hidden="true" /> : ocrOnly ? <OcrIcon aria-hidden="true" /> : agent ? <BotIcon aria-hidden="true" /> : <TranslatedIcon aria-hidden="true" />}
           {busy ? "提交中…" : submitLabel}
         </button>
       </div>

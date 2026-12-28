@@ -3,7 +3,7 @@ use self::stage_specs::TRANSLATION_API_KEY_ENV_NAME;
 use super::*;
 use crate::config::AppConfig;
 use crate::models::domain::{OcrProviderKind, WorkflowKind};
-use crate::models::request::{CreateJobInput, GlossaryEntryInput};
+use crate::models::request::{CreateJobInput, GlossaryEntryInput, PhoneInput};
 use crate::ocr_provider::provider_token_env_name;
 use crate::storage_paths::JobPaths;
 use std::collections::HashSet;
@@ -199,6 +199,7 @@ fn render_command_with_refine(
             translations_dir,
             source_json_path: None,
             refine,
+            study_source_dir: None,
         },
     )
     .expect("build render command")
@@ -310,6 +311,7 @@ fn render_spec_carries_the_normalized_document_when_known() {
                 translations_dir: Path::new("/tmp/new-job/translated"),
                 source_json_path: Some(Path::new("/tmp/source-job/ocr/normalized/document.v1.json")),
                 refine: super::RenderRefine::Off,
+                study_source_dir: None,
             },
         )
         .expect("build render command"),
@@ -319,6 +321,57 @@ fn render_spec_carries_the_normalized_document_when_known() {
 
     let without = render_spec_with_refine(&request, super::RenderRefine::Off);
     assert!(without["inputs"].get("source_json").is_none(), "{}", without["inputs"]);
+}
+
+/// 学习版：spec 里有来源目录和设置；没有来源目录（学习版自己重新排版）、普通渲染都不写 `params.study`。
+#[test]
+fn render_spec_carries_the_study_options_only_when_a_study_version_is_made() {
+    let config = test_config();
+    let mut request = build_request(WorkflowKind::Render);
+    request.render.study = Some(serde_json::from_value(serde_json::json!({"level": "ielts", "terms": false})).unwrap());
+    let job_paths = build_paths(config.as_ref());
+    let spec = |study_source_dir| {
+        read_spec_from_command(
+            &build_worker_stage_command(
+                &config.worker_command_runtime(),
+                &request,
+                &job_paths,
+                WorkerStageCommand::Render {
+                    source_pdf_path: Path::new("/tmp/source.pdf"),
+                    translations_dir: Path::new("/tmp/new-job/translated"),
+                    source_json_path: None,
+                    refine: super::RenderRefine::Off,
+                    study_source_dir,
+                },
+            )
+            .expect("build render command"),
+        )
+    };
+    assert_eq!(
+        spec(Some(Path::new("/tmp/source-job/translated")))["params"]["study"],
+        serde_json::json!({
+            "source_translations_dir": "/tmp/source-job/translated", "level": "ielts", "general": true, "terms": false,
+        })
+    );
+    assert!(spec(None)["params"].get("study").is_none());
+}
+
+/// 手机版：spec 里只多 `params.phone` 两份页码，密钥照旧只写环境变量名；其余和普通渲染一模一样。
+#[test]
+fn render_spec_carries_the_phone_pages_and_never_the_key() {
+    let mut request = build_request(WorkflowKind::Render);
+    request.translation.api_key = "sk-phone-secret".to_string();
+    let plain = render_spec_with_refine(&request, super::RenderRefine::Off);
+    assert!(plain["params"].get("phone").is_none(), "普通渲染不写 params.phone");
+
+    request.render.phone = Some(PhoneInput { document_pages: vec![8, 9], job_pages: vec![3, 4] });
+    let mut phone = render_spec_with_refine(&request, super::RenderRefine::Off);
+    assert_eq!(phone["params"]["credential_ref"], "env:RETAIN_TRANSLATION_API_KEY");
+    assert!(!phone.to_string().contains("sk-phone-secret"));
+    let pages = phone["params"].as_object_mut().unwrap().remove("phone").expect("params.phone");
+    assert_eq!(pages, serde_json::json!({"document_pages": [8, 9], "job_pages": [3, 4]}));
+    assert_eq!(phone["params"], plain["params"]);
+    assert_eq!(phone["inputs"], plain["inputs"]);
 }
 
 #[test]

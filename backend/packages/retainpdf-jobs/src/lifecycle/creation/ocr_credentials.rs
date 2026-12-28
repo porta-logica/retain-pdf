@@ -179,11 +179,12 @@ fn job_runs_ocr(job: &JobSnapshot) -> bool {
     }
 }
 
+/// 要用翻译的密钥：翻译，和要调模型的手机版（`render.phone`）。一般的重新渲染不调模型。
 fn job_runs_translation(job: &JobSnapshot) -> bool {
     matches!(
         job.request_payload.workflow,
         WorkflowKind::Book | WorkflowKind::Translate
-    )
+    ) || job.is_phone_layout()
 }
 
 fn clear_translation_secret_sources(job: &mut JobSnapshot) {
@@ -225,6 +226,12 @@ fn clear_inline_ocr_secrets(job: &mut JobSnapshot) {
     }
 }
 
+/// 原地续跑、精修走订阅时：把任务请求里的翻译、OCR 设置换成新开的这单的（见 `subscription.rs`）。
+pub(super) fn swap_in_subscription_order(job: &mut JobSnapshot, order: &retainpdf_providers::SubscriptionOrder) {
+    let request = &mut job.request_payload;
+    super::subscription::apply_order(&mut request.translation, &mut request.ocr, order);
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -261,3 +268,4 @@ mod tests {
         assert!(!job_runs_ocr(&job));
     }
 }
+

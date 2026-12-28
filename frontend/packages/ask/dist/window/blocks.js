@@ -2,13 +2,15 @@ import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-run
 /** 提问窗往 assistant-ui 的 Thread 里塞的几块（AskWindow 用）：工具调用一行一个、工具分组的图标、计划、子 agent、
  * 「在想…」、回答底下的用量（图标）、空白时的几个常问。图标多、字少，细节放悬停提示。
  */
-import { createContext, useContext, useState, useSyncExternalStore } from "react";
-import { SimpleImageAttachmentAdapter, useAuiState } from "@assistant-ui/react";
-import { Activity, ArrowDown, ArrowUp, BookOpen, BarChart3, Check, Clock, Coins, Cpu, DatabaseZap, Eye, Gauge, Globe, HardDriveUpload, Image as ImageIcon, Languages, Loader2, Pencil, PieChart, Search, Sigma, Sparkles, Terminal, Timer, Wrench, X, } from "lucide-react";
+import { useContext, useState, useSyncExternalStore } from "react";
+import { useAuiState } from "@assistant-ui/react";
+import { ArrowDownIcon, ArrowUpIcon, BookIcon, CacheReadIcon, CacheWriteIcon, ChartIcon, ClockIcon, CloseIcon, ContextIcon, CostIcon, DeepIcon, DoneIcon, EditIcon, SumIcon, HtmlPageIcon, ITEM_ICON, LoadingIcon, LookIcon, ModelIcon, PictureIcon, SMALL_ICON, SearchIcon, SpeedIcon, TerminalIcon, TimerIcon, ToolIcon, TraceIcon, TranslatedIcon } from "@retainpdf/icons";
 import { Button } from "@retainpdf/ui";
 import { turnFooterItems } from "../acp/parts.js";
 import { AskPageText } from "./AskPageLink.js";
 import { EditConfirm, EditDiff } from "./edit-diff.js";
+import { PermissionContext } from "./permission-context.js";
+import { ProcessFlatContext } from "./process-group.js";
 import { QuestionToolCard, toolQuestions } from "./question-tool.js";
 import { AskSendContext } from "./ask-send.js";
 import { AskConversationContext } from "./conversation.js";
@@ -18,7 +20,6 @@ import { ToolFallback } from "../ui/elements/tool-fallback.aui.js";
 import { ToolGroupContent, ToolGroupRoot, ToolGroupTrigger } from "../ui/elements/tool-group.aui.js";
 import { TodoList } from "../ui/elements/todo-list.js";
 import { AgentStatus } from "../ui/elements/agent-status.js";
-export const PermissionContext = createContext(null);
 const ACP_TO_AUI_KIND = {
     allow_once: "allow-once",
     allow_always: "allow-always",
@@ -28,13 +29,13 @@ const ACP_TO_AUI_KIND = {
 /** ACP 工具的 kind → 图标。自带 agent 的「看第 N 页的图」也是 fetch，看标题里有没有「页」。 */
 export function toolIcon(kind, title) {
     switch (kind) {
-        case "read": return BookOpen;
-        case "search": return Search;
-        case "fetch": return /页/.test(title) ? Eye : Globe;
-        case "edit": return Pencil;
-        case "execute": return Terminal;
-        case "think": return Sparkles;
-        default: return Wrench;
+        case "read": return BookIcon;
+        case "search": return SearchIcon;
+        case "fetch": return /页/.test(title) ? LookIcon : HtmlPageIcon;
+        case "edit": return EditIcon;
+        case "execute": return TerminalIcon;
+        case "think": return DeepIcon;
+        default: return ToolIcon;
     }
 }
 function seconds(timing) {
@@ -85,12 +86,13 @@ export function ToolCard(props) {
     const where = artifact.locations?.length ? artifact.locations.join("、") : "";
     const args = props.argsText && props.argsText !== "{}" ? props.argsText : "";
     const detail = [output, where, args].filter(Boolean).join("\n\n");
-    return (_jsxs("details", { className: "ask-tool", "data-status": status, children: [_jsxs("summary", { title: title, children: [_jsx(Icon, { size: 13, className: "ask-tool-icon", "aria-hidden": true }), _jsx("span", { className: "ask-tool-title", children: _jsx(AskPageText, { text: title }) }), summary && summary !== title ? _jsx("span", { className: "ask-tool-sum", children: _jsx(AskPageText, { text: summary }) }) : null, _jsx("span", { className: "ask-tool-state", "aria-label": status === "failed" ? "失败" : status === "completed" ? "完成" : "进行中", children: status === "failed" ? _jsx(X, { size: 12, "aria-hidden": true }) : status === "completed" ? _jsx(Check, { size: 12, "aria-hidden": true }) : _jsx(Loader2, { size: 12, className: "ask-spin", "aria-hidden": true }) }), seconds(timing) ? _jsx("span", { className: "ask-tool-time", children: seconds(timing) }) : null] }), artifact.diffs?.length ? _jsx(EditDiff, { edits: artifact.diffs }) : detail ? _jsx("pre", { className: "ask-tool-detail", children: detail }) : null] }));
+    return (_jsxs("details", { className: "ask-tool", "data-status": status, children: [_jsxs("summary", { title: title, children: [_jsx(Icon, { ...ITEM_ICON, className: "ask-tool-icon", "aria-hidden": true }), _jsx("span", { className: "ask-tool-title", children: _jsx(AskPageText, { text: title }) }), summary && summary !== title ? _jsx("span", { className: "ask-tool-sum", children: _jsx(AskPageText, { text: summary }) }) : null, _jsx("span", { className: "ask-tool-state", "aria-label": status === "failed" ? "失败" : status === "completed" ? "完成" : "进行中", children: status === "failed" ? _jsx(CloseIcon, { ...SMALL_ICON, "aria-hidden": true }) : status === "completed" ? _jsx(DoneIcon, { ...SMALL_ICON, "aria-hidden": true }) : _jsx(LoadingIcon, { ...SMALL_ICON, className: "ask-spin", "aria-hidden": true }) }), seconds(timing) ? _jsx("span", { className: "ask-tool-time", children: seconds(timing) }) : null] }), artifact.diffs?.length ? _jsx(EditDiff, { edits: artifact.diffs }) : detail ? _jsx("pre", { className: "ask-tool-detail", children: detail }) : null] }));
 }
 /** 工具分组的标题：用到的几种工具的图标、次数；正在跑的写它的标题。 */
 export function AskToolGroup({ group, children }) {
     const parts = useAuiState((state) => state.message.parts);
     const [open, setOpen] = useState(false);
+    const flat = useContext(ProcessFlatContext);
     const tools = group.indices.map((index) => parts[index]).filter((part) => part?.type === "tool-call");
     const running = group.status.type === "running";
     const current = running ? tools.find((part) => part.artifact?.status !== "completed" && part.artifact?.status !== "failed") || tools[tools.length - 1] : null;
@@ -100,7 +102,8 @@ export function AskToolGroup({ group, children }) {
             return [Icon, Icon];
         })).values()].slice(0, 4);
     // 只有一个工具（子 agent、计划夹在中间时 assistant-ui 会把每个工具单独分一组）：直接画那一行，不套一层「用了 1 个工具」。
-    if (tools.length <= 1)
+    // 摊开收成一行的过程时也直接画：点一下就看到每一步。
+    if (tools.length <= 1 || flat)
         return _jsx(_Fragment, { children: children });
     const text = current?.artifact?.title || current?.toolName || "";
     const label = (_jsxs("span", { className: "ask-toolgroup", title: `用了 ${tools.length} 个工具`, children: [kinds.map((Icon, index) => _jsx(Icon, { size: 13, "aria-hidden": true }, index)), text ? _jsx("span", { className: "ask-toolgroup-text", children: text }) : null, tools.length > 1 ? _jsxs("span", { className: "ask-toolgroup-count", children: ["\u00D7", tools.length] }) : null] }));
@@ -123,31 +126,20 @@ export function SubagentBlock({ data }) {
                 : "working";
     return (_jsx("div", { className: "ask-subagent", children: _jsx(AgentStatus, { state: state, trailing: null, label: data.description ? `${data.title} · ${data.description}` : data.title }) }));
 }
+export { PermissionContext } from "./permission-context.js";
 export { ASK_SLOW_HINT_MS, AskPhaseContext, Waiting } from "./waiting.js";
-/** 自带 agent 只认 png / jpeg / webp / gif，单张最好 4MB 以内（Anthropic 单张约 5MB 上限，一条 WebSocket 消息最大 32MB；后端 11-26 说的）。 */
-export const ASK_IMAGE_TYPES = "image/png,image/jpeg,image/webp,image/gif";
-export const ASK_IMAGE_MAX_BYTES = 4 * 1024 * 1024;
-export class AskImageAttachmentAdapter extends SimpleImageAttachmentAdapter {
-    accept = ASK_IMAGE_TYPES;
-    async add(state) {
-        if (!ASK_IMAGE_TYPES.split(",").includes(state.file.type))
-            throw new Error("只能贴 PNG、JPEG、WebP、GIF 图片");
-        if (state.file.size > ASK_IMAGE_MAX_BYTES)
-            throw new Error("图片太大（超过 4MB），先压一下再贴");
-        return super.add(state);
-    }
-}
+export { ASK_IMAGE_MAX_BYTES, ASK_IMAGE_TYPES, AskImageAttachmentAdapter } from "./image-attachments.js";
 const FOOTER_ICONS = {
-    model: Cpu,
-    input: ArrowUp,
-    output: ArrowDown,
-    cacheRead: DatabaseZap,
-    cacheWrite: HardDriveUpload,
-    context: PieChart,
-    cost: Coins,
-    speed: Gauge,
-    firstToken: Timer,
-    elapsed: Clock,
+    model: ModelIcon,
+    input: ArrowUpIcon,
+    output: ArrowDownIcon,
+    cacheRead: CacheReadIcon,
+    cacheWrite: CacheWriteIcon,
+    context: ContextIcon,
+    cost: CostIcon,
+    speed: SpeedIcon,
+    firstToken: TimerIcon,
+    elapsed: ClockIcon,
 };
 /** 回答底下的用量（Thread 的 MessageFooter 插槽，和复制、重新回答在同一排）：只一个图标，点开看模型、token、缓存、速度、用时。Extra 跟在后面（深挖……）。 */
 export function makeMessageFooter(agentName, Extra) {
@@ -159,18 +151,18 @@ export function makeMessageFooter(agentName, Extra) {
             return extra;
         const model = items.find((item) => item.key === "model");
         const elapsed = items.find((item) => item.key === "elapsed");
-        return (_jsxs(_Fragment, { children: [_jsxs(Popover, { children: [_jsx(PopoverTrigger, { className: "ask-icon ask-usage-trigger", "aria-label": "\u8FD9\u4E00\u8F6E\u7684\u7528\u91CF", title: ["用量", model?.title, elapsed?.title].filter(Boolean).join(" · "), children: _jsx(Activity, { size: 13, "aria-hidden": true }) }), _jsx(PopoverContent, { align: "start", side: "top", className: "ask-usage-panel", children: items.map((item) => {
+        return (_jsxs(_Fragment, { children: [_jsxs(Popover, { children: [_jsx(PopoverTrigger, { className: "ask-icon ask-usage-trigger", "aria-label": "\u8FD9\u4E00\u8F6E\u7684\u7528\u91CF", title: ["用量", model?.title, elapsed?.title].filter(Boolean).join(" · "), children: _jsx(TraceIcon, { ...ITEM_ICON, "aria-hidden": true }) }), _jsx(PopoverContent, { align: "start", side: "top", className: "ask-usage-panel", children: items.map((item) => {
                                 const Icon = FOOTER_ICONS[item.key];
-                                return (_jsxs("div", { className: "ask-usage-row", "data-key": item.key, children: [item.key === "model" ? _jsx(BrandIcon, { brand: brandFor(item.text, item.title), size: 13 }) : _jsx(Icon, { size: 13, "aria-hidden": true }), _jsx("span", { children: item.title })] }, item.key));
+                                return (_jsxs("div", { className: "ask-usage-row", "data-key": item.key, children: [item.key === "model" ? _jsx(BrandIcon, { brand: brandFor(item.text, item.title), size: 13 }) : _jsx(Icon, { ...ITEM_ICON, "aria-hidden": true }), _jsx("span", { children: item.title })] }, item.key));
                             }) })] }), extra] }));
     };
 }
-const PARAGRAPH = { icon: BookOpen, text: "讲讲这段", prompt: "用中文讲讲这一段在说什么。" };
-const DERIVE = { icon: Sigma, text: "式子怎么来的", prompt: "这里的式子是怎么推出来的？一步一步写。" };
-const CHECK_TRANSLATION = { icon: Languages, text: "译文准不准", prompt: "对照原文看看这段译文准不准，哪里要改。" };
-const PICTURE = { icon: ImageIcon, text: "图里是什么", prompt: "这张图里是什么？讲讲关键的地方。" };
-const PAGE = { icon: BookOpen, text: "讲讲这页", prompt: "用中文讲讲这一页在说什么。" };
-const PAGE_FIGURES = { icon: BarChart3, text: "这页的图表", prompt: "这一页的图、表各说明了什么？" };
+const PARAGRAPH = { icon: BookIcon, text: "讲讲这段", prompt: "用中文讲讲这一段在说什么。" };
+const DERIVE = { icon: SumIcon, text: "式子怎么来的", prompt: "这里的式子是怎么推出来的？一步一步写。" };
+const CHECK_TRANSLATION = { icon: TranslatedIcon, text: "译文准不准", prompt: "对照原文看看这段译文准不准，哪里要改。" };
+const PICTURE = { icon: PictureIcon, text: "图里是什么", prompt: "这张图里是什么？讲讲关键的地方。" };
+const PAGE = { icon: BookIcon, text: "讲讲这页", prompt: "用中文讲讲这一页在说什么。" };
+const PAGE_FIGURES = { icon: ChartIcon, text: "这页的图表", prompt: "这一页的图、表各说明了什么？" };
 /**
  * 常问按当时带的东西换（2026-11-29，以前写死三句）：输入框里有图（截了一块、带上这一页）先问图；带着一段字是讲讲、推式子，
  * 有译文才问译文准不准（只看原文、没翻译的书不出）；只带着页码（没选字）问这一页。最多三个，一行放得下。
@@ -192,23 +184,23 @@ export function startersFor(pending, hasImage) {
     return list.slice(0, 3);
 }
 function StarterButtons({ send, starters }) {
-    return (_jsx(_Fragment, { children: starters.map(({ icon: Icon, text, prompt }) => (_jsxs(Button, { className: "ask-starter", title: prompt, onClick: () => send(prompt), children: [_jsx(Icon, { size: 13, "aria-hidden": true }), text] }, text))) }));
+    return (_jsx(_Fragment, { children: starters.map(({ icon: Icon, text, prompt }) => (_jsxs(Button, { className: "ask-starter", title: prompt, onClick: () => send(prompt), children: [_jsx(Icon, { ...ITEM_ICON, "aria-hidden": true }), text] }, text))) }));
 }
 /**
  * 输入框上面、出处下面的一排常问（2026-11-27）：带着书上的一处（刚右键「问这段」、窗口开着时新选了字）、输入框空着、没在答时才有，
  * 点一下带这处直接问，问完出处清掉、这排跟着没了。对话一直延续（主对话），空白时的常问只在第一次看得到，所以挪到这里。
  */
 export function PendingStarters() {
-    const { pending } = useContext(AskConversationContext);
+    const { pending, starters: hosts } = useContext(AskConversationContext);
     const send = useContext(AskSendContext);
     const empty = useAuiState((state) => !state.composer.text.trim());
     const hasImage = useAuiState((state) => state.composer.attachments.some((attachment) => attachment.type === "image"));
-    const running = useAuiState((state) => state.thread.isRunning);
+    const running = useAuiState((state) => state.thread.isRunning && !state.thread.capabilities.queue);
     // 只带着页码（没选字，2026-11-29 起一直有）不出这一排：省地方，空对话时下面的欢迎处有。
     const hasQuote = Boolean(pending?.quote);
     if (!(hasQuote || hasImage) || !send || !empty || running)
         return null;
-    return (_jsx("div", { className: "ask-starters ask-pending-starters", role: "group", "aria-label": "\u5E38\u95EE", children: _jsx(StarterButtons, { send: send, starters: startersFor(pending, hasImage) }) }));
+    return (_jsxs("div", { className: "ask-starters ask-pending-starters", role: "group", "aria-label": "\u5E38\u95EE", children: [_jsx(StarterButtons, { send: send, starters: startersFor(pending, hasImage) }), hosts?.map(({ key, label, title, run }) => _jsx(Button, { className: "ask-starter", title: title, onClick: run, children: label }, key))] }));
 }
 export function makeWelcome(send) {
     return function Welcome() {

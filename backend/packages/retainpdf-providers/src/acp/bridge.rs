@@ -3,7 +3,7 @@
 //! 两头原样转，只改一处：客户端发的 `session/new`、`session/load`，`cwd` 空着就填默认的（书文件夹），
 //! `mcpServers` 里没有 `retainpdf` 就补上（`retainpdf mcp`，带 AI 专用密钥）。
 //! `retainpdf-pi` 另有一处（[`ConfigFilter`]）：pi-acp 报的会话设置（ACP session config options）去掉选模型那一项。
-//! 连接断了结束 agent；agent 退出了关连接（1011，原因写退出码和 stderr 最后一行）。
+//! 连接断了结束 agent；agent 退出了关连接（1011，原因写退出码和 stderr 最后一行，密钥遮掉）。
 //!
 //! 和 WebSocket 之间用两个通道：`incoming` 是客户端发来的文字消息，`outgoing` 是要发给客户端的（测试里直接接通道）。
 use std::collections::{HashMap, VecDeque};
@@ -11,12 +11,14 @@ use std::path::{Path, PathBuf};
 use std::process::Stdio;
 use std::sync::{Arc, Mutex};
 
+use retainpdf_core::models::{redact_key_patterns, redact_text};
 use serde_json::{json, Value};
 use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
 use tokio::process::Command;
 use tokio::sync::mpsc;
 
-use super::control::{PermissionAnswer, PermissionAsk};
+use super::control::{EditOutcome, PendingEdits, PermissionAnswer, PermissionAsk};
+use super::tool_titles::ToolTitles;
 
 pub const MCP_SERVER_NAME: &str = "retainpdf";
 const AGENT_KEY_ENV: &str = "RETAINPDF_AGENT_KEY";
@@ -38,6 +40,8 @@ pub struct AgentProcess {
     pub args: Vec<String>,
     /// 加在继承来的环境变量上（本机 agent 要 PATH、HOME 和它自己的登录状态）。
     pub env: Vec<(String, String)>,
+    /// 不让它继承的环境变量（先去掉再加 `env`）。OpenCode 去掉 `CLOUDFLARE_*`，见 [`super::hidden_env_for`]。
+    pub env_remove: Vec<String>,
     pub cwd: Option<PathBuf>,
     /// 这次连接专用的临时目录（`retainpdf-pi` 的私有 pi 配置目录）：连接结束时删掉。
     pub scratch_dir: Option<PathBuf>,
@@ -233,6 +237,35 @@ fn close_reason(text: &str) -> String {
     reason
 }
 
+/// agent 输出的一行。按字节读、不合法的 UTF-8 换成 `�`：`lines()` 遇到一行不是 UTF-8 就报错，以前 stdout 那边会当成
+/// agent 结束了，stderr 那边从此不再读、管道关掉，agent 再往里写就出错。
+fn line_text(mut line: Vec<u8>) -> String {
+    if line.last() == Some(&b'\r') {
+        line.pop();
+    }
+    String::from_utf8(line).unwrap_or_else(|error| String::from_utf8_lossy(error.as_bytes()).into_owned())
+}
+
+/// agent 用我们的读书工具时，标题换成人话（[`ToolTitles`]）；不用改返回 None。
+fn friendly_titles(titles: &mut ToolTitles, line: &str) -> Option<String> {
+    if !line.contains("\"tool_call") {
+        return None;
+    }
+    let mut message: Value = serde_json::from_str(line).ok()?;
+    titles.rewrite(message.pointer_mut("/params/update")?).then(|| message.to_string())
+}
+
+/// 这次交给 agent 的环境变量里的密钥原文（按名字认）。
+fn env_secrets(env: &[(String, String)]) -> Vec<String> {
+    env.iter()
+        .filter(|(name, value)| {
+            let name = name.to_ascii_uppercase();
+            value.len() >= 8 && ["KEY", "TOKEN", "SECRET", "PASSWORD"].iter().any(|word| name.contains(word))
+        })
+        .map(|(_, value)| value.clone())
+        .collect()
+}
+
 async fn send_close(outgoing: &mpsc::Sender<BridgeOut>, code: u16, reason: &str) {
     let _ = outgoing.send(BridgeOut::Close { code, reason: close_reason(reason) }).await;
 }
@@ -247,14 +280,29 @@ async fn next_ask(asks: &mut Option<mpsc::Receiver<PermissionAsk>>) -> Option<Pe
 
 /// 桥替控制树向浏览器要的确认（2026-11-29）：先发一条 `tool_call`（编辑卡片，旧译文 → 新译文），再发 `session/request_permission`
 /// 问这张卡片（改 / 以后都不用问 / 不改）。编号是桥自己的（`retainpdf-control-N`），浏览器的回答按编号认出来、不转给 agent；
-/// 回答以后补一条 `tool_call_update`（同意 completed，不同意 failed）。客户端 `session/cancel` 了、连接断了，没回的都当没同意。
+/// 不同意补一条 `failed`；同意先是 `in_progress`，真改完了才 `completed`，没改成（没过检查……）是 `failed` 带原因。客户端 `session/cancel` 了、连接断了，没回的都当没同意。
 #[derive(Default)]
 pub struct PermissionRelay {
     /// 最近一次看到的 ACP 会话（客户端发的 `sessionId`、agent 回 `session/new` 的结果）：卡片发到它。
     session_id: Option<String>,
     next: u64,
-    /// 编号 → (回答通道, 卡片编号, 会话)。
-    pending: HashMap<String, (tokio::sync::oneshot::Sender<PermissionAnswer>, String, String)>,
+    /// 编号 → 等用户答的。
+    pending: HashMap<String, PendingAsk>,
+    /// 用户同意了、还在改的。
+    edits: PendingEdits<EditCard>,
+}
+
+struct PendingAsk {
+    reply: tokio::sync::oneshot::Sender<PermissionAnswer>,
+    outcome: EditOutcome,
+    card: EditCard,
+}
+
+/// 一张改译文的卡片：在哪个会话、画的什么。
+struct EditCard {
+    session: String,
+    tool_call_id: String,
+    diff: Value,
 }
 
 /// 客户端发来的一条：是桥要的确认的回答（不转给 agent，回这几行给客户端），还是照常转（先给客户端这几行，可能是空的）。
@@ -266,11 +314,22 @@ pub enum ClientMessage {
 pub const CONTROL_REQUEST_PREFIX: &str = "retainpdf-control-";
 
 impl PermissionRelay {
-    fn card_update(session: &str, tool_call_id: &str, status: &str) -> String {
-        json!({"jsonrpc": "2.0", "method": "session/update", "params": {"sessionId": session, "update": {
-            "sessionUpdate": "tool_call_update", "toolCallId": tool_call_id, "status": status,
-        }}})
-        .to_string()
+    fn card_update(card: &EditCard, status: &str, problem: Option<&str>) -> String {
+        let mut update = json!({"sessionUpdate": "tool_call_update", "toolCallId": card.tool_call_id, "status": status});
+        if let Some(problem) = problem {
+            // `content` 是整个换掉的：把「旧 → 新」一起带上
+            update["content"] = json!([card.diff, {"type": "content", "content": {"type": "text", "text": problem}}]);
+        }
+        json!({"jsonrpc": "2.0", "method": "session/update", "params": {"sessionId": card.session, "update": update}}).to_string()
+    }
+
+    /// 等哪一处改完了：要发给客户端的一行。没有在改的就一直等着。
+    async fn next_finished(&mut self) -> String {
+        let (card, result) = self.edits.next().await;
+        match result {
+            Ok(()) => Self::card_update(&card, "completed", None),
+            Err(problem) => Self::card_update(&card, "failed", Some(&format!("没改成：{problem}"))),
+        }
     }
 
     /// 要发给客户端的几行；没有会话可问就直接当没同意。
@@ -281,11 +340,11 @@ impl PermissionRelay {
         };
         self.next += 1;
         let id = format!("{CONTROL_REQUEST_PREFIX}{}", self.next);
+        let diff = json!({"type": "diff", "path": ask.item_id, "oldText": ask.old_text, "newText": ask.new_text});
         let tool_call = json!({
-            "toolCallId": id, "title": ask.title, "kind": "edit", "status": "pending",
-            "content": [{"type": "diff", "path": ask.item_id, "oldText": ask.old_text, "newText": ask.new_text}],
+            "toolCallId": id, "title": ask.title, "kind": "edit", "status": "pending", "content": [diff],
         });
-        let card = json!({"jsonrpc": "2.0", "method": "session/update", "params": {"sessionId": session, "update": {
+        let announce = json!({"jsonrpc": "2.0", "method": "session/update", "params": {"sessionId": session, "update": {
             "sessionUpdate": "tool_call",
             "toolCallId": tool_call["toolCallId"], "title": tool_call["title"], "kind": "edit", "status": "pending",
             "content": tool_call["content"],
@@ -299,8 +358,9 @@ impl PermissionRelay {
                 {"optionId": "reject_once", "name": "不改", "kind": "reject_once"},
             ],
         }});
-        self.pending.insert(id.clone(), (ask.reply, id, session));
-        vec![card.to_string(), request.to_string()]
+        let card = EditCard { session, tool_call_id: id.clone(), diff };
+        self.pending.insert(id, PendingAsk { reply: ask.reply, outcome: ask.outcome, card });
+        vec![announce.to_string(), request.to_string()]
     }
 
     /// agent 发来的一行：记下 `session/new` 结果里的会话。
@@ -323,7 +383,7 @@ impl PermissionRelay {
         let method = message.get("method").and_then(Value::as_str);
         if method.is_none() {
             if let Some(id) = message.get("id").and_then(Value::as_str).filter(|id| id.starts_with(CONTROL_REQUEST_PREFIX)) {
-                let Some((reply, tool_call_id, session)) = self.pending.remove(id) else { return ClientMessage::Answered(Vec::new()) };
+                let Some(PendingAsk { reply, outcome, card }) = self.pending.remove(id) else { return ClientMessage::Answered(Vec::new()) };
                 let answer = match message.pointer("/result/outcome/optionId").and_then(Value::as_str) {
                     Some("allow_once") if message.pointer("/result/outcome/outcome").and_then(Value::as_str) == Some("selected") => {
                         PermissionAnswer::AllowOnce
@@ -334,19 +394,23 @@ impl PermissionRelay {
                     _ => PermissionAnswer::Reject,
                 };
                 let _ = reply.send(answer);
-                let status = if answer == PermissionAnswer::Reject { "failed" } else { "completed" };
-                return ClientMessage::Answered(vec![Self::card_update(&session, &tool_call_id, status)]);
+                let status = if answer == PermissionAnswer::Reject { "failed" } else { "in_progress" };
+                let line = Self::card_update(&card, status, None);
+                if answer != PermissionAnswer::Reject {
+                    self.edits.push(outcome, card);
+                }
+                return ClientMessage::Answered(vec![line]);
             }
             return ClientMessage::Forward(Vec::new());
         }
         if method == Some("session/cancel") {
             let session = message.pointer("/params/sessionId").and_then(Value::as_str).unwrap_or("").to_string();
-            let ids: Vec<String> = self.pending.iter().filter(|(_, (_, _, owner))| *owner == session).map(|(id, _)| id.clone()).collect();
+            let ids: Vec<String> = self.pending.iter().filter(|(_, ask)| ask.card.session == session).map(|(id, _)| id.clone()).collect();
             let mut lines = Vec::new();
             for id in ids {
-                if let Some((reply, tool_call_id, session)) = self.pending.remove(&id) {
+                if let Some(PendingAsk { reply, card, .. }) = self.pending.remove(&id) {
                     let _ = reply.send(PermissionAnswer::Reject);
-                    lines.push(Self::card_update(&session, &tool_call_id, "failed"));
+                    lines.push(Self::card_update(&card, "failed", None));
                 }
             }
             return ClientMessage::Forward(lines);
@@ -376,6 +440,9 @@ pub async fn run_bridge_with_asks(
 ) {
     let _scratch = ScratchDir(process.scratch_dir.clone());
     let mut command = Command::new(&process.program);
+    for key in &process.env_remove {
+        command.env_remove(key);
+    }
     command
         .args(&process.args)
         .envs(process.env.iter().map(|(key, value)| (key.as_str(), value.as_str())))
@@ -401,9 +468,12 @@ pub async fn run_bridge_with_asks(
 
     let tail: Arc<Mutex<VecDeque<String>>> = Arc::new(Mutex::new(VecDeque::new()));
     let tail_writer = tail.clone();
+    let secrets = env_secrets(&process.env);
     let stderr_task = tokio::spawn(async move {
-        let mut lines = BufReader::new(stderr).lines();
-        while let Ok(Some(line)) = lines.next_line().await {
+        let mut lines = BufReader::new(stderr).split(b'\n');
+        while let Ok(Some(line)) = lines.next_segment().await {
+            // 最后一行会写进关闭原因、发给浏览器：先遮掉密钥（截短之前遮，免得只剩半截认不出来）。
+            let line = redact_key_patterns(&redact_text(&line_text(line), &secrets));
             tracing::debug!(target: "acp_bridge", "agent stderr: {line}");
             let mut tail = tail_writer.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
             if !line.trim().is_empty() {
@@ -415,10 +485,11 @@ pub async fn run_bridge_with_asks(
         }
     });
 
-    let mut stdout_lines = BufReader::new(stdout).lines();
+    let mut stdout_lines = BufReader::new(stdout).split(b'\n');
     let mut client_gone = false;
     let mut filter = defaults.hide_model_option.then(ConfigFilter::default);
     let mut relay = PermissionRelay::default();
+    let mut titles = ToolTitles::default();
     loop {
         tokio::select! {
             ask = next_ask(&mut asks) => match ask {
@@ -435,6 +506,12 @@ pub async fn run_bridge_with_asks(
                 }
                 None => asks = None,
             },
+            line = relay.next_finished() => {
+                if outgoing.send(BridgeOut::Text(line)).await.is_err() {
+                    client_gone = true;
+                    break;
+                }
+            }
             message = incoming.recv() => match message {
                 Some(text) => {
                     match relay.client(&text) {
@@ -480,12 +557,14 @@ pub async fn run_bridge_with_asks(
                     break;
                 }
             },
-            line = stdout_lines.next_line() => match line {
+            line = stdout_lines.next_segment() => match line {
                 Ok(Some(line)) => {
+                    let line = line_text(line);
                     if line.trim().is_empty() {
                         continue;
                     }
                     let line = filter.as_mut().and_then(|filter| filter.filter_agent(&line)).unwrap_or(line);
+                    let line = friendly_titles(&mut titles, &line).unwrap_or(line);
                     relay.agent(&line);
                     if outgoing.send(BridgeOut::Text(line)).await.is_err() {
                         client_gone = true;
@@ -629,7 +708,7 @@ mod tests {
     async fn the_pi_filter_answers_refused_requests_itself() {
         let (to_bridge, incoming) = mpsc::channel(8);
         let (outgoing, mut from_bridge) = mpsc::channel(8);
-        let process = AgentProcess { program: "/bin/cat".into(), args: vec![], env: vec![], cwd: None, scratch_dir: None };
+        let process = AgentProcess { program: "/bin/cat".into(), args: vec![], env: vec![], env_remove: vec![], cwd: None, scratch_dir: None };
         let defaults = SessionDefaults { hide_model_option: true, ..SessionDefaults::default() };
         let task = tokio::spawn(run_bridge(process, defaults, incoming, outgoing));
         // cat 把改模型的请求原样回来就说明转过去了；桥自己回的是错误
@@ -642,7 +721,43 @@ mod tests {
 
     fn ask(title: &str) -> (PermissionAsk, tokio::sync::oneshot::Receiver<PermissionAnswer>) {
         let (reply, answer) = tokio::sync::oneshot::channel();
-        (PermissionAsk { title: title.into(), item_id: "p012-b0003".into(), old_text: "旧".into(), new_text: "新".into(), reply }, answer)
+        (PermissionAsk { title: title.into(), item_id: "p012-b0003".into(), old_text: "旧".into(), new_text: "新".into(), reply, outcome: tokio::sync::oneshot::channel().1 }, answer)
+    }
+
+    /// 同意以后真改成了才算完成；没过检查的是失败，带原因，「旧 → 新」还在。
+    #[tokio::test]
+    async fn an_approved_edit_settles_when_it_is_really_done() {
+        let mut relay = PermissionRelay::default();
+        relay.agent(r#"{"jsonrpc":"2.0","id":1,"result":{"sessionId":"s1"}}"#);
+        for (index, result) in [Ok(()), Err("公式丢了".to_string())].into_iter().enumerate() {
+            let (reply, _answer) = tokio::sync::oneshot::channel();
+            let (report, outcome) = tokio::sync::oneshot::channel();
+            relay.ask(PermissionAsk { title: "t".into(), item_id: "p1".into(), old_text: "旧".into(), new_text: "新".into(), reply, outcome });
+            let id = format!("retainpdf-control-{}", index + 1);
+            relay.client(&json!({"jsonrpc": "2.0", "id": id, "result": {"outcome": {"outcome": "selected", "optionId": "allow_once"}}}).to_string());
+            let failed = result.is_err();
+            report.send(result).unwrap();
+            let line: Value = serde_json::from_str(&relay.next_finished().await).unwrap();
+            let update = &line["params"]["update"];
+            assert_eq!(update["toolCallId"], id);
+            assert_eq!(update["status"], if failed { "failed" } else { "completed" });
+            if failed {
+                assert_eq!(update["content"][0]["newText"], "新");
+                assert!(update["content"][1]["content"]["text"].as_str().unwrap().contains("公式丢了"));
+            }
+        }
+    }
+
+    #[test]
+    fn our_tools_get_readable_titles_on_the_way_through() {
+        let mut titles = ToolTitles::default();
+        let line = json!({"jsonrpc": "2.0", "method": "session/update", "params": {"sessionId": "s", "update": {
+            "sessionUpdate": "tool_call", "toolCallId": "t", "title": "execute", "kind": "execute",
+            "rawInput": {"code": "tools.retainpdf.read_pages({pages:[12]})"}}}}).to_string();
+        let changed: Value = serde_json::from_str(&friendly_titles(&mut titles, &line).unwrap()).unwrap();
+        assert_eq!(changed["params"]["update"]["title"], "读第 12 页");
+        assert_eq!(friendly_titles(&mut titles, r#"{"jsonrpc":"2.0","method":"session/update","params":{"update":{"sessionUpdate":"agent_message_chunk"}}}"#), None);
+        assert_eq!(friendly_titles(&mut titles, r#"{"broken "tool_call"#), None);
     }
 
     #[test]
@@ -667,7 +782,7 @@ mod tests {
         // 浏览器的回答：不转给 agent，补一条卡片状态
         let reply = r#"{"jsonrpc":"2.0","id":"retainpdf-control-1","result":{"outcome":{"outcome":"selected","optionId":"allow_always"}}}"#;
         let ClientMessage::Answered(lines) = relay.client(reply) else { panic!("should not reach the agent") };
-        assert_eq!(serde_json::from_str::<Value>(&lines[0]).unwrap()["params"]["update"]["status"], "completed");
+        assert_eq!(serde_json::from_str::<Value>(&lines[0]).unwrap()["params"]["update"]["status"], "in_progress");
         assert_eq!(answer.try_recv().unwrap(), PermissionAnswer::AllowAlways);
 
         // 停下：没回的都当没同意
@@ -692,7 +807,7 @@ mod tests {
         let (to_bridge, incoming) = mpsc::channel(8);
         let (outgoing, mut from_bridge) = mpsc::channel(8);
         let (asks_tx, asks) = mpsc::channel(8);
-        let process = AgentProcess { program: "/bin/cat".into(), args: vec![], env: vec![], cwd: None, scratch_dir: None };
+        let process = AgentProcess { program: "/bin/cat".into(), args: vec![], env: vec![], env_remove: vec![], cwd: None, scratch_dir: None };
         let task = tokio::spawn(run_bridge_with_asks(process, SessionDefaults::default(), incoming, outgoing, Some(asks)));
         to_bridge.send(r#"{"jsonrpc":"2.0","id":2,"method":"session/prompt","params":{"sessionId":"s9","prompt":[]}}"#.into()).await.unwrap();
         let BridgeOut::Text(_echo) = from_bridge.recv().await.unwrap() else { panic!("expected text") };
@@ -720,7 +835,7 @@ mod tests {
         // cat 当回声 agent：发进去什么就原样回来，正好看到桥改过的 session/new
         let (to_bridge, incoming) = mpsc::channel(8);
         let (outgoing, mut from_bridge) = mpsc::channel(8);
-        let process = AgentProcess { program: "/bin/cat".into(), args: vec![], env: vec![], cwd: None, scratch_dir: None };
+        let process = AgentProcess { program: "/bin/cat".into(), args: vec![], env: vec![], env_remove: vec![], cwd: None, scratch_dir: None };
         let task = tokio::spawn(run_bridge(process, defaults(), incoming, outgoing));
         to_bridge.send(r#"{"jsonrpc":"2.0","id":1,"method":"session/new","params":{"cwd":"","mcpServers":[]}}"#.into()).await.unwrap();
         let BridgeOut::Text(echo) = from_bridge.recv().await.unwrap() else { panic!("expected text") };
@@ -741,6 +856,7 @@ mod tests {
             program: "/bin/sh".into(),
             args: vec!["-c".into(), "echo '{\"jsonrpc\":\"2.0\",\"method\":\"hello\"}'; echo 'No module named retainpdf_ask_agent' >&2; exit 3".into()],
             env: vec![],
+            env_remove: vec![],
             cwd: None,
             scratch_dir: None,
         };
@@ -752,6 +868,82 @@ mod tests {
         tokio::time::timeout(std::time::Duration::from_secs(5), task).await.unwrap().unwrap();
     }
 
+    /// 起一个 `/bin/sh -c <script>` 当 agent，收到关闭为止：发来的文字、关闭原因。
+    #[cfg(unix)]
+    async fn run_shell_agent(script: &str) -> (Vec<String>, String) {
+        let (_to_bridge, incoming) = mpsc::channel(8);
+        let (outgoing, mut from_bridge) = mpsc::channel(8);
+        let process = AgentProcess {
+            program: "/bin/sh".into(),
+            args: vec!["-c".into(), script.into()],
+            env: vec![("SOME_API_KEY".into(), "plain-value-from-env".into())],
+            env_remove: vec![],
+            cwd: None,
+            scratch_dir: None,
+        };
+        let task = tokio::spawn(run_bridge(process, SessionDefaults::default(), incoming, outgoing));
+        let mut texts = Vec::new();
+        let reason = loop {
+            match from_bridge.recv().await.expect("close message") {
+                BridgeOut::Text(text) => texts.push(text),
+                BridgeOut::Close { reason, .. } => break reason,
+            }
+        };
+        tokio::time::timeout(std::time::Duration::from_secs(30), task).await.unwrap().unwrap();
+        (texts, reason)
+    }
+
+    /// 关闭原因会到浏览器里：agent 的 stderr 最后一行带着密钥时要遮掉（按样子遮，也遮这次给 agent 的环境变量里的）。
+    #[cfg(unix)]
+    #[tokio::test]
+    async fn the_close_reason_does_not_carry_keys() {
+        for (line, secret) in [
+            ("401 invalid key sk-fake-0123456789abcdef", "0123456789abcdef"),
+            ("Authorization: Bearer fakefakefake0123", "fakefakefake0123"),
+            ("GET /v1?api_key=fakevalue987654 failed", "fakevalue987654"),
+            ("key plain-value-from-env refused", "plain-value-from-env"),
+        ] {
+            let (_, reason) = run_shell_agent(&format!("echo '{line}' >&2; exit 3")).await;
+            assert!(reason.contains("退出码 3"), "{reason}");
+            assert!(!reason.contains(secret), "{reason}");
+            assert!(reason.contains("[REDACTED]"), "{reason}");
+        }
+    }
+
+    /// 一行不是 UTF-8 不算 agent 结束：以前 stdout 那边直接当成结束，stderr 那边不再读、管道关掉，agent 再写就出错。
+    #[cfg(unix)]
+    #[tokio::test]
+    async fn lines_that_are_not_utf8_do_not_end_the_connection() {
+        let (texts, reason) = run_shell_agent(
+            r#"printf '\377 bad stderr\n' >&2; sleep 0.3; echo 'still here' >&2 || exit 9
+               printf '\377 bad stdout\n'; echo '{"jsonrpc":"2.0","method":"after"}'; exit 3"#,
+        )
+        .await;
+        assert_eq!(texts.last().map(String::as_str), Some(r#"{"jsonrpc":"2.0","method":"after"}"#), "{texts:?}");
+        assert!(reason.contains("退出码 3") && reason.contains("still here"), "{reason}");
+    }
+
+    #[cfg(unix)]
+    #[tokio::test]
+    async fn env_remove_keeps_variables_from_the_agent() {
+        // 后端自己的环境里有 HOME：去掉以后 agent 看不到（sh 会自己补 PATH，所以不拿它试）；env 里加的照样到
+        let (_to_bridge, incoming) = mpsc::channel(8);
+        let (outgoing, mut from_bridge) = mpsc::channel(8);
+        let process = AgentProcess {
+            program: "/bin/sh".into(),
+            args: vec!["-c".into(), "echo \"{\\\"home\\\":\\\"${HOME:-none}\\\",\\\"added\\\":\\\"$ADDED\\\"}\"".into()],
+            env: vec![("ADDED".into(), "yes".into())],
+            env_remove: vec!["HOME".into()],
+            cwd: None,
+            scratch_dir: None,
+        };
+        let task = tokio::spawn(run_bridge(process, SessionDefaults::default(), incoming, outgoing));
+        let BridgeOut::Text(line) = from_bridge.recv().await.unwrap() else { panic!("expected text") };
+        let seen: Value = serde_json::from_str(&line).unwrap();
+        assert_eq!((seen["home"].as_str(), seen["added"].as_str()), (Some("none"), Some("yes")));
+        tokio::time::timeout(std::time::Duration::from_secs(5), task).await.unwrap().unwrap();
+    }
+
     #[tokio::test]
     async fn the_scratch_dir_is_removed_when_the_connection_ends() {
         let dir = std::env::temp_dir().join(format!("retainpdf-acp-scratch-{}-{}", std::process::id(), fastrand::u64(..)));
@@ -759,7 +951,7 @@ mod tests {
         std::fs::write(dir.join("agent").join("models.json"), "{}").unwrap();
         let (_to_bridge, incoming) = mpsc::channel(8);
         let (outgoing, mut from_bridge) = mpsc::channel(8);
-        let process = AgentProcess { program: "/nonexistent/agent".into(), args: vec![], env: vec![], cwd: None, scratch_dir: Some(dir.clone()) };
+        let process = AgentProcess { program: "/nonexistent/agent".into(), args: vec![], env: vec![], env_remove: vec![], cwd: None, scratch_dir: Some(dir.clone()) };
         run_bridge(process, SessionDefaults::default(), incoming, outgoing).await;
         assert!(matches!(from_bridge.recv().await.unwrap(), BridgeOut::Close { .. }));
         assert!(!dir.exists());
@@ -769,7 +961,7 @@ mod tests {
     async fn missing_program_closes_right_away() {
         let (_to_bridge, incoming) = mpsc::channel(8);
         let (outgoing, mut from_bridge) = mpsc::channel(8);
-        let process = AgentProcess { program: "/nonexistent/agent".into(), args: vec![], env: vec![], cwd: None, scratch_dir: None };
+        let process = AgentProcess { program: "/nonexistent/agent".into(), args: vec![], env: vec![], env_remove: vec![], cwd: None, scratch_dir: None };
         run_bridge(process, SessionDefaults::default(), incoming, outgoing).await;
         assert!(matches!(from_bridge.recv().await.unwrap(), BridgeOut::Close { code: CLOSE_AGENT_ENDED, reason } if reason.contains("起不来")));
     }

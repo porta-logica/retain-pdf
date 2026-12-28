@@ -1,6 +1,6 @@
 /* Markdown 面板的按块视图（.reader-markdown-content.is-blocks）。
- * 每块和 PDF 上的一块互相定位：悬停 / PDF 那边悬停到同一块时，用和 PDF 悬停框同一身
- * 红色虚线（.reader-text-hover-frame），两边一眼能对上。 */
+ * 每块和 PDF 上的一块互相定位：悬停 / PDF 那边悬停到同一块时，左边一条细线，
+ * 和书页上那条（.reader-text-hover-line）一样，两边一眼能对上。 */
 
 .reader-markdown-content.is-blocks {
   display: flex;
@@ -12,13 +12,12 @@
   position: relative;
   margin: 0 -8px;
   padding: 2px 8px;
-  border: 2px dashed transparent;
-  border-radius: 6px;
+  border-left: 2px solid transparent;
   cursor: pointer;
   /* 离屏块跳过布局 / 绘制：几百块的书滚动才不卡。 */
   content-visibility: auto;
   contain-intrinsic-size: auto 72px;
-  transition: border-color 0.12s ease, background 0.12s ease;
+  transition: border-color var(--ui-motion-fast, 120ms) ease, background var(--ui-motion-fast, 120ms) ease;
 }
 
 .reader-md-block-body {
@@ -35,8 +34,8 @@
 
 .reader-md-block:hover,
 .reader-md-block.is-linked {
-  border-color: color-mix(in srgb, var(--danger) 88%, transparent);
-  background: color-mix(in srgb, var(--danger) 4%, transparent);
+  border-color: color-mix(in srgb, var(--ink) 40%, transparent);
+  background: color-mix(in srgb, var(--ink) 3%, transparent);
 }
 
 .reader-md-block:focus-visible {
@@ -52,11 +51,11 @@
 .reader-md-block.is-footnote,
 .reader-md-block.is-meta {
   color: var(--muted);
-  font-size: 12.5px;
+  font-size: var(--ui-text-sm, 12px);
 }
 
 .reader-md-block.is-reference {
-  font-size: 12px;
+  font-size: var(--ui-text-sm, 12px);
   line-height: 1.6;
 }
 
@@ -87,7 +86,7 @@
 .reader-md-formula-label {
   flex: 0 0 auto;
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--ui-text-sm, 12px);
 }
 
 /* 双语：原文在上、浅色；译文在下，正常颜色。 */
@@ -101,27 +100,32 @@
   border-top: 1px dotted var(--line);
 }
 
+/* 看哪一份：和左栏、停靠栏的页签一个样子（以前选中的是一块黑）。 */
 .reader-md-view-switch {
   display: inline-flex;
   flex: 0 0 auto;
-  padding: 2px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  gap: 2px;
 }
 
 .reader-md-view-switch button {
-  padding: 2px 8px;
+  height: 28px;
+  padding: 0 8px;
   border: 0;
-  border-radius: 6px;
-  color: var(--muted);
+  border-radius: var(--ui-radius-sm, 6px);
+  color: color-mix(in srgb, var(--ink) 62%, var(--muted));
   background: transparent;
   cursor: pointer;
   font: inherit;
-  font-size: 12px;
+  font-size: var(--ui-text-sm, 12px);
+  font-weight: 550;
+}
+
+.reader-md-view-switch button:hover {
+  color: var(--ink);
 }
 
 .reader-md-view-switch button.is-active {
-  color: var(--paper);
-  background: var(--ink);
+  color: var(--ink);
+  background: var(--reader-row-on);
+  font-weight: 650;
 }

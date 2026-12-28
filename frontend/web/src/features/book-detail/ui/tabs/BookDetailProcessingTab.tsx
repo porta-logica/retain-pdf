@@ -10,7 +10,7 @@
 // 一行说明，失败时再加一张自带四个按钮的失败卡；用时写三遍，按钮散在三处。
 // 所有契约 id 和 onX 回调原样透传；数字只读传入的 ocr / translation，不编数。
 
-import { Activity, Coins, PenLine, TriangleAlert } from "lucide-react";
+import { CostIcon, InkIcon, TraceIcon, WarnIcon } from "@retainpdf/icons";
 import { UsageCompact } from "@/features/usage/index.js";
 
 import { ProcessingPipelineRail } from "../panels/processing/ProcessingPipelineRail.jsx";
@@ -33,9 +33,11 @@ import { translationProcessModel } from "../../domain/translation-process-model.
 import { liveCountOf, liveStageKey, processingHeadOf, progressOf, unifiedPercentOf, upstreamWaitNoticeOf } from "./processing-summary-model.js";
 import type { BookDetailProcessingTabProps } from "./processing-tab-types.js";
 import { ProcessingHeadTools } from "../panels/processing/ProcessingHeadTools.jsx";
+import { resumeCostText, translateCostText } from "../../domain/subscription-cost.js";
 import { stationActionsOf } from "./processing-station-actions.jsx";
 import { useJobTimeline } from "../use-job-timeline.js";
 import { useStreamProgress } from "../use-stream-progress.js";
+import { useSubscriptionSelected } from "@/ui/hooks/use-subscription-selected.js";
 import { EditorialLivePanel, useEditorialLive } from "@/features/editorial-room/index.js";
 import { t } from "@/platform/i18n/index.js";
 
@@ -62,6 +64,7 @@ export function BookDetailProcessingTab({ ocr, translation, loading = false, err
         ? t("book_detail.translation_coverage.failure")
         : t("book_detail.processingpipelinerail.not_executed");
   const facts = processingFacts(coverage);
+  const subscribed = useSubscriptionSelected();
   // 有任务在跑时，流水线每站只写「现在」的事：当前站写后端的实时说明（stage_detail），
   // 其它站不写 —— 覆盖接口给的是上一次跑完的结果，跑新任务时摆出来会让人以为是这次的。
   // OCR 和翻译并行时（GLM-OCR，翻译跟着 OCR 一片片翻）两站同时在跑，各写各的。
@@ -135,7 +138,13 @@ export function BookDetailProcessingTab({ ocr, translation, loading = false, err
 
   // 状态行的主按钮：停下的翻译任务按续跑计划；只有 OCR 失败时是「重新 OCR」。
   const stopped = translationStopped
-    ? stoppedTranslationAction({ resume: translation?.resume, onRestart: translation?.onTranslate, restarting: translation?.busy === "translate" })
+    ? stoppedTranslationAction({
+      resume: translation?.resume,
+      onRestart: translation?.onTranslate,
+      restarting: translation?.busy === "translate",
+      restartCost: subscribed ? translateCostText(translation, true) : "",
+      resumeCost: subscribed ? resumeCostText(coverage, translationJobId, Number(translation?.pageCount) || 0) : "",
+    })
     : { primary: null, notice: "" };
   const ocrRetry = ocr?.onOcr ? { label: t("book_detail.processingheadtools.re_ocr"), hint: t("book_detail.bookdetailprocessingtab.re_identify_the_layout_and"), onClick: ocr.onOcr, pending: Boolean(ocr?.pending) } : null;
   const ocrIsPrimary = !translationStopped && ocrFailureShown;
@@ -178,7 +187,14 @@ export function BookDetailProcessingTab({ ocr, translation, loading = false, err
   });
   // 「重新处理」清单：重新翻译那一行要知道这本书现在用的是哪个模型（HUD 上那个），「沿用原来的」后面写出来。
   const stationActions = stationMode
-    ? stationActionsOf({ ocr, translation, translationStopped, currentModel: hud.model?.name || "" })
+    ? stationActionsOf({
+      ocr,
+      translation,
+      translationStopped,
+      currentModel: hud.model?.name || "",
+      currentAgent: Boolean(hud.model?.agent),
+      subscribed,
+    })
     : {};
 
   // 细节区：错误、编辑部、活动，按要紧程度排；只摆有内容的。错误按段标 data-processing-region（ocr / translation）。
@@ -218,25 +234,25 @@ export function BookDetailProcessingTab({ ocr, translation, loading = false, err
   const activityProps = { item: translationItem, timeline: jobTimeline.timeline, jobActive: translationActive, loading: bootstrapping };
   const sections: ProcessingDetailSection[] = [];
   if (failureBlocks.length) {
-    sections.push({ key: "errors", label: t("book_detail.bookdetailprocessingtab.error"), icon: <TriangleAlert aria-hidden="true" />, alert: true, content: <div className="book-detail-processing-errors">{failureBlocks}</div> });
+    sections.push({ key: "errors", label: t("book_detail.bookdetailprocessingtab.error"), icon: <WarnIcon aria-hidden="true" />, alert: true, content: <div className="book-detail-processing-errors">{failureBlocks}</div> });
   }
   if (hasEditorial) {
     sections.push({
       key: "editorial",
       label: t("book_detail.bookdetailprocessingtab.editorial_department"),
-      icon: <PenLine aria-hidden="true" />,
+      icon: <InkIcon aria-hidden="true" />,
       content: <EditorialLivePanel live={editorialLive} active={translationActive} />,
     });
   }
   if (activityLinesOf(activityProps).length) {
-    sections.push({ key: "activity", label: t("book_detail.bookdetailprocessingtab.activities"), icon: <Activity aria-hidden="true" />, content: <ProcessingActivity {...activityProps} /> });
+    sections.push({ key: "activity", label: t("book_detail.bookdetailprocessingtab.activities"), icon: <TraceIcon aria-hidden="true" />, content: <ProcessingActivity {...activityProps} /> });
   }
   // 用量：这一次任务的（全书累计在「概览」的「花费」）。以前是右栏单独一个页签。读到了、有记录（或读失败要给重试）才摆。
   if (usage && (!usage.model.empty || usage.error)) {
     sections.push({
       key: "usage",
       label: t("book_detail.bookdetailprocessingtab.this_time_s_usage"),
-      icon: <Coins aria-hidden="true" />,
+      icon: <CostIcon aria-hidden="true" />,
       content: <UsageCompact model={usage.model} loading={usage.loading} error={usage.error} onRetry={usage.reload} />,
     });
   }
@@ -300,7 +316,7 @@ export function BookDetailProcessingTab({ ocr, translation, loading = false, err
           ) : null}
           {alerts.map((alert) => (
             <p key={alert.key} id={alert.id} className="book-detail-processing-alert" role="alert">
-              <TriangleAlert aria-hidden="true" />
+              <WarnIcon aria-hidden="true" />
               {alert.text}
             </p>
           ))}

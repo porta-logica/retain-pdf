@@ -8,91 +8,38 @@
 // - 选区的头或尾落在行内公式里，松手时撑到整个公式（formulaRunAt）；
 // - 选区自己画：每行一条齐整的浅冷色色带（mergeSelectionRects），浏览器按字画的那层在文字层里是透明的，
 //   公式里上下标、组合符号不再一截一截、高低不齐；
-// - 松手后选区上面一条小浮条：复制 · 收藏 · 提问（提问是提问扩展的右键项里标了 inSelectionBar 的那一项）。
+// - 松手后选区上面一条小浮条：复制 · 高亮 · 批注 · 提问（后几个是扩展的右键项里标了 inSelectionBar 的；2026-12-26 收回到这四样，
+//   「重点」点了高亮以后原地出来，「考考我」在提问里，「放上白板」在右键菜单）。「收藏」2026-12-24 并进高亮。
+//   书页左边空得下时（2026-12-25），浮条换成一列字，写在选中那一行左边的白边里，不盖住上下的字；空不下照旧浮在选区上面。
 // 以前（11-20 起）书页上选字只留浏览器自己的复制，不弹东西；11-27 起提问窗开着时选字会悄悄带进提问，11-28 去掉了。
-import { useCallback, useEffect, useRef, useState, type ReactElement, type Ref } from "react";
-import { Check, Copy, MessageCircle, Star } from "lucide-react";
-import { Button } from "@retainpdf/ui";
+import { useCallback, useEffect, useRef, useState, type ReactElement } from "react";
 
 import type { ReaderMenuContext, ReaderMenuItem } from "../../extensions/types.js";
-import { useReaderFavorites } from "../../hooks/use-reader-favorites.js";
 import { READER_PAGE_ATTR, READER_PANE_ATTR, READER_PDF_PANE_CLASS, READER_ROOT_CLASS } from "../../pdf/reader-dom-contract.js";
-import { SELECTABLE_LAYER, selectionCleanText, selectionLayerOf } from "../../pdf/page-selection.js";
-import { formulaRunAt, mergeSelectionRects, type FormulaToken, type SelectionRect } from "../../shared/content/selection-text.js";
-import { addReaderFavorite, findReaderFavorite, readReaderFavorites } from "../../shared/state/reader-favorites.js";
+import { pageSurfaceOf } from "../../pdf/page-surface.js";
+import { selectionBands } from "../../pdf/selection-bands.js";
+import { textColumn } from "../../margin/text-column.js";
+import { formulaRunAt, type FormulaToken } from "../../shared/content/selection-text.js";
+import { announceReaderCopy } from "../../shared/state/reader-copies.js";
+import { ReaderSelectionBar, SelectionNextBar, type SelectionBarState, type SelectionNext } from "./ReaderSelectionBar.js";
+import { readPageSelection } from "./selection-copy.js";
 
 /** pdf.js 的文字层：行内公式整个选只在这一层认（HTML 页照版面画的那层里公式本来就是一整个）。 */
 const TEXT_LAYER = ".textLayer";
 /** 浮条离选区多远、多高（放不下上面就放下面）。 */
 const BAR_GAP = 8;
-const BAR_HEIGHT = 34;
-/** 书页区顶上浮着的返回、页签占的那一条（chrome.css 的 --reader-float-bar-room）：浮条不往那里放。 */
+const BAR_HEIGHT = 36;
+/** 浮条离书页区上边、底边至少这么远：让出浮着的两条栏（react-pdf.css）。 */
 const TOP_ROOM = 56;
-
-export type ReaderPageSelection = {
-  /** 收拾过的字。 */
-  text: string;
-  page: number;
-  pane: "source" | "translated";
-  /** 选区开头所在的文字层（给扩展的右键项认是哪一页）。 */
-  layer: Element;
-};
+const BOTTOM_ROOM = 56;
+/** 写在左边白边里：一行多高、离字多远、纸上至少要空多宽（整列都在纸上，不跨到书桌上去）。 */
+const ASIDE_ROW = 28;
+const ASIDE_GAP = 18;
+const ASIDE_FROM = 54;
 
 function elementOf(node: Node | null): Element | null {
   if (!node) return null;
   return node.nodeType === 1 ? (node as Element) : node.parentElement;
-}
-
-/** 现在书页上选着的字（pdf.js 文字层、HTML 页的两层，page-selection.ts）；没选着、选的不是书页上的字是 null。 */
-export function readPageSelection(selection: Selection | null = globalThis.getSelection?.() ?? null): ReaderPageSelection | null {
-  if (!selection || selection.isCollapsed || !selection.rangeCount) return null;
-  const range = selection.getRangeAt(0);
-  const layer = selectionLayerOf(range);
-  if (!layer) return null;
-  const text = selectionCleanText(selection);
-  if (!text) return null;
-  const slot = layer.closest(`[${READER_PAGE_ATTR}]`);
-  return {
-    text,
-    page: Math.max(1, Number(slot?.getAttribute(READER_PAGE_ATTR)) || 1),
-    pane: slot?.getAttribute(READER_PANE_ATTR) === "translated" ? "translated" : "source",
-    layer,
-  };
-}
-
-/** 写剪贴板：先用 clipboard API；不行（局域网 http 打开的页面没有）就让浏览器复制现在的选区，copy 事件里换成收拾过的字。 */
-export async function copySelectionText(text: string): Promise<boolean> {
-  try {
-    if (globalThis.navigator?.clipboard?.writeText) {
-      await globalThis.navigator.clipboard.writeText(text);
-      return true;
-    }
-  } catch {
-    // 落到下面
-  }
-  try {
-    return document.execCommand("copy");
-  } catch {
-    return false;
-  }
-}
-
-const IS_MAC = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || "");
-
-/** 右键时选着书页上的字：菜单最上面的「复制」「收藏这段」（提问扩展的「问这段」跟在后面）。 */
-export function selectionMenuItems(scope: string): ReaderMenuItem[] {
-  const picked = readPageSelection();
-  if (!picked) return [];
-  const items: ReaderMenuItem[] = [{ key: "copy", label: "复制", hint: IS_MAC ? "⌘C" : "Ctrl+C", onSelect: () => { void copySelectionText(picked.text); } }];
-  if (scope) {
-    const saved = findReaderFavorite(readReaderFavorites(scope), picked.text, picked.page);
-    items.push({
-      key: "favorite",
-      label: saved ? "已收藏（在左下角「收藏」里）" : "收藏这段",
-      onSelect: () => { addReaderFavorite(scope, picked); },
-    });
-  }
-  return items;
 }
 
 // —— 行内公式：选区的头尾撑到整个公式 ——
@@ -156,57 +103,30 @@ export function snapSelectionToFormulas(selection: Selection | null): boolean {
   return true;
 }
 
-// —— 自己画选区 ——
+/** 这一页每段字离页左边多远（占页宽的比例）；滚动时不用再量。 */
+type TextLefts = { layer: Element; width: number; lefts: number[] };
 
-/** 选区在书页文字层里的部分，按行收成色带（屏幕坐标）；每个字框先裁到它那一栏露出来的范围里（对照时栏可能左右滚着）。 */
-function selectionBands(selection: Selection | null): SelectionRect[] {
-  if (!selection || selection.isCollapsed || !selection.rangeCount) return [];
-  const range = selection.getRangeAt(0);
-  const common = range.commonAncestorContainer;
-  const nodes: Text[] = common.nodeType === 3 ? [common as Text] : (() => {
-    const out: Text[] = [];
-    const walker = document.createTreeWalker(common, NodeFilter.SHOW_TEXT);
-    for (let node = walker.nextNode(); node; node = walker.nextNode()) if (range.intersectsNode(node)) out.push(node as Text);
-    return out;
-  })();
-  const rects: SelectionRect[] = [];
-  const clips = new Map<Element, DOMRect>();
-  for (const node of nodes) {
-    const layer = node.parentElement?.closest(SELECTABLE_LAYER);
-    if (!layer) continue;
-    const pane = layer.closest(`.${READER_PDF_PANE_CLASS}`) ?? layer;
-    let clip = clips.get(pane);
-    if (!clip) {
-      clip = pane.getBoundingClientRect();
-      clips.set(pane, clip);
-    }
-    const part = document.createRange();
-    part.selectNodeContents(node);
-    if (node === range.startContainer) part.setStart(node, range.startOffset);
-    if (node === range.endContainer) part.setEnd(node, range.endOffset);
-    // 只有空格的那几段（pdf.js 把行尾的空格也放成一段，宽度常常拉到栏外）不画：色带只盖字。
-    if (!part.toString().trim()) continue;
-    for (const rect of part.getClientRects()) {
-      const left = Math.max(rect.left, clip.left);
-      const right = Math.min(rect.right, clip.right);
-      if (right - left > 0.5) rects.push({ left, top: rect.top, right, bottom: rect.bottom });
-    }
+/** 选中的字左边的白边里写得下一列菜单吗：写得下返回那一列的右边（屏幕坐标）。 */
+function asideEdge(layer: Element, at: number, known: { current: TextLefts | null }): number | null {
+  const slot = layer.closest(`[${READER_PAGE_ATTR}]`);
+  const pane = slot?.closest(`.${READER_PDF_PANE_CLASS}`);
+  // 双页时左边那页的白边是写旁注的；手指选字时浮条要跟着手。
+  if (!slot || !pane || slot.closest("[data-reader-spread]") || globalThis.matchMedia?.("(pointer: coarse)").matches) return null;
+  const page = slot.getBoundingClientRect();
+  if (known.current?.layer !== layer || Math.abs(known.current.width - page.width) > 1) {
+    const lefts = [...layer.querySelectorAll("span, text")].flatMap((element) => {
+      const rect = element.getBoundingClientRect();
+      return rect.width > 1 && rect.height > 1 ? [rect.left - page.left] : [];
+    });
+    known.current = { layer, width: page.width, lefts };
   }
-  // HTML 页照版面画的那层里，公式是一个嵌套的 SVG（没有字）：选区碰到它就整个算进色带。
-  const scope = common.nodeType === 1 ? (common as Element) : common.parentElement;
-  for (const math of scope?.querySelectorAll<SVGElement>(".reader-layout-page svg.reader-layout-math") ?? []) {
-    if (!range.intersectsNode(math)) continue;
-    const rect = math.getBoundingClientRect();
-    if (rect.width > 0.5) rects.push({ left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom });
-  }
-  return mergeSelectionRects(rects);
+  const column = textColumn(known.current.lefts, at - page.left, page.width);
+  if (!column?.first) return null;
+  const edge = page.left + column.left - ASIDE_GAP;
+  return edge - Math.max(page.left, pane.getBoundingClientRect().left) >= ASIDE_FROM ? edge : null;
 }
 
-type Bar = { left: number; top: number; text: string; page: number; pane: "source" | "translated"; actions: ReaderMenuItem[] };
-
-export function ReaderSelectionLayer({ scope, menuItemsAt }: {
-  /** 收藏存在哪本书下（和书签同一个 scope）；没有就不给收藏。 */
-  scope: string;
+export function ReaderSelectionLayer({ menuItemsAt }: {
   /** 扩展的右键项（取标了 inSelectionBar 的放进浮条）。 */
   menuItemsAt: (context: ReaderMenuContext) => readonly ReaderMenuItem[];
 }): ReactElement {
@@ -217,18 +137,26 @@ export function ReaderSelectionLayer({ scope, menuItemsAt }: {
   const frame = useRef(0);
   const menuItemsRef = useRef(menuItemsAt);
   menuItemsRef.current = menuItemsAt;
-  const [bar, setBar] = useState<Bar | null>(null);
+  const [bar, setBar] = useState<SelectionBarState | null>(null);
+  /** 点完一样以后原地接着出的那颗（点了高亮 → 重点）。 */
+  const [next, setNext] = useState<SelectionNext | null>(null);
+  const dismissNext = useCallback(() => setNext(null), []);
   const barRef = useRef<HTMLDivElement | null>(null);
+  const lefts = useRef<TextLefts | null>(null);
 
   const draw = useCallback(() => {
     frame.current = 0;
     const host = paint.current;
     if (!host) return;
     const selection = globalThis.getSelection?.() ?? null;
-    const bands = selectionBands(selection);
+    const flat = selectionBands(selection);
+    // 「书本」里选的字：选区由它自己画进纸里，这里只管浮条，位置换成屏幕上看到的。
+    const surface = flat.length && selection ? pageSurfaceOf(elementOf(selection.getRangeAt(0).startContainer)) : null;
+    const bands = surface ? flat.flatMap((band) => surface.project(band) ?? []) : flat;
+    const painted = surface ? [] : bands;
     const origin = host.getBoundingClientRect();
-    while (host.children.length > bands.length) host.lastElementChild!.remove();
-    bands.forEach((band, index) => {
+    while (host.children.length > painted.length) host.lastElementChild!.remove();
+    painted.forEach((band, index) => {
       const div = (host.children[index] as HTMLDivElement | undefined) ?? host.appendChild(document.createElement("div"));
       div.className = "reader-selection-band";
       div.style.left = `${band.left - origin.left}px`;
@@ -243,23 +171,32 @@ export function ReaderSelectionLayer({ scope, menuItemsAt }: {
       setBar(null);
       return;
     }
-    // 浮条在选区第一行上面、按选区横向居中；上面放不下（顶上浮着返回和页签）就放到最后一行下面。
+    // 浮条在选区第一行上面、按选区横向居中；上面放不下就放到最后一行下面。
     const first = bands[0];
     const last = bands[bands.length - 1];
     const left = (Math.min(...bands.map((band) => band.left)) + Math.max(...bands.map((band) => band.right))) / 2 - origin.left;
     const above = first.top - origin.top - BAR_GAP - BAR_HEIGHT;
-    const top = above >= TOP_ROOM ? above : last.bottom - origin.top + BAR_GAP;
+    const edge = surface ? null : asideEdge(picked.layer, first.left, lefts);
     setBar((current) => {
       const actions = current && current.text === picked.text ? current.actions : menuItemsRef.current({
         target: picked.layer,
-        clientX: (first.left + first.right) / 2,
-        clientY: (first.top + first.bottom) / 2,
+        clientX: (flat[0].left + flat[0].right) / 2,
+        clientY: (flat[0].top + flat[0].bottom) / 2,
         page: picked.page,
       }).filter((item) => item.inSelectionBar);
-      const width = barRef.current?.offsetWidth || 220;
-      const clamped = Math.min(Math.max(left, width / 2 + 8), origin.width - width / 2 - 8);
-      if (current && current.text === picked.text && Math.abs(current.left - clamped) < 0.5 && Math.abs(current.top - top) < 0.5) return current;
-      return { left: clamped, top, text: picked.text, page: picked.page, pane: picked.pane, actions };
+      const aside = edge !== null;
+      let at = { left: 0, top: 0 };
+      if (aside) {
+        // 「提问」那几个字对着选中的那一行，一列的中间；贴着书页区上下边时往里收。
+        const tall = (actions.length + 1) * ASIDE_ROW;
+        const middle = (first.top + first.bottom) / 2 - origin.top;
+        at = { left: edge - origin.left, top: Math.min(Math.max(middle - tall / 2, TOP_ROOM), origin.height - tall - BOTTOM_ROOM) };
+      } else {
+        const width = barRef.current?.offsetWidth || 220;
+        at = { left: Math.min(Math.max(left, width / 2 + 8), origin.width - width / 2 - 8), top: above >= TOP_ROOM ? above : last.bottom - origin.top + BAR_GAP };
+      }
+      if (current && current.text === picked.text && current.aside === aside && Math.abs(current.left - at.left) < 0.5 && Math.abs(current.top - at.top) < 0.5) return current;
+      return { aside, ...at, text: picked.text, page: picked.page, pane: picked.pane, actions };
     });
   }, []);
 
@@ -282,7 +219,7 @@ export function ReaderSelectionLayer({ scope, menuItemsAt }: {
       setBar(null);
       // 按下在哪一栏的书页上：另一栏的文字层这一下不让选（对照时拖过栏缝不串到另一栏）。
       const pane = target?.closest?.(`[${READER_PAGE_ATTR}][${READER_PANE_ATTR}]`)?.getAttribute(READER_PANE_ATTR);
-      pressedOnPage.current = Boolean(pane) && event.button === 0;
+      pressedOnPage.current = Boolean(pane || pageSurfaceOf(target)) && event.button === 0;
       if (root && pane && event.button === 0) root.dataset.selectPane = pane;
     };
     const onPointerUp = (event: PointerEvent) => {
@@ -301,9 +238,12 @@ export function ReaderSelectionLayer({ scope, menuItemsAt }: {
       if (!picked || !event.clipboardData) return;
       event.clipboardData.setData("text/plain", picked.text);
       event.preventDefault();
+      announceReaderCopy({ text: picked.text, page: picked.page, pane: picked.pane });
     };
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape" && settled.current) {
+        // 只收浮条，右边开着的面板不跟着关（它在 window 上听）。
+        event.stopPropagation();
         settled.current = false;
         setBar(null);
       }
@@ -337,79 +277,14 @@ export function ReaderSelectionLayer({ scope, menuItemsAt }: {
         <ReaderSelectionBar
           ref={barRef}
           bar={bar}
-          scope={scope}
-          onDone={() => {
+          onDone={(action) => {
             settled.current = false;
             setBar(null);
+            setNext(action.then ? { aside: bar.aside, left: bar.left, top: bar.top, action: action.then } : null);
           }}
         />
       ) : null}
+      {next && !bar ? <SelectionNextBar next={next} onDone={dismissNext} /> : null}
     </>
-  );
-}
-
-function ReaderSelectionBar({ bar, scope, onDone, ref }: {
-  bar: Bar;
-  scope: string;
-  onDone: () => void;
-  ref: Ref<HTMLDivElement>;
-}): ReactElement {
-  const { favorites, add } = useReaderFavorites(scope);
-  const saved = Boolean(scope) && Boolean(findReaderFavorite(favorites, bar.text, bar.page));
-  const [copied, setCopied] = useState(false);
-  useEffect(() => {
-    if (!copied) return undefined;
-    const timer = setTimeout(() => setCopied(false), 1200);
-    return () => clearTimeout(timer);
-  }, [copied]);
-  return (
-    <div
-      ref={ref}
-      className="reader-selection-bar"
-      role="toolbar"
-      aria-label="选中的字"
-      style={{ left: bar.left, top: bar.top }}
-      // 点浮条上的按钮不让书页上的选区没了。
-      onPointerDown={(event) => event.preventDefault()}
-    >
-      <Button
-        className="reader-selection-action"
-        title={IS_MAC ? "复制（⌘C）" : "复制（Ctrl+C）"}
-        onClick={() => {
-          void copySelectionText(bar.text).then((ok) => setCopied(ok));
-        }}
-      >
-        {copied ? <Check size={14} strokeWidth={1.75} aria-hidden /> : <Copy size={14} strokeWidth={1.75} aria-hidden />}
-        <span>{copied ? "已复制" : "复制"}</span>
-      </Button>
-      {scope ? (
-        <Button
-          className="reader-selection-action"
-          aria-pressed={saved}
-          title={saved ? "已收藏，在左下角「收藏」（星）里" : "收藏这段，在左下角「收藏」（星）里翻回来"}
-          onClick={() => {
-            if (!saved) add({ text: bar.text, page: bar.page, pane: bar.pane });
-          }}
-        >
-          <Star size={14} strokeWidth={1.75} fill={saved ? "currentColor" : "none"} aria-hidden />
-          <span>{saved ? "已收藏" : "收藏"}</span>
-        </Button>
-      ) : null}
-      {bar.actions.map((action) => (
-        <Button
-          key={action.key}
-
-          className="reader-selection-action"
-          title={action.hint ? `${action.label}（${action.hint}）` : action.label}
-          onClick={() => {
-            onDone();
-            action.onSelect();
-          }}
-        >
-          <MessageCircle size={14} strokeWidth={1.75} aria-hidden />
-          <span>{action.inSelectionBar}</span>
-        </Button>
-      ))}
-    </div>
   );
 }

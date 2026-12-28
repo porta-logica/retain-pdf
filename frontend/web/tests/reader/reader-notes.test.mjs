@@ -65,6 +65,8 @@ test("后端记录 ↔ 阅读页笔记（字段照 feat/notes-store）：版本�
   const mapped = fromNoteRecord(record);
   assert.deepEqual(mapped.anchor, { page: 9, pane: "translated", translationVersion: "v1", itemId: null, point: { x: 0.3, y: 0.6 }, selectedText: "" });
   assert.equal(mapped.source, null, "只有对话没有消息：不算来源");
+  assert.equal(mapped.important, false, "旧后端没有这个字段");
+  assert.equal(createNoteBody({ anchor: mapped.anchor, body: "正文", important: true }).important, true);
   assert.deepEqual(createNoteBody({ anchor: mapped.anchor, body: "正文", source: { conversationId: "c1", messageId: "m1" } }), {
     pane: "translated", page: 9, translation_version_id: "v1", item_id: null, point: { x: 0.3, y: 0.6 }, selected_text: "", body: "正文", conversation_id: "c1", message_id: "m1",
   });
@@ -75,6 +77,8 @@ test("接后端（#261）：改正文只发 body，挪位置才带位置字段�
   assert.deepEqual(patchNoteBody({ anchor: { page: 3, pane: "source", itemId: null, point: null, selectedText: "" } }), {
     pane: "source", page: 3, translation_version_id: null, item_id: null, point: null, selected_text: "",
   });
+  assert.deepEqual(patchNoteBody({ important: false }), { important: false });
+  assert.match(noteFailure(400, { message: "unknown field `important`, expected one of …" }).message, /后端版本太旧/);
   const limit = noteFailure(409, { error: { message: "note limit", details: { reason: "note_limit", limit: 2000 } } });
   assert.match(limit.message, /满 2000 条/);
   assert.equal(limit.status, 409);
@@ -83,7 +87,18 @@ test("接后端（#261）：改正文只发 body，挪位置才带位置字段�
   assert.equal(noteFailure(500, { message: "磁盘满了" }).message, "磁盘满了(500)");
 });
 
-test("便签和卡片：这一页的笔记画成右边白边的便签，点开看、改、删；右键记一笔那张开着改，存了换成真的", async () => {
+test("正文的版本：改正文时带上、挪位置不带；别处改过的 409 带回现在的那条", () => {
+  const record = { note_id: "n1", document_id: "doc", pane: "source", page: 9, body: "别处写的", created_at: "t0", updated_at: "t1", revision: "abc" };
+  assert.equal(fromNoteRecord(record).revision, "abc");
+  assert.equal("revision" in fromNoteRecord({ ...record, revision: undefined }), false);
+  assert.deepEqual(patchNoteBody({ body: "改过", expectedRevision: "abc" }), { body: "改过", expected_revision: "abc" });
+  assert.deepEqual(patchNoteBody({ important: true, expectedRevision: "abc" }), { important: true });
+  const failure = noteFailure(409, { error: { message: "note changed", details: { reason: "note_changed", note: record } } });
+  assert.deepEqual([failure.status, failure.current.id, failure.current.body, failure.current.revision], [409, "n1", "别处写的", "abc"]);
+  assert.equal("current" in noteFailure(404, {}), false);
+});
+
+test("笔记的浮卡：能看、改、删；右键记一笔那张开着改，存了换成真的", async () => {
   const dom = new JSDOM("<!doctype html><html><body><div id='root'></div></body></html>", { url: "http://localhost/" });
   const keys = ["window", "document", "navigator", "HTMLElement", "Element", "Node", "Event", "MouseEvent", "KeyboardEvent"];
   const previous = Object.fromEntries(keys.map((key) => [key, globalThis[key]]));
@@ -94,20 +109,18 @@ test("便签和卡片：这一页的笔记画成右边白边的便签，点开�
     const { act } = React;
     const { createRoot } = await import("react-dom/client");
     const { useReaderNotes } = await import("../../../packages/reader/src/ask/notes/use-reader-notes.ts");
-    const { ReaderNotePins } = await import("../../../packages/reader/src/ask/notes/ReaderNotePins.tsx");
+    const { NoteCard } = await import("../../../packages/reader/src/ask/notes/NoteCard.tsx");
     await mockReaderNotes.create({ documentId: "pin-doc", anchor: { page: 4, pane: "source", point: { x: 0.5, y: 0.5 } }, body: "第一条笔记" });
     let state;
     function Probe() {
       state = useReaderNotes({ port: mockReaderNotes, documentId: "pin-doc", resetKey: "r" });
-      return React.createElement(ReaderNotePins, { notes: state, page: 4, height: 1000 });
+      const note = state.notes.find(({ id }) => id === state.open?.id) ?? null;
+      return state.open ? React.createElement(NoteCard, { note, anchor: note?.anchor ?? state.draft, editing: state.open.editing, notes: state }) : null;
     }
     const root = createRoot(document.getElementById("root"));
     await act(async () => root.render(React.createElement(Probe)));
     await act(async () => new Promise((resolve) => setTimeout(resolve, 0)));
-    const pins = () => [...document.querySelectorAll(".reader-note-pin")];
-    assert.equal(pins().length, 1);
-    assert.equal(pins()[0].closest(".reader-note-pin-slot").style.top, "500px", "按页内高低摆");
-    await act(async () => pins()[0].dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true })));
+    await act(async () => state.setOpen({ id: state.notes[0].id, editing: false }));
     assert.ok(document.querySelector(".reader-note-card"), "点开浮卡");
     await act(async () => document.querySelector("[aria-label='改这条笔记']").dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true })));
     const area = document.querySelector(".reader-note-edit textarea");
@@ -115,8 +128,7 @@ test("便签和卡片：这一页的笔记画成右边白边的便签，点开�
     // 右键记一笔：一张没存的开着改
     await act(async () => state.startDraft({ page: 4, pane: "source", point: { x: 0.2, y: 0.1 }, itemId: null, selectedText: "" }));
     assert.equal(state.open.id, DRAFT_NOTE_ID);
-    assert.equal(pins().length, 2);
-    assert.equal(document.querySelector(".reader-note-pin[data-draft='true']").getAttribute("aria-expanded"), "true");
+    assert.equal(document.querySelector(".reader-note-card").getAttribute("aria-label"), "记一笔");
     await act(async () => state.save(DRAFT_NOTE_ID, "新记的一笔"));
     assert.equal(state.draft, null);
     assert.equal(state.notes.length, 2);

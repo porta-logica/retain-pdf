@@ -6,11 +6,28 @@
 //! `check_architecture.py`（`KNOWN_REQUEST_PAYLOAD_WRITERS`）。
 
 use crate::model_connection::ModelConnection;
-use crate::models::{GlossaryEntryInput, JobRecord, OcrInput, RenderInput, WorkflowKind};
+use crate::models::{GlossaryEntryInput, JobRecord, OcrInput, PhoneInput, RenderInput, StudyInput, WorkflowKind};
 
 fn non_empty(value: &str) -> Option<&str> {
     let value = value.trim();
     (!value.is_empty()).then_some(value)
+}
+
+/// 一个任务翻译用的连接（[`JobRecord::translation_connection`]）。
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum TranslationConnection<'a> {
+    /// 走「RetainPDF 订阅」：地址、模型、凭证由建任务时开的单定。
+    Subscription,
+    /// 用户自己的 key（凭据库里的编号）。
+    OwnKey {
+        credential_ref: &'a str,
+        model: &'a str,
+        base_url: &'a str,
+        api_protocol: &'a str,
+        thinking: &'a str,
+        workers: i64,
+        batch_size: i64,
+    },
 }
 
 impl JobRecord {
@@ -92,6 +109,16 @@ impl JobRecord {
     // --- 翻译 ---
 
     /// 翻译用的模型名（原样）。
+    /// 走「RetainPDF 订阅」（中转开单、按页扣额度）。
+    pub fn uses_subscription(&self) -> bool {
+        self.request_payload.translation.subscription
+    }
+
+    /// 后端给这个任务定的 GLM-OCR 接口地址（订阅的任务指向中转）；没定是 None。
+    pub fn glm_ocr_api_url(&self) -> Option<&str> {
+        non_empty(&self.request_payload.ocr.glm_api_url)
+    }
+
     pub fn translation_model(&self) -> &str {
         &self.request_payload.translation.model
     }
@@ -132,6 +159,27 @@ impl JobRecord {
         non_empty(&self.request_payload.translation.credential_ref)
     }
 
+    /// 这个任务翻译用的连接，给「照上次的设置再交一个」用（AI 指哪翻哪，2026-12-26）：只有凭据编号，没有密钥。
+    /// 走 Rust 模型执行器的、没有凭据编号的（老任务、只识别的）、手机版（那个连接是只给它挑的，不是翻译设置）是 `None`。
+    pub fn translation_connection(&self) -> Option<TranslationConnection<'_>> {
+        let translation = &self.request_payload.translation;
+        if translation.subscription {
+            return Some(TranslationConnection::Subscription);
+        }
+        if self.uses_model_executor() || self.is_phone_layout() {
+            return None;
+        }
+        Some(TranslationConnection::OwnKey {
+            credential_ref: non_empty(&translation.credential_ref)?,
+            model: non_empty(&translation.model)?,
+            base_url: non_empty(&translation.base_url)?,
+            api_protocol: &translation.api_protocol,
+            thinking: &translation.thinking,
+            workers: translation.workers,
+            batch_size: translation.batch_size,
+        })
+    }
+
     /// 这个任务引用的全部凭据编号：翻译、审校、OCR，去掉空的。
     pub fn credential_refs(&self) -> impl Iterator<Item = &str> {
         let translation = &self.request_payload.translation;
@@ -152,6 +200,11 @@ impl JobRecord {
     /// 翻译走 Rust 模型执行器。
     pub fn uses_model_executor(&self) -> bool {
         self.model_connection().is_some()
+    }
+
+    /// 用户对译文的要求（语气、详略这类，`translation.custom_rules_text`）；没给是 `None`。
+    pub fn translation_instructions(&self) -> Option<&str> {
+        non_empty(&self.request_payload.translation.custom_rules_text)
     }
 
     // --- 术语表 ---
@@ -179,6 +232,24 @@ impl JobRecord {
     /// 整份排版设置，给要原样记下来的地方（例如快照）。
     pub fn render_options(&self) -> &RenderInput {
         &self.request_payload.render
+    }
+
+    /// 学习版（英语学习）的设置；不是学习版是 `None`。只有渲染任务算：从学习版重新翻译出来的任务带着抄来的设置，不是学习版。
+    pub fn study_options(&self) -> Option<&StudyInput> {
+        (self.workflow == WorkflowKind::Render).then_some(self.request_payload.render.study.as_ref()).flatten()
+    }
+
+    /// 手机版选的页；不是手机版是 `None`。只有渲染任务算，同 [`JobRecord::study_options`]。
+    ///
+    /// 手机版走的是渲染任务，但它**要调模型**、不是译文版本：凭据照翻译任务要，成品不上书卡、不进译文版本和合并，
+    /// 做到一半断了也不自动接着做（会重新花钱）。凡是按「渲染任务」判断的地方，先问这里。
+    pub fn phone_options(&self) -> Option<&PhoneInput> {
+        (self.workflow == WorkflowKind::Render).then_some(self.request_payload.render.phone.as_ref()).flatten()
+    }
+
+    /// 是手机版任务，见 [`JobRecord::phone_options`]。
+    pub fn is_phone_layout(&self) -> bool {
+        self.phone_options().is_some()
     }
 
     /// 排版用的字体（去掉空白）。
@@ -296,6 +367,23 @@ mod tests {
         job.request_payload.translation.execution_connection = Some(connection.clone());
         assert_eq!(Some(&connection), job.model_connection());
         assert!(job.uses_model_executor());
+    }
+
+    /// 手机版只看渲染任务：从它的请求抄出来的翻译任务不算。
+    #[test]
+    fn phone_layout_is_only_a_render_job() {
+        let mut job = job();
+        assert!(!job.is_phone_layout());
+        job.request_payload.render.phone = Some(crate::models::PhoneInput { document_pages: vec![8], job_pages: vec![3] });
+        assert!(!job.is_phone_layout(), "翻译任务带着抄来的设置，不是手机版");
+        job.workflow = crate::models::WorkflowKind::Render;
+        assert_eq!(Some(&[3][..]), job.phone_options().map(|phone| phone.job_pages.as_slice()));
+        job.request_payload.translation.credential_ref = "cred_vision".into();
+        job.request_payload.translation.model = "vision-model".into();
+        job.request_payload.translation.base_url = "https://api.example.test/v1".into();
+        assert!(job.translation_connection().is_none(), "给手机版挑的连接不是「上次翻译的设置」");
+        job.request_payload.render.phone = None;
+        assert!(job.translation_connection().is_some());
     }
 
     /// 哪些 OCR 能一片片公布页、让整本任务的翻译跟着它（OCR 和翻译并行）。

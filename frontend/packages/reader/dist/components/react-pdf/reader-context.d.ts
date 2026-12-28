@@ -1,7 +1,8 @@
 import { type ReactNode } from "react";
+import type { ReaderSpread } from "../../shared/state/reader-spread.js";
 import type { PdfOutlineNode } from "../../pdf/pdf-outline.js";
 import type { RegionPdfDocument } from "../../pdf/RegionCanvas.js";
-import type { ReaderTextMark } from "../../shared/content/reader-text-marks.js";
+import type { ReaderTextMarks } from "../../shared/content/reader-text-marks.js";
 import type { ReaderPageLayer } from "../../extensions/registry.js";
 import type { ReaderComparedDocument } from "../../extensions/types.js";
 import type { ReaderPaneModel } from "../../hooks/use-reader-pane-model.js";
@@ -18,7 +19,11 @@ export type ReaderContextValue = {
     shellEl: HTMLElement | null;
     shellWidth: number;
     userZoom: number;
+    /** 眼前按几页一行排：off 单页；cover / pairs 双页（只在原文、译文里，见 shared/state/reader-spread）。 */
+    spread?: ReaderSpread;
     onZoomChange: (zoom: number) => void;
+    /** 回到默认大小。 */
+    resetZoom?: () => void;
     rowHeights: PageRowHeights;
     mountSource: boolean;
     mountTranslated: boolean;
@@ -46,13 +51,15 @@ export type ReaderContextValue = {
     /** 扩展登记的每页一层（贡献表的 pageLayer，例如提问的「?」），按扩展顺序叠在书页上。 */
     pageLayers?: readonly ReaderPageLayer[];
     /** 扩展给的文字层标记（贡献表的 textMarks 合在一起，例如交叉引用）：书页文字层把这些段包成 <mark>。没人给是 null。 */
-    textMarks?: ((text: string) => readonly ReaderTextMark[]) | null;
+    textMarks?: ReaderTextMarks | null;
     /** 译文栏悬停框的「改」：这一段变成编辑框。不能改时不给。 */
     editBlock?: (itemId: string) => void;
     /** 改译文的状态：正在改哪一段（译文栏在那里画编辑框）、写回了还没排进 PDF 的译文（先盖在 PDF 上）。 */
     blockEdit?: ReaderBlockEdit;
     /** 编辑框里要不要带一行原文：只看译文时要，对照时左边就是原文。 */
     editShowsSource?: boolean;
+    /** 原文 PDF 现下一份（只看译文时把一段换成原文，pdf/SourceBlocks.tsx）；没有原文不给。 */
+    loadSourcePdf?: () => Promise<RegionPdfDocument | null>;
     /** 左栏搜索的词（防抖后）：书页文字层把命中标出来（PdfPageSlot）。空串不标。 */
     findTerm?: string;
     /** 有扩展占着书页上的指针（画笔模式，贡献表的 takesPointer）：书页不出悬停框、双击不放大。 */

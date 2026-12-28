@@ -1,6 +1,7 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 // 照搬 assistant-ui 官方组件（MIT，https://r.assistant-ui.com；shadcn/ 下是 shadcn/ui，MIT）。只改了引用路径（@/ 别名换成相对路径）。
 // 别的不改，方便对着上游更新；我们的改动写在外面（../window/）。
+// 2026-12-25 图标换成自己的 @retainpdf/icons：只改引入那几行（用 as 换名），调用处照上游。
 // RetainPDF 的改动（按 assistant-ui 的 LaTeX 文档加 remark-math / rehype-katex 和 normalizeMathDelimiters；打字光标的 dot.css 改在 styles/entry.css 里引入；
 // 加 remarkPageCitations，a 组件认出页码链接画成能点的页码标签（../../window/page-citations.ts、../../window/AskPageLink.tsx）；
 // ```openui-lang 代码块默认画成互动块（../../window/openui-fence.tsx））。
@@ -10,7 +11,8 @@ import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import { memo, useMemo, useState } from "react";
-import { CheckIcon, CopyIcon } from "lucide-react";
+import { useAuiState } from "@assistant-ui/react";
+import { DoneIcon as CheckIcon, CopyIcon } from "@retainpdf/icons";
 import { TooltipIconButton } from "./tooltip-icon-button.js";
 import { useCopyToClipboard } from "../hooks/use-copy-to-clipboard.js";
 import { cn } from "../lib/utils.js";
@@ -19,6 +21,8 @@ import { AskPageLink } from "../../window/AskPageLink.js";
 // 回答里的出处 [[段号#句号]] 换成角标（2026-11-30，../../window/answer-citations.ts、AskCitation.tsx）。
 import { citeFromHref, remarkAnswerCitations } from "../../window/answer-citations.js";
 import { AskCitationLink } from "../../window/AskCitation.js";
+// 正在写时，写到一半的公式先不画（2026-12-26，../../window/open-math.ts）。
+import { holdOpenMath } from "../../window/open-math.js";
 import { OPENUI_COMPONENTS_BY_LANGUAGE } from "../../window/openui-fence.js";
 const isShallowEqual = (a, b) => a !== undefined &&
     b !== undefined &&
@@ -32,7 +36,9 @@ const useShallowStable = (value) => {
     }
     return stable;
 };
+const whileWriting = (text) => holdOpenMath(normalizeMathDelimiters(text));
 const MarkdownTextImpl = ({ components, componentsByLanguage, }) => {
+    const writing = useAuiState((s) => s.message.status?.type === "running");
     const stableComponents = useShallowStable(components);
     const stableComponentsByLanguage = useShallowStable(componentsByLanguage);
     const markdownComponents = useMemo(() => {
@@ -43,7 +49,7 @@ const MarkdownTextImpl = ({ components, componentsByLanguage, }) => {
             ...memoizeMarkdownComponents(stableComponents),
         };
     }, [stableComponents]);
-    return (_jsx(MarkdownTextPrimitive, { remarkPlugins: [remarkGfm, remarkMath, remarkAnswerCitations, remarkPageCitations], rehypePlugins: [rehypeKatex], preprocess: normalizeMathDelimiters, className: "aui-md", components: markdownComponents, componentsByLanguage: stableComponentsByLanguage ?? OPENUI_COMPONENTS_BY_LANGUAGE, defer: true }));
+    return (_jsx(MarkdownTextPrimitive, { remarkPlugins: [remarkGfm, remarkMath, remarkAnswerCitations, remarkPageCitations], rehypePlugins: [rehypeKatex], preprocess: writing ? whileWriting : normalizeMathDelimiters, className: "aui-md", components: markdownComponents, componentsByLanguage: stableComponentsByLanguage ?? OPENUI_COMPONENTS_BY_LANGUAGE, defer: true }));
 };
 export const MarkdownText = memo(MarkdownTextImpl);
 const CodeHeader = ({ language, code }) => {
@@ -53,13 +59,13 @@ const CodeHeader = ({ language, code }) => {
             return;
         copyToClipboard(code);
     };
-    return (_jsxs("div", { className: "aui-code-header-root border-border/50 bg-muted/50 mt-3 flex items-center justify-between rounded-t-xl border border-b-0 px-3.5 py-1.5 text-xs", children: [_jsx("span", { className: "aui-code-header-language text-muted-foreground font-medium lowercase", children: language }), _jsxs(TooltipIconButton, { tooltip: "\u590D\u5236", onClick: onCopy, children: [!isCopied && (_jsx(CopyIcon, { className: "animate-in zoom-in-75 fade-in duration-150" })), isCopied && (_jsx(CheckIcon, { className: "animate-in zoom-in-50 fade-in duration-200 ease-out" }))] })] }));
+    return (_jsxs("div", { className: "aui-code-header-root border-border/50 bg-muted/50 mt-3 flex items-center justify-between rounded-t-xl border border-b-0 px-3 py-1.5 text-xs", children: [_jsx("span", { className: "aui-code-header-language text-muted-foreground font-medium lowercase", children: language }), _jsxs(TooltipIconButton, { tooltip: "\u590D\u5236", onClick: onCopy, children: [!isCopied && (_jsx(CopyIcon, { className: "animate-in zoom-in-75 fade-in duration-150" })), isCopied && (_jsx(CheckIcon, { className: "animate-in zoom-in-50 fade-in duration-200 ease-out" }))] })] }));
 };
 const defaultComponents = memoizeMarkdownComponents({
     h1: ({ className, ...props }) => (_jsx("h1", { className: cn("aui-md-h1 mt-5 mb-2 scroll-m-20 text-[length:var(--ui-text-lg,16px)] leading-[calc(1.75/1.25)] font-semibold first:mt-0 last:mb-0", className), ...props })),
     h2: ({ className, ...props }) => (_jsx("h2", { className: cn("aui-md-h2 mt-5 mb-2 scroll-m-20 text-[length:var(--ui-text-base,14px)] leading-[calc(1.75/1.125)] font-semibold first:mt-0 last:mb-0", className), ...props })),
     h3: ({ className, ...props }) => (_jsx("h3", { className: cn("aui-md-h3 mt-4 mb-1.5 scroll-m-20 text-[length:var(--ui-text-md,13px)] leading-[1.5] font-semibold first:mt-0 last:mb-0", className), ...props })),
-    h4: ({ className, ...props }) => (_jsx("h4", { className: cn("aui-md-h4 mt-3.5 mb-1 scroll-m-20 text-[length:var(--ui-text-md,13px)] leading-[1.5] font-medium first:mt-0 last:mb-0", className), ...props })),
+    h4: ({ className, ...props }) => (_jsx("h4", { className: cn("aui-md-h4 mt-3 mb-1 scroll-m-20 text-[length:var(--ui-text-md,13px)] leading-[1.5] font-medium first:mt-0 last:mb-0", className), ...props })),
     h5: ({ className, ...props }) => (_jsx("h5", { className: cn("aui-md-h5 mt-3 mb-1 text-[length:var(--ui-text-sm,12px)] leading-[calc(1.25/0.875)] font-semibold first:mt-0 last:mb-0", className), ...props })),
     h6: ({ className, ...props }) => (_jsx("h6", { className: cn("aui-md-h6 mt-3 mb-1 text-[length:var(--ui-text-sm,12px)] leading-[calc(1.25/0.875)] font-medium first:mt-0 last:mb-0", className), ...props })),
     p: ({ className, ...props }) => (_jsx("p", { className: cn("aui-md-p my-[0.6em] leading-[1.7]", className), ...props })),
@@ -83,7 +89,7 @@ const defaultComponents = memoizeMarkdownComponents({
     li: ({ className, ...props }) => (_jsx("li", { className: cn("aui-md-li leading-relaxed", className), ...props })),
     strong: ({ className, ...props }) => (_jsx("strong", { className: cn("aui-md-strong font-semibold", className), ...props })),
     sup: ({ className, ...props }) => (_jsx("sup", { className: cn("aui-md-sup [&>a]:text-xs [&>a]:no-underline", className), ...props })),
-    pre: ({ className, ...props }) => (_jsx("pre", { className: cn("aui-md-pre border-border/50 bg-muted/30 overflow-x-auto rounded-t-none rounded-b-xl border border-t-0 p-3.5 text-[length:var(--ui-text-sm,12px)] leading-relaxed", className), ...props })),
+    pre: ({ className, ...props }) => (_jsx("pre", { className: cn("aui-md-pre border-border/50 bg-muted/30 overflow-x-auto rounded-t-none rounded-b-xl border border-t-0 p-3 text-[length:var(--ui-text-sm,12px)] leading-relaxed", className), ...props })),
     code: function Code({ className, ...props }) {
         const isCodeBlock = useIsMarkdownCodeBlock();
         return (_jsx("code", { className: cn(!isCodeBlock &&

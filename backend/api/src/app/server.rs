@@ -6,6 +6,7 @@ use anyhow::Result;
 use tokio::sync::oneshot;
 use tokio::task::JoinHandle;
 
+use super::http_server::{serve, HEADER_READ_TIMEOUT};
 use super::jobs::{
     acquire_owned_runtime_lock, resume_requeued_pipeline_jobs, start_driverless_sweeper,
 };
@@ -49,6 +50,9 @@ async fn serve_with_shutdown(
     let _driverless_sweep_handle = start_driverless_sweeper(&state);
     // 阅读页 HTML 页的旧书补排：清单接口登记，这里一次补一本（原地重新渲染，不花钱）。单测不开，直接调 run_once。
     let _reader_layout_backfill_handle = super::reader_layout_backfill::spawn(state.clone());
+    // 翻完以后自动生成学习版（不花钱）；单测不开，直接调 run_once。
+    let _study_auto_handle =
+        (!cfg!(test) && retainpdf_core::config::env_vars::env_bool("RUST_API_AUTO_STUDY_VERSION", true)).then(|| super::study_auto::spawn(state.clone()));
 
     // Retention/cleanup is operational maintenance, not startup correctness
     // (unlike `reconcile_owned_runtime` inside `build_state`), so it only runs here - once when the real
@@ -117,6 +121,12 @@ async fn serve_with_shutdown(
         );
     }
 
+    // RetainPDF 订阅：后台每隔一会儿把任务已经结束的单去中转结算或取消（第一遍马上跑，接上崩溃前没结的）。单测不开。
+    if !cfg!(test) {
+        crate::services::providers::spawn_subscription_settler(state.db.as_ref().clone(), state.config.data_root.clone());
+    }
+
+    let ask_sessions = state.ask_sessions.clone();
     let sync_service = state.sync.clone();
     let backup_service = state.backup.clone();
     let app = build_app(state.clone());
@@ -137,15 +147,12 @@ async fn serve_with_shutdown(
     let simple_listener = tokio::net::TcpListener::bind(simple_addr).await?;
     let runtime_record = write_runtime_record(&config, listener.local_addr()?);
 
-    let shutdown_signal = Arc::new(tokio::sync::Notify::new());
-    let shutdown_waiter = shutdown_signal.clone();
-    // watch 通道给长生命周期后台任务（同步、备份、jobsd 监督）：Notify 的一次性
-    // notify_waiters 可能在任务未处于 await 时错过，watch 不会。
+    // 停机信号用 watch 通道：两个端口的收连接循环、每个连接、长生命周期后台任务（同步、备份、jobsd 监督）都看它。
+    // Notify 的一次性 notify_waiters 可能在任务未处于 await 时错过，watch 不会。
     let (shutdown_tx_watch, shutdown_rx_watch) = tokio::sync::watch::channel(false);
     tokio::spawn(async move {
         shutdown.await;
         let _ = shutdown_tx_watch.send(true);
-        shutdown_waiter.notify_waiters();
     });
 
     // Phase 3（ADR-002）：RUST_API_JOBS_SUPERVISE=1 且 RUST_API_JOBS_MODE=remote 时壳监督 jobsd
@@ -154,19 +161,23 @@ async fn serve_with_shutdown(
     // 数据库每天自动备份一份(间隔见平台包 retainpdf-platform 的 backup)。
     let _backup_handle = backup_service.spawn_loop(shutdown_rx_watch.clone());
 
+    // 问答会话：信号一到就收（在答的标 interrupted 存好、agent 进程树结束），事件流跟着结束，不占停机的宽限。
+    let mut ask_sessions_stop = shutdown_rx_watch.clone();
+    let ask_sessions_handle = tokio::spawn(async move {
+        if ask_sessions_stop.wait_for(|stopping| *stopping).await.is_ok() {
+            ask_sessions.shutdown().await;
+        }
+    });
+
     let mut drain_rx = shutdown_rx_watch.clone();
+    // 自己收连接，不用 `axum::serve`：请求头迟迟收不完的连接要到点断开（见 `http_server.rs`）。
+    let full_server = serve(listener, app, HEADER_READ_TIMEOUT, shutdown_rx_watch.clone());
+    let simple_server = serve(simple_listener, simple_app, HEADER_READ_TIMEOUT, shutdown_rx_watch.clone());
     let jobsd_supervisor_handle =
         crate::runtime::jobsd_supervisor::spawn_jobsd_supervisor(config.clone(), shutdown_rx_watch);
     if jobsd_supervisor_handle.is_some() {
         tracing::info!("jobsd_supervisor enabled: managing retain-jobsd lifecycle");
     }
-
-    let full_server = axum::serve(listener, app).with_graceful_shutdown({
-        let shutdown_signal = shutdown_signal.clone();
-        async move { shutdown_signal.notified().await }
-    });
-    let simple_server = axum::serve(simple_listener, simple_app)
-        .with_graceful_shutdown(async move { shutdown_signal.notified().await });
 
     // 优雅停机会等每一条还开着的连接：进度流（SSE）只在客户端断开时才结束，页面开着就一直等，
     // `docker stop` 等满 10 秒直接 SIGKILL，监督的子进程来不及收尾。所以收到信号以后最多再等
@@ -191,6 +202,10 @@ async fn serve_with_shutdown(
     };
     if let Some(home) = runtime_record {
         let _ = home.clear_backend_runtime(std::process::id());
+    }
+    // 服务出错退出时没有停机信号，那个任务不会自己结束，不等它
+    if served.is_ok() {
+        let _ = ask_sessions_handle.await;
     }
     served?;
     if let Some(handle) = jobsd_supervisor_handle {

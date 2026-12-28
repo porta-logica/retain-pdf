@@ -900,6 +900,200 @@ fn startup_init_repairs_only_clearly_wrong_cards_by_the_runtime_rule() {
     assert_eq!(card(&failed_card).as_deref(), Some("c-failed"));
 }
 
+/// 把一个已经插进去的任务改成从 `source` 做的手机版（`render.phone`）。
+fn turn_into_phone_layout(db: &Db, job_id: &str, source: &str) {
+    let request = serde_json::json!({
+        "workflow": "render",
+        "source": {"artifact_job_id": source},
+        "render": {"phone": {"document_pages": [1], "job_pages": [1]}},
+    });
+    let changed = db
+        .connect()
+        .unwrap()
+        .execute(
+            "UPDATE jobs SET workflow = 'render', request_json = ?2 WHERE job_id = ?1",
+            params![job_id, request.to_string()],
+        )
+        .unwrap();
+    assert_eq!(changed, 1);
+}
+
+/// 手机版不是译文：不管在跑、做成还是失败，书卡、「有译文」、变了没有的戳记、全文索引回填都当它不存在。
+#[test]
+fn phone_layout_jobs_never_become_the_book_card_or_count_as_a_translation() {
+    let fs = TestDbFs::new("phone-layout-card");
+    let db = fs.db();
+    db.init().expect("init");
+    let card = |document_id: &str| db.get_document(document_id).unwrap().active_job_id;
+
+    let document_id = seed_document(&db, "up-phone", b"book with phone layouts");
+    insert_succeeded_job(&db, &document_id, "book", WorkflowKind::Book, "2026-10-01T00:00:00Z");
+    let before = stamp_of(&db, &document_id);
+    for (job_id, status, time) in [("p-done", "succeeded", "2026-10-02T00:00:00Z"), ("p-run", "running", "2026-10-03T00:00:00Z")] {
+        insert_job_with_status(&db, &document_id, job_id, "render", status, time);
+        turn_into_phone_layout(&db, job_id, "book");
+    }
+    assert_eq!(stamp_of(&db, &document_id), before, "手机版不提供正文，不用重建索引和书文件夹");
+
+    // 指针悬空、为空、误指着手机版：都修回译文任务。
+    for wrong in [Some("gone"), Some("p-done"), None] {
+        db.connect()
+            .unwrap()
+            .execute("UPDATE item_files SET active_job_id = ?1 WHERE file_id = ?2", params![wrong, document_id])
+            .unwrap();
+        db.reconcile_document_active_job(&document_id).unwrap();
+        assert_eq!(card(&document_id).as_deref(), Some("book"), "{wrong:?}");
+    }
+    // 别的任务失败，退回的也是译文任务，不是还在跑的手机版。
+    insert_job_with_status(&db, &document_id, "redo", "render", "failed", "2026-10-04T00:00:00Z");
+    db.set_document_active_job(&document_id, "redo", None).unwrap();
+    assert!(db.release_document_active_job(&document_id, "redo").unwrap());
+    assert_eq!(card(&document_id).as_deref(), Some("book"));
+
+    // 自动选译文时不用它们；普通的渲染任务照用。
+    let mut skipped = db.translation_version_jobs_not_in_auto(&document_id).unwrap();
+    skipped.sort();
+    assert_eq!(skipped, ["p-done", "p-run"]);
+
+    // 译文任务删了、只剩手机版的书：没有译文，也没有可放上书卡的任务。
+    let only_phone = seed_document(&db, "up-only-phone", b"only a phone layout left");
+    insert_succeeded_job(&db, &only_phone, "left", WorkflowKind::Render, "2026-10-01T00:00:00Z");
+    turn_into_phone_layout(&db, "left", "deleted-job");
+    db.reconcile_document_active_job(&only_phone).unwrap();
+    assert_eq!(card(&only_phone), None);
+    assert!(!db.get_document(&only_phone).unwrap().has_translation);
+    assert!(db.get_document(&document_id).unwrap().has_translation);
+    assert!(!backfill::fts_backfill_targets(&db).unwrap().contains(&only_phone));
+}
+
+/// 一本书同时只许做一个手机版：八个请求一起来只落库一个，那一个马上看得到是哪本书的；做完（失败、取消也算）才能再做。
+/// 别的书、普通的重新排版互不影响。
+#[test]
+fn only_one_phone_layout_per_book_is_written_even_when_requests_race() {
+    let fs = TestDbFs::new("phone-layout-one");
+    let db = fs.db();
+    db.init().expect("init");
+    let document_id = seed_document(&db, "up-one", b"one at a time");
+    let other = seed_document(&db, "up-other", b"another book");
+    insert_succeeded_job(&db, &document_id, "book", WorkflowKind::Book, "2026-10-01T00:00:00Z");
+    insert_job_with_status(&db, &document_id, "relayout", "render", "running", "2026-10-02T00:00:00Z");
+    let phone = |job_id: &str| {
+        let mut request = crate::models::domain::CreateJobInput { workflow: WorkflowKind::Render, ..Default::default() };
+        request.source.artifact_job_id = "book".to_string();
+        request.render.phone = Some(crate::models::request::PhoneInput { document_pages: vec![1], job_pages: vec![1] });
+        crate::models::domain::JobSnapshot::new(job_id.to_string(), request, Vec::new())
+    };
+    assert_eq!(db.active_phone_layout(&document_id).unwrap(), None, "普通的重新排版不算");
+
+    let barrier = std::sync::Barrier::new(8);
+    let results: Vec<_> = std::thread::scope(|scope| {
+        let handles: Vec<_> = (0..8)
+            .map(|index| {
+                let (db, barrier, document_id, job) = (&db, &barrier, &document_id, phone(&format!("racer-{index}")));
+                scope.spawn(move || {
+                    barrier.wait();
+                    db.save_phone_layout_as_new_run(&job, document_id).unwrap()
+                })
+            })
+            .collect();
+        handles.into_iter().map(|handle| handle.join().unwrap()).collect()
+    });
+    let winner = db.active_phone_layout(&document_id).unwrap().expect("one was written");
+    assert_eq!(results.iter().filter(|result| **result == Ok(1)).count(), 1, "{results:?}");
+    assert_eq!(results.iter().filter(|result| **result == Err(winner.clone())).count(), 7, "{results:?}");
+    let listed = |id: &str| db.list_phone_layouts_for_document(id).unwrap().into_iter().map(|job| job.job_id.clone()).collect::<Vec<_>>();
+    assert_eq!(listed(&document_id), [winner.clone()]);
+    assert_eq!(db.save_phone_layout_as_new_run(&phone("other-book"), &other).unwrap(), Ok(1), "别的书不受影响");
+
+    for (index, status) in ["succeeded", "failed", "canceled"].into_iter().enumerate() {
+        db.connect().unwrap().execute("UPDATE jobs SET status = ?1 WHERE status = 'queued' AND document_id = ?2", params![status, document_id]).unwrap();
+        assert_eq!(db.active_phone_layout(&document_id).unwrap(), None, "{status}");
+        let mut next = phone(&format!("next-{index}"));
+        next.created_at = format!("2099-01-0{}T00:00:00Z", index + 1);
+        assert_eq!(db.save_phone_layout_as_new_run(&next, &document_id).unwrap(), Ok(1), "{status}");
+    }
+    assert_eq!(listed(&document_id), ["next-2".to_string(), "next-1".into(), "next-0".into(), winner], "新的在前");
+}
+
+/// 做完的手机版不再用来源任务的东西，来源任务能删；还没做完的照旧拦着。
+#[test]
+fn only_an_unfinished_phone_layout_depends_on_its_source() {
+    let fs = TestDbFs::new("phone-layout-depends");
+    let db = fs.db();
+    db.init().expect("init");
+    let document_id = seed_document(&db, "up-depends", b"depends");
+    insert_succeeded_job(&db, &document_id, "source", WorkflowKind::Book, "2026-10-01T00:00:00Z");
+    for (job_id, status) in [("p-queued", "queued"), ("p-running", "running"), ("p-done", "succeeded"), ("p-failed", "failed")] {
+        insert_job_with_status(&db, &document_id, job_id, "render", status, "2026-10-02T00:00:00Z");
+        turn_into_phone_layout(&db, job_id, "source");
+    }
+    let dependents: Vec<String> =
+        db.jobs_depending_on(&["source".to_string()]).unwrap().into_iter().map(|(job_id, _)| job_id).collect();
+    assert_eq!(dependents, ["p-queued", "p-running"]);
+}
+
+/// 翻完自动做的学习版往往是书里最近做完、或正在跑的任务：别的任务失败、被删以后，书卡退回的仍是译文任务。
+#[test]
+fn study_jobs_never_become_the_book_card() {
+    let fs = TestDbFs::new("study-card");
+    let db = fs.db();
+    db.init().expect("init");
+    let document_id = seed_document(&db, "up-study", b"book with study versions");
+    let card = || db.get_document(&document_id).unwrap().active_job_id;
+    let point_at = |job_id: Option<&str>| {
+        db.connect()
+            .unwrap()
+            .execute("UPDATE item_files SET active_job_id = ?1 WHERE file_id = ?2", params![job_id, document_id])
+            .unwrap();
+    };
+    insert_succeeded_job(&db, &document_id, "book", WorkflowKind::Book, "2026-10-01T00:00:00Z");
+    insert_succeeded_job(&db, &document_id, "s-done", WorkflowKind::Render, "2026-10-02T00:00:00Z");
+    insert_job_with_status(&db, &document_id, "s-run", "render", "running", "2026-10-03T00:00:00Z");
+    let study = r#"{"workflow":"render","render":{"study":{"level":"cet6"}}}"#;
+    let changed = db
+        .connect()
+        .unwrap()
+        .execute("UPDATE jobs SET request_json = ?1 WHERE job_id IN ('s-done', 's-run')", [study])
+        .unwrap();
+    assert_eq!(changed, 2);
+
+    // 重新翻译失败、取消。
+    insert_job_with_status(&db, &document_id, "redo", "book", "failed", "2026-10-04T00:00:00Z");
+    point_at(Some("redo"));
+    assert!(db.release_document_active_job(&document_id, "redo").unwrap());
+    assert_eq!(card().as_deref(), Some("book"));
+    // 指着的任务删了、指针空了、以前已经指到学习版上的：都修回译文任务。
+    for wrong in [Some("gone"), None, Some("s-done")] {
+        point_at(wrong);
+        db.reconcile_document_active_job(&document_id).unwrap();
+        assert_eq!(card().as_deref(), Some("book"), "{wrong:?}");
+    }
+}
+
+/// 学习版不进全文索引（索引用它的来源译文），不能因为它比索引新就每次启动都重建一遍。
+#[test]
+fn startup_backfill_does_not_rebuild_for_a_newer_study_job() {
+    let fs = TestDbFs::new("fts-study-newer");
+    let db = fs.db();
+    db.init().expect("init");
+    let document_id = seed_document(&db, "up-1", b"study newer than index");
+    seed_fts_job(&db, &fs.data_root, &document_id, "job-whole", "2026-10-01T00:00:00", "job-whole", &[1], &[("one", "第一页")]);
+    db.set_document_active_job(&document_id, "job-whole", None).expect("active");
+    db.rebuild_document_fts(&document_id).expect("initial index");
+    seed_fts_job(&db, &fs.data_root, &document_id, "job-newer", "2026-10-02T00:00:00", "job-newer", &[1], &[("one", "学习版第一页")]);
+    assert_eq!(backfill::fts_backfill_targets(&db).unwrap(), [document_id.clone()], "普通的新任务照旧要重建");
+
+    db.connect()
+        .unwrap()
+        .execute(
+            "UPDATE jobs SET workflow = 'render', request_json = json_set(request_json, '$.workflow', 'render', \
+             '$.render.study', json('{\"level\":\"cet6\"}')) WHERE job_id = 'job-newer'",
+            [],
+        )
+        .unwrap();
+    assert!(backfill::fts_backfill_targets(&db).unwrap().is_empty());
+}
+
 /// 没有成功任务的书不进全文索引回填：保留失败卡后，不能让它每次启动都被判成「没有索引」重建一遍。
 #[test]
 fn fts_backfill_skips_books_without_any_success() {

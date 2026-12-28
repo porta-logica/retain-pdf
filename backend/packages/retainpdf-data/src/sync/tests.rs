@@ -10,14 +10,14 @@ use super::store::SYNC_FORMAT_VERSION;
 use super::{SyncEngine, SyncReport};
 use crate::db::Db;
 
-struct Device {
-    root: PathBuf,
-    db: Db,
-    engine: SyncEngine,
+pub(super) struct Device {
+    pub(super) root: PathBuf,
+    pub(super) db: Db,
+    pub(super) engine: SyncEngine,
 }
 
 impl Device {
-    fn new(base: &Path, name: &str, folder: &Path) -> Self {
+    pub(super) fn new(base: &Path, name: &str, folder: &Path) -> Self {
         let root = base.join(name);
         fs::create_dir_all(&root).unwrap();
         let root = fs::canonicalize(&root).unwrap();
@@ -38,35 +38,35 @@ impl Device {
         Self { root, db, engine }
     }
 
-    fn conn(&self) -> Connection {
+    pub(super) fn conn(&self) -> Connection {
         let conn = Connection::open(self.root.join("db").join("jobs.db")).unwrap();
         conn.execute_batch("PRAGMA foreign_keys=ON;").unwrap();
         conn
     }
 
-    fn sync(&self) -> SyncReport {
+    pub(super) fn sync(&self) -> SyncReport {
         self.engine.run_cycle().unwrap()
     }
 
-    fn write(&self, relative: &str, bytes: &[u8]) {
+    pub(super) fn write(&self, relative: &str, bytes: &[u8]) {
         let path = self.root.join(relative);
         fs::create_dir_all(path.parent().unwrap()).unwrap();
         fs::write(path, bytes).unwrap();
     }
 
-    fn text(&self, sql: &str, key: &str) -> Option<String> {
+    pub(super) fn text(&self, sql: &str, key: &str) -> Option<String> {
         self.conn()
             .query_row(sql, params![key], |row| row.get::<_, Option<String>>(0))
             .ok()
             .flatten()
     }
 
-    fn count(&self, sql: &str) -> i64 {
+    pub(super) fn count(&self, sql: &str) -> i64 {
         self.conn().query_row(sql, [], |row| row.get(0)).unwrap()
     }
 
     /// 一本书:上传、文档、任务(带产物登记、流水线记录与文件)。
-    fn add_book(&self, document_id: &str, job_id: &str, upload_id: &str, status: &str) {
+    pub(super) fn add_book(&self, document_id: &str, job_id: &str, upload_id: &str, status: &str) {
         let root = self.root.to_string_lossy().to_string();
         self.write(&format!("uploads/{upload_id}/book.pdf"), b"%PDF source");
         self.write(&format!("documents/{document_id}/thumbnail.jpg"), b"jpeg");
@@ -166,7 +166,7 @@ fn webdav_backend(root: &Path, dav: &super::test_dav::TestDav, password: &str) -
     Box::new(super::WebDavBackend::new(&config, &root.join("sync-work")).unwrap().without_retry_pauses())
 }
 
-fn setup(devices: &[&str]) -> (PathBuf, PathBuf, Vec<Device>) {
+pub(super) fn setup(devices: &[&str]) -> (PathBuf, PathBuf, Vec<Device>) {
     let base = std::env::temp_dir().join(format!("retain-sync-test-{:016x}", fastrand::u64(..)));
     let folder = base.join("cloud").join("RetainPDF");
     fs::create_dir_all(&folder).unwrap();
@@ -174,9 +174,9 @@ fn setup(devices: &[&str]) -> (PathBuf, PathBuf, Vec<Device>) {
     (base, folder, list)
 }
 
-const DOC: &str = "d0c0000000000000000000000000000000000000000000000000000000000001";
-const JOB: &str = "20261001000000-aaaaaa";
-const UPLOAD: &str = "20261001000000-bbbbbb";
+pub(super) const DOC: &str = "d0c0000000000000000000000000000000000000000000000000000000000001";
+pub(super) const JOB: &str = "20261001000000-aaaaaa";
+pub(super) const UPLOAD: &str = "20261001000000-bbbbbb";
 
 #[test]
 fn a_book_arrives_whole_with_paths_rewritten_and_caches_left_behind() {
@@ -603,7 +603,7 @@ fn three_devices_converge_whatever_the_order_of_edits_and_syncs() {
 }
 
 /// 把整个数据目录复制到另一处(换电脑最常见的做法),在那里打开。
-fn copy_device(from: &Device, base: &Path, name: &str, folder: &Path) -> Device {
+pub(super) fn copy_device(from: &Device, base: &Path, name: &str, folder: &Path) -> Device {
     let root = base.join(name);
     let status = std::process::Command::new("cp").arg("-R").arg(&from.root).arg(&root).status().unwrap();
     assert!(status.success());
@@ -868,7 +868,11 @@ fn edits_from_another_device_keep_this_devices_translation_versions() {
     b.conn()
         .execute_batch(&format!(
             "INSERT INTO translation_versions(version_id, document_id, created_at) VALUES('tv-b', '{DOC}', 't');
-             UPDATE item_files SET chosen_version_id = 'tv-b' WHERE file_id = '{DOC}';"
+             UPDATE item_files SET chosen_version_id = 'tv-b' WHERE file_id = '{DOC}';
+             INSERT INTO reader_ink_strokes(document_id, stroke_id, page, pane, translation_version_id, tool, color, width, points_json, drawn_at)
+             VALUES('{DOC}', 's1', 1, 'translated', 'tv-b', 'pen', 'danger', 0.0035, '[[0.1,0.2]]', 1);
+             INSERT INTO study_word_clicks(click_id, document_id, lemma, word, zh, kind, page, block_id, clicked_at)
+             VALUES('c1', '{DOC}', 'derive', 'derive', '推导', 'general', 1, 'p001-b0001', 1);"
         ))
         .unwrap();
     assert_eq!(b.sync().exported, 0, "选哪份译文只在本机，不发");
@@ -881,6 +885,12 @@ fn edits_from_another_device_keep_this_devices_translation_versions() {
     assert_eq!(b.text("SELECT reading_status FROM library_documents WHERE document_id = ?1", DOC).as_deref(), Some("reading"));
     assert_eq!(b.count("SELECT COUNT(*) FROM translation_versions"), 1);
     assert_eq!(b.text("SELECT chosen_version_id FROM item_files WHERE file_id = ?1", DOC).as_deref(), Some("tv-b"));
+    // 手写笔迹也只在本机：别处改了书，这台上画的和它记着的译文版本都还在
+    assert_eq!(b.text("SELECT translation_version_id FROM reader_ink_strokes WHERE document_id = ?1", DOC).as_deref(), Some("tv-b"));
+    assert_eq!(a.count("SELECT COUNT(*) FROM reader_ink_strokes"), 0);
+    // 学习版的点击记录一样：只在本机，还连着这本书
+    assert_eq!(b.count("SELECT COUNT(*) FROM study_word_clicks WHERE document_id IS NOT NULL"), 1);
+    assert_eq!(a.count("SELECT COUNT(*) FROM study_word_clicks"), 0);
     fs::remove_dir_all(base).unwrap();
 }
 
@@ -1023,16 +1033,47 @@ fn restoring_an_old_backup_takes_back_what_was_synced_since_and_does_not_push_ol
     fs::remove_dir_all(base).unwrap();
 }
 
+/// 库坏到读不出同步设置时恢复备份：同步关着；用户重新选同一个文件夹打开后，恢复出来的旧内容不会盖掉别的设备上
+/// 更新的内容，备份之后同步出去的改动照样收回来。备份是开同步之前存的也一样。
+#[test]
+fn restoring_over_an_unreadable_database_does_not_push_old_content() {
+    let (base, _folder, devices) = setup(&["a", "b"]);
+    let (a, b) = (&devices[0], &devices[1]);
+    a.add_book(DOC, JOB, UPLOAD, "succeeded");
+    let backup = a.db.create_backup(crate::db::backup::KIND_MANUAL).unwrap();
+    a.sync();
+    b.sync();
+    b.conn().execute("UPDATE item_references SET title = 'Edited on b' WHERE item_id = ?1", params![DOC]).unwrap();
+    b.sync();
+    a.sync();
+
+    let mut bytes = fs::read(a.db.path()).unwrap();
+    bytes[..100].fill(0);
+    fs::write(a.db.path(), bytes).unwrap();
+    let restored = a.db.restore_over_current(&backup.id).outcome.unwrap().unwrap();
+    assert!(restored.sync_reset && restored.damaged_database.is_some());
+    assert_eq!(a.db.sync_state_get("enabled").unwrap().as_deref(), Some("0"));
+
+    let back = a.sync();
+    assert_eq!(back.exported, 0, "{back:?}");
+    b.sync();
+    for device in [a, b] {
+        assert_eq!(device.text("SELECT title FROM library_documents WHERE document_id = ?1", DOC).as_deref(), Some("Edited on b"));
+    }
+    fs::remove_dir_all(base).unwrap();
+}
+
 // ---------------------------------------------------------------- 整理同步文件夹
 
 /// 每轮都整理、停用的包下一轮就能删、攒 4 段就整理改动记录(真实默认:每天、7 天、64 段)。
-fn eager() -> super::MaintenancePolicy {
+pub(super) fn eager() -> super::MaintenancePolicy {
     super::MaintenancePolicy {
         every: chrono::Duration::zero(),
         compact_after_segments: 4,
         retire_grace: chrono::Duration::zero(),
         repack_below: 0.5,
         refresh_states: chrono::Duration::zero(),
+        ..Default::default()
     }
 }
 
@@ -1073,7 +1114,7 @@ fn compaction_keeps_the_latest_records_and_late_or_new_devices_catch_up_from_the
     let (base, folder, devices) = setup(&["b"]);
     let b = &devices[0];
     let lagging = &Device::watchful(&base, "lagging", &folder);
-    // 格式 2 的文件夹:新程序一连上就升到 4(任务行换了列),文件夹编号不变,之后照常整理。
+    // 格式 2 的文件夹:新程序一连上就升到最新,文件夹编号不变,之后照常整理。
     fs::write(folder.join("format.json"), br#"{"format":"retain-pdf-sync","version":2,"folder_id":"00000000000000aa"}"#).unwrap();
     let a = Device::tidy(&base, "a", &folder);
     a.add_book(DOC, JOB, UPLOAD, "succeeded");
@@ -1453,5 +1494,141 @@ fn caches_from_an_older_device_are_ignored_and_this_devices_own_caches_survive()
     for path in [&b_merged, &b_page] {
         assert!(b.root.join(path).is_file(), "本机的缓存 {path} 被同步删了");
     }
+    fs::remove_dir_all(base).unwrap();
+}
+
+/// 凭据库、订阅的设备令牌和设备密钥只留在本机（2026-12-24）：登记成产物也不发，收到也不写。
+#[test]
+fn files_under_secrets_are_never_synced() {
+    use super::files::{checked_relative, entity_files};
+    let base = std::env::temp_dir().join(format!("retainpdf-sync-secrets-{}-{}", std::process::id(), fastrand::u64(..)));
+    fs::create_dir_all(base.join("secrets")).unwrap();
+    for name in ["credentials.json", "subscription.json", "subscription-device-key.json"] {
+        let relative = format!("secrets/{name}");
+        fs::write(base.join(&relative), "test").unwrap();
+        assert!(checked_relative(&relative).is_err());
+        let rows = serde_json::from_value(serde_json::json!({
+            "job_artifact_entries": [{"relative_path": relative, "ready": 1}],
+            "uploads": [{"stored_path": relative}]
+        }))
+        .unwrap();
+        for kind in ["job", "upload"] {
+            assert!(entity_files(&base, kind, "j", &rows).unwrap().is_empty(), "{kind} {relative}");
+        }
+    }
+    fs::remove_dir_all(base).unwrap();
+}
+
+/// 把 `job` 改成从别的任务做的手机版（`render.phone`）；`extra` 混进设置里，扮演比本机新的写法。
+fn turn_into_phone_layout(device: &Device, job: &str, extra: serde_json::Value) {
+    let mut phone = serde_json::json!({"document_pages": [2], "job_pages": [2]});
+    phone.as_object_mut().unwrap().extend(extra.as_object().unwrap().clone());
+    let input = crate::models::request::CreateJobInput::default();
+    let mut request = serde_json::to_value(crate::models::domain::ResolvedJobSpec::from_input(input)).unwrap();
+    request["workflow"] = "render".into();
+    request["source"]["artifact_job_id"] = JOB.into();
+    request["render"]["phone"] = phone;
+    device
+        .conn()
+        .execute("UPDATE jobs SET workflow = 'render', request_json = ?2 WHERE job_id = ?1", params![job, request.to_string()])
+        .unwrap();
+    device.write(&format!("jobs/{job}/phone/transcript.jsonl"), b"the whole conversation");
+    device.write(&format!("jobs/{job}/phone/pages/p002.png"), b"png");
+    device.write(&format!("jobs/{job}/artifacts/phone-layout.v1.json"), b"{}");
+}
+
+const PHONE_JOB: &str = "20261002000000-cccccc";
+const PHONE_UPLOAD: &str = "20261002000000-dddddd";
+const PHONE_DOC: &str = "d0c0000000000000000000000000000000000000000000000000000000000002";
+
+/// 手机版：任务、成品、结果摘要照常同步到别的设备；工作目录（页图、和模型的对话记录）只留在做它的那台。
+/// 没做成的也一样，留着查问题的工作目录不发出去。
+#[test]
+fn a_phone_layout_arrives_without_its_work_folder() {
+    let (base, folder, devices) = setup(&["a", "b"]);
+    let (a, b) = (&devices[0], &devices[1]);
+    a.add_book(DOC, JOB, UPLOAD, "succeeded");
+    a.add_book(PHONE_DOC, PHONE_JOB, PHONE_UPLOAD, "failed");
+    turn_into_phone_layout(a, PHONE_JOB, serde_json::json!({}));
+    a.sync();
+    let got = b.sync();
+    assert_eq!((got.applied, got.pending), (6, 0), "{got:?}");
+
+    let job = b.db.get_job(PHONE_JOB).expect("the other device reads it");
+    assert_eq!(job.phone_options().map(|phone| phone.document_pages.clone()), Some(vec![2]));
+    for path in ["rendered/book-translated.pdf", "artifacts/phone-layout.v1.json"] {
+        assert!(b.root.join(format!("jobs/{PHONE_JOB}/{path}")).is_file(), "{path}");
+    }
+    assert!(!b.root.join(format!("jobs/{PHONE_JOB}/phone")).exists(), "工作目录不同步");
+    let transcript = sha256_file(&a.root.join(format!("jobs/{PHONE_JOB}/phone/transcript.jsonl"))).unwrap();
+    assert!(!pack_entries(&folder).contains(&transcript), "对话记录不能出现在同步文件夹里");
+    assert!(a.root.join(format!("jobs/{PHONE_JOB}/phone/transcript.jsonl")).is_file());
+    assert_eq!((a.sync().exported, b.sync().exported), (0, 0));
+    fs::remove_dir_all(base).unwrap();
+}
+
+/// 请求里有本机不认识的设置，整条任务读不出来（以后又加了设置、忘了升同步格式时的兜底）：照常收下、存着、不改，
+/// 任务列表里跳过它，同一本书别的任务不受影响；书在旧设备上改过，手机版在别处也不会变样。
+#[test]
+fn a_device_that_cannot_read_a_phone_layout_keeps_it_untouched_and_skips_it() {
+    let (base, _folder, devices) = setup(&["new", "old"]);
+    let (new, old) = (&devices[0], &devices[1]);
+    new.add_book(DOC, JOB, UPLOAD, "succeeded");
+    new.add_book(PHONE_DOC, PHONE_JOB, PHONE_UPLOAD, "succeeded");
+    turn_into_phone_layout(new, PHONE_JOB, serde_json::json!({"from_a_later_version": true}));
+    let sent = new.text("SELECT request_json FROM jobs WHERE job_id = ?1", PHONE_JOB).unwrap();
+    new.sync();
+    assert_eq!(old.sync().applied, 6);
+
+    assert_eq!(old.text("SELECT request_json FROM jobs WHERE job_id = ?1", PHONE_JOB).as_deref(), Some(sent.as_str()));
+    let error = serde_json::from_str::<crate::models::domain::ResolvedJobSpec>(&sent).expect_err("设置里有不认识的字段");
+    assert!(error.to_string().contains("from_a_later_version"), "{error}");
+    assert!(old.db.get_job(PHONE_JOB).is_err(), "这一条在旧设备上打不开");
+    assert!(old.db.list_jobs_for_document(PHONE_DOC, 50, 0).unwrap().is_empty());
+
+    old.conn().execute("UPDATE item_references SET title = 'Renamed' WHERE item_id = ?1", params![PHONE_DOC]).unwrap();
+    old.sync();
+    new.sync();
+    assert_eq!(new.text("SELECT title FROM library_documents WHERE document_id = ?1", PHONE_DOC).as_deref(), Some("Renamed"));
+    assert_eq!(new.text("SELECT request_json FROM jobs WHERE job_id = ?1", PHONE_JOB).as_deref(), Some(sent.as_str()));
+    fs::remove_dir_all(base).unwrap();
+}
+
+/// 手机版、学习版的任务旧版本读不了：新版本一连上格式 7 的文件夹就升到 8，这时还没有发出任何任务；以前放进去的照常读。
+#[test]
+fn a_format_7_folder_is_raised_before_anything_is_sent() {
+    let (base, folder, devices) = setup(&["a", "b"]);
+    let (a, b) = (&devices[0], &devices[1]);
+    a.add_book(DOC, JOB, UPLOAD, "succeeded");
+    a.sync();
+    let id = format_version(&folder).1;
+    let format_7 = format!(r#"{{"format":"retain-pdf-sync","version":7,"folder_id":"{id}"}}"#);
+    fs::write(folder.join("format.json"), format_7).unwrap();
+
+    let got = b.sync();
+    assert_eq!(got.pending, 0, "{got:?}");
+    assert_eq!(b.text("SELECT status FROM jobs WHERE job_id = ?1", JOB).as_deref(), Some("succeeded"), "格式 7 时发的任务照常收下");
+    assert_eq!(format_version(&folder), (8, id), "文件夹编号不变，不用重新发");
+    assert_eq!((a.sync().exported, b.sync().exported), (0, 0));
+    fs::remove_dir_all(base).unwrap();
+}
+
+/// 同步文件夹比本机的版本新（旧版本设备碰到升过的文件夹就是这样）：停下来提示更新，不读也不写。
+#[test]
+fn a_device_older_than_the_folder_stops_and_touches_nothing() {
+    let (base, folder, devices) = setup(&["new", "old"]);
+    let (new, old) = (&devices[0], &devices[1]);
+    new.add_book(DOC, JOB, UPLOAD, "succeeded");
+    new.sync();
+    let newer = format!(r#"{{"format":"retain-pdf-sync","version":{},"folder_id":"{}"}}"#, SYNC_FORMAT_VERSION + 1, format_version(&folder).1);
+    fs::write(folder.join("format.json"), &newer).unwrap();
+
+    old.add_book(PHONE_DOC, PHONE_JOB, PHONE_UPLOAD, "succeeded");
+    let error = old.engine.run_cycle().unwrap_err().to_string();
+    assert!(error.contains("请先更新 RetainPDF"), "{error}");
+    assert_eq!(old.text("SELECT status FROM jobs WHERE job_id = ?1", JOB), None, "没有收");
+    assert_eq!(fs::read_dir(folder.join("devices")).unwrap().count(), 1, "没有发");
+    assert_eq!(fs::read_to_string(folder.join("format.json")).unwrap(), newer);
+    assert_eq!(old.text("SELECT status FROM jobs WHERE job_id = ?1", PHONE_JOB).as_deref(), Some("succeeded"), "本机自己的书不受影响");
     fs::remove_dir_all(base).unwrap();
 }

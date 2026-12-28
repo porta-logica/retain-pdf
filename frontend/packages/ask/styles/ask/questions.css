@@ -2,13 +2,15 @@
 .ask-question {
   /* 输入框上面那一行是横排的（出处、带上……），问题卡片占满一整行。 */
   flex: 1 0 100%;
+  /* 「其他」那个输入框和上面几个选项一样的圆角。 */
+  --field-radius: var(--ui-radius-sm, 6px);
   box-sizing: border-box;
   display: grid;
   gap: 8px;
   margin: 0 0 4px;
   padding: 10px 12px;
   border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
-  border-radius: var(--ui-radius-md, 8px);
+  border-radius: var(--ui-radius-md, 10px);
   background: color-mix(in srgb, var(--accent) 5%, var(--paper));
   animation: ask-question-in 200ms ease-out;
 }
@@ -24,7 +26,7 @@
 
 .ask-question-head svg {
   flex: none;
-  margin-top: 3px;
+  margin-top: 2px;
   color: var(--accent);
 }
 
@@ -64,7 +66,7 @@
   color: var(--ink);
   text-align: left;
   cursor: var(--cursor-pointer, pointer);
-  transition: border-color 120ms ease, background-color 120ms ease;
+  transition: border-color var(--ui-motion-fast, 120ms) ease, background-color var(--ui-motion-fast, 120ms) ease;
 }
 
 .ask-question-choice small {

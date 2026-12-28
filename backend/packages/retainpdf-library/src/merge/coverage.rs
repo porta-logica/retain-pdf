@@ -95,7 +95,7 @@ pub(crate) fn segments_of(plan: &[PageSource]) -> Vec<CoverageSegment> {
 }
 
 /// 一个任务处理的文档页：成功的翻译按实际执行（OCR 页号表 + 本地 start/end），否则按请求。
-fn job_pages(job: &JobSnapshot, document_page_count: u32) -> Vec<u32> {
+pub(crate) fn job_pages(job: &JobSnapshot, document_page_count: u32) -> Vec<u32> {
     let artifacts = job.artifacts.as_ref();
     let ocr_pages = artifacts.map(|a| a.ocr_page_numbers.clone()).unwrap_or_default();
     if job.workflow == WorkflowKind::Ocr {
@@ -232,6 +232,8 @@ pub(crate) fn translation_coverage(
     document_page_count: u32,
 ) -> Result<TranslationCoverageView, AppError> {
     let mut jobs = db.list_jobs_for_document(document_id, 500, 0)?;
+    // 学习版、手机版不是翻译，不算覆盖
+    jobs.retain(|job| job.study_options().is_none() && !job.is_phone_layout());
     jobs.sort_by(|a, b| (&b.created_at, &b.job_id).cmp(&(&a.created_at, &a.job_id)));
     let sources = document_merge_sources(&jobs, data_root);
     let ranked: Vec<_> = sources.iter().map(|source| source.ranked.clone()).collect();

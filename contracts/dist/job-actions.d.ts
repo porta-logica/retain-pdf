@@ -10,7 +10,7 @@ export type WorkflowKind = "book" | "ocr" | "translate" | "render";
 /**
  * job_types.rs :: ActionBlockReason。「任务 / 产物的当前状态不允许这个操作」的稳定机器可读原因：操作被拒时放进 409 的 error.details.reason；GET 里是阶段操作的 disabled_code、续跑计划的 reason_code。值只增不改，客户端按它分支，不要解析文字说明。
  */
-export type ActionBlockReason = "job_active" | "job_not_active" | "artifacts_missing" | "translations_not_owned" | "ambiguous_translation_request" | "ambiguous_ocr_dispatch" | "request_journal_corrupt" | "model_executor_unsupported" | "stale_resolution" | "no_ocr_dispatch" | "ocr_dispatch_unsupported" | "derived_job_active";
+export type ActionBlockReason = "job_active" | "job_not_active" | "artifacts_missing" | "translations_not_owned" | "ambiguous_translation_request" | "ambiguous_ocr_dispatch" | "request_journal_corrupt" | "model_executor_unsupported" | "stale_resolution" | "no_ocr_dispatch" | "ocr_dispatch_unsupported" | "derived_job_active" | "phone_layout_unsupported";
 /**
  * crate::models::common::JobStatusKind
  */
@@ -58,6 +58,31 @@ export interface JobResumePlanView {
      * reason 的机器可读版本；能续跑时为 null
      */
     reason_code: ActionBlockReason | null;
+    /**
+     * 走「RetainPDF 订阅」的任务从翻译续跑要扣多少页额度；不走订阅、不能续跑、只重新渲染时为 null（2026-12-25 起）
+     */
+    subscription_charge: ResumeSubscriptionCharge | null;
+}
+/**
+ * job_types.rs :: ResumeSubscriptionCharge。续跑要扣的页额度：减掉没做完的那几次已经扣的，合起来不超过一次跑完的价。
+ */
+export interface ResumeSubscriptionCharge {
+    /**
+     * 这次最多扣多少；译文全从本机缓存来、又没做完时更少
+     */
+    credits: number;
+    /**
+     * 没做完的那几次已经扣了多少
+     */
+    already_charged: number;
+    /**
+     * 一次跑完的价
+     */
+    full_price: number;
+    /**
+     * 上一次还没结完，already_charged 先按 0 算；几秒后再取就准了
+     */
+    settling: boolean;
 }
 /**
  * views/common.rs :: JobSubmissionView。cancel、resume 的返回（建任务 POST /api/v1/jobs 也是这个形状）。sibling_job_ids 只在同一次提交拆出了别的任务时才有，空时整个键不出现。
@@ -208,7 +233,7 @@ export interface ResumeJobInput {
     overrides?: ResumeOverrides | null;
 }
 /**
- * 续跑只接受换模型 key：只有 translation 一段，别的段 400。
+ * 续跑只接受换模型 key、改走订阅：只有 translation 一段，别的段 400。
  */
 export interface ResumeOverrides {
     translation?: ResumeTranslationOverrides;
@@ -221,6 +246,10 @@ export interface ResumeTranslationOverrides {
     credential_ref?: string;
     reviewer_api_key?: string;
     reviewer_credential_ref?: string;
+    /**
+     * 原任务用自己的 key，这次改走「RetainPDF 订阅」（另开一单、按页预扣；2026-12-25）。只接受 true：从订阅换回自己的 key 要连地址、模型一起给，走 retry-stage。原任务本来就走订阅的不用带，续跑照旧走订阅。
+     */
+    subscription?: true;
 }
 /**
  * job_types.rs :: RetryStageRequest（deny_unknown_fields，不认识的字段 400）。POST actions/retry-stage 的请求体。ambiguous_request_policy 省略等于 block。

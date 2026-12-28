@@ -24,6 +24,7 @@ export {
   applyDefaultCredentialInputs,
   createCredentialRuntimeEnvPort,
   createCredentialsViewFeature,
+  createSubscriptionController,
   defaultCredentialsStatePort,
   mountBrowserCredentialsFeature,
   readHiddenCredentialDomInputs,
@@ -35,8 +36,8 @@ export type {
   CredentialsStatePort,
   HandlersBag,
   OpenCredentialDialogOptions,
+  SubscriptionController,
   UpdateCredentialGateViewOptions,
 } from "./domain.js";
 
 // 设置弹窗里这一栏的登记 / 图标（20261112-功能登记表）。
-export { CredentialsSettingsIcon } from "./ui/settings-icon.jsx";

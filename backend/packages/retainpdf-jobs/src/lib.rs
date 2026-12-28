@@ -42,14 +42,18 @@ pub use deps::{
     CommandJobsDeps, ControlDeps, JobSubmitDeps, QueryJobsDeps, ReplayDeps, SnapshotBuildDeps,
 };
 pub use facade::{build_jobs_facade, JobsFacade};
+// 手机版用哪个存好的连接（`JobsFacade::create_phone_layout_submission`）。
+pub use actions::PhoneLayoutConnection;
 // 阅读页 HTML 页的版面目录里按名字取的文件（字体子集、公式 SVG）。
 pub use reader::sentences::{number_sentences, sentence_texts, split_sentences, SENTENCES_VERSION};
 pub use reader::layout::{ReaderLayoutAsset, REASON_BACKFILL_QUEUED as READER_LAYOUT_BACKFILL_QUEUED, REASON_JOB_ACTIVE as READER_LAYOUT_JOB_ACTIVE, REASON_NOT_KEPT as READER_LAYOUT_NOT_KEPT};
 // 书的编号（先看上传记录，再查任务表），任务视图和书库视图拼封面地址都用它。
 pub use presentation::book_document_id;
+// 一句话的失败原因和建议（任务列表、手机版列表用同一份）。
+pub use presentation::job_failure_brief;
 pub use files::{
     stored_path, StoredFile,
-    job_readiness, Disposition, FileDownload, FileGroup, JobDownloads, JobFile, JobFilesView,
+    job_readiness, phone_layout_report, PhoneLayoutMissingBlock, PhoneLayoutReport, Disposition, FileDownload, FileGroup, JobDownloads, JobFile, JobFilesView,
 };
 // 删一个任务（`DELETE /jobs/:job_id`）；书库的书架删除、整本删除也用这里的校验和删目录。
 pub use lifecycle::deletion::{
@@ -88,7 +92,7 @@ pub use views::{
     EscalatedItemView, GlossaryUsageSummaryView, InvocationSummaryView, JobContractsView, JobDetailView, JobDiagnosticsView, JobEventFeedItem,
     JobEventListView, JobFailureBriefView,
     JobDeleteResultView, JobFailureDiagnosticView, JobFilesQuery, JobLinksView, JobListInvocationSummaryView,
-    JobListItemView, JobListView, JobProgressView, JobResumePlanView,
+    JobListItemView, JobListView, JobProgressView, JobResumePlanView, ResumeSubscriptionCharge,
     JobStageContractArtifactView, JobStageContractView, JobStageRuntimeView, JobStageSnapshotView, UpstreamWaitView,
     JobHoldView, JobStageStateView, JobStagesView, JobSubmissionView, JobTimestampsView,
     LAST_REFINE_ESCALATED_LIMIT, LastRefineView, LayoutDocxQuery, ListDocumentJobsQuery,
@@ -101,7 +105,7 @@ pub use views::{
     OcrAmbiguityResolutionView, OcrAmbiguityView, OcrJobSummaryView, PagePreviewQuery,
     ReaderDocumentMetadataView, ReaderLayoutBackgroundView, ReaderLayoutFontView, ReaderLayoutGenerateView,
     ReaderLayoutPageEntryView, ReaderLayoutView, ReaderMetadataView, ReaderPageMetadataView, ReaderRegionBoxView,
-    ReaderCitationView, ReaderCitationsQuery, ReaderCitationsView, ReaderSentencesView, ReaderRegionItemView, ReaderRegionsView, RefineRetryRequest, RetryStageKind, RetryStageRequest,
+    ReaderCitationView, ReaderCitationsQuery, ReaderCitationsView, ReaderSentencesView, ReaderRegionItemView, ReaderRegionsView, ReaderStudyWordView, RefineRetryRequest, RetryStageKind, RetryStageRequest,
     RetryStageSubmissionView, ReviseTranslationItemRequest, StageActionsView,
     StageRetryActionLinkView, StageRetryActionView, TranslationDebugIndexView,
     TranslationDebugItemView, TranslationDebugListItemView, TranslationDebugListView,

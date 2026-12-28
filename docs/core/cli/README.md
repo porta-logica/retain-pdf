@@ -63,6 +63,7 @@ paddle_token = "..."         # 每家一个键：<服务商>_token，例如 mine
 retainpdf translate <PDF> [--pages 1-20] [--model …] [--ocr …] [--engine legacy|agent] [--tables] [--no-render]
                     [--wait] [--timeout 秒] [--out <目录>] [--format pdf|bilingual|docx|md|zip]... [--no-watermark] [--idempotency-key 钥匙]
                                     上传、按配置建翻译任务；默认交完就返回任务编号，--wait 等跑完，--out 跑完下载（要后端开着）
+                                    --ocr 临时换一家 OCR，用配置里那家自己的 token（ocr.<服务商>_token），不改默认
 retainpdf jobs list [--status …] [-q …] [--limit N] | show|wait|cancel|resume|failure|approve <任务> | download <任务> [--format …] [--out …]
                                     列任务、看进度、等完成、取消、续跑（别名 retry）、看失败原因、同意 AI 交的挂起任务、下载结果（要后端开着）
 retainpdf serve [--detach] [--port 41000] [--host 127.0.0.1] [--backend-root <目录>] | serve status|stop [--force]|logs [-f] [-n N]
@@ -101,7 +102,7 @@ retainpdf agent key path|rotate     AI 专用密钥在哪（不打印钥匙）�
 2026-11-30 起（方案 [命令行和接口给 AI 用](../../ops/planning/ai-data-access/20261130-命令行和接口给AI用.md) 第 1 步）。
 都经后端（`POST /uploads`、`POST /documents/{书}/translate`、`/jobs/{job_id}/…`），后端没开报「后端没开」。
 
-- **请求怎么拼**：`retainpdf-config` 的 `job_request::translate_request`，照 `~/.retainpdf/` 的生效配置（`upload_id` 留空时不带 `source`）：
+- **请求怎么拼**：`retainpdf-config` 的 `job_request::translate_request`（控制树的 `jobs.translate` 用同一份的翻译、识别两段），照 `~/.retainpdf/` 的生效配置（`upload_id` 留空时不带 `source`）：
   - 翻译：服务商的模型、地址、协议、思考深度、并发、批大小，API Key 内联（后端收下导入凭据库）；
   - OCR：服务商，token 内联，GLM-OCR 放 `ocr.options.credential`；
   - `--pages` 同时写 `ocr.page_ranges`（`1-5,8`）和 `translation.page_ranges`（`[1,2,3,4,5,8]`）。
@@ -189,21 +190,25 @@ retainpdf agent key path|rotate     AI 专用密钥在哪（不打印钥匙）�
 stdio、每行一条 JSON-RPC 2.0 消息，不开端口；协议版本 2025-06-18（客户端要 2025-03-26、2024-11-05 时照它的回）。
 方案见 [AI 怎么拿到书的数据](../../ops/planning/ai-data-access/20261124-AI怎么拿到书的数据.md)。
 
-书的内容 agent 直接读书文件夹（`retainpdf books export` 导出的 `<数据目录>/books/`），这里只有两个工具（阅读页提问时另有互动块的两个，见下面）：
+工具都是后端的 [AI 控制树](../../api/16-AI/03-AI控制树.md)：四个控制工具（`control_list`、`control_read`、`control_invoke`、`control_write`）
+加快捷方式，照 `GET /ai/control/tools` 列，调用全转给 `/ai/control/*`，页图按结果里的地址取来作为图片返回。
 
-| 工具 | 参数 | 做什么 |
-|---|---|---|
-| `revise_translation` | `job_id`、`item_id`（照抄锚点）、`new_text`、`expected_old_text`（读到的那句译文）、`reason` | `PATCH /jobs/{job_id}/translations/{item_id}`，`source: "agent"`，带 `expected_translated_text`。期间被改过（409 `text_mismatch`）、没过检查、任务在跑时不写，把原因和当前译文 / 问题清单写进结果 |
-| `view_page` | `side`：`source` 给 `document_id` + 书的页码 `page`；`translated` 给 `job_id` + 锚点的 `item_id`（按 `pNNN` 取页）或任务自己的页号 `page`；`width` 240～1600，默认 1000 | 取页图（JPEG），作为图片返回 |
+- **用户自己在终端里配的**（2026-12-03 起；以前只有 `revise_translation`、`view_page` 两个工具）：没有控制会话，列 `?session=none` 那套。
+  `list_books` 找书拿 `document_id`，`read_pages`、`search_book`、`view_page` 带 `document_id` 读一本书，整本书的问题先
+  `control_read /book/overview`（带 `document_id`）；书库（书的详情、跨书找字、标签、改书名和阅读状态、笔记）、改译文都在
+  `control_list /` 里。交翻译（只翻指到的页）、看进度、取消、接着跑也在里面（2026-12-26，`jobs.translate` 等，见
+  [任务](../../api/16-AI/03-AI控制树.md#任务指哪翻哪)）。改东西的动作不经 RetainPDF 问用户，靠 agent 自己调工具前问。说明里书文件夹那句只在 `<数据目录>/books/` 有时带。
+- **阅读页提问时**：ACP 桥在 `env` 里给了控制会话令牌（`RETAINPDF_CONTROL_SESSION`），列的是阅读页那套，书由桥定，带令牌调。
 
 - **密钥**：AI 专用密钥——环境变量 `RETAINPDF_AGENT_KEY`（阅读页提问时桥传的）优先，没有就读 `<数据目录>/auth/agent-key`（后端自己发的，2026-12-01）；
   都没有（后端还是旧版本）才用 `run/backend.json` 里的本机密钥。用 AI 专用密钥时只能调登记表里写了 `agent` 的接口，改译文只能记成 `agent`。
-- **后端没开**：照样启动、照样列工具，调工具时回「RetainPDF 没开」；每次调工具都重新找后端，中途打开 RetainPDF 也能用上。
-- 改译文要用户确认：MCP 的工具注解标了不是只读；Claude Code 默认每次调都会问。桌面版 AI 面板对它弹确认（第 4 步）。
-- 接到 Claude Code：`claude mcp add retainpdf -- retainpdf mcp`，再在书文件夹里打开 Claude Code。
+- **后端没开**：照样启动，只列四个控制工具（取不到后端的定义），调工具时回「RetainPDF 没开」；每次调工具都重新找后端，中途打开 RetainPDF
+  也能用上（快捷方式要重开 agent 才列出来，四个控制工具照样什么都能调）。
+- 改东西的工具（`control_invoke`、`control_write`）MCP 注解标了不是只读；Claude Code 默认每次调都会问。
+- 接到 Claude Code：`claude mcp add retainpdf -- retainpdf mcp`。
 - **阅读页提问时多两个工具**（2026-11-26）：ACP 桥补进 `session/new` 的这个 MCP 在 `env` 里另给 `RETAIN_OPENUI_PROMPT`、
   `RETAIN_OPENUI_LIBRARY`、`RETAIN_OPENUI_CHECK`、`RETAIN_OPENUI_NODE`；有了就在 `instructions` 后面接互动块的 L0，多 `openui_spec`
-  （取说明）、`openui_check`（起 Node 跑检查器）两个工具，不调后端。自己在终端里配的 `retainpdf mcp` 没有这些变量，照旧两个工具。
+  （取说明）、`openui_check`（起 Node 跑检查器）两个工具，不调后端。自己在终端里配的 `retainpdf mcp` 没有这些变量，没有这两个工具。
   说明见 [阅读页提问](../../api/16-AI/01-阅读页提问.md) 的「回答里的互动块」。
 
 ## 后端开着还是没开

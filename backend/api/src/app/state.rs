@@ -34,6 +34,8 @@ pub struct AppState {
     pub(crate) reader_layout_backfill: Arc<std::sync::Mutex<super::reader_layout_backfill::ReaderLayoutBackfill>>,
     /// AI 控制树的控制会话（2026-11-29）：ACP 桥按连接登记，令牌交给 agent；只在内存里，连接断了作废。
     pub(crate) control_sessions: Arc<crate::services::providers::ControlSessions>,
+    /// 后端托管的问答会话（2026-12-24）：后端自己当 ACP 客户端，会话的正本在这里，网页随时能断能接。
+    pub(crate) ask_sessions: Arc<crate::services::providers::LiveSessions>,
     /// 后端自己发的 AI 专用密钥（2026-12-01，数据目录 `auth/agent-key`）：单机模式启动时没有就生成，换了不用重启；多用户模式不发。
     pub issued_agent_key: Arc<crate::config::IssuedAgentKey>,
     /// AI 专用密钥交翻译的页数额度从哪读（2026-12-02）。
@@ -53,6 +55,18 @@ pub(crate) enum AgentLimits {
 }
 
 impl AgentLimits {
+    /// AI 交翻译时用的 `~/.retainpdf` 设置（翻译服务商、密钥、OCR，2026-12-26）：每次现读，改了不用重启；读不了当没配。
+    /// 测试（`Fixed`）不读用户的真配置。
+    pub(crate) fn settings(&self) -> Option<retainpdf_config::Settings> {
+        match self {
+            Self::Fixed { .. } => None,
+            Self::ConfigHome => retainpdf_config::ConfigHome::locate()
+                .and_then(|home| home.settings())
+                .map_err(|error| tracing::warn!("could not read ~/.retainpdf for an agent translation: {error:#}"))
+                .ok(),
+        }
+    }
+
     /// 这一次提交用的额度（日期是后端本地日期）。配置读不了就用默认值。
     pub(crate) fn quota(&self) -> crate::services::jobs::AgentQuota {
         let (daily_pages, job_max_pages) = match self {
@@ -78,6 +92,22 @@ impl AgentLimits {
             local_date: chrono::Local::now().format("%Y-%m-%d").to_string(),
         }
     }
+}
+
+/// 后端托管的问答会话：存取接到书库，起 agent 用现在的配置和密钥。
+pub(crate) fn build_ask_sessions(
+    config: &Arc<AppConfig>,
+    db: &Arc<Db>,
+    issued_agent_key: &Arc<crate::config::IssuedAgentKey>,
+    control_sessions: &Arc<crate::services::providers::ControlSessions>,
+) -> Arc<crate::services::providers::LiveSessions> {
+    let (config, issued_agent_key) = (config.clone(), issued_agent_key.clone());
+    crate::services::providers::LiveSessions::new(
+        Arc::new(crate::services::library::AskLiveStore::new(db.as_ref().clone())),
+        Arc::new(crate::services::providers::AcpLauncher(move || crate::routes::common::acp_config(&config, &issued_agent_key))),
+        control_sessions.clone(),
+        crate::services::providers::AskLiveLimits::default(),
+    )
 }
 
 pub fn build_state(config: Arc<AppConfig>) -> Result<AppState> {
@@ -131,9 +161,14 @@ pub fn build_state(config: Arc<AppConfig>) -> Result<AppState> {
     } else {
         crate::config::IssuedAgentKey::load_or_create(&config.data_root)?
     };
+    let issued_agent_key = Arc::new(issued_agent_key);
+    let control_sessions = crate::services::providers::ControlSessions::new();
+    let ask_sessions = build_ask_sessions(&config, &db, &issued_agent_key, &control_sessions);
+    // 上次没收干净的 agent 进程、没答完的回答（后端被强杀过）：和上面的任务对账一样，这时库只有我们在用
+    ask_sessions.recover();
     let state = AppState {
         accounts,
-        issued_agent_key: Arc::new(issued_agent_key),
+        issued_agent_key,
         agent_limits: AgentLimits::ConfigHome,
         uploads: Arc::new(UploadService::new(
             db.clone(),
@@ -153,7 +188,8 @@ pub fn build_state(config: Arc<AppConfig>) -> Result<AppState> {
         db,
         download_generation: Arc::default(),
         reader_layout_backfill: Arc::default(),
-        control_sessions: crate::services::providers::ControlSessions::new(),
+        control_sessions,
+        ask_sessions,
         query_execution: Arc::default(),
         canceled_jobs,
         job_slots: Arc::new(Semaphore::new(config.max_running_jobs)),

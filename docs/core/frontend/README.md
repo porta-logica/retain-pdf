@@ -15,10 +15,10 @@
 - [阅读页画笔](./reader-ink.md) —— 书页上右键出画笔小菜单（Shift+右键是浏览器菜单），P 进出画笔模式，笔迹按页按栏存在本机
 - [阅读页提问（ACP）](./reader-ask.md) —— 右键「在这里提问 / 问这段」、选中按 ?；问答窗是独立的包 `@retainpdf/ask`（assistant-ui，能整个交出去改），思考、工具调用、许可、计划、用量和速度；只说 ACP
 - [阅读页里的引用](./reader-xrefs.md) —— 「图 2.1」「式 (3.21)」悬停预览、点了跳过去、Alt+← 回原处；去处从图注和 `\tag` 认，认不出不标
-- [阅读页放大看一块](./reader-region-zoom.md) —— 悬停框「放大」、双击图片；这一块按高分辨率重画，对照时原文译文并排，← → 走同类的块
-- [阅读页悬停框的「改」「复制」放哪](./reader-hover-tools.md) —— 候选位置 + 碰撞检测，放框外不挡字，页边窄换图标版
+- [阅读页放大看一块](./reader-region-zoom.md) —— 旁边的「放大」、右键「放大看」、双击图片；这一块按高分辨率重画，对照时原文译文并排，← → 走同类的块
+- [阅读页：鼠标停在一段上，「改」「放大」写在哪](./reader-hover-tools.md) —— 停住约半秒写在白边里，不画框；复制、放大在右键菜单
 - [翻译编辑部可视化组件](./editorial-room.md) —— 翻译 agent 各角色分工的动画，editorial.v1 事件回放
-- [白板](../../../frontend/packages/whiteboard/README.md) —— 无限白板（卡片直接写 Markdown，公式好打）和讲解脚本播放器（模型写 JSON 讲解，一步步画）；演示页 `whiteboard.html`，还没接进阅读页，设计见 [学习系统](../../ops/planning/learning-system/README.md)
+- [白板](../../../frontend/packages/whiteboard/README.md) —— 阅读页右边的白板（Excalidraw 包一层，按需加载，存本机）和讲解脚本播放器（模型写 JSON 讲解，一步步画，演示页 `whiteboard.html`）；设计见 [学习系统](../../ops/planning/learning-system/README.md)
 - [历史前端优化记录](../../ops/reports/frontend-optimization-notes.md)
 - [React 迁移计划与审计](../../ops/planning/frontend-migration/)
 - [前端状态 Smoke 最新报告](../../ops/reports/frontend-status-smoke-latest.json)
@@ -30,10 +30,15 @@
 - `frontend/web/src/platform/`、`frontend/web/src/ui/`
 - `frontend/web/src/styles/`
 - `frontend/packages/reader/`
+- `frontend/packages/icons/`（自己的图标，照 logo 的画法；约定见包里的 README）
+- `frontend/packages/quiz/`（题库和复习的规则：出题、校验、排期、认习题；文件分工见包里的 README）
 - `frontend/packages/ui/`
-- `frontend/packages/whiteboard/`（白板讲解板）
+- `frontend/packages/notes/`（写笔记、看笔记：边打边排版的 Markdown 编辑器，核心搬自 RetainNote；说明见包里的 README）
+- `frontend/packages/whiteboard/`（白板）
 
 桌面端同步：
 
 - `frontend/web/` 是桌面端前端 bundle 的输入目录。
 - 桌面打包入口和校验脚本位于 `frontend/desktop/`；不要手工维护第二份前端源码。
+- iPhone / iPad 客户端是单独的原生 App，在 `frontend/ios/`，经桌面版的局域网共享连电脑；和网页要对齐的规则列在
+  [它的方案](../../ops/planning/ios-client/20261225-iOS客户端第一版.md)里。

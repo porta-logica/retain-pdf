@@ -24,7 +24,7 @@ use retainpdf_data::db::{NewRunWrite, PipelineDispatchRecord};
 use retainpdf_api_base::error::AppError;
 use retainpdf_data::job_events::{
     cas_persist_job_as_new_run_with_resources, persist_derived_job_as_new_run_with_resources,
-    persist_job_as_new_run_with_resources,
+    persist_job_as_new_run_with_resources, persist_phone_layout_as_new_run_with_resources,
 };
 use retainpdf_core::models::domain::{JobSnapshot, JobStatusKind, WorkflowKind};
 use retainpdf_core::storage_paths::plan_previous_output_pdf_move;
@@ -47,6 +47,8 @@ pub struct NewJob<'a> {
     ocr_recovery: Option<OcrRecovery<'a>>,
     version: VersionLink<'a>,
     derived_run_of: Option<&'a str>,
+    continues: Option<&'a str>,
+    phone_layout: bool,
 }
 
 /// OCR 请求结果不确定之后的恢复任务：和"源任务那次 OCR 已处理"写在同一个事务里，
@@ -66,7 +68,16 @@ impl<'a> NewJob<'a> {
             ocr_recovery: None,
             version: VersionLink::Auto,
             derived_run_of: None,
+            continues: None,
+            phone_layout: false,
         }
+    }
+
+    /// 书库从这本书建的手机版（`render.phone`）。不标的话请求里带着 `render.phone` 一律 400，见 [`super::phone_layout`]。
+    /// 同一本书同时只许做一个，已经有了就 409 `phone_layout_running`。
+    pub(crate) fn phone_layout_of(mut self, document_id: &'a str) -> Self {
+        self.phone_layout = true;
+        self.for_document(document_id)
     }
 
     /// 属于哪个译文版本；不调就按任务自己判断（`VersionLink::Auto`）。
@@ -86,6 +97,12 @@ impl<'a> NewJob<'a> {
     /// 已经有了就 409 `derived_job_active`（见模块说明）。和 [`NewJob::derived_from`]（归属继承）无关，各设各的。
     pub(crate) fn derived_run_of(mut self, source_job_id: &'a str) -> Self {
         self.derived_run_of = Some(source_job_id);
+        self
+    }
+
+    /// 续跑：接着 `source_job_id` 没做完的做。走订阅时减掉那次已经扣的页额度。
+    pub(crate) fn continuing(mut self, source_job_id: &'a str) -> Self {
+        self.continues = Some(source_job_id);
         self
     }
 
@@ -141,6 +158,8 @@ pub fn submit_job(deps: &JobSubmitDeps<'_>, new: NewJob<'_>) -> Result<JobSnapsh
         ocr_recovery,
         version,
         derived_run_of,
+        continues,
+        phone_layout,
     } = new;
     // 恢复备份期间不建：建出来的行会被换库盖掉，任务目录却留着。守卫拿到落库完（见 `Db::hold_off_restore`）。
     let _no_restore = deps.launcher.db.hold_off_restore().map_err(restore_in_progress)?;
@@ -166,8 +185,23 @@ pub fn submit_job(deps: &JobSubmitDeps<'_>, new: NewJob<'_>) -> Result<JobSnapsh
             return Err(derived_job_active(source_job_id, &active_job_id));
         }
     }
+    super::phone_layout::check_phone_layout_input(
+        &mut input,
+        deps.snapshot.config.data_root,
+        phone_layout,
+        deps.launcher.platform.is_some(),
+        retainpdf_providers::subscription_relay_url_from_env().as_deref(),
+    )?;
+    // 书的手机版同时只许做一个，规矩和上面的派生任务一样：先看一眼，落库时再挡一次。
+    let phone_layout_of = document_id.filter(|_| phone_layout);
+    if let Some(document_id) = phone_layout_of {
+        if let Some(active_job_id) = deps.launcher.db.active_phone_layout(document_id)? {
+            return Err(phone_layout_running(document_id, &active_job_id));
+        }
+    }
     let ocr_only = matches!(input.workflow, WorkflowKind::Ocr);
-    if !ocr_only && ocr_recovery.is_none() {
+    // 手机版的连接上面已经查过是齐的，不补开发默认值：补上的 key 用户没同意花。
+    if !ocr_only && ocr_recovery.is_none() && input.render.phone.is_none() {
         input = with_dev_translation_defaults(&input);
     }
     if let Some(source) = deps.launcher.platform {
@@ -176,6 +210,14 @@ pub fn submit_job(deps: &JobSubmitDeps<'_>, new: NewJob<'_>) -> Result<JobSnapsh
     // 建任务目录、落库之前：磁盘快满了、排队的已经满了就不接新任务（已经在跑的不管）。
     ensure_free_space(deps.launcher.data_root, deps.launcher.min_free_disk_bytes, "create a job")?;
     ensure_queue_room(&deps.launcher)?;
+    // 「RetainPDF 订阅」：校验参数之前开单、换掉翻译和 OCR 设置；后面哪一步失败，这单在 drop 时取消。
+    let subscription_order = super::subscription::open_for_input(
+        deps.launcher.db,
+        deps.snapshot.config.data_root,
+        deps.launcher.platform.is_some(),
+        &mut input,
+        continues,
+    )?;
 
     let job = if ocr_only {
         build_ocr_job_snapshot(&deps.snapshot, &input, None)?
@@ -190,11 +232,14 @@ pub fn submit_job(deps: &JobSubmitDeps<'_>, new: NewJob<'_>) -> Result<JobSnapsh
             &deps.launcher,
             job,
             derived_from,
-            Persist::New { derived_run_of },
+            Persist::New { derived_run_of, phone_layout_of },
             version,
         )?,
         Some(recovery) => persist_ocr_recovery(&deps.launcher, job, recovery)?,
     };
+    if let Some(order) = subscription_order {
+        order.record(deps.launcher.db, &job.job_id);
+    }
     if let Some(document_id) = document_id {
         if deps.launcher.db.document_id_for_job(&job.job_id)?.as_deref() != Some(document_id) {
             return Err(AppError::internal(format!(
@@ -247,11 +292,22 @@ pub fn relaunch_in_place(
             "job is already queued or running; cancel it before rerunning it in place",
         ));
     }
+    // 手机版重跑一次就再花一次钱，做到一半的也接不上。各个入口先拦过一遍（`actions/stage_plan.rs`），这里兜底。
+    if job.is_phone_layout() {
+        return Err(crate::actions::stage_plan::phone_layout_blocked());
+    }
     // 拒绝时什么都没动（见上），所以放在挪旧 PDF、落库之前。
     let _no_restore = deps.db.hold_off_restore().map_err(restore_in_progress)?;
     ensure_free_space(deps.data_root, deps.min_free_disk_bytes, "rerun this job")?;
     ensure_queue_room(deps)?;
-    persist_and_launch(deps, job, None, Persist::InPlace(read_as), VersionLink::Auto)
+    // 「RetainPDF 订阅」的任务续跑、精修另开一单（成功按这次用量结）；落库没成这单在 drop 时取消。
+    let mut job = job;
+    let subscription_order = super::subscription::open_for_relaunch(deps.db, deps.data_root, &mut job)?;
+    let job = persist_and_launch(deps, job, None, Persist::InPlace(read_as), VersionLink::Auto)?;
+    if let Some(order) = subscription_order {
+        order.record(deps.db, &job.job_id);
+    }
+    Ok(job)
 }
 
 /// 409 `derived_job_active`，`error.details.active_job_id` 是在跑的那个派生任务。
@@ -266,9 +322,18 @@ fn derived_job_active(source_job_id: &str, active_job_id: &str) -> AppError {
     )
 }
 
-/// 落库方式：新任务（可能是从某个源任务派生的），或原地重跑已有任务（带读到时的状态和代次）。
+/// 409 `phone_layout_running`，`error.details.active_job_id` 是在做的那个。
+fn phone_layout_running(document_id: &str, active_job_id: &str) -> AppError {
+    AppError::conflict_because_with(
+        super::phone_layout::PHONE_LAYOUT_RUNNING,
+        format!("a phone layout of document {document_id} is already being made (job {active_job_id}); wait for it to finish or cancel it first"),
+        serde_json::json!({ "active_job_id": active_job_id }),
+    )
+}
+
+/// 落库方式：新任务（可能是从某个源任务派生的，或是某本书的手机版），或原地重跑已有任务（带读到时的状态和代次）。
 enum Persist<'a> {
-    New { derived_run_of: Option<&'a str> },
+    New { derived_run_of: Option<&'a str>, phone_layout_of: Option<&'a str> },
     InPlace(&'a RunFence),
 }
 
@@ -327,7 +392,7 @@ fn persist_and_launch(
             let row = super::agent_quota::plan(deps.db, quota, &job)?;
             deps.db
                 .record_agent_submission(&row)
-                .map_err(|error| AppError::internal(format!("agent quota storage failed: {error:#}")))?;
+                .map_err(super::agent_quota::storage_error)?;
             Some(row)
         }
         _ => None,
@@ -346,11 +411,18 @@ fn persist_and_launch(
     // 落库同时把运行代次加一：此后上一次运行遗留的 driver（取消后还在收尾的、成功后还在善后的）
     // 写不进这一次运行的行，也占不住这一次的发射。
     let persisted = match persist {
-        Persist::New { derived_run_of: None } => {
+        Persist::New { phone_layout_of: Some(document_id), .. } => {
+            match persist_phone_layout_as_new_run_with_resources(deps.db, deps.data_root, deps.output_root, &job, document_id) {
+                Ok(Ok(persisted)) => Ok(persisted),
+                Ok(Err(active_job_id)) => Err(phone_layout_running(document_id, &active_job_id)),
+                Err(error) => Err(error.into()),
+            }
+        }
+        Persist::New { derived_run_of: None, .. } => {
             persist_job_as_new_run_with_resources(deps.db, deps.data_root, deps.output_root, &job)
                 .map_err(AppError::from)
         }
-        Persist::New { derived_run_of: Some(source_job_id) } => {
+        Persist::New { derived_run_of: Some(source_job_id), .. } => {
             match persist_derived_job_as_new_run_with_resources(
                 deps.db,
                 deps.data_root,
@@ -417,9 +489,8 @@ fn forget_agent_row(deps: &JobLaunchDeps<'_>, row: Option<&retainpdf_data::db::A
 /// 别的请求先同意了、或者任务已经取消了，409 `job_not_held`。
 pub fn approve_held_job(deps: &JobLaunchDeps<'_>, job_id: &str) -> Result<JobSnapshot, AppError> {
     let job = retainpdf_api_base::job_loading::load_job_or_404(deps.db, job_id)?;
-    let storage = |error: anyhow::Error| AppError::internal(format!("agent quota storage failed: {error:#}"));
     if job.status != JobStatusKind::Queued
-        || !deps.db.approve_agent_submission(job_id, &retainpdf_core::models::domain::now_iso()).map_err(storage)?
+        || !deps.db.approve_agent_submission(job_id, &retainpdf_core::models::domain::now_iso()).map_err(super::agent_quota::storage_error)?
     {
         return Err(AppError::conflict_because(
             JOB_NOT_HELD,

@@ -1,7 +1,7 @@
 -- 现在每张表的完整样子：新建空库跑完 schema/base.sql、LEGACY_COLUMNS 和全部编号迁移以后的结果。
 -- 测试生成，不要手改：UPDATE_SCHEMA=1 cargo test -p retainpdf-db schema_snapshot
 -- 主键写成 PRIMARY KEY#n（复合主键里的第几列）；FTS5 自己的影子表不单列。
--- user_version 49
+-- user_version 57
 
 TABLE agent_submissions
   job_id TEXT PRIMARY KEY#1
@@ -23,6 +23,28 @@ TABLE artifacts
   TRIGGER sync_dirty_artifacts_delete: CREATE TRIGGER sync_dirty_artifacts_delete AFTER DELETE ON artifacts WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('job', OLD.job_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
   TRIGGER sync_dirty_artifacts_insert: CREATE TRIGGER sync_dirty_artifacts_insert AFTER INSERT ON artifacts WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('job', NEW.job_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
   TRIGGER sync_dirty_artifacts_update: CREATE TRIGGER sync_dirty_artifacts_update AFTER UPDATE ON artifacts WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('job', NEW.job_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
+
+TABLE ask_agent_processes
+  run_id TEXT PRIMARY KEY#1
+  pid INTEGER NOT NULL
+  identity TEXT
+  agent_id TEXT NOT NULL
+  conversation_id TEXT NOT NULL
+  started_at TEXT NOT NULL
+  PRIMARY KEY (run_id)
+
+TABLE ask_agent_sessions
+  conversation_id TEXT NOT NULL PRIMARY KEY#1
+  agent_id TEXT NOT NULL PRIMARY KEY#2
+  session_id TEXT
+  config_json TEXT NOT NULL DEFAULT '{}'
+  options_json TEXT
+  options_key TEXT NOT NULL DEFAULT ''
+  updated_at TEXT NOT NULL
+  heard TEXT
+  FOREIGN KEY (conversation_id) REFERENCES ask_conversations(conversation_id) ON UPDATE NO ACTION ON DELETE CASCADE
+  INDEX idx_ask_agent_sessions_agent: CREATE INDEX idx_ask_agent_sessions_agent ON ask_agent_sessions(agent_id, updated_at)
+  PRIMARY KEY (conversation_id, agent_id)
 
 TABLE ask_compactions
   compaction_id TEXT PRIMARY KEY#1
@@ -59,12 +81,23 @@ TABLE ask_conversation_messages
   edited_from TEXT
   session_id TEXT
   extra_selections_json TEXT
+  status TEXT NOT NULL DEFAULT 'complete'
+  blocks_json TEXT
+  error_json TEXT
+  order_key TEXT
   FOREIGN KEY (conversation_id) REFERENCES ask_conversations(conversation_id) ON UPDATE NO ACTION ON DELETE CASCADE
   FOREIGN KEY (document_id) REFERENCES item_files(file_id) ON UPDATE NO ACTION ON DELETE SET NULL
   FOREIGN KEY (side_conversation_id) REFERENCES ask_conversations(conversation_id) ON UPDATE NO ACTION ON DELETE SET NULL
   INDEX idx_ask_conversation_messages_document: CREATE INDEX idx_ask_conversation_messages_document ON ask_conversation_messages(document_id, page) WHERE document_id IS NOT NULL
+  INDEX idx_ask_conversation_messages_order: CREATE INDEX idx_ask_conversation_messages_order ON ask_conversation_messages(conversation_id, order_key, message_id)
   INDEX idx_ask_conversation_messages_session: CREATE INDEX idx_ask_conversation_messages_session ON ask_conversation_messages(session_id) WHERE session_id IS NOT NULL
+  INDEX idx_ask_conversation_messages_streaming: CREATE INDEX idx_ask_conversation_messages_streaming ON ask_conversation_messages(conversation_id) WHERE status = 'streaming'
   PRIMARY KEY (message_id)
+  TRIGGER sync_dirty_ask_conversation_messages_insert: CREATE TRIGGER sync_dirty_ask_conversation_messages_insert AFTER INSERT ON ask_conversation_messages WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('ask_message', NEW.message_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
+  TRIGGER sync_dirty_ask_conversation_messages_update: CREATE TRIGGER sync_dirty_ask_conversation_messages_update AFTER UPDATE ON ask_conversation_messages WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('ask_message', NEW.message_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
+  TRIGGER sync_refs_ask_conversation_messages_document_id_forget: CREATE TRIGGER sync_refs_ask_conversation_messages_document_id_forget AFTER UPDATE OF document_id ON ask_conversation_messages WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN DELETE FROM sync_missing_refs WHERE table_name = 'ask_conversation_messages' AND row_id = NEW.message_id AND column_name = 'document_id'; END
+  TRIGGER sync_refs_ask_conversation_messages_remember: CREATE TRIGGER sync_refs_ask_conversation_messages_remember AFTER UPDATE OF side_conversation_id, document_id ON ask_conversation_messages WHEN EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN INSERT OR REPLACE INTO sync_missing_refs(table_name, row_id, column_name, target) SELECT 'ask_conversation_messages', NEW.message_id, 'side_conversation_id', OLD.side_conversation_id WHERE OLD.side_conversation_id IS NOT NULL AND NEW.side_conversation_id IS NULL; INSERT OR REPLACE INTO sync_missing_refs(table_name, row_id, column_name, target) SELECT 'ask_conversation_messages', NEW.message_id, 'document_id', OLD.document_id WHERE OLD.document_id IS NOT NULL AND NEW.document_id IS NULL; END
+  TRIGGER sync_refs_ask_conversation_messages_side_conversation_id_forget: CREATE TRIGGER sync_refs_ask_conversation_messages_side_conversation_id_forget AFTER UPDATE OF side_conversation_id ON ask_conversation_messages WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN DELETE FROM sync_missing_refs WHERE table_name = 'ask_conversation_messages' AND row_id = NEW.message_id AND column_name = 'side_conversation_id'; END
   UNIQUE (conversation_id, client_message_id)
   UNIQUE (conversation_id, seq)
 
@@ -87,6 +120,14 @@ TABLE ask_conversations
   INDEX idx_ask_conversations_one_open_main: CREATE UNIQUE INDEX idx_ask_conversations_one_open_main ON ask_conversations(COALESCE(document_id, '')) WHERE kind = 'main' AND status = 'open'
   INDEX idx_ask_conversations_parent: CREATE INDEX idx_ask_conversations_parent ON ask_conversations(parent_id, created_at)
   PRIMARY KEY (conversation_id)
+  TRIGGER sync_dirty_ask_conversations_cascade: CREATE TRIGGER sync_dirty_ask_conversations_cascade AFTER DELETE ON ask_conversations WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) AND OLD.parent_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM ask_conversations WHERE conversation_id = OLD.parent_id) BEGIN DELETE FROM sync_dirty WHERE kind = 'ask_conversation' AND entity_key = OLD.conversation_id; END
+  TRIGGER sync_dirty_ask_conversations_delete: CREATE TRIGGER sync_dirty_ask_conversations_delete AFTER DELETE ON ask_conversations WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) AND (OLD.parent_id IS NULL OR EXISTS (SELECT 1 FROM ask_conversations WHERE conversation_id = OLD.parent_id)) BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('ask_conversation', OLD.conversation_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
+  TRIGGER sync_dirty_ask_conversations_insert: CREATE TRIGGER sync_dirty_ask_conversations_insert AFTER INSERT ON ask_conversations WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('ask_conversation', NEW.conversation_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
+  TRIGGER sync_dirty_ask_conversations_update: CREATE TRIGGER sync_dirty_ask_conversations_update AFTER UPDATE ON ask_conversations WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('ask_conversation', NEW.conversation_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
+  TRIGGER sync_refs_ask_conversations_document_id_forget: CREATE TRIGGER sync_refs_ask_conversations_document_id_forget AFTER UPDATE OF document_id ON ask_conversations WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN DELETE FROM sync_missing_refs WHERE table_name = 'ask_conversations' AND row_id = NEW.conversation_id AND column_name = 'document_id'; END
+  TRIGGER sync_refs_ask_conversations_forked_from_message_id_forget: CREATE TRIGGER sync_refs_ask_conversations_forked_from_message_id_forget AFTER UPDATE OF forked_from_message_id ON ask_conversations WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN DELETE FROM sync_missing_refs WHERE table_name = 'ask_conversations' AND row_id = NEW.conversation_id AND column_name = 'forked_from_message_id'; END
+  TRIGGER sync_refs_ask_conversations_remember: CREATE TRIGGER sync_refs_ask_conversations_remember AFTER UPDATE OF forked_from_message_id, document_id ON ask_conversations WHEN EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN INSERT OR REPLACE INTO sync_missing_refs(table_name, row_id, column_name, target) SELECT 'ask_conversations', NEW.conversation_id, 'forked_from_message_id', OLD.forked_from_message_id WHERE OLD.forked_from_message_id IS NOT NULL AND NEW.forked_from_message_id IS NULL; INSERT OR REPLACE INTO sync_missing_refs(table_name, row_id, column_name, target) SELECT 'ask_conversations', NEW.conversation_id, 'document_id', OLD.document_id WHERE OLD.document_id IS NOT NULL AND NEW.document_id IS NULL; END
+  TRIGGER sync_refs_ask_conversations_status_forget: CREATE TRIGGER sync_refs_ask_conversations_status_forget AFTER UPDATE OF status ON ask_conversations WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN DELETE FROM sync_missing_refs WHERE table_name = 'ask_conversations' AND row_id = NEW.conversation_id AND column_name = 'status'; END
 
 TABLE ask_memories
   memory_id TEXT PRIMARY KEY#1
@@ -116,6 +157,13 @@ TABLE ask_memories
   TRIGGER ask_memories_fts_delete: CREATE TRIGGER ask_memories_fts_delete AFTER DELETE ON ask_memories BEGIN DELETE FROM ask_memories_fts WHERE memory_id = old.memory_id; END
   TRIGGER ask_memories_fts_insert: CREATE TRIGGER ask_memories_fts_insert AFTER INSERT ON ask_memories BEGIN INSERT INTO ask_memories_fts (memory_id, text) VALUES (new.memory_id, new.text); END
   TRIGGER ask_memories_fts_update: CREATE TRIGGER ask_memories_fts_update AFTER UPDATE OF text ON ask_memories BEGIN DELETE FROM ask_memories_fts WHERE memory_id = old.memory_id; INSERT INTO ask_memories_fts (memory_id, text) VALUES (new.memory_id, new.text); END
+  TRIGGER sync_dirty_ask_memories_delete: CREATE TRIGGER sync_dirty_ask_memories_delete AFTER DELETE ON ask_memories WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('ask_memory', OLD.memory_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
+  TRIGGER sync_dirty_ask_memories_insert: CREATE TRIGGER sync_dirty_ask_memories_insert AFTER INSERT ON ask_memories WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('ask_memory', NEW.memory_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
+  TRIGGER sync_dirty_ask_memories_update: CREATE TRIGGER sync_dirty_ask_memories_update AFTER UPDATE ON ask_memories WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('ask_memory', NEW.memory_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
+  TRIGGER sync_refs_ask_memories_remember: CREATE TRIGGER sync_refs_ask_memories_remember AFTER UPDATE OF superseded_by, source_conversation_id, source_message_id ON ask_memories WHEN EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN INSERT OR REPLACE INTO sync_missing_refs(table_name, row_id, column_name, target) SELECT 'ask_memories', NEW.memory_id, 'superseded_by', OLD.superseded_by WHERE OLD.superseded_by IS NOT NULL AND NEW.superseded_by IS NULL; INSERT OR REPLACE INTO sync_missing_refs(table_name, row_id, column_name, target) SELECT 'ask_memories', NEW.memory_id, 'source_conversation_id', OLD.source_conversation_id WHERE OLD.source_conversation_id IS NOT NULL AND NEW.source_conversation_id IS NULL; INSERT OR REPLACE INTO sync_missing_refs(table_name, row_id, column_name, target) SELECT 'ask_memories', NEW.memory_id, 'source_message_id', OLD.source_message_id WHERE OLD.source_message_id IS NOT NULL AND NEW.source_message_id IS NULL; END
+  TRIGGER sync_refs_ask_memories_source_conversation_id_forget: CREATE TRIGGER sync_refs_ask_memories_source_conversation_id_forget AFTER UPDATE OF source_conversation_id ON ask_memories WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN DELETE FROM sync_missing_refs WHERE table_name = 'ask_memories' AND row_id = NEW.memory_id AND column_name = 'source_conversation_id'; END
+  TRIGGER sync_refs_ask_memories_source_message_id_forget: CREATE TRIGGER sync_refs_ask_memories_source_message_id_forget AFTER UPDATE OF source_message_id ON ask_memories WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN DELETE FROM sync_missing_refs WHERE table_name = 'ask_memories' AND row_id = NEW.memory_id AND column_name = 'source_message_id'; END
+  TRIGGER sync_refs_ask_memories_superseded_by_forget: CREATE TRIGGER sync_refs_ask_memories_superseded_by_forget AFTER UPDATE OF superseded_by ON ask_memories WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN DELETE FROM sync_missing_refs WHERE table_name = 'ask_memories' AND row_id = NEW.memory_id AND column_name = 'superseded_by'; END
 
 CREATE VIRTUAL TABLE ask_memories_fts USING fts5(memory_id UNINDEXED, text, tokenize='trigram')
 
@@ -298,6 +346,31 @@ TABLE invite_codes
   PRIMARY KEY (invite_id)
   UNIQUE (code)
 
+TABLE item_annotations
+  item_id TEXT PRIMARY KEY#1
+  file_id TEXT NOT NULL
+  annotation_type TEXT NOT NULL
+  color TEXT NOT NULL
+  pane TEXT NOT NULL
+  page INTEGER NOT NULL
+  translation_version_id TEXT
+  block_id TEXT
+  rects_json TEXT NOT NULL
+  sort_y REAL NOT NULL
+  quote_exact TEXT NOT NULL DEFAULT ''
+  important INTEGER NOT NULL DEFAULT 0
+  FOREIGN KEY (file_id) REFERENCES item_files(file_id) ON UPDATE NO ACTION ON DELETE CASCADE
+  FOREIGN KEY (item_id) REFERENCES library_items(item_id) ON UPDATE NO ACTION ON DELETE CASCADE
+  FOREIGN KEY (translation_version_id) REFERENCES translation_versions(version_id) ON UPDATE NO ACTION ON DELETE SET NULL
+  INDEX idx_item_annotations_file: CREATE INDEX idx_item_annotations_file ON item_annotations(file_id, page, sort_y)
+  PRIMARY KEY (item_id)
+  TRIGGER item_annotations_remove_item: CREATE TRIGGER item_annotations_remove_item AFTER DELETE ON item_annotations BEGIN DELETE FROM library_items WHERE item_id = OLD.item_id AND item_type = 'annotation'; END
+  TRIGGER sync_dirty_item_annotations_delete: CREATE TRIGGER sync_dirty_item_annotations_delete AFTER DELETE ON item_annotations WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('book_highlight', OLD.item_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
+  TRIGGER sync_dirty_item_annotations_insert: CREATE TRIGGER sync_dirty_item_annotations_insert AFTER INSERT ON item_annotations WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('book_highlight', NEW.item_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
+  TRIGGER sync_dirty_item_annotations_update: CREATE TRIGGER sync_dirty_item_annotations_update AFTER UPDATE ON item_annotations WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('book_highlight', NEW.item_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
+  TRIGGER sync_refs_item_annotations_remember: CREATE TRIGGER sync_refs_item_annotations_remember AFTER UPDATE OF translation_version_id ON item_annotations WHEN EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN INSERT OR REPLACE INTO sync_missing_refs(table_name, row_id, column_name, target) SELECT 'item_annotations', NEW.item_id, 'translation_version_id', OLD.translation_version_id WHERE OLD.translation_version_id IS NOT NULL AND NEW.translation_version_id IS NULL; END
+  TRIGGER sync_refs_item_annotations_translation_version_id_forget: CREATE TRIGGER sync_refs_item_annotations_translation_version_id_forget AFTER UPDATE OF translation_version_id ON item_annotations WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN DELETE FROM sync_missing_refs WHERE table_name = 'item_annotations' AND row_id = NEW.item_id AND column_name = 'translation_version_id'; END
+
 TABLE item_creators
   item_id TEXT NOT NULL PRIMARY KEY#1
   position INTEGER NOT NULL PRIMARY KEY#2
@@ -335,6 +408,14 @@ TABLE item_files
   TRIGGER sync_dirty_item_files_insert: CREATE TRIGGER sync_dirty_item_files_insert AFTER INSERT ON item_files WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('document', NEW.item_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
   TRIGGER sync_dirty_item_files_update: CREATE TRIGGER sync_dirty_item_files_update AFTER UPDATE ON item_files WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('document', NEW.item_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
 
+TABLE item_note_versions
+  seq INTEGER PRIMARY KEY#1
+  item_id TEXT NOT NULL
+  body TEXT NOT NULL
+  replaced_at TEXT NOT NULL
+  FOREIGN KEY (item_id) REFERENCES item_notes(item_id) ON UPDATE NO ACTION ON DELETE CASCADE
+  INDEX idx_item_note_versions_note: CREATE INDEX idx_item_note_versions_note ON item_note_versions(item_id, seq)
+
 TABLE item_notes
   item_id TEXT PRIMARY KEY#1
   file_id TEXT NOT NULL
@@ -348,6 +429,7 @@ TABLE item_notes
   body TEXT NOT NULL
   source_conversation_id TEXT
   source_message_id TEXT
+  important INTEGER NOT NULL DEFAULT 0
   FOREIGN KEY (file_id) REFERENCES item_files(file_id) ON UPDATE NO ACTION ON DELETE CASCADE
   FOREIGN KEY (item_id) REFERENCES library_items(item_id) ON UPDATE NO ACTION ON DELETE CASCADE
   FOREIGN KEY (source_conversation_id) REFERENCES ask_conversations(conversation_id) ON UPDATE NO ACTION ON DELETE SET NULL
@@ -356,6 +438,13 @@ TABLE item_notes
   INDEX idx_item_notes_file: CREATE INDEX idx_item_notes_file ON item_notes(file_id, page, point_y)
   PRIMARY KEY (item_id)
   TRIGGER item_notes_remove_item: CREATE TRIGGER item_notes_remove_item AFTER DELETE ON item_notes BEGIN DELETE FROM library_items WHERE item_id = OLD.item_id AND item_type = 'note'; END
+  TRIGGER sync_dirty_item_notes_delete: CREATE TRIGGER sync_dirty_item_notes_delete AFTER DELETE ON item_notes WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('book_note', OLD.item_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
+  TRIGGER sync_dirty_item_notes_insert: CREATE TRIGGER sync_dirty_item_notes_insert AFTER INSERT ON item_notes WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('book_note', NEW.item_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
+  TRIGGER sync_dirty_item_notes_update: CREATE TRIGGER sync_dirty_item_notes_update AFTER UPDATE ON item_notes WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('book_note', NEW.item_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
+  TRIGGER sync_refs_item_notes_remember: CREATE TRIGGER sync_refs_item_notes_remember AFTER UPDATE OF source_conversation_id, source_message_id, translation_version_id ON item_notes WHEN EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN INSERT OR REPLACE INTO sync_missing_refs(table_name, row_id, column_name, target) SELECT 'item_notes', NEW.item_id, 'source_conversation_id', OLD.source_conversation_id WHERE OLD.source_conversation_id IS NOT NULL AND NEW.source_conversation_id IS NULL; INSERT OR REPLACE INTO sync_missing_refs(table_name, row_id, column_name, target) SELECT 'item_notes', NEW.item_id, 'source_message_id', OLD.source_message_id WHERE OLD.source_message_id IS NOT NULL AND NEW.source_message_id IS NULL; INSERT OR REPLACE INTO sync_missing_refs(table_name, row_id, column_name, target) SELECT 'item_notes', NEW.item_id, 'translation_version_id', OLD.translation_version_id WHERE OLD.translation_version_id IS NOT NULL AND NEW.translation_version_id IS NULL; END
+  TRIGGER sync_refs_item_notes_source_conversation_id_forget: CREATE TRIGGER sync_refs_item_notes_source_conversation_id_forget AFTER UPDATE OF source_conversation_id ON item_notes WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN DELETE FROM sync_missing_refs WHERE table_name = 'item_notes' AND row_id = NEW.item_id AND column_name = 'source_conversation_id'; END
+  TRIGGER sync_refs_item_notes_source_message_id_forget: CREATE TRIGGER sync_refs_item_notes_source_message_id_forget AFTER UPDATE OF source_message_id ON item_notes WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN DELETE FROM sync_missing_refs WHERE table_name = 'item_notes' AND row_id = NEW.item_id AND column_name = 'source_message_id'; END
+  TRIGGER sync_refs_item_notes_translation_version_id_forget: CREATE TRIGGER sync_refs_item_notes_translation_version_id_forget AFTER UPDATE OF translation_version_id ON item_notes WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) BEGIN DELETE FROM sync_missing_refs WHERE table_name = 'item_notes' AND row_id = NEW.item_id AND column_name = 'translation_version_id'; END
 
 TABLE item_references
   item_id TEXT PRIMARY KEY#1
@@ -582,9 +671,12 @@ TABLE library_items
   INDEX idx_library_items_parent: CREATE INDEX idx_library_items_parent ON library_items(parent_item_id) WHERE parent_item_id IS NOT NULL
   PRIMARY KEY (item_id)
   TRIGGER library_items_inherit_owner: CREATE TRIGGER library_items_inherit_owner AFTER INSERT ON library_items BEGIN UPDATE library_items SET owner_user_id = COALESCE( (SELECT u.owner_user_id FROM uploads u WHERE u.content_hash = NEW.item_id ORDER BY u.uploaded_at LIMIT 1), owner_user_id ) WHERE item_id = NEW.item_id AND owner_user_id = 'local'; END
-  TRIGGER sync_dirty_library_items_delete: CREATE TRIGGER sync_dirty_library_items_delete AFTER DELETE ON library_items WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) AND OLD.item_type <> 'note' BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('document', OLD.item_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
-  TRIGGER sync_dirty_library_items_insert: CREATE TRIGGER sync_dirty_library_items_insert AFTER INSERT ON library_items WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) AND NEW.item_type <> 'note' BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('document', NEW.item_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
-  TRIGGER sync_dirty_library_items_update: CREATE TRIGGER sync_dirty_library_items_update AFTER UPDATE ON library_items WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) AND NEW.item_type <> 'note' BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('document', NEW.item_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
+  TRIGGER sync_dirty_library_items_delete: CREATE TRIGGER sync_dirty_library_items_delete AFTER DELETE ON library_items WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) AND OLD.item_type NOT IN ('note', 'annotation') BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('document', OLD.item_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
+  TRIGGER sync_dirty_library_items_insert: CREATE TRIGGER sync_dirty_library_items_insert AFTER INSERT ON library_items WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) AND NEW.item_type NOT IN ('note', 'annotation') BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('document', NEW.item_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
+  TRIGGER sync_dirty_library_items_mark_delete: CREATE TRIGGER sync_dirty_library_items_mark_delete AFTER DELETE ON library_items WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) AND OLD.item_type IN ('note', 'annotation') BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES(CASE OLD.item_type WHEN 'note' THEN 'book_note' ELSE 'book_highlight' END, OLD.item_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
+  TRIGGER sync_dirty_library_items_mark_insert: CREATE TRIGGER sync_dirty_library_items_mark_insert AFTER INSERT ON library_items WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) AND NEW.item_type IN ('note', 'annotation') BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES(CASE NEW.item_type WHEN 'note' THEN 'book_note' ELSE 'book_highlight' END, NEW.item_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
+  TRIGGER sync_dirty_library_items_mark_update: CREATE TRIGGER sync_dirty_library_items_mark_update AFTER UPDATE ON library_items WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) AND NEW.item_type IN ('note', 'annotation') BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES(CASE NEW.item_type WHEN 'note' THEN 'book_note' ELSE 'book_highlight' END, NEW.item_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
+  TRIGGER sync_dirty_library_items_update: CREATE TRIGGER sync_dirty_library_items_update AFTER UPDATE ON library_items WHEN NOT EXISTS (SELECT 1 FROM sync_apply_guard) AND NEW.item_type NOT IN ('note', 'annotation') BEGIN INSERT INTO sync_dirty(kind, entity_key, changed_at) VALUES('document', NEW.item_id, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT(kind, entity_key) DO UPDATE SET changed_at = excluded.changed_at; END
 
 TABLE model_operations
   job_id TEXT NOT NULL PRIMARY KEY#1
@@ -729,6 +821,23 @@ TABLE platform_settings
   updated_at TEXT NOT NULL
   updated_by TEXT NOT NULL DEFAULT ''
 
+TABLE reader_ink_strokes
+  document_id TEXT NOT NULL PRIMARY KEY#1
+  stroke_id TEXT NOT NULL PRIMARY KEY#2
+  page INTEGER NOT NULL
+  pane TEXT NOT NULL
+  translation_version_id TEXT
+  tool TEXT NOT NULL
+  color TEXT NOT NULL
+  width REAL NOT NULL
+  points_json TEXT NOT NULL
+  drawn_at INTEGER NOT NULL
+  FOREIGN KEY (document_id) REFERENCES item_files(file_id) ON UPDATE NO ACTION ON DELETE CASCADE
+  FOREIGN KEY (translation_version_id) REFERENCES translation_versions(version_id) ON UPDATE NO ACTION ON DELETE SET NULL
+  INDEX idx_reader_ink_strokes_order: CREATE INDEX idx_reader_ink_strokes_order ON reader_ink_strokes(document_id, page, drawn_at, stroke_id)
+  INDEX idx_reader_ink_strokes_version: CREATE INDEX idx_reader_ink_strokes_version ON reader_ink_strokes(translation_version_id) WHERE translation_version_id IS NOT NULL
+  PRIMARY KEY (document_id, stroke_id)
+
 TABLE sessions
   token_hash TEXT PRIMARY KEY#1
   user_id TEXT NOT NULL
@@ -737,6 +846,44 @@ TABLE sessions
   FOREIGN KEY (user_id) REFERENCES users(user_id) ON UPDATE NO ACTION ON DELETE CASCADE
   INDEX sessions_by_user: CREATE INDEX sessions_by_user ON sessions(user_id)
   PRIMARY KEY (token_hash)
+
+TABLE study_settings
+  id INTEGER PRIMARY KEY#1
+  auto_generate INTEGER NOT NULL DEFAULT 1
+  auto_since TEXT
+  updated_at TEXT NOT NULL
+
+TABLE study_word_clicks
+  click_id TEXT PRIMARY KEY#1
+  document_id TEXT
+  translation_version_id TEXT
+  lemma TEXT NOT NULL
+  word TEXT NOT NULL
+  zh TEXT NOT NULL
+  kind TEXT NOT NULL
+  page INTEGER NOT NULL
+  block_id TEXT NOT NULL
+  sentence TEXT NOT NULL DEFAULT ''
+  clicked_at INTEGER NOT NULL
+  FOREIGN KEY (document_id) REFERENCES item_files(file_id) ON UPDATE NO ACTION ON DELETE SET NULL
+  FOREIGN KEY (translation_version_id) REFERENCES translation_versions(version_id) ON UPDATE NO ACTION ON DELETE SET NULL
+  INDEX idx_study_word_clicks_document: CREATE INDEX idx_study_word_clicks_document ON study_word_clicks(document_id)
+  INDEX idx_study_word_clicks_lemma: CREATE INDEX idx_study_word_clicks_lemma ON study_word_clicks(lemma, clicked_at)
+  INDEX idx_study_word_clicks_time: CREATE INDEX idx_study_word_clicks_time ON study_word_clicks(clicked_at, click_id)
+  INDEX idx_study_word_clicks_version: CREATE INDEX idx_study_word_clicks_version ON study_word_clicks(translation_version_id) WHERE translation_version_id IS NOT NULL
+  PRIMARY KEY (click_id)
+
+TABLE study_word_sightings
+  document_id TEXT
+  block_id TEXT NOT NULL
+  lemma TEXT NOT NULL
+  seen_on TEXT NOT NULL
+  zh TEXT NOT NULL
+  kind TEXT NOT NULL
+  page INTEGER NOT NULL
+  FOREIGN KEY (document_id) REFERENCES item_files(file_id) ON UPDATE NO ACTION ON DELETE SET NULL
+  INDEX idx_study_word_sightings_lemma: CREATE INDEX idx_study_word_sightings_lemma ON study_word_sightings(lemma)
+  UNIQUE (document_id, block_id, lemma, seen_on)
 
 TABLE sync_apply_guard
   singleton INTEGER PRIMARY KEY#1
@@ -786,6 +933,13 @@ TABLE sync_file_cache
   sha256 TEXT NOT NULL
   PRIMARY KEY (path)
 
+TABLE sync_missing_refs
+  table_name TEXT NOT NULL PRIMARY KEY#1
+  row_id TEXT NOT NULL PRIMARY KEY#2
+  column_name TEXT NOT NULL PRIMARY KEY#3
+  target TEXT NOT NULL
+  PRIMARY KEY (table_name, row_id, column_name)
+
 TABLE sync_own_records
   kind TEXT NOT NULL PRIMARY KEY#1
   entity_key TEXT NOT NULL PRIMARY KEY#2
@@ -800,6 +954,8 @@ TABLE sync_pending
   record_json TEXT NOT NULL
   reason TEXT NOT NULL
   attempts INTEGER NOT NULL DEFAULT 0
+  parent_kind TEXT
+  parent_key TEXT
   PRIMARY KEY (kind, entity_key)
 
 TABLE sync_retired_packs

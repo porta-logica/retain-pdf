@@ -160,12 +160,14 @@ test("书页右边让位（reserveRight）：取几个扩展里最大的；右�
   // 2026-11-28 三行壳层：不再在根节点上写 --reader-right-inset 让书页区算偏移；提问窗贴右边时画进右边停靠栏，
   // 停靠栏照 reserveRight 的宽度（不再另留一个空位、提问窗浮在空位上）。
   assert.match(app, /hidden=\{!sideDocked\}/);
-  assert.match(app, /style=\{!assistantOpen && reserveRight \? \(\{ "--reader-dock-width": `\$\{reserveRight\}px` \} as CSSProperties\) : undefined\}/);
+  // 2026-12-24 起面板也能自己定宽度（批注）：开着面板用面板的，没开用扩展贴右边要的。
+  assert.match(app, /const dockWidth = assistantOpen \? panelWidth : reserveRight;/);
+  assert.match(app, /style=\{dockWidth \? \(\{ "--reader-dock-width": `\$\{dockWidth\}px` \} as CSSProperties\) : undefined\}/);
   assert.doesNotMatch(app, /--reader-right-inset|data-right-inset|reader-dock-spacer/);
   const ask = readFileSync(new URL("../../../packages/reader/src/ask/use-reader-ask.tsx", import.meta.url), "utf8");
-  assert.match(ask, /setDocked\(mode === "dock" \? Math\.round\(width\) : 0\)/);
+  assert.match(ask, /setDockWidth\(mode === "dock" \? Math\.round\(width\) : 0\)/);
   assert.match(ask, /dockHost=\{panelHost\}/);
-  assert.match(ask, /reserveRight: showing \? docked : 0/);
+  assert.match(ask, /reserveRight: showing \? dockWidth : 0/);
 });
 
 test("右边只停一个（useRightDockSlot）：扩展刚贴到右边时关掉停着的面板；面板后开时不去关它（扩展自己挪开）", async () => {
@@ -195,10 +197,10 @@ test("右边只停一个（useRightDockSlot）：扩展刚贴到右边时关掉�
   } finally {
     env.restore();
   }
-  // 提问窗那头：阅读页的面板开没开传给窗口（dockTaken）。
+  // 提问那头：面板刚打开时让给它（useAskPlace，见 reader-margin-ask.test.mjs）。
   const { readFileSync } = await import("node:fs");
   const ask = readFileSync(new URL("../../../packages/reader/src/ask/use-reader-ask.tsx", import.meta.url), "utf8");
-  assert.match(ask, /dockTaken=\{activePanel !== null\}/);
+  assert.match(ask, /useAskPlace\(\{[^}]*activePanel \}\)/);
   const ext = readFileSync(new URL("../../../packages/reader/src/ask/ReaderAskExtension.tsx", import.meta.url), "utf8");
   assert.match(ext, /activePanel: api\.activePanel/);
 });

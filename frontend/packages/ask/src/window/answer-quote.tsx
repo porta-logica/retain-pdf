@@ -3,26 +3,25 @@
  * 问题气泡里开头那段引用画成引用框（UserText），其余照旧是纯文字。
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactElement, type RefObject } from "react";
-import { Quote, X } from "lucide-react";
-import { Button } from "@retainpdf/ui";
+import { CloseIcon, QuoteIcon, SMALL_ICON } from "@retainpdf/icons";
+import { Button, plainFormulas, wholeFormulas } from "@retainpdf/ui";
 
 import { PendingStarters } from "./blocks.js";
+import { CITE } from "./copy-answer.js";
 import { ContextOfferBar, PendingContextBar } from "./conversation.js";
+import { QueueStrip } from "./queue-strip.js";
 import { AskQuestions } from "./ask-question.js";
 
 /** 引用最多带多少字（超出截断加「…」）。 */
 export const QUOTE_LIMIT = 600;
 
-const BLOCK_TAGS = "p, li, h1, h2, h3, h4, h5, h6, pre, blockquote, tr, div.katex-display";
+const BLOCK_TAGS = "p, li, h1, h2, h3, h4, h5, h6, pre, blockquote, tr, div[data-tex]";
 
-/** 选区里的字：公式换回 TeX（KaTeX 画出来的字会重复），段落之间换行，空白收拢，超长截断。 */
+/** 选区里的字：公式换回 TeX（KaTeX 画出来的字会重复，切到一半的算整个），出处角标不带，段落之间换行，空白收拢，超长截断。 */
 export function rangeText(range: Range, doc: Document = document): string {
   const box = doc.createElement("div");
-  box.appendChild(range.cloneContents());
-  for (const math of Array.from(box.querySelectorAll(".katex"))) {
-    const tex = math.querySelector('annotation[encoding="application/x-tex"]')?.textContent?.trim();
-    math.replaceWith(doc.createTextNode(tex ? `$${tex}$` : math.textContent || ""));
-  }
+  box.appendChild(wholeFormulas(range).cloneContents());
+  plainFormulas(box, CITE);
   for (const block of Array.from(box.querySelectorAll(BLOCK_TAGS))) block.append(doc.createTextNode("\n"));
   const text = (box.textContent || "")
     .split("\n")
@@ -111,12 +110,12 @@ export function AnswerQuoteBar(): ReactElement | null {
   return (
     <div className="ask-pending ask-reply-quote" data-open={open ? "1" : "0"}>
       <div className="ask-pending-chip">
-        <Quote size={12} aria-hidden />
+        <QuoteIcon {...SMALL_ICON} aria-hidden />
         <Button className="ask-pending-label" title="看引的那段" onClick={() => setOpen((value) => !value)}>
           引用回答 · {[...quote].length} 字
         </Button>
         <Button className="ask-icon ask-pending-clear" aria-label="不引用这段" title="不引用这段" onClick={clear}>
-          <X size={12} aria-hidden />
+          <CloseIcon {...SMALL_ICON} aria-hidden />
         </Button>
       </div>
       {open ? <blockquote className="ask-reply-quote-text">{quote}</blockquote> : null}
@@ -132,6 +131,7 @@ export function ComposerBars(): ReactElement {
   return (
     <div className="ask-composer-bars">
       <AskQuestions />
+      <QueueStrip />
       <AnswerQuoteBar />
       <PendingContextBar />
       <ContextOfferBar />

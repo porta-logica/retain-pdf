@@ -23,10 +23,10 @@
   background: var(--bottombar-bg, color-mix(in srgb, var(--paper) 82%, transparent));
   border: var(--bottombar-border-width, var(--shape-edge-width, 1px)) solid
     var(--bottombar-border-color, var(--shape-edge-color, color-mix(in srgb, var(--line) 88%, transparent)));
-  box-shadow: var(--bottombar-shadow, var(--shape-shadow-md, 0 18px 46px color-mix(in srgb, var(--ink) 12%, transparent)));
+  box-shadow: var(--bottombar-shadow, var(--shape-shadow-md, var(--ui-shadow-lg)));
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  transition: opacity 0.18s var(--ease-out), transform 0.18s var(--ease-out);
+  transition: opacity var(--ui-motion-base, 160ms) var(--ease-out), transform var(--ui-motion-base, 160ms) var(--ease-out);
 
   /* 批量模式:隐藏但不卸载(visibility 保住 DOM 节点 + library-search-island
      的 input 引用,退出批量后搜索照常工作),淡出下沉一点点。 */
@@ -38,7 +38,7 @@
 
   @media (max-width: 767px) {
     gap: var(--bottombar-gap, 6px);
-    padding: var(--bottombar-padding, 7px);
+    padding: var(--bottombar-padding, 6px);
   }
 }
 
@@ -53,7 +53,7 @@
   display: flex;
 
   & input {
-    @apply w-full rounded-full border text-[13px] font-medium text-[var(--ink)] outline-hidden;
+    @apply w-full rounded-full border font-medium text-[var(--ink)] outline-hidden;
     width: 100%;
     height: 40px;
     padding: 0 16px;
@@ -61,14 +61,14 @@
     border-radius: var(--bottombar-search-radius, var(--shape-radius-control, 999px));
     background: var(--bottombar-search-bg, color-mix(in srgb, var(--bg) 86%, transparent));
     color: var(--ink);
-    font-size: 13px;
+    font-size: var(--ui-text-md, 13px);
     font-weight: 500;
     outline: none;
     /* 描边用内阴影画，粗细和颜色照样吃全局描边旋钮 */
     box-shadow: inset 0 0 0
       var(--bottombar-search-border-width, var(--shape-edge-width, 1px))
       var(--bottombar-search-border-color, var(--shape-edge-color, color-mix(in srgb, var(--line) 70%, transparent)));
-    transition: background-color 0.16s ease, box-shadow 0.16s ease;
+    transition: background-color var(--ui-motion-base, 160ms) ease, box-shadow var(--ui-motion-base, 160ms) ease;
   }
 
   & input::placeholder {
@@ -85,7 +85,7 @@
   @media (max-width: 767px) {
     & input {
       height: 40px;
-      font-size: 12px;
+      font-size: var(--ui-text-sm, 12px);
     }
   }
 }
@@ -108,7 +108,7 @@
   --library-bottom-icon-shadow: var(--bottombar-icon-shadow, var(--shape-shadow-sm, none));
   box-shadow: var(--library-bottom-icon-shadow);
   cursor: pointer;
-  transition: transform 0.12s var(--ease-out), background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  transition: transform var(--ui-motion-fast, 120ms) var(--ease-out), background-color var(--ui-motion-base, 160ms) ease, color var(--ui-motion-base, 160ms) ease, border-color var(--ui-motion-base, 160ms) ease;
 
   & svg {
     width: 18px;
@@ -147,112 +147,7 @@
   }
 }
 
-@utility library-bottom-actions {
-  /* 从顶栏挪到底部:固定在右下角悬浮(和底部居中的搜索条错开,搜索条在
-     left:50% 居中、这里贴右;两个 tab 下都常驻)。 */
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  z-index: 21;
-  display: inline-flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: var(--bottombar-gap, 6px);
-  padding: var(--bottombar-padding, 6px);
-  border-radius: var(--bottombar-radius, var(--shape-radius-control, 999px));
-  background: var(--bottombar-bg, color-mix(in srgb, var(--paper) 82%, transparent));
-  border: var(--bottombar-border-width, var(--shape-edge-width, 1px)) solid
-    var(--bottombar-border-color, var(--shape-edge-color, var(--line)));
-  box-shadow: var(--bottombar-shadow, var(--shape-shadow-md, 0 8px 24px color-mix(in srgb, var(--shadow-color) 10%, transparent)));
-  backdrop-filter: blur(8px);
-
-  @media (max-width: 767px) {
-    gap: var(--bottombar-gap, 5px);
-  }
-}
-
-@utility library-bottom-action {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-width: 48px;
-  min-height: 36px;
-  padding: 0 13px;
-  border: var(--bottombar-icon-border-width, var(--shape-edge-width, 1px)) solid
-    var(--bottombar-icon-border-color, var(--shape-edge-color, color-mix(in srgb, color-mix(in srgb, var(--line) 85%, var(--muted)) 84%, transparent)));
-  border-radius: var(--bottombar-icon-radius, var(--shape-radius-control, var(--btn-radius)));
-  background: var(--bottombar-icon-bg, color-mix(in srgb, var(--paper) 74%, transparent));
-  color: var(--bottombar-icon-fg, var(--ink));
-  --library-bottom-action-shadow: var(--bottombar-icon-shadow, var(--shape-shadow-sm, none));
-  box-shadow: var(--library-bottom-action-shadow);
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1;
-  white-space: nowrap;
-  /* 按下要有反馈(emil-design-eng skill):scale(0.97) 让"添加/设置"这两个
-     常驻悬浮按钮感觉真的在响应点击,而不是死板的纯色块切换。只做
-     transform/背景/边框,不用 transition: all。 */
-  transition: transform 120ms var(--ease-out), background-color 160ms ease, border-color 160ms ease, color 160ms ease;
-
-  &:active {
-    transform: var(--bottombar-icon-press-transform, var(--shape-press-transform, scale(0.97)));
-    box-shadow: var(--bottombar-icon-press-shadow, var(--shape-press-shadow, var(--library-bottom-action-shadow)));
-  }
-
-  & svg {
-    width: 16px;
-    height: 16px;
-    flex: 0 0 auto;
-  }
-
-  &.primary {
-    border-color: var(--bottombar-action-primary-bg, var(--ink));
-    background: var(--bottombar-action-primary-bg, var(--ink));
-    color: var(--bottombar-action-primary-fg, var(--paper));
-  }
-
-  &:hover {
-    border-color: var(--ink);
-    background: var(--bg);
-    color: var(--ink);
-  }
-
-  &.primary:hover {
-    background: var(--bottombar-action-primary-bg, var(--ink));
-    color: var(--bottombar-action-primary-fg, var(--paper));
-  }
-
-  &:focus-visible {
-    outline: 2px solid color-mix(in srgb, var(--accent) 40%, transparent);
-    outline-offset: 3px;
-  }
-
-  @media (max-width: 767px) {
-    min-width: 40px;
-    min-height: 38px;
-    padding-inline: 10px;
-    font-size: 12px;
-
-    & svg {
-      width: 15px;
-      height: 15px;
-    }
-  }
-}
-
 @utility primary {
-  &.library-bottom-action {
-    border-color: var(--bottombar-action-primary-bg, var(--ink));
-    background: var(--bottombar-action-primary-bg, var(--ink));
-    color: var(--bottombar-action-primary-fg, var(--paper));
-  }
-
-  &.library-bottom-action:hover {
-    background: var(--bottombar-action-primary-bg, var(--ink));
-    color: var(--bottombar-action-primary-fg, var(--paper));
-  }
-
   &.home-action-btn {
     border-color: var(--bottombar-action-primary-bg, var(--ink));
     background: var(--bottombar-action-primary-bg, var(--ink));

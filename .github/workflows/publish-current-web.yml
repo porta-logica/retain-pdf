@@ -30,9 +30,12 @@ name: Publish Current Web Image
       - "frontend/packages/domain/**"
       - "frontend/packages/reader/**"
       - "contracts/**"
+      - "frontend/packages/icons/**"
+      - "frontend/packages/quiz/**"
       - "frontend/packages/ui/**"
       - "frontend/packages/whiteboard/**"
       - "frontend/packages/ask/**"
+      - "frontend/packages/notes/**"
 
 permissions:
   contents: read

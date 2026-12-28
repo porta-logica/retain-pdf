@@ -12,6 +12,7 @@ mod model_requests_api;
 mod pricing;
 mod provider_api;
 mod provider_probe;
+mod subscription;
 mod upstream_limits;
 
 // 门面：领域外只能用这里导出的东西，子模块都是私有的（见 BOUNDARIES.md「Domain Facades」）。
@@ -24,6 +25,15 @@ pub use acp::{
     remove_pi_sessions, PiSessionsRemoved, summarize_ask_conversation, AskSummary,
     spawn_default_installs, AgentInstallView, InstallMethod, InstallState, AGENTS_DIR_NAME, DEFAULT_INSTALL_ENV,
     NODE_DIR_ENV, NODE_BIN_ENV, default_openui_check_dir, default_openui_dir, OPENUI_CHECK_DIR_ENV, OPENUI_DIR_ENV,
+};
+pub use acp::live::{
+    check_agent_access, AcpLauncher, AskEventsQuery, AskSessionCancelView, AskSessionClosedView, AskSessionConfigView, AskSessionListView,
+    AnswerInput as AskAnswerInput, AskFailureReason, BegunTurn, Block as AskBlock, ConfigOption as AskConfigOption,
+    EventEnvelope as AskEventEnvelope, FeedItem as AskFeedItem, Launcher as AskAgentLauncher, LiveLimits as AskLiveLimits, LiveSessions, LiveStore,
+    LoggedEvent as AskLoggedEvent, PromptAccepted, PromptBlock, PromptInput, PromptState, RequestResolution, ResetNotice as AskResetNotice,
+    SessionEvent as AskSessionEvent, SessionHandle as AskSessionHandle, SessionSnapshot as AskSessionSnapshot, SessionSpec as AskSessionSpec,
+    SessionState as AskSessionState, SessionSummary as AskSessionSummary, Subscription as AskSubscription, ToolStatus as AskToolStatus,
+    TurnStatus as AskTurnStatus, TurnView as AskTurnView,
 };
 pub use credentials::{
     acquire_credential_usage_lock, delete_unreferenced_managed_credential,
@@ -53,5 +63,11 @@ pub use provider_api::{
 pub use provider_probe::{
     validate_deepseek_token_view, validate_mineru_token_view, validate_paddle_token_view,
     validate_provider_base_url, PrivateTargets, ProbePolicy,
+};
+pub use subscription::{
+    activate_subscription, deactivate_subscription, subscription_relay_url_from_env, subscription_status,
+    abandon_subscription_order, continuation_price, open_subscription_order, record_subscription_order, settle_subscription_orders,
+    spawn_subscription_settler, ContinuationPrice, SubscriptionOrder, SubscriptionOrderMode, SubscriptionSettleRule,
+    ActivateSubscriptionInput, RelayAccount, SubscriptionProblem, SubscriptionView, RELAY_URL_ENV as SUBSCRIPTION_RELAY_URL_ENV,
 };
 pub use upstream_limits::{classify_upstream_limit, upstream_error_code, UpstreamLimit, UpstreamLimitKind};

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "retainpdf-pipeline"
-version = "2026.11.23"
+version = "2026.12.26"
 description = "RetainPDF OCR, translation, and rendering pipeline"
 requires-python = ">=3.11,<3.12"
 dependencies = [
@@ -31,6 +31,8 @@ dependencies = [
   "retainpdf-table-agent[engine]",
   # 目录 agent（2026-11-25）：和普通翻译同步跑，给目录条目和对上的正文标题定译（translate/toc_stage.py），接线在 engine extra
   "retainpdf-toc-agent[engine]",
+  # 重排 agent（2026-12-26）：渲染 worker 的手机版（runtime/pipeline/phone_layout.py）用它，接线在 engine extra
+  "retainpdf-layout-agent[engine]",
   "urllib3==2.5.0",
 ]
 
@@ -67,6 +69,7 @@ retainpdf-translation-classic = { workspace = true }
 retainpdf-translation-agent = { workspace = true }
 retainpdf-table-agent = { workspace = true }
 retainpdf-toc-agent = { workspace = true }
+retainpdf-layout-agent = { workspace = true }
 
 [tool.setuptools.packages.find]
 where = ["."]
@@ -78,5 +81,7 @@ namespaces = true
 [tool.setuptools.package-data]
 "retainpdf_pipeline" = ["*.json", "*.md"]
 "retainpdf_pipeline.ocr.document_schema" = ["*.json"]
+# 学习版的词库（ECDICT 整理，devtools/build_study_dictionary.py 生成）和它的许可
+"retainpdf_pipeline.study" = ["lexicon/*"]
 # 导出水印（devtools/build_watermark_stamp.py 生成）：PDF 盖矢量那份，Word 放透明底位图
 "retainpdf_pipeline.render.output.watermark" = ["*.pdf", "*.png"]

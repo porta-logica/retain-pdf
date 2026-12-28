@@ -5,12 +5,15 @@ import type { PageRowHeights } from "../../pdf/usePageRowSync.js";
 import { type ReaderMetadata, type ReaderRegion } from "../../shared/data/reader-regions.js";
 import type { LiveTranslationState } from "../../shared/data/live-translation-state.js";
 import type { ReaderPaneComposition } from "../../app/pane-composition.js";
+import type { ReaderSpread } from "../../shared/state/reader-spread.js";
 export type ReaderCompareGridProps = {
     mode?: string;
     /** 以下 controller 透传值缺省时从 reader context 取 */
     bindShell?: (node: HTMLDivElement | null) => void;
     shellEl?: HTMLElement | null;
     userZoom?: number;
+    /** 双页（见 shared/state/reader-spread）；缺省从 context 取。 */
+    spread?: ReaderSpread;
     compareMode?: boolean;
     /** 阅读区全宽（shell），用于 zoom% 相对整屏计算 */
     shellWidth?: number;
@@ -34,6 +37,12 @@ export type ReaderCompareGridProps = {
     markdownSplit?: boolean;
     /** 右边停着东西（面板，或扩展贴右边的浮层）：单栏读时页宽按两倍书页区算，50% 正好铺满剩下的那一栏。 */
     assistantSplit?: boolean;
+    /** 停着的面板自己定的宽度（px），见 resolveReaderPageWidthBasis。 */
+    fixedPanelWidth?: number;
+    /** 钉在两边的目录、旁注一共占多宽：单栏时书页按没钉住时的宽度算，钉上去书页不变小。 */
+    keptWidth?: number;
+    /** 没自己调过缩放时这会儿该多大（app/use-page-frame）：变了停在原来那一页。 */
+    fit?: number | null;
     liveTranslation?: LiveTranslationState;
     /** 源栏右上角动作（如「译文」叠加开关）；挂在 pane="source" 容器内。 */
     sourcePaneAction?: ReactNode;
@@ -81,7 +90,11 @@ export declare function resolveReaderGridPresentation({ mode, compareMode, showS
  *
  * viewportWidth 参数保留：调用方仍然传，但只在 shell 还没量出来时兜底。
  */
-export declare function resolveReaderPageWidthBasis(shellWidth: number, sidePanelSplit: boolean, viewportWidth?: number): number;
+export declare function resolveReaderPageWidthBasis(shellWidth: number, sidePanelSplit: boolean, viewportWidth?: number, 
+/** 右边停的面板自己定了多宽（批注）；0 是分栏线拖出来的那种。 */
+fixedPanelWidth?: number, 
+/** 钉在两边的占了多宽：一样按没钉住时的宽度算。 */
+keptWidth?: number): number;
 export declare function liveTranslationPendingCopy(state: LiveTranslationState | undefined): string;
 export declare function ReaderCompareGrid(props: ReaderCompareGridProps): ReactElement;
 //# sourceMappingURL=ReaderCompareGrid.d.ts.map

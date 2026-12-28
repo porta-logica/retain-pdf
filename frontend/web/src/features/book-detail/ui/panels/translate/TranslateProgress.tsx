@@ -3,7 +3,7 @@
 // 不在跑时只留一个隐藏的契约节点（#book-detail-translate-progress）。
 
 import { useEffect } from "react";
-import { Radio } from "lucide-react";
+import { LiveIcon } from "@retainpdf/icons";
 import { Button } from "@retainpdf/ui";
 import { useHomeStatusCard } from "@/ui/context/home-services-context.js";
 import { useStoreSnapshot } from "@/ui/hooks/use-store.js";
@@ -145,7 +145,7 @@ export function BookTranslateProgressPanel({
           onClick={() => onOpenLiveReader(ownCardJobId || jobId)}
           aria-label={t("book_detail.translateprogress.view_the_real_time_translation")}
         >
-          <Radio aria-hidden="true" />
+          <LiveIcon aria-hidden="true" />
           {t("book_detail.translateprogress.real_time_translation")}
         </Button>
       ) : null}

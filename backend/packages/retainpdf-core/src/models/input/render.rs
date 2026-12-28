@@ -20,6 +20,57 @@ pub const SOURCE_CLEANUP_STRATEGIES: &[&str] = &[
 pub const DEFAULT_RENDER_ENGINE: &str = "rpr_fit";
 pub const RENDER_ENGINES: &[&str] = &["typst", "rpr", "rpr_fit"];
 
+/// 学习版（英语学习，2026-12-25）的难度，从低到高：用这一档和更难的词。
+/// 与 Python `study/dictionary.py` 的 `LEVELS`、`DEFAULT_LEVEL` 一致。
+pub const STUDY_LEVELS: &[&str] = &["cet4", "cet6", "ielts"];
+pub const DEFAULT_STUDY_LEVEL: &str = "cet6";
+/// 学习版的译文版本在 `translation_versions.origin` 里的写法。
+pub const TRANSLATION_VERSION_ORIGIN_STUDY: &str = "study";
+
+/// 学习版：渲染前先把来源任务的译文抄一份，按词典把一部分中文词换成英文（不调模型）。
+/// 只有 `workflow=render` 的任务用；经 `POST /documents/:document_id/study-version` 建。
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+pub struct StudyInput {
+    #[serde(default = "default_study_level")]
+    pub level: String,
+    /// 通用词（四六级、雅思这些考试的词）。
+    #[serde(default = "enabled")]
+    pub general: bool,
+    /// 专业词。
+    #[serde(default = "enabled")]
+    pub terms: bool,
+}
+
+impl Default for StudyInput {
+    fn default() -> Self {
+        Self { level: default_study_level(), general: true, terms: true }
+    }
+}
+
+fn default_study_level() -> String {
+    DEFAULT_STUDY_LEVEL.to_string()
+}
+
+fn enabled() -> bool {
+    true
+}
+
+/// 手机版一次最多选几页；和 Python `runtime/pipeline/phone_layout.py` 的 `MAX_PAGES` 一致。
+pub const PHONE_LAYOUT_MAX_PAGES: usize = 6;
+
+/// 手机版（2026-12-26）：把来源任务里选的几页交给重排 agent，排成手机上看的单栏 PDF。**会调模型、花用户自己 key 的钱。**
+/// 只有 `workflow=render` 的任务用，由书库的入口建，`POST /jobs` 自己带的回 400。成品不是译文版本，也不能续跑、重试、原地重排，
+/// 要再做就从书里再点一次。两份页码一一对应，都从 1 开始：只翻了一部分页的书，这两个对不上。
+#[derive(Debug, Serialize, Deserialize, Clone, Default, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+pub struct PhoneInput {
+    /// 书的第几页，给人看。
+    pub document_pages: Vec<u32>,
+    /// 来源任务里的第几页，给流水线取译文和原页。
+    pub job_pages: Vec<u32>,
+}
+
 #[derive(Debug, Serialize, Deserialize, Clone)]
 #[serde(deny_unknown_fields)]
 pub struct RenderInput {
@@ -51,6 +102,12 @@ pub struct RenderInput {
     pub source_cleanup_strategy: String,
     #[serde(default = "default_render_engine")]
     pub engine: String,
+    /// 学习版的设置；普通任务没有。
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub study: Option<StudyInput>,
+    /// 手机版选了哪几页；普通任务没有。
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub phone: Option<PhoneInput>,
 }
 
 impl Default for RenderInput {
@@ -70,6 +127,8 @@ impl Default for RenderInput {
             font_unify_mode: default_font_unify_mode(),
             source_cleanup_strategy: default_source_cleanup_strategy(),
             engine: default_render_engine(),
+            study: None,
+            phone: None,
         }
     }
 }
@@ -138,6 +197,17 @@ mod contract_tests {
             input.compile_workers.to_string(),
             documented_default("compile_workers")
         );
+    }
+
+    /// 手机版的页数上限两边各有一份（worker 自己也查），要一样。
+    #[test]
+    fn phone_layout_page_limit_matches_the_worker() {
+        const WORKER: &str = include_str!("../../../../../pipeline/retainpdf_pipeline/runtime/pipeline/phone_layout.py");
+        let limit = WORKER
+            .lines()
+            .find_map(|line| line.strip_prefix("MAX_PAGES = "))
+            .expect("phone_layout.py 里没有 MAX_PAGES 这一行");
+        assert_eq!(limit.trim(), PHONE_LAYOUT_MAX_PAGES.to_string());
     }
 
     /// 自保:解析不出文档就报错,而不是静默变成空操作。

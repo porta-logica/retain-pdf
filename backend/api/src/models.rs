@@ -40,7 +40,7 @@ pub mod api {
         OcrAmbiguityResolutionView, OcrAmbiguityView, OcrJobSummaryView, PagePreviewQuery,
         ReaderDocumentMetadataView, ReaderLayoutBackgroundView, ReaderLayoutFontView, ReaderLayoutGenerateView,
     ReaderLayoutPageEntryView, ReaderLayoutView, ReaderMetadataView, ReaderPageMetadataView, ReaderRegionBoxView,
-        ReaderCitationView, ReaderCitationsQuery, ReaderCitationsView, ReaderSentencesView, ReaderRegionItemView, ReaderRegionsView, RefineRetryRequest, RetryStageKind, RetryStageRequest,
+        ReaderCitationView, ReaderCitationsQuery, ReaderCitationsView, ReaderSentencesView, ReaderRegionItemView, ReaderRegionsView, ReaderStudyWordView, RefineRetryRequest, RetryStageKind, RetryStageRequest,
         RetryStageSubmissionView, ReviseTranslationItemRequest, StageActionsView,
         StageRetryActionLinkView, StageRetryActionView, TranslationDebugIndexView,
         TranslationDebugItemView, TranslationDebugListItemView, TranslationDebugListView,
@@ -61,10 +61,18 @@ pub mod api {
         PatchDocumentInput, SearchQuery, SearchResultView,
         DocumentReadingQuery, PatchTranslationVersionInput, SetCurrentTranslationVersionInput,
         TranslationVersionView, TranslationVersionsQuery, TranslationVersionsView,
+        CreateStudyVersionInput, StudyVersionCreatedView,
+        CreatePhoneLayoutInput, PhoneLayoutCreatedView, PhoneLayoutListView,
         CreateTagInput, PatchTagInput, SetDocumentTagsInput, TagDeleteResultView, TagListView,
         AskAnchorInput, AskMessageInput, AskPointInput, AskThreadDeleteResultView, AskThreadListView, AskThreadView,
         CreateAskThreadInput, PatchAskThreadInput,
-        CreateNoteInput, NoteDeleteResultView, NoteListView, NotePoint, NotePointInput, NoteRecord, PatchNoteInput,
+        CreateHighlightInput, HighlightDeleteResultView, HighlightListView, HighlightRecord, HighlightRect, HighlightRectInput,
+        PatchHighlightInput,
+        ListStudyWordClicksQuery, ListStudyWordsQuery, RecordStudyWordsInput, StudyWordClickListView, StudyWordListView,
+        StudyWordsRecorded, PatchStudySettingsInput, StudySettingsRecord,
+        InkChanged, InkChangesInput, InkPageView, InkStroke, ListInkQuery,
+        CreateNoteInput, NoteDeleteResultView, NoteListView, NotePoint, NotePointInput, NoteRecord, NoteVersionListView,
+        NoteVersionRecord, PatchNoteInput,
         AppendAskMessagesInput, AppendAskMessagesView, AskContextQuery, AskContextView, AskConversationDeleteResultView,
         AskConversationListView, AskConversationRecord, AskMemoryCreatedView, AskMemoryListView, AskMemoryRecord,
         AskMessagePageView, CloseAskConversationInput, CloseAskConversationView, CreateAskMemoryInput,
@@ -73,7 +81,12 @@ pub mod api {
         ListAskMessagesQuery, PatchAskConversationInput, PatchAskMemoryInput, AskConversationMessageInput, AskSelectionInput,
         AskSettingsRecord, PatchAskSettingsInput, AskCompactionListView, AskCompactionPointView, AskCompactionRecord, SupersedeAskMessagesView,
         AskModelConnectionInput, CreateAskCompactionInput, CreateAskCompactionView,
+        AnswerAskRequestInput, AskPromptInput, OpenAskSessionInput, ResumeAskSessionInput, SetAskConfigInput,
     };
     pub use retainpdf_platform::{BackupItemView, BackupRestoreView, BackupStatusView};
+    pub use retainpdf_providers::{
+        AskEventsQuery, AskSessionCancelView, AskSessionClosedView, AskSessionConfigView, AskSessionListView, AskSessionSnapshot, PromptAccepted,
+        RequestResolution,
+    };
     pub use retainpdf_providers::{ProviderErrorCatalogueView, ProviderErrorCodesQuery};
 }

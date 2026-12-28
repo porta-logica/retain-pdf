@@ -243,6 +243,7 @@ pub(crate) fn write_render_stage_spec(
     translations_dir: &Path,
     source_json_path: Option<&Path>,
     refine: &RenderRefine,
+    study_source_dir: Option<&Path>,
 ) -> Result<PathBuf> {
     ensure_specs_dir(job_paths)?;
     let spec_path = render_stage_spec_path(job_paths);
@@ -296,6 +297,18 @@ pub(crate) fn write_render_stage_spec(
         // OCR 归一化文档的准确位置。渲染准备（write_render_prepare_stage_spec）同样带它，渲染端两边用同一个
         // 路径（准备步骤的指纹含路径）；不带时渲染端按译文目录推算。
         payload["inputs"]["source_json"] = json!(source_json_path);
+    }
+    if let (Some(source_dir), Some(study)) = (study_source_dir, &request.render.study) {
+        payload["params"]["study"] = json!({
+            "source_translations_dir": source_dir,
+            "level": study.level,
+            "general": study.general,
+            "terms": study.terms,
+        });
+    }
+    // 手机版：有它渲染 worker 就不做普通渲染，把这几页交给重排 agent（`runtime/pipeline/phone_layout.py`）。
+    if let Some(phone) = &request.render.phone {
+        payload["params"]["phone"] = json!(phone);
     }
     let content = serde_json::to_string_pretty(&payload)?;
     fs::write(&spec_path, content)

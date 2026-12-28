@@ -2,14 +2,14 @@
 
 /* —— react-pdf engine (R1) —— */
 /* 壳层（2026-11-28）：根节点里只有中间工作区（.reader-workspace）一行。顶栏、底栏上午是实占的两行（54px、36px），
- * 下午起都浮在书页区上：顶上两颗胶囊（chrome.css），书页第一页上面让出 --reader-float-bar-room（8 + 胶囊 40 + 8）；
- * 底下三颗胶囊（hud.css），栏内横向滚动条、出错提示往上让出 --reader-float-bottom-room（8 + 胶囊 34 + 8）。以前是全屏堆叠：顶栏、底栏浮在书页上，
+ * 下午起都浮在书页区上：顶上两颗胶囊（chrome.css），书页第一页上面让出 --reader-float-bar-room（12 + 胶囊 36 + 8）；
+ * 底下三颗胶囊（hud.css），栏内横向滚动条、出错提示往上让出 --reader-float-bottom-room（12 + 胶囊 36 + 8）。以前是全屏堆叠：顶栏、底栏浮在书页上，
  * 书页区用 --reader-stage-left / --reader-stage-right 算让谁，底栏和小球压着正文最后几行。
- * 提问窗贴右边时上下都不用让（src/app/shell-metrics.ts 的 READER_DOCK_INSETS 是 0）。 */
+ * 右边那一栏（提问、Markdown）上下都不用让。 */
 .reader-react-root {
   --reader-ai-split-width: 50vw;
   --reader-float-bar-room: 56px;
-  --reader-float-bottom-room: 50px;
+  --reader-float-bottom-room: 56px;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -22,7 +22,7 @@
   color: var(--ink);
 }
 
-/* 中间工作区：横排，从左到右是左栏（钉住时实占一栏；浮着时盖在左上角）、书页区、右边停靠栏（面板开着时）或给贴右边的提问窗留的空位。
+/* 中间工作区：横排，从左到右是左栏（钉住时实占一栏；浮着时盖在左上角）、书页区、右边停靠栏（面板开着时）提问也画在里面。
  * 谁占多宽由 flex 自己排，不用谁去算谁的偏移。浮着的左栏、提问窗以它为准摆。 */
 .reader-workspace {
   position: relative;
@@ -76,7 +76,7 @@
   cursor: col-resize;
   outline: none;
   background: color-mix(in srgb, var(--ink) 10%, var(--line));
-  transition: background 120ms ease;
+  transition: background var(--ui-motion-fast, 120ms) ease;
 }
 .reader-ai-split-separator::before {
   content: "";
@@ -89,11 +89,11 @@
   left: 50%;
   width: 5px;
   height: 44px;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill, 999px);
   background: color-mix(in srgb, var(--ink) 24%, var(--paper));
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--paper) 78%, transparent);
   transform: translate(-50%, -50%);
-  transition: width 120ms ease, background 120ms ease;
+  transition: width var(--ui-motion-fast, 120ms) ease, background var(--ui-motion-fast, 120ms) ease;
 }
 .reader-ai-split-separator:hover,
 .reader-ai-split-separator:focus-visible {
@@ -145,6 +145,54 @@
   padding-inline: 0;
 }
 
+/* 只看一栏时左缘没有那道细线（layout.css 的 .reader-panel + .reader-panel 是给两栏中间画的）：钉住的目录和书页连着。 */
+.reader-react-grid:not(.reader-mode-compare) .reader-react-pdf-pane[data-reader-pane] {
+  border-left: 0;
+}
+
+/* 给旁注留地方（pdf/notes-column.ts 算出 --reader-notes-pad）：最右那一栏里面垫出一条给它，对照时书页还是平分剩下的。 */
+.reader-react-grid:not(.reader-mode-compare) .reader-react-pdf-pane,
+.reader-react-pdf-pane[data-reader-pane="translated"] {
+  box-sizing: border-box;
+  padding-inline-end: var(--reader-notes-pad, 0px);
+}
+.reader-react-grid.reader-mode-compare {
+  grid-template-columns: calc((100% - var(--reader-notes-pad, 0px)) / 2) minmax(0, 1fr);
+}
+
+/* 整屏一张白纸（2026-12-26 用户同意；先前只在钉住两边时这样）：底色和纸一样白，没有页边的影子，页和页之间一道很浅的线，
+ * 对照、双页的两页中间一道竖线。只在白底皮肤、白底书页上，夜里配深色文档一样；别的皮肤照旧是桌上放着书页。「书本」是书桌，不换。 */
+:root:not([data-reader-doc="dark"]):is(:not([data-theme]), [data-theme="classic"]) .reader-react-root,
+[data-theme="night"][data-reader-doc="dark"] .reader-react-root {
+  --reader-sheet-gap: 24px;
+  --reader-sheet-line: color-mix(in srgb, var(--ink) 9%, transparent);
+  --reader-page-shadow: none;
+}
+:root:not([data-reader-doc="dark"]):is(:not([data-theme]), [data-theme="classic"]) .reader-react-root:not(.is-book-open) {
+  --bg: var(--reader-page);
+}
+[data-theme="night"][data-reader-doc="dark"] .reader-react-root:not(.is-book-open) {
+  --bg: var(--reader-doc-dark-paper);
+}
+.reader-react-pdf-page-slot:not(.is-placeholder)::after {
+  position: absolute;
+  bottom: -12px;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--reader-sheet-line, transparent);
+  content: "";
+}
+.reader-react-pdf-wrap[data-reader-spread] .reader-react-pdf-document::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--reader-sheet-line, transparent);
+  content: "";
+}
+
 /* 模式切换：隐藏栏不卸载 */
 .reader-react-pdf-pane.is-hidden {
   display: none !important;
@@ -187,7 +235,7 @@
 .reader-pane-scrollbar {
   position: absolute;
   /* 让过底下浮着的三颗胶囊（2026-11-28；以前底栏实占一行时贴底 6px）。 */
-  bottom: var(--reader-float-bottom-room, 50px);
+  bottom: var(--reader-float-bottom-room, 56px);
   height: 10px;
   border-radius: var(--ui-radius-pill, 999px);
   background: var(--reader-pane-scrollbar-track, color-mix(in srgb, var(--ink) 7%, transparent));
@@ -203,7 +251,7 @@
   border-radius: var(--ui-radius-pill, 999px);
   background: var(--reader-pane-scrollbar-thumb, var(--scrollbar-thumb, color-mix(in srgb, var(--ink) 38%, transparent)));
   cursor: grab;
-  transition: background 120ms ease;
+  transition: background var(--ui-motion-fast, 120ms) ease;
 }
 .reader-pane-scrollbar:hover .reader-pane-scrollbar-thumb,
 .reader-pane-scrollbar-thumb:active {
@@ -230,13 +278,13 @@
   border: 1px solid color-mix(in srgb, var(--ink) 18%, var(--line));
   background: color-mix(in srgb, var(--paper) 88%, transparent);
   color: var(--ink);
-  font-size: 12px;
+  font-size: var(--ui-text-sm, 12px);
   line-height: 1;
   padding: 6px 10px;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill, 999px);
   cursor: var(--cursor-pointer, pointer);
   backdrop-filter: blur(6px);
-  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+  transition: background var(--ui-motion-fast, 120ms) ease, border-color var(--ui-motion-fast, 120ms) ease, color var(--ui-motion-fast, 120ms) ease;
 }
 .reader-live-translation-toggle:hover {
   border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
@@ -247,13 +295,7 @@
   color: #fff;
 }
 
-/* 书页栏是平的：不要圆角、阴影（它们来自通用的 reader-panel 卡片样式）。以前两栏都是 18px 圆角卡片，右栏又多一条左边框，
- * 边框顺着圆角弯下去，看着像右边多套了一层圆角框，左右也不一样（2026-11-20 用户截图）。现在两栏中间一条直的细线。 */
-.reader-react-pdf-pane {
-  border-radius: 0;
-  box-shadow: none;
-}
-
+/* 对照：两栏中间一条直的细线。书页栏是平的，没有圆角、阴影（layout.css 的 .reader-panel）。 */
 .reader-react-grid.reader-mode-compare .reader-react-pdf-pane[data-reader-pane="translated"] {
   border-left: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
 }
@@ -291,7 +333,7 @@
   pointer-events: none;
   box-sizing: border-box;
   border: 2px solid color-mix(in srgb, var(--warn) 78%, var(--ink));
-  border-radius: 4px;
+  border-radius: var(--ui-radius-sm, 6px);
   background: color-mix(in srgb, var(--warn) 28%, transparent);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--paper) 78%, transparent),
     0 4px 18px color-mix(in srgb, var(--warn) 24%, transparent);
@@ -311,12 +353,32 @@
    层本身不接事件，不阻断 textLayer 的拖选；只有工具条可点。 */
 .reader-text-hover-layer {
   position: absolute;
-  /* 高于实时译文叠层和引用高亮（z-index 3）：工具条不能被它们挡住。 */
+  /* 高于实时译文叠层和引用高亮（z-index 3）：写的字不能被它们挡住。 */
   z-index: 7;
   inset: 0 auto auto 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
+}
+
+/* 点了「原文」的那几段：原文页上的同一块盖在译文上（src/pdf/SourceBlocks.tsx）。画好才换，底下的中文选不到。 */
+.reader-source-blocks {
+  position: absolute;
+  z-index: 6;
+  inset: 0 auto auto 0;
+}
+
+.reader-source-block {
+  position: absolute;
+  user-select: none;
+}
+
+.reader-source-block .reader-region-canvas {
+  box-shadow: none;
+}
+
+.reader-source-block .reader-region-canvas[data-status="loading"] {
+  visibility: hidden;
 }
 
 /* 改过的块（精修、手改、助手改）：译文栏块左边一条细竖线，不挡字、不接事件；悬停时「改」的提示里写「改过 N 次」。 */
@@ -338,139 +400,94 @@
 }
 
 
-.reader-text-hover-frame {
+/* 对照：左右两栏的同一段左边各一条细线，看得出哪段对哪段。只看一栏时没有。 */
+.reader-text-hover-line {
   position: absolute;
-  box-sizing: border-box;
-  border: 1.5px solid color-mix(in srgb, var(--accent) 42%, transparent);
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--accent) 5%, transparent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 7%, transparent);
-  animation: reader-text-hover-in 100ms ease-out both;
+  display: none;
+  width: 2px;
+  margin-inline-start: -8px;
+  border-radius: var(--ui-radius-pill, 999px);
+  background: color-mix(in srgb, var(--ink) 26%, transparent);
+  animation: reader-text-hover-in 120ms ease-out 160ms both;
 }
 
-/* 编号 + 复制一排小工具。一般放在框内右上角（在块的命中范围里，鼠标走过去不换块、
-   不盖住上一块）；框太矮或太窄放不下时（data-placement="outside"，见 hoverToolsOutside）
-   挪到框外上方，底部留 3px 接住从框往上移的鼠标。 */
-.reader-text-hover-tools {
+.reader-react-grid.reader-mode-compare .reader-text-hover-line {
+  display: block;
+}
+
+/* 写在纸上，跟着纸的颜色，不跟皮肤（夜里纸还是白的）。 */
+.reader-text-hover-layer {
+  --ink: #1c1c1e;
+  --paper: #fff;
+}
+
+:root[data-reader-doc="dark"] .reader-text-hover-layer {
+  --ink: var(--reader-doc-dark-ink);
+  --paper: var(--reader-doc-dark-paper);
+}
+
+/* 白边里的「改」「放大」：没有框、没有底，停住约半秒才出来，路过不闪；鼠标从字上移过来经过的白边也算没离开（hover-words-placement.ts 的 inWordsLane）。 */
+.reader-text-hover-words {
   position: absolute;
   display: flex;
-  align-items: center;
-  gap: 4px;
-  pointer-events: auto;
-}
-
-.reader-text-hover-tools[data-placement="inside"] {
-  top: 4px;
-  right: 4px;
-}
-
-/* 页边（框外右边 / 左边）：竖着排，贴着框边（中间不留空，鼠标从框里移过去不经过别的块）。 */
-.reader-text-hover-tools[data-placement="side-right"],
-.reader-text-hover-tools[data-placement="side-left"] {
-  top: -2px;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
+  width: 28px;
+  pointer-events: auto;
+  animation: reader-text-hover-in 160ms ease-out 480ms both;
 }
 
-.reader-text-hover-tools[data-placement="side-right"] {
-  left: 100%;
-  padding-left: 4px;
+.reader-text-hover-words[data-touch] {
+  animation-delay: 0ms;
 }
 
-.reader-text-hover-tools[data-placement="side-left"] {
-  right: 100%;
-  align-items: flex-end;
-  padding-right: 4px;
-}
-
-.reader-text-hover-tools[data-placement="outside"] {
-  bottom: 100%;
-  left: -2px;
-  padding-bottom: 3px;
-}
-
-/* 框外下方：和下一块之间空得下一行。 */
-.reader-text-hover-tools[data-placement="below"] {
-  top: 100%;
-  left: -2px;
-  padding-top: 3px;
-}
-
-/* 段尾：框里最后一行右边空着的地方（top 由页面量好写在 style 上），不压字。 */
-.reader-text-hover-tools[data-placement="tail"] {
-  right: 4px;
-}
-
-/* 「改」「复制」只画图标的圆按钮（名字在悬停提示里，2026-11-20 起）。 */
-.reader-text-hover-tools .reader-text-hover-copy,
-.reader-text-hover-tools .reader-text-hover-edit,
-.reader-text-hover-tools .reader-text-hover-zoom {
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  min-height: 24px;
-  padding: 0;
-}
-
-.reader-text-hover-copy,
-.reader-text-hover-edit,
-.reader-text-hover-zoom {
-  display: inline-flex;
-  align-items: center;
-  min-height: 20px;
-  padding: 0 8px;
-  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
-  border-radius: 999px;
+/* 两边都没有白边：横着写在这一段上面，垫一块纸色。 */
+.reader-text-hover-words[data-side="over"] {
+  flex-direction: row;
+  width: max-content;
   background: var(--paper);
-  color: color-mix(in srgb, var(--ink) 82%, var(--muted));
-  font-size: 11px;
-  font-weight: 650;
-  line-height: 1;
+}
+
+.reader-text-hover-word {
+  height: 22px;
+  min-height: 0;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: color-mix(in srgb, var(--ink) 52%, transparent);
+  font-size: var(--ui-text-sm, 12px);
+  font-weight: 400;
+  line-height: 22px;
+  text-align: end;
   white-space: nowrap;
   cursor: var(--cursor-pointer, pointer);
-  pointer-events: auto;
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--ink) 10%, transparent);
 }
 
-.reader-text-hover-id {
-  display: inline-flex;
-  align-items: center;
-  min-height: 20px;
-  padding: 0 7px;
-  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
-  border-radius: 999px;
-  background: var(--paper);
-  color: var(--muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 10.5px;
-  line-height: 1;
-  white-space: nowrap;
-  cursor: var(--cursor-pointer, pointer);
-  pointer-events: auto;
-}
+.reader-text-hover-words[data-side="right"] .reader-text-hover-word { text-align: start; }
 
-.reader-text-hover-id[data-copy-state="copied"] {
-  border-color: color-mix(in srgb, var(--ok) 55%, transparent);
-  color: var(--ok);
-  font-family: inherit;
-}
-
-.reader-text-hover-copy:hover,
-.reader-text-hover-edit:hover,
-.reader-text-hover-zoom:hover {
-  background: color-mix(in srgb, var(--accent) 9%, var(--paper));
+.reader-text-hover-word:hover,
+.reader-text-hover-word:focus-visible {
+  background: none;
   color: var(--ink);
+  outline: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.reader-text-hover-copy[data-copy-state="copied"] {
-  border-color: color-mix(in srgb, var(--ok) 55%, transparent);
-  color: var(--ok);
+/* ?debug=1 的翻译编号：比两个字宽，往外伸。 */
+.reader-text-hover-word[data-word="id"] {
+  align-self: flex-end;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--ui-text-2xs, 10px);
 }
 
 @keyframes reader-text-hover-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}@keyframes reader-region-focus {
+  from { opacity: 0; visibility: hidden; }
+  to { opacity: 1; visibility: visible; }
+}
+
+@keyframes reader-region-focus {
   from {
     opacity: 0;
     transform: scale(0.97);
@@ -508,8 +525,24 @@
   min-width: 100%;
 }
 
+/* 双页（原文 / 译文，PdfDocumentPane 的 spread）：页列表换成两列网格，页槽还是一页一个（不包行，
+   找页的 closest('[data-reader-page]') 不受影响）。一行两页顶部对齐（当前页认同一高度里页码小的那页）；
+   行高是两页里高的那页，页间距照旧是页槽的底边距。cover：第 1 页放右边那一列，和纸书一样。 */
+.reader-react-pdf-wrap[data-reader-spread] .reader-react-pdf-document {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, var(--reader-spread-page-width, 480px));
+  column-gap: var(--reader-spread-gap, 16px);
+  align-items: start;
+  justify-content: center;
+}
+
+.reader-react-pdf-wrap[data-reader-spread="cover"] .reader-react-pdf-document > :first-child {
+  grid-column: 2;
+}
+
 .reader-react-pdf-page {
-  box-shadow: 0 8px 28px color-mix(in srgb, var(--shadow-color) 10%, transparent);
+  box-shadow: var(--reader-page-shadow, var(--ui-shadow-md));
   background: var(--paper);
   border-radius: var(--reader-sheet-radius, 0);
 }
@@ -584,6 +617,27 @@
 .reader-react-pdf-page .textLayer mark.reader-xref:hover {
   background: color-mix(in srgb, var(--accent) 14%, transparent);
 }
+/* 文献号「[12]」（shared/content/reader-refs.ts）：满页都是，平时什么都不画，鼠标到了才垫一块底。 */
+.reader-react-pdf-page .textLayer mark.reader-ref {
+  padding: 0;
+  background: transparent;
+  color: transparent;
+  cursor: var(--cursor-pointer, pointer);
+}
+.reader-react-pdf-page .textLayer mark.reader-ref:hover {
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+}
+/* 学习版里换进来的英文词（study/study-words.ts）：一条淡淡的墨色点线，点了看意思。 */
+.reader-react-pdf-page .textLayer mark.reader-study-word {
+  padding: 0;
+  background: transparent;
+  color: transparent;
+  border-bottom: 1px dotted color-mix(in srgb, var(--ink) 45%, transparent);
+  cursor: var(--cursor-pointer, pointer);
+}
+.reader-react-pdf-page .textLayer mark.reader-study-word:hover {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
 /* 书页上的选区自己画（2026-11-28，ReaderSelectionLayer + selection.css：每行一条齐整的浅冷色色带，公式不再一截一截）：
  * 浏览器按字画的那层在文字层里透明。以前这里写的是半透明的黄色（--warn 45%），其实一直没生效：阅读页还挂着 pdf.js 自带的
  * pdf_viewer.css，它不在任何 @layer 里，它的 .textLayer ::selection（系统强调色 25%）压过所有分层的样式；字框又互相叠着，
@@ -597,15 +651,36 @@
   color: transparent !important;
 }
 
+/* 大 PDF 有一段没取到：浮在书页上方一条，带「重试」（PdfDocumentPane）。 */
+.reader-pdf-missing {
+  position: absolute;
+  top: 72px;
+  left: 50%;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  transform: translateX(-50%);
+  padding: 4px 6px 4px 16px;
+  border: var(--reader-chrome-edge-width, var(--shape-edge-width, 1px)) solid var(--reader-chrome-edge-color, var(--shape-edge-color, color-mix(in srgb, var(--ink, #171719) 9%, transparent)));
+  border-radius: var(--reader-chrome-radius, var(--shape-radius-control, 999px));
+  color: var(--ink, #171719);
+  background: var(--paper, #fff);
+  box-shadow: var(--reader-chrome-shadow, var(--shape-shadow-sm, var(--ui-shadow-md)));
+  font-size: var(--ui-text-sm, 12px);
+}
+
 .reader-react-pdf-empty,
 .reader-react-pdf-loading {
   display: grid;
   place-items: center;
   min-height: 100%;
-  padding: 80px 24px;
+  padding: 64px 24px;
   text-align: center;
   color: var(--muted, var(--muted));
-  font-size: 13px;
+  font-size: var(--ui-text-md, 13px);
   font-weight: 600;
 }
 
@@ -614,16 +689,16 @@
   position: absolute;
   left: 50%;
   /* 让过底下浮着的三颗胶囊（2026-11-28）。 */
-  bottom: calc(var(--reader-float-bottom-room, 50px) + 8px);
+  bottom: calc(var(--reader-float-bottom-room, 56px) + 8px);
   z-index: 95;
   z-index: var(--z-dialog, 95);
   transform: translateX(-50%);
   max-width: min(480px, calc(100% - 32px));
-  padding: 10px 14px;
-  border-radius: 12px;
+  padding: 10px 16px;
+  border-radius: var(--ui-radius-md, 10px);
   background: color-mix(in srgb, var(--ink) 92%, transparent);
   color: var(--paper);
-  font-size: 12px;
+  font-size: var(--ui-text-sm, 12px);
   font-weight: 600;
   display: flex;
   align-items: center;
@@ -658,14 +733,14 @@
   align-items: center;
   gap: 10px;
   max-width: min(520px, calc(100% - 32px));
-  padding: 8px 10px 8px 14px;
-  border-radius: 12px;
+  padding: 8px 10px 8px 16px;
+  border-radius: var(--ui-radius-md, 10px);
   border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent);
   background: color-mix(in srgb, var(--warn) 14%, var(--paper, #fff));
   color: var(--ink);
-  font-size: 12px;
+  font-size: var(--ui-text-sm, 12px);
   font-weight: 600;
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--ink) 12%, transparent);
+  box-shadow: var(--ui-shadow-lg);
 }
 
 .reader-error-notice-text {
@@ -675,7 +750,7 @@
 
 .reader-error-notice-retry {
   flex: none;
-  padding: 3px 10px;
+  padding: 4px 10px;
   border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
   border-radius: var(--ui-radius-pill, 999px);
   background: var(--paper, #fff);
@@ -695,10 +770,10 @@
   width: 22px;
   height: 22px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill, 999px);
   background: transparent;
   color: inherit;
-  font-size: 16px;
+  font-size: var(--ui-text-lg, 16px);
   line-height: 1;
   cursor: var(--cursor-pointer, pointer);
 }

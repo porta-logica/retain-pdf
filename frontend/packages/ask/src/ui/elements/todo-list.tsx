@@ -1,9 +1,15 @@
 // 照搬 assistant-ui 官方组件（MIT，https://r.assistant-ui.com；shadcn/ 下是 shadcn/ui，MIT）。只改了引用路径（@/ 别名换成相对路径）。
 // 别的不改，方便对着上游更新；我们的改动写在外面（../window/）。
+// 2026-12-25 图标换成自己的 @retainpdf/icons：只改引入那几行（用 as 换名），调用处照上游。
 // RetainPDF 的改动（提示文字换中文）。
 
 import { useId, useState, type ComponentProps } from "react";
-import { CheckIcon, Loader2Icon, MinusIcon, XIcon } from "lucide-react";
+import {
+  DoneIcon as CheckIcon,
+  LoadingIcon as Loader2Icon,
+  ZoomOutIcon as MinusIcon,
+  CloseIcon as XIcon,
+} from "@retainpdf/icons";
 import { cn } from "../lib/utils.js";
 import { ghostButton, mono } from "./surfaces.js";
 import { clamp } from "../utils/range.js";
@@ -56,7 +62,7 @@ export function TodoList({
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <span className="text-[13.5px] font-medium">{title}</span>
+          <span className="text-[length:var(--ui-text-md,13px)] font-medium">{title}</span>
           {description ? (
             <p className="text-muted-foreground text-xs leading-4 break-words">
               {description}
@@ -82,7 +88,7 @@ export function TodoList({
             item.status !== "active" &&
             item.status !== "failed";
           const rowClassName =
-            "fade-in slide-in-from-bottom-1 animate-in fill-mode-both flex items-start gap-2.5 py-0.5 text-[13.5px] duration-300 motion-reduce:animate-none";
+            "fade-in slide-in-from-bottom-1 animate-in fill-mode-both flex items-start gap-2.5 py-0.5 text-[length:var(--ui-text-md,13px)] duration-300 motion-reduce:animate-none";
           const row = (
             <>
               <span

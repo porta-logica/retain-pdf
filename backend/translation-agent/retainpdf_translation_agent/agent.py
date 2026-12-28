@@ -59,7 +59,8 @@ BREAK = "[[BREAK]]"
 BREAK_RE = re.compile(r"\s*\[\[BREAK\]\]\s*")
 DEFAULT_MODEL = "claude-haiku-5-5"
 # 23：2026-11-20 通读员交书名译名（book_title），原文相同的标题只问一次
-PROMPT_VERSION = "translation-agent-23"
+# 24：2026-12-11 用户术语表最优先；理工书人名保留英文，带连字符的人名由程序登记成保留原文
+PROMPT_VERSION = "translation-agent-24"
 # 角色：现在有译者（初译、重翻）和修订（按改稿要求改写）；没在 `models` 里指定的角色用默认模型
 ROLE_TRANSLATOR = "translator"
 ROLE_REVISER = "reviser"
@@ -86,7 +87,8 @@ SYSTEM_PROMPT = """你是学术文档的翻译 agent，把英文 PDF 翻成简�
    也不要改成行内公式；公式前后的文字照原文顺序译。
 6. 按类别把握语气：标题简洁；图注、表题保留"图 1""表 1"这样的编号；目录条目只翻标题，编号和页码不动；
    列表项保留 (1) 这类序号；脚注开头的编号原样保留（原文 "11 On the …" 就写 "11 关于……"，不要写成"注1"）；作者、机构一般不在要翻的块里。有 translation 字段的块是已经定好的译文（标题、目录），只作参考，不要交回。
-7. 术语前后一致。专名：context 的 names 给了中文译名的照用（first_use=true 时写"中文译名（原文）"），keep 里的原样保留；
+7. 术语前后一致。专名：context 的 names 给了中文译名的照用（first_use=true 时写"中文译名（原文）"），keep 里的原样保留
+   （带连字符的人名连着方法、定理的名字也一样：Hartree–Fock 方法、Born–Oppenheimer 近似，不写成中文）；
    都没登记的：软件、数据集、期刊、机构名保留原文，人名按 style 里的人名规则（没有规则就保留原文）。
 8. 译文要通顺、简练，长度和原文相当，不要加解释、注释或括号里的原文（第一次出现的缩写、人名按第 10 条括注原文）。
    贴着作者的写法和语气：作者用"we"就译"我们"；作者说得有保留（may、might、suggest、appear to）就保留这份保留，
@@ -412,6 +414,26 @@ def _is_certificate_error(error: BaseException) -> bool:
     return isinstance(error, ssl.SSLCertVerificationError) or isinstance(getattr(error, "reason", None), ssl.SSLCertVerificationError)
 
 
+INSTRUCTIONS_PROMPT = """
+
+用户对这次译文的要求（用户点名要的，每一段都要看得出来）：
+<user_instructions>
+{instructions}
+</user_instructions>
+上面的写法、文风规则和这份要求不一致时，照要求写。动笔前先想好这段照要求该怎么说，不要译成平常的书面腔再交。
+意思不能增删；公式、标记、段号、编号、引用、数字、用户术语表的译法、交回的格式都不因它改变。
+通读：体裁照书本身定，文风说明写成照这份要求翻该怎么写，示范译文和标题也照它。审校、改稿：照要求这样写的不算错，不要改回去；没照要求写的要改。"""
+
+
+def with_instructions(body: dict, instructions: str) -> dict:
+    """系统提示后面接上用户的要求；没有要求就原样返回。不改传进来的 `body`（多轮对话、重试会拿同一份再拼）。"""
+    if not instructions:
+        return body
+    system = [dict(part) for part in body["system"]]
+    system[-1]["text"] += INSTRUCTIONS_PROMPT.format(instructions=instructions)
+    return {**body, "system": system}
+
+
 class TranslationAgent:
     def __init__(
         self,
@@ -422,9 +444,12 @@ class TranslationAgent:
         cache_dir: Path | None = None,
         use_cache: bool = True,
         effort: str | None = None,
+        instructions: str = "",
     ):
         """`model` 是默认模型（所有角色都用它）；`models` 按角色另指定，例如 {"reviser": "claude-sonnet-5-5"}。
-        `effort`：初译、重翻、改稿的思考档位（`output_config.effort`，如 "low"）；None 不发字段，按模型默认（Haiku 5.5 是 medium）。"""
+        `effort`：初译、重翻、改稿的思考档位（`output_config.effort`，如 "low"）；None 不发字段，按模型默认（Haiku 5.5 是 medium）。
+        `instructions`：用户对译文的要求，接在每个角色的系统提示后面（`with_instructions`）；空的时候请求和没有这个参数时一字不差。"""
+        self.instructions = instructions.strip()
         self.model = model or os.environ.get("ANTHROPIC_MODEL") or DEFAULT_MODEL
         self.models = dict(models or {})
         self.transport = transport or http_transport
@@ -524,6 +549,8 @@ class TranslationAgent:
         """`event`（attempt、blocks）：发一条 translate_call 编辑部事件；缓存命中的也发，回放和实跑看到的一样。"""
         if event is not None:
             self._emit("translate_call", role=role, **event)
+        # 在这里加：不管哪个角色、在哪拼的请求都从这儿出去，漏不掉
+        body = with_instructions(body, self.instructions)
         key = hashlib.sha256(json.dumps(body, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:24]
         path = self.cache_dir / f"{key}.json" if self.cache_dir else None
         call = {"label": label, "key": key, "role": role, "model": body["model"]}
@@ -615,7 +642,7 @@ class TranslationAgent:
             for item in _first_uses(page).get(block.id, []):
                 if not text:
                     continue
-                if item["kind"] == "abbr" and not re.search(rf"[\u4e00-\u9fff]\s*[（(][^（()）]*{re.escape(item['source'])}[^（()）]*[)）]", text):
+                if item["kind"] == "abbr" and not re.search(rf"(?:[\u4e00-\u9fff]|{_KEPT_NAME})\s*[（(][^（()）]*{re.escape(item['source'])}[^（()）]*[)）]", text):
                     issues.append(
                         {"code": "abbr_first_use", "severity": "error", "message": f"全书第一次用到缩写 {item['source']}，要写成“中文全称（{item['source']}）”"}
                     )
@@ -875,6 +902,10 @@ def _tool_input(part: dict) -> dict:
                 decoded = []
             fixed[key] = decoded if isinstance(decoded, list) else []
     return fixed
+
+
+# 全称本身就是保留英文的人名："Hartree–Fock（HF）"也算写了全称
+_KEPT_NAME = "[A-Z][^\\W\\d_]+(?:[-\u2010-\u2013][A-Z][^\\W\\d_]+)+"
 
 
 def _first_uses(page: PageInput) -> dict[str, list[dict]]:

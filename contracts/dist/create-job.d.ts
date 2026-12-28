@@ -42,6 +42,10 @@ export interface OcrInput {
     model_version?: string;
     paddle_token?: string;
     paddle_api_url?: string;
+    /**
+     * GLM-OCR 的接口地址，只有后端填（订阅的任务指向中转）；客户端给的值建任务时清掉。
+     */
+    glm_api_url?: string;
     paddle_model?: string;
     is_ocr?: boolean;
     disable_formula?: boolean;
@@ -112,6 +116,10 @@ export interface TranslationInput {
     refine_max_tokens?: number;
     api_key?: string;
     credential_ref?: string;
+    /**
+     * 走「RetainPDF 订阅」（2026-12-04）：后端建任务时向中转开单（预扣页额度），把翻译和 OCR 的地址、凭证、模型都换成中转的，这里给的 key、模型、地址、复核模型、执行器连接、OCR 设置都不用。设备没激活 409 subscription_not_activated，页额度不够 402 insufficient_credits。见 docs/api/17-订阅/。
+     */
+    subscription?: boolean;
     model?: string;
     base_url?: string;
     /**
@@ -224,6 +232,44 @@ export interface RenderInput {
      * RENDER_ENGINES：rpr_fit = 自研排版引擎，字号由引擎按测量决定、直接写 PDF（默认）；typst = 原 Typst 路线；rpr = 旧取值，照旧接受、按 rpr_fit 渲染（2026-11-02 起）。引擎不可用或失败时回退 typst
      */
     engine?: "typst" | "rpr" | "rpr_fit";
+    /**
+     * 学习版的设置，只能和 workflow=render 一起用；一般经 POST /documents/:document_id/study-version 建，不直接写它。重试的 overrides 不收它。
+     */
+    study?: StudyInput;
+    /**
+     * 手机版选的页，只在 workflow=render 的任务里出现。只能经 POST /documents/:document_id/phone-layouts 建：POST /jobs、书的翻译入口、重试的 overrides 带了它一律 400。
+     */
+    phone?: PhoneInput;
+}
+/**
+ * models/input/render.rs :: StudyInput。学习版（英语学习，2026-12-25）：把翻好的译文按词典换进一部分英文词，不调模型。
+ */
+export interface StudyInput {
+    /**
+     * STUDY_LEVELS：通用词从哪一档起换，这一档和更难的都换。cet4 四级起 / cet6 六级起 / ielts 雅思起
+     */
+    level?: "cet4" | "cet6" | "ielts";
+    /**
+     * 换通用词（四六级、雅思等考试的词）。
+     */
+    general?: boolean;
+    /**
+     * 换专业词。general、terms 不能都是 false。
+     */
+    terms?: boolean;
+}
+/**
+ * models/input/render.rs :: PhoneInput。手机版选了哪几页（2026-12-26）：两份页码一一对应、从 1 开始、不重复，最多 6 页。只有后端自己写，客户端别带。
+ */
+export interface PhoneInput {
+    /**
+     * 书的第几页。
+     */
+    document_pages: number[];
+    /**
+     * 来源任务里的第几页；只翻了一部分页的书，和书的页码对不上。
+     */
+    job_pages: number[];
 }
 /**
  * models/input/runtime.rs :: RuntimeInput

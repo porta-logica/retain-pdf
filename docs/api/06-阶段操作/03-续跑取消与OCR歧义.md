@@ -30,12 +30,18 @@ POST /api/v1/jobs/{job_id}/actions/resolve-ocr-ambiguity
   "reuses_artifacts": ["source_pdf", "translations_dir", "normalized_document_json"],
   "reruns_stages": ["rendering"],
   "reason": null,
-  "reason_code": null
+  "reason_code": null,
+  "subscription_charge": null
 }
 ```
 
+- `subscription_charge`（2026-12-25 起）：走「RetainPDF 订阅」的任务从翻译续跑要扣多少页额度，别的情况是 `null`。
+  `{"credits": 33, "already_charged": 3, "full_price": 36, "settling": false}`：这次最多扣 33，没做完的那几次已经扣了 3，一次跑完的价是 36。
+  `settling: true` 是上一次的单还没结完，`already_charged` 先按 0 算；取这个地址会催后台马上结，隔一两秒再取就准了。
+
 - 不能续跑时 `can_resume=false`，`reason` 是给人看的说明，`reason_code` 是机器可读版本（能续跑时 `null`）：
-  `job_active`、`model_executor_unsupported`、`ambiguous_translation_request`、`request_journal_corrupt`、`artifacts_missing`。
+  `job_active`、`model_executor_unsupported`、`ambiguous_translation_request`、`request_journal_corrupt`、`artifacts_missing`、
+  `phone_layout_unsupported`。
 
 ### 执行续跑
 
@@ -43,7 +49,7 @@ POST /api/v1/jobs/{job_id}/actions/resolve-ocr-ambiguity
 `workflow`、`ocr_reused`、`source_artifact_job_id`、`stages`、`links`、`actions`）。旧名 `actions/rerun`
 2026-11-25 删了；读任务视图里的 `actions.resume` 链接（旧字段 `actions.rerun` 也在同一天删了）。
 
-请求体可以不带（等于 `{}`）。唯一能带的是换模型 key：
+请求体可以不带（等于 `{}`）。能带的只有换模型 key、改走「RetainPDF 订阅」：
 
 ```json
 {
@@ -56,9 +62,12 @@ POST /api/v1/jobs/{job_id}/actions/resolve-ocr-ambiguity
 }
 ```
 
-- `overrides` 只有 `translation` 一段，里面只认 `api_key`、`credential_ref`、`reviewer_api_key`、`reviewer_credential_ref`；别的段、别的字段 400。
+- `overrides` 只有 `translation` 一段，里面只认 `api_key`、`credential_ref`、`reviewer_api_key`、`reviewer_credential_ref`、
+  `subscription`；别的段、别的字段 400。
 - `api_key` 和 `credential_ref` 不能都非空，`reviewer_api_key` 和 `reviewer_credential_ref` 也一样（400）。明文 key 照建任务的规则导入凭据库。
 - 续跑出新任务时用它替换原任务的旧凭据。
+- `subscription` 只收 `true`（2026-12-25 起）：原任务用自己的 key，这次改走订阅，另开一单；`false` 400。见
+  [重试、续跑时换来换去](../17-订阅/01-订阅账号.md#重试续跑时换来换去)。
 
 后端怎么选：
 
@@ -66,15 +75,18 @@ POST /api/v1/jobs/{job_id}/actions/resolve-ocr-ambiguity
   [原地重跑](02-retry-stage.md#原地重跑旧-pdf-怎么处理)。
 - 只有可复用的 OCR 产物（`normalized_document_json` + `source_pdf`）：建一个新的 `book` 恢复任务；失败 / 取消的源任务有翻译检查点时，
   新任务带着一份拷贝，翻译输入的指纹对得上才复用。
+- 翻译、渲染做到一半取消的任务，OCR 结果留着，可以这样续跑。2026-12-25 以前有时会丢掉这份记录、回 `artifacts_missing`；
+  那时取消的任务，OCR 子任务是成功的就从它补回来，同样能续跑。OCR 自己没做完就取消的不能续跑，要重新提交。
 
 被拒（都是 409）：
 
 - 排队、运行中：`job_active`。
 - 没有能用的产物：`artifacts_missing`（不是 400）。
 - OCR 派发或翻译请求的结果不确定：`ambiguous_ocr_dispatch` / `ambiguous_translation_request`（请求日志损坏是
-  `request_journal_corrupt`）。通用续跑一律挡住，要走下面的 [OCR 歧义处理](#ocr-请求结果不确定)，或用
+  `request_journal_corrupt`）。通用续跑一律挡住（走「RetainPDF 订阅」的翻译请求除外，2026-12-25 起直接能续：重发不多扣用户的页额度），要走下面的 [OCR 歧义处理](#ocr-请求结果不确定)，或用
   [retry-stage](02-retry-stage.md) 显式接受重复风险。
 - 绑定了 Rust 模型执行器：`model_executor_unsupported`。
+- [手机版](../13-书库/01-书与文档.md#手机版)任务：`phone_layout_unsupported`（2026-12-26 起），要从书里重新做一次。
 - 原地重渲染时读到之后任务又跑过一次：`stale_resolution`；出新任务时源任务的术语表已删 / 停用：`glossary_missing` / `glossary_disabled`。
 - 出新任务时这个任务已经续跑 / 重试出一个还在排队或在跑的新任务：`derived_job_active`（2026-11-24），`error.details.active_job_id`
   是那个任务，等它结束或先取消。落库的同一个事务里再查一次，两个请求同时来也只建一个。

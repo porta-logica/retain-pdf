@@ -7,17 +7,21 @@
  * READER_ASSISTANT_PANEL_IDS 和这里返回的 id 集合对账。
  *
  */
-import type { LucideIcon } from "lucide-react";
+import type { Icon as IconType } from "@retainpdf/icons";
 import type { ReaderAssistantPanel } from "../../shared/types/reader-assistant-panels.js";
 import type { ReaderExtension } from "../../extensions/types.js";
 export type ReaderDockTab = {
     id: ReaderAssistantPanel;
     label: string;
     short: string;
-    Icon: LucideIcon;
+    Icon: IconType;
     /** 没有任务时禁用并说明原因。 */
     needsJob: boolean;
+    /** 在书页区右上角外面，不收进「⋯」。 */
+    outside: boolean;
 };
 /** 2026-11-27 起面板由扩展在定义里带（ReaderExtension.panels），按扩展顺序；以前是 reader-base-panels.ts 一张表。 */
 export declare function readerDockTabs(extensions?: readonly ReaderExtension[]): readonly ReaderDockTab[];
+/** 这个面板自己定的宽度（px）；没定是 0，用分栏线拖出来的。 */
+export declare function readerPanelWidth(panel: ReaderAssistantPanel, extensions?: readonly ReaderExtension[]): number;
 //# sourceMappingURL=reader-dock-tabs.d.ts.map

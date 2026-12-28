@@ -1,5 +1,5 @@
 //! 中转服务自己的 SQLite 库：账号（邀请码当账号）、设备、订阅期、页额度流水（只追加，余额由流水算）、单、用量、每档的连接。
-//! 邀请码、设备令牌、单的凭证只存 SHA-256；key 只存环境变量名，原文在服务器环境变量里（见方案「密钥安全」）。
+//! 邀请码、设备令牌、设备密钥、单的凭证只存 SHA-256；key 只存环境变量名，原文在服务器环境变量里（见方案「密钥安全」）。
 
 use std::path::Path;
 use std::sync::{Arc, Mutex};
@@ -12,8 +12,10 @@ use serde::Serialize;
 use crate::billing::{self, Mode, Settlement};
 use crate::secrets::{hash_token, new_token};
 
+/// 同一个库被别的连接占着时，最多等这么久。
+const BUSY_WAIT: std::time::Duration = std::time::Duration::from_secs(10);
+
 const SCHEMA: &str = r#"
-PRAGMA journal_mode = WAL;
 PRAGMA foreign_keys = ON;
 CREATE TABLE IF NOT EXISTS accounts (
     account_id TEXT PRIMARY KEY,
@@ -30,7 +32,9 @@ CREATE TABLE IF NOT EXISTS devices (
     name TEXT NOT NULL DEFAULT '',
     created_at TEXT NOT NULL,
     last_used_at TEXT,
-    revoked_at TEXT
+    revoked_at TEXT,
+    -- 客户端本机存的设备密钥的哈希（2026-12-24）：同一把再激活只换令牌。没带密钥的客户端是 NULL
+    device_key_hash TEXT
 );
 CREATE TABLE IF NOT EXISTS periods (
     period_id TEXT PRIMARY KEY,
@@ -59,7 +63,7 @@ CREATE TABLE IF NOT EXISTS orders (
     device_id TEXT NOT NULL REFERENCES devices(device_id),
     period_id TEXT NOT NULL REFERENCES periods(period_id),
     token_hash TEXT NOT NULL UNIQUE,
-    mode TEXT NOT NULL CHECK (mode IN ('classic', 'agent')),
+    mode TEXT NOT NULL CHECK (mode IN ('classic', 'agent', 'ocr')),
     pages INTEGER NOT NULL,
     credits_reserved INTEGER NOT NULL,
     token_budget INTEGER NOT NULL,
@@ -163,6 +167,8 @@ pub struct OpenedOrder {
     pub expires_at: String,
     /// 这一档翻译走哪个协议（客户端按它选转发地址）。
     pub protocol: String,
+    /// 这一档配的模型（转发时一律换成它；告诉客户端是为了按模型选参数，2026-12-04）。
+    pub model: String,
 }
 
 pub enum Activation {
@@ -182,7 +188,15 @@ pub enum OpenOrder {
 pub enum CloseOrder {
     Closed(Settlement),
     NotFound,
-    NotOpen,
+    /// 早就结掉了（超时、解绑），带上那时扣了多少。
+    NotOpen { charged: i64 },
+}
+
+/// 解绑了几台设备、顺手结掉几单。
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Unbound {
+    pub devices: usize,
+    pub orders: usize,
 }
 
 fn now_text(now: DateTime<Utc>) -> String {
@@ -200,9 +214,11 @@ fn short_id(prefix: &str) -> String {
 
 impl Store {
     pub fn open(path: &Path) -> Result<Self> {
-        let conn = Connection::open(path).with_context(|| format!("open {}", path.display()))?;
-        conn.busy_timeout(std::time::Duration::from_secs(10))?;
+        let mut conn = Connection::open(path).with_context(|| format!("open {}", path.display()))?;
+        conn.busy_timeout(BUSY_WAIT)?;
+        switch_to_wal(&conn)?;
         conn.execute_batch(SCHEMA)?;
+        upgrade(&mut conn)?;
         Ok(Self { conn: Arc::new(Mutex::new(conn)) })
     }
 
@@ -268,13 +284,22 @@ impl Store {
         self.with(|conn| Ok(conn.execute("UPDATE accounts SET status = ?1 WHERE account_id = ?2", params![status, account_id])?))
     }
 
-    /// 吊销这个账号绑定的设备（之后同一个邀请码能在别的设备上再激活）。
-    pub fn unbind_devices(&self, account_id: &str, now: DateTime<Utc>) -> Result<usize> {
+    /// 后台解绑：吊销这个账号的设备令牌（之后同一个邀请码能在别的设备上再激活），还开着的单当场按用量结掉（同取消，2026-12-25 用户定）。不结的话换了电脑，
+    /// 旧电脑的单要占着「最多同时几单」的名额和预扣的页，等 [`ORDER_TTL_HOURS`] 小时才收。旧电脑上还在跑的任务随之停下。
+    /// 没有绑着的设备时也结：以前解绑留下的单，再解绑一次就清掉。
+    pub fn unbind_devices(&self, account_id: &str, now: DateTime<Utc>) -> Result<Unbound> {
         self.with(|conn| {
-            Ok(conn.execute(
+            let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
+            let devices = tx.execute(
                 "UPDATE devices SET revoked_at = ?1 WHERE account_id = ?2 AND revoked_at IS NULL",
                 params![now_text(now), account_id],
-            )?)
+            )?;
+            let orders = open_orders(&tx, "account_id = ?1", account_id)?;
+            for order in &orders {
+                finish_order(&tx, order, "cancelled", &charge_by_tokens(order), None, now)?;
+            }
+            tx.commit()?;
+            Ok(Unbound { devices, orders: orders.len() })
         })
     }
 
@@ -348,8 +373,10 @@ impl Store {
 
     // ---- 客户端 ----
 
-    /// 邀请码激活这台设备：一个邀请码同时只绑一台设备（后台解绑后才能换）。
-    pub fn activate(&self, invite_code: &str, device_name: &str, now: DateTime<Utc>) -> Result<Activation> {
+    /// 邀请码激活这台设备：一个邀请码同时只绑一台设备（后台解绑后才能换）。绑着的就是带同一把设备密钥的这台时
+    /// （上次的回复丢了、用户在本机解绑过）换发新令牌、旧令牌当场作废，设备还是那一行；密钥不同、没带密钥都是已绑定。
+    /// 单和额度记在账号上，换令牌不影响。
+    pub fn activate(&self, invite_code: &str, device_name: &str, device_key: Option<&str>, now: DateTime<Utc>) -> Result<Activation> {
         self.with(|conn| {
             let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
             let account: Option<(String, String)> = tx
@@ -363,6 +390,19 @@ impl Store {
             if status != "active" {
                 return Ok(Activation::InvalidInvite);
             }
+            let token = new_token("dev");
+            let name: String = device_name.chars().filter(|c| !c.is_control()).take(80).collect();
+            let key_hash = device_key.map(hash_token);
+            if let Some(key_hash) = &key_hash {
+                let renewed = tx.execute(
+                    "UPDATE devices SET token_hash = ?1, name = ?2 WHERE account_id = ?3 AND device_key_hash = ?4 AND revoked_at IS NULL",
+                    params![hash_token(&token), name, account_id, key_hash],
+                )?;
+                if renewed > 0 {
+                    tx.commit()?;
+                    return Ok(Activation::Activated { device_token: token });
+                }
+            }
             let bound: i64 = tx.query_row(
                 "SELECT COUNT(*) FROM devices WHERE account_id = ?1 AND revoked_at IS NULL",
                 params![account_id],
@@ -371,11 +411,9 @@ impl Store {
             if bound > 0 {
                 return Ok(Activation::AlreadyBound);
             }
-            let token = new_token("dev");
-            let name: String = device_name.chars().filter(|c| !c.is_control()).take(80).collect();
             tx.execute(
-                "INSERT INTO devices (device_id, account_id, token_hash, name, created_at) VALUES (?1, ?2, ?3, ?4, ?5)",
-                params![short_id("device"), account_id, hash_token(&token), name, now_text(now)],
+                "INSERT INTO devices (device_id, account_id, token_hash, name, created_at, device_key_hash) VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+                params![short_id("device"), account_id, hash_token(&token), name, now_text(now), key_hash],
             )?;
             tx.commit()?;
             Ok(Activation::Activated { device_token: token })
@@ -429,7 +467,7 @@ impl Store {
             if open >= MAX_OPEN_ORDERS {
                 return Ok(OpenOrder::TooManyOpen);
             }
-            let needed = pages * mode.multiplier();
+            let needed = mode.credits(pages);
             let left = balance(&tx, &period)?;
             if needed > left {
                 return Ok(OpenOrder::Insufficient { needed, left });
@@ -461,6 +499,7 @@ impl Store {
                 token_budget: budget,
                 expires_at: now_text(expires_at),
                 protocol: route.protocol,
+                model: route.model.clone(),
             }))
         })
     }
@@ -513,13 +552,13 @@ impl Store {
     /// 结算：按实际译成的页扣，剩下的退回（OCR 看到的页数封顶）。
     pub fn settle_order(&self, account_id: &str, order_id: &str, translated_pages: i64, now: DateTime<Utc>) -> Result<CloseOrder> {
         self.close_order(account_id, order_id, now, "settled", |order| {
-            billing::settle(order.credits_reserved, order.mode.multiplier(), translated_pages, order.ocr_pages)
+            billing::settle(order.credits_reserved, order.mode, translated_pages, order.ocr_pages)
         }, Some(translated_pages))
     }
 
-    /// 取消：整单没做成，预扣全退。
+    /// 取消（任务失败或用户取消）：按已用 token 折成页扣，其余退回；没用 token 的全退（2026-12-04 用户定，以前是全退）。
     pub fn cancel_order(&self, account_id: &str, order_id: &str, now: DateTime<Utc>) -> Result<CloseOrder> {
-        self.close_order(account_id, order_id, now, "cancelled", |order| billing::settle(order.credits_reserved, 1, 0, 0), None)
+        self.close_order(account_id, order_id, now, "cancelled", charge_by_tokens, None)
     }
 
     fn close_order(
@@ -543,7 +582,9 @@ impl Store {
                 .optional()?;
             let Some(order) = order else { return Ok(CloseOrder::NotFound) };
             if order.status != "open" {
-                return Ok(CloseOrder::NotOpen);
+                let charged: Option<i64> =
+                    tx.query_row("SELECT credits_charged FROM orders WHERE order_id = ?1", params![order_id], |row| row.get(0))?;
+                return Ok(CloseOrder::NotOpen { charged: charged.unwrap_or(0) });
             }
             let settled = settle(&order);
             finish_order(&tx, &order, status, &settled, translated_pages, now)?;
@@ -556,23 +597,58 @@ impl Store {
     pub fn expire_orders(&self, now: DateTime<Utc>) -> Result<usize> {
         self.with(|conn| {
             let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
-            let orders = {
-                let mut stmt = tx.prepare(
-                    "SELECT order_id, account_id, mode, pages, credits_reserved, token_budget, tokens_used, ocr_pages, status, expires_at
-                     FROM orders WHERE status = 'open' AND expires_at <= ?1",
-                )?;
-                let rows = stmt.query_map(params![now_text(now)], row_to_order)?;
-                rows.collect::<rusqlite::Result<Vec<_>>>()?
-            };
+            let orders = open_orders(&tx, "expires_at <= ?1", &now_text(now))?;
             for order in &orders {
-                let per_page = (order.token_budget / order.pages.max(1)).max(1);
-                let settled = billing::expire(order.credits_reserved, order.mode.multiplier(), order.tokens_used, per_page);
-                finish_order(&tx, order, "expired", &settled, None, now)?;
+                finish_order(&tx, order, "expired", &charge_by_tokens(order), None, now)?;
             }
             tx.commit()?;
             Ok(orders.len())
         })
     }
+}
+
+/// 换成 WAL。老库第一次换时要独占整个库，别的连接也正在打开它，SQLite 就直接报 locked，不按 `busy_timeout` 等，
+/// 所以在这里自己重试；已经是 WAL 的库一次就过。
+fn switch_to_wal(conn: &Connection) -> Result<()> {
+    let deadline = std::time::Instant::now() + BUSY_WAIT;
+    loop {
+        match conn.execute_batch("PRAGMA journal_mode = WAL") {
+            Err(error) if is_busy(&error) && std::time::Instant::now() < deadline => std::thread::sleep(std::time::Duration::from_millis(10)),
+            result => return result.context("switch to WAL"),
+        }
+    }
+}
+
+fn is_busy(error: &rusqlite::Error) -> bool {
+    matches!(error.sqlite_error_code(), Some(rusqlite::ErrorCode::DatabaseBusy | rusqlite::ErrorCode::DatabaseLocked))
+}
+
+/// 老库补上后来加的列。服务和后台命令可能同时打开同一个库，所以在写事务里先查再加。
+fn upgrade(conn: &mut Connection) -> Result<()> {
+    let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
+    let has_key: bool =
+        tx.query_row("SELECT COUNT(*) FROM pragma_table_info('devices') WHERE name = 'device_key_hash'", [], |row| row.get::<_, i64>(0))? > 0;
+    if !has_key {
+        tx.execute_batch("ALTER TABLE devices ADD COLUMN device_key_hash TEXT")?;
+    }
+    tx.commit()?;
+    Ok(())
+}
+
+/// 还开着的单里符合 `filter`（只许写死的条件，`?1` 是 `value`）的。
+fn open_orders(tx: &rusqlite::Transaction<'_>, filter: &'static str, value: &str) -> Result<Vec<Order>> {
+    let mut stmt = tx.prepare(&format!(
+        "SELECT order_id, account_id, mode, pages, credits_reserved, token_budget, tokens_used, ocr_pages, status, expires_at
+         FROM orders WHERE status = 'open' AND {filter}"
+    ))?;
+    let rows = stmt.query_map(params![value], row_to_order)?;
+    Ok(rows.collect::<rusqlite::Result<Vec<_>>>()?)
+}
+
+/// 按这单已用的 token 收：每页上限按开单时的 `token_budget / 页数`。
+fn charge_by_tokens(order: &Order) -> Settlement {
+    let per_page = (order.token_budget / order.pages.max(1)).max(1);
+    billing::expire(order.credits_reserved, order.mode, order.tokens_used, per_page, order.ocr_pages)
 }
 
 /// 从 `start` 起连着建 `months` 期，每期 30 天、各发一次这一档的页额度（当月没用完清零：余额只算本期的流水）。

@@ -9,7 +9,7 @@
   flex: none;
   align-items: center;
   gap: 2px;
-  padding: 2px 7px 2px 5px;
+  padding: 2px 8px 2px 6px;
   border: 0;
   border-radius: var(--ui-radius-pill, 999px);
   background: color-mix(in srgb, var(--ink) 6%, transparent);
@@ -79,7 +79,7 @@
 }
 
 .ask-quote-toggle svg {
-  transition: transform 160ms ease;
+  transition: transform var(--ui-motion-base, 160ms) ease;
 }
 
 .ask-quote[data-open="true"] .ask-quote-toggle svg {
@@ -92,7 +92,7 @@
   margin: 0 1px;
   padding: 0 4px;
   border: 0;
-  border-radius: var(--ui-radius-sm, 4px);
+  border-radius: var(--ui-radius-sm, 6px);
   background: color-mix(in srgb, var(--accent) 12%, transparent);
   color: var(--accent);
   font: inherit;
@@ -117,8 +117,8 @@
 .ask-starter {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 10px;
+  gap: 6px;
+  padding: 6px 10px;
   border: 1px solid var(--line);
   border-radius: var(--ui-radius-pill, 999px);
   background: var(--paper);
@@ -243,7 +243,7 @@
   gap: 6px;
   min-width: 0;
   margin: 2px 0;
-  padding: 3px 6px;
+  padding: 4px 6px;
   border-radius: var(--ui-radius-sm, 6px);
   background: color-mix(in srgb, var(--accent) 8%, transparent);
   color: var(--ink);
@@ -313,7 +313,7 @@
 }
 
 .ask-pending-starters .ask-starter {
-  padding: 3px 9px;
+  padding: 4px 10px;
 }
 
 /* 已经带着出处时书页上又选了一处（ContextOfferBar，2026-11-27）：一行小字和两个小按钮，不悄悄换掉已经带着的。 */
@@ -372,7 +372,7 @@
   background: var(--paper);
   color: var(--muted);
   font-size: var(--ui-text-xs, 11px);
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--ink) 8%, transparent);
+  box-shadow: var(--ui-shadow-sm);
 }
 
 .ask-wide-open:hover {
@@ -387,6 +387,14 @@
   background: color-mix(in srgb, var(--warn) 10%, var(--paper));
   color: color-mix(in srgb, var(--warn) 55%, var(--ink));
   font-size: var(--ui-text-xs, 11px);
+}
+
+/* 用户自己停掉的：半截话底下一行灰字，免得当成答完了。 */
+.ask-stopped {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: var(--ui-text-sm, 12px);
 }
 
 /* 回答里长的独立公式（KaTeX）横着滚，不撑破窗口。只读（以前的对话）不画输入框和操作条，见照搬的 thread.aui.tsx 的 readOnly。 */
@@ -404,10 +412,6 @@
   align-items: center;
   gap: 4px 10px;
   min-width: 0;
-}
-
-.ask-composer-bars:not(:empty) {
-  margin: 0 0 6px;
 }
 
 .ask-composer-bars > .ask-pending {
@@ -439,7 +443,7 @@
 
 /* 宿主让窗口滚到的那一问（focus-message.ts，书页上点「?」进来，2026-11-29）：底色亮一下再退掉。 */
 [data-ask-flash] {
-  border-radius: var(--ui-radius-md, 8px);
+  border-radius: var(--ui-radius-md, 10px);
   animation: ask-flash 1600ms ease-out;
 }
 

@@ -1,4 +1,6 @@
 import { type RefObject } from "react";
+import { type ReaderZoomFrame } from "./use-reader-zoom.js";
+import { type ReaderSpread } from "../shared/state/reader-spread.js";
 import type { PageRowHeights } from "../pdf/usePageRowSync.js";
 import type { ReaderMode, ReaderSessionState } from "./use-reader-session.js";
 import type { ProtectedPdfFile } from "../pdf/useProtectedPdfFile.js";
@@ -29,11 +31,24 @@ export type ReaderReactController = {
     sourceOnly: boolean;
     mode: ReaderMode;
     userZoom: number;
+    /** 没自己调过时的默认大小；调过是 null。 */
+    autoZoom: number | null;
     onZoomChange: (zoom: number) => void;
+    /** 回到默认大小（不再记着自己调过的）。 */
+    resetZoom: () => void;
+    /** 外壳量好以后告诉这里：是不是两页并排、默认多大（comfortZoom）。 */
+    setZoomFrame: (frame: ReaderZoomFrame) => void;
+    /** 双页：用户选的、眼前真的按哪种排（对照、窄了是 off）、开关。 */
+    spread: ReaderSpread;
+    layoutSpread: ReaderSpread;
+    toggleSpread: () => void;
     shell: {
         bindShell: (node: HTMLDivElement | null) => void;
         shellEl: HTMLElement | null;
         shellWidth: number;
+        /** 右边钉着旁注时让出多宽、放不放得下（use-reader-shell）。 */
+        notesRoom: number;
+        notesFit: boolean;
         shellRef: RefObject<HTMLDivElement | null>;
     };
     panes: ReaderPaneModel;
@@ -70,5 +85,6 @@ export declare function shouldEnableLiveTranslation(input: {
     jobStatus: string;
     workflow: string;
 }): boolean;
-export declare function useReaderReactController(): ReaderReactController;
+/** notesPinned：右边钉着旁注（use-side-pins）。 */
+export declare function useReaderReactController(notesPinned?: boolean): ReaderReactController;
 //# sourceMappingURL=use-reader-react-controller.d.ts.map

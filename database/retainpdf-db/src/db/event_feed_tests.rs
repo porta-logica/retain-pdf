@@ -63,7 +63,7 @@ fn event_uid_is_backfilled_for_legacy_schema_and_migrations_are_idempotent() {
     insert(&conn, "legacy", 1, &now_iso());
     // v17 的同步记账:触发器挂在业务表上,不会随同步表一起删掉,逐个撤。
     let sync_triggers: Vec<String> = conn
-        .prepare("SELECT name FROM sqlite_master WHERE type = 'trigger' AND name LIKE 'sync_dirty_%'")
+        .prepare("SELECT name FROM sqlite_master WHERE type = 'trigger' AND (name LIKE 'sync_dirty_%' OR name LIKE 'sync_refs_%')")
         .unwrap()
         .query_map([], |row| row.get(0))
         .unwrap()
@@ -84,7 +84,8 @@ fn event_uid_is_backfilled_for_legacy_schema_and_migrations_are_idempotent() {
          DROP TABLE sync_file_cache;
          DROP TABLE sync_blobs;
          DROP TABLE sync_own_records;
-         DROP TABLE sync_retired_packs;",
+         DROP TABLE sync_retired_packs;
+         DROP TABLE sync_missing_refs;",
     )
     .unwrap();
     conn.execute_batch(
@@ -122,7 +123,21 @@ fn event_uid_is_backfilled_for_legacy_schema_and_migrations_are_idempotent() {
          -- v30 的译文版本表指向书，一起撤掉，重跑的 v30 按 documents 再建。
          -- v37 的标签、条目关联、文件夹成员（成员是条目）也撤掉；回到 v13 时成员表是 collection_documents。
          -- v48（2026-11-29）的笔记子表指向书和译文版本，先撤掉，重跑的 v48 再建。
+         -- v50（2026-12-03）的高亮子表同样指向书和译文版本，先撤掉，重跑的 v50 再建。
+         -- v52（2026-12-24）给消息加了排序键、换了 agent 会话的几列，撤掉，重跑的 v52 再改。
+         -- v53（2026-12-25）的手写笔迹指向书和译文版本，先撤掉，重跑的 v53 再建。
+         DROP TABLE reader_ink_strokes;
+         -- v54（2026-12-25）学习版的点击、见过也指向书，先撤掉，重跑的 v54 再建。
+         DROP TABLE study_word_clicks;
+         DROP TABLE study_word_sightings;
+         ALTER TABLE ask_agent_sessions DROP COLUMN heard;
+         ALTER TABLE ask_agent_sessions ADD COLUMN heard_seq INTEGER NOT NULL DEFAULT 0;
+         ALTER TABLE ask_agent_sessions ADD COLUMN superseded_count INTEGER NOT NULL DEFAULT 0;
+         ALTER TABLE ask_agent_sessions ADD COLUMN compaction_id TEXT;
+         DROP INDEX idx_ask_conversation_messages_order;
+         ALTER TABLE ask_conversation_messages DROP COLUMN order_key;
          DROP TABLE item_notes;
+         DROP TABLE item_annotations;
          DROP TABLE item_relations;
          DROP TABLE item_tags;
          DROP TABLE tags;

@@ -14,6 +14,7 @@ fn main() -> anyhow::Result<()> {
     if let Err(error) = retainpdf_proc::kill_descendants_on_exit() {
         tracing::warn!("could not tie worker processes to this process's lifetime: {error}");
     }
+    raise_open_file_limit();
     let config = AppConfig::from_env()?;
     let runtime = tokio::runtime::Builder::new_multi_thread()
         .enable_all()
@@ -23,7 +24,21 @@ fn main() -> anyhow::Result<()> {
     // 先停 runtime：driver、读 stdout 的任务不再跑，下面被终止的 worker 不会被当成失败写进库。
     runtime.shutdown_timeout(Duration::from_secs(1));
     stop_owned_workers_after_shutdown(&config);
-    served
+    // 数据库坏了时写明怎么从备份恢复（`Db::init` 已经写过的不重复）。
+    served.map_err(|error| retainpdf_data::db::backup::explain_damage(error, &config.data_root))
+}
+
+/// 一条连接占一个文件描述符，数据库、上传、worker 的管道也要用。macOS 从图形界面起的进程软上限默认只有 256，
+/// 开着几个阅读页的进度流再来一批连接就不够了。
+const OPEN_FILES_TARGET: u64 = 10_240;
+
+/// 提高打开文件数的软上限，不超过硬上限。提不上去只记日志，照常起。
+fn raise_open_file_limit() {
+    match retainpdf_proc::raise_open_file_limit(OPEN_FILES_TARGET) {
+        Ok(Some((from, to))) => tracing::info!("raised the open file limit from {from} to {to}"),
+        Ok(None) => {}
+        Err(error) => tracing::warn!("could not raise the open file limit: {error}"),
+    }
 }
 
 /// 默认日志过滤。日志目标是写日志那段代码所在的 crate 名，rust_api 是 main.rs 自己。
@@ -118,9 +133,11 @@ mod tests {
     }
 
     /// rust_api 依赖的每个 `retainpdf-*` 包都要在默认日志过滤里，否则它的 info 日志看不到。
+    /// 只看 `[dev-dependencies]` 之前：只给测试用的包（比如起中转服务的 `retainpdf-relay`）不进 rust_api。
     #[test]
     fn default_log_filter_covers_every_retainpdf_dependency() {
         let manifest = include_str!("../Cargo.toml");
+        let manifest = manifest.split("[dev-dependencies]").next().unwrap_or(manifest);
         let directives: Vec<&str> = DEFAULT_LOG_FILTER.split(',').collect();
         let missing: Vec<String> = manifest
             .lines()

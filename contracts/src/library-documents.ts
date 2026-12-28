@@ -17,6 +17,8 @@ export type LibraryDocumentsSchema =
   | CreateCollectionInput
   | CreateDocumentMetadataSuggestionInput
   | CreateJobInput
+  | CreatePhoneLayoutInput
+  | CreateStudyVersionInput
   | CreateTagInput
   | DeleteDocumentQuery
   | DocumentDeleteResultView
@@ -35,12 +37,17 @@ export type LibraryDocumentsSchema =
   | ListDocumentsQuery
   | PatchCollectionInput
   | PatchDocumentInput
+  | PatchStudySettingsInput
   | PatchTagInput
   | PatchTranslationVersionInput
+  | PhoneLayoutCreatedView
+  | PhoneLayoutListView
   | SearchQuery
   | SearchResultView
   | SetCurrentTranslationVersionInput
   | SetDocumentTagsInput
+  | StudySettingsRecord
+  | StudyVersionCreatedView
   | TagDeleteResultView
   | TagListView
   | TagRecord
@@ -187,6 +194,10 @@ export interface OcrInput {
   model_version?: string;
   paddle_token?: string;
   paddle_api_url?: string;
+  /**
+   * GLM-OCR 的接口地址，只有后端填（订阅的任务指向中转）；客户端给的值建任务时清掉。
+   */
+  glm_api_url?: string;
   paddle_model?: string;
   is_ocr?: boolean;
   disable_formula?: boolean;
@@ -257,6 +268,10 @@ export interface TranslationInput {
   refine_max_tokens?: number;
   api_key?: string;
   credential_ref?: string;
+  /**
+   * 走「RetainPDF 订阅」（2026-12-04）：后端建任务时向中转开单（预扣页额度），把翻译和 OCR 的地址、凭证、模型都换成中转的，这里给的 key、模型、地址、复核模型、执行器连接、OCR 设置都不用。设备没激活 409 subscription_not_activated，页额度不够 402 insufficient_credits。见 docs/api/17-订阅/。
+   */
+  subscription?: boolean;
   model?: string;
   base_url?: string;
   /**
@@ -370,6 +385,44 @@ export interface RenderInput {
    * RENDER_ENGINES：rpr_fit = 自研排版引擎，字号由引擎按测量决定、直接写 PDF（默认）；typst = 原 Typst 路线；rpr = 旧取值，照旧接受、按 rpr_fit 渲染（2026-11-02 起）。引擎不可用或失败时回退 typst
    */
   engine?: "typst" | "rpr" | "rpr_fit";
+  /**
+   * 学习版的设置，只能和 workflow=render 一起用；一般经 POST /documents/:document_id/study-version 建，不直接写它。重试的 overrides 不收它。
+   */
+  study?: StudyInput;
+  /**
+   * 手机版选的页，只在 workflow=render 的任务里出现。只能经 POST /documents/:document_id/phone-layouts 建：POST /jobs、书的翻译入口、重试的 overrides 带了它一律 400。
+   */
+  phone?: PhoneInput;
+}
+/**
+ * models/input/render.rs :: StudyInput。学习版（英语学习，2026-12-25）：把翻好的译文按词典换进一部分英文词，不调模型。
+ */
+export interface StudyInput {
+  /**
+   * STUDY_LEVELS：通用词从哪一档起换，这一档和更难的都换。cet4 四级起 / cet6 六级起 / ielts 雅思起
+   */
+  level?: "cet4" | "cet6" | "ielts";
+  /**
+   * 换通用词（四六级、雅思等考试的词）。
+   */
+  general?: boolean;
+  /**
+   * 换专业词。general、terms 不能都是 false。
+   */
+  terms?: boolean;
+}
+/**
+ * models/input/render.rs :: PhoneInput。手机版选了哪几页（2026-12-26）：两份页码一一对应、从 1 开始、不重复，最多 6 页。只有后端自己写，客户端别带。
+ */
+export interface PhoneInput {
+  /**
+   * 书的第几页。
+   */
+  document_pages: number[];
+  /**
+   * 来源任务里的第几页；只翻了一部分页的书，和书的页码对不上。
+   */
+  job_pages: number[];
 }
 /**
  * models/input/runtime.rs :: RuntimeInput
@@ -388,6 +441,61 @@ export interface RuntimeInput {
    * 内部执行策略：文档级翻译接口在翻译后还要产出渲染候选。公共 translate 工作流通常翻完即止。
    */
   render_after_translation?: boolean;
+}
+/**
+ * phone_layout.rs :: CreatePhoneLayoutInput（deny_unknown_fields）。
+ */
+export interface CreatePhoneLayoutInput {
+  /**
+   * 书的第几页，从 1 开始、不重复，最多 6 页；后端按页码从小到大排。
+   *
+   * @minItems 1
+   * @maxItems 6
+   */
+  pages:
+    | [number]
+    | [number, number]
+    | [number, number, number]
+    | [number, number, number, number]
+    | [number, number, number, number, number]
+    | [number, number, number, number, number, number];
+  /**
+   * 用哪个译文版本；不给 = 用户正在看的。是学习版就用它的来源版本。
+   */
+  version_id?: string;
+  connection?: PhoneLayoutConnection;
+}
+/**
+ * actions/phone_layout.rs :: PhoneLayoutConnection（deny_unknown_fields）。用哪个存好的连接，不给 = 这几页翻译时用的；字段和翻译请求（TranslationInput）的同名；只收凭据编号，不收明文 key。
+ */
+export interface PhoneLayoutConnection {
+  /**
+   * 凭据库里的编号（GET /credentials）。
+   */
+  credential_ref: string;
+  /**
+   * 要能看图的模型；看不了的任务会失败，failure_code 是 phone_layout_model_no_vision。
+   */
+  model: string;
+  base_url: string;
+  /**
+   * 不给 = 翻译任务的默认值。
+   */
+  api_protocol?: string;
+  /**
+   * 不给 = 翻译任务的默认值。
+   */
+  thinking?: string;
+}
+/**
+ * study.rs :: CreateStudyVersionInput（deny_unknown_fields）。字段都可省，空对象 = 六级起、通用词和专业词都换。
+ */
+export interface CreateStudyVersionInput {
+  /**
+   * 从哪个译文版本生成；不给 = 用户正在看的版本（自动模式是最新的那份译文，正在看学习版就是它的来源版本）。
+   */
+  version_id?: string;
+  study?: StudyInput;
 }
 /**
  * views.rs :: CreateTagInput（deny_unknown_fields）。同名的标签已经有了就返回那个，不再建。
@@ -526,6 +634,18 @@ export interface JobListItemView {
   detail_url: string;
   failure?: JobFailureBriefView;
   hold?: JobHoldView;
+  /**
+   * 做学习版的任务（请求里有 render.study，2026-12-26）：翻完自动建的和手动点的都算，完成提示据此跳过；不是的话整个键不出现
+   */
+  study?: boolean;
+  /**
+   * 手机版任务（请求里有 render.phone，2026-12-26）：成品不是译文，完成提示别说翻译好了，也不算这本书最近一次翻译；不是的话整个键不出现
+   */
+  phone_layout?: boolean;
+  /**
+   * 这是哪个任务的 OCR 子任务（{父任务}-ocr，2026-12-26）：失败、完成都由父任务说，完成提示据此跳过；单独的 OCR 任务、父任务不在了的整个键不出现
+   */
+  parent_job_id?: string;
 }
 /**
  * job_types.rs :: JobStageSnapshotView。前端 adaptJobStageSnapshot / buildStageSnapshot 消费全部字段；lane=main|background。
@@ -1085,6 +1205,12 @@ export interface PatchDocumentInput {
   reading_status?: ("unread" | "reading" | "done") | null;
 }
 /**
+ * study_settings.rs :: PatchStudySettingsInput（deny_unknown_fields）。什么都不给回现在的。
+ */
+export interface PatchStudySettingsInput {
+  auto_generate?: boolean;
+}
+/**
  * views.rs :: PatchTagInput（deny_unknown_fields）。
  */
 export interface PatchTagInput {
@@ -1109,6 +1235,81 @@ export interface PatchTranslationVersionInput {
    * true 隐藏，false 恢复。
    */
   hidden?: boolean;
+}
+/**
+ * phone_layout.rs :: PhoneLayoutCreatedView。
+ */
+export interface PhoneLayoutCreatedView {
+  /**
+   * 手机版任务。
+   */
+  job_id: string;
+  /**
+   * 这几页是哪个任务翻的。
+   */
+  source_job_id: string;
+  /**
+   * 书的第几页，从小到大。
+   */
+  pages: number[];
+  status: JobStatusKind;
+}
+/**
+ * phone_layout.rs :: PhoneLayoutListView。
+ */
+export interface PhoneLayoutListView {
+  /**
+   * 新的在前。
+   */
+  items: PhoneLayoutView[];
+}
+/**
+ * phone_layout.rs :: PhoneLayoutView。
+ */
+export interface PhoneLayoutView {
+  job_id: string;
+  /**
+   * 这几页是哪个任务翻的；那个任务后来可能删了。
+   */
+  source_job_id: string;
+  /**
+   * 书的第几页，从小到大。
+   */
+  pages: number[];
+  status: JobStatusKind;
+  created_at: string;
+  finished_at: string | null;
+  model: string;
+  /**
+   * 到了上限（请求、token、时间），交的是最后一个能打开的版本，可能没排完。
+   */
+  limit_reached: boolean;
+  /**
+   * limit_reached 时给用户看的一句话，别的时候是 null。
+   */
+  notice: string | null;
+  /**
+   * 成品里没找到文字的块；空的就是都在。
+   */
+  missing: PhoneLayoutMissingBlock[];
+  /**
+   * 成品 PDF 的完整地址（任务的 files/output/translated.pdf）；没做成、文件不在本机是 null。
+   */
+  pdf_url: string | null;
+  /**
+   * 没做成的原因和建议；没失败是 null。
+   */
+  failure: JobFailureBriefView | null;
+}
+/**
+ * files/phone_layout_report.rs :: PhoneLayoutMissingBlock。成品里没找到文字的一块。
+ */
+export interface PhoneLayoutMissingBlock {
+  /**
+   * 书的第几页。
+   */
+  page: number;
+  block_id: string;
 }
 /**
  * views.rs :: SearchQuery（deny_unknown_fields）。没有 offset。
@@ -1183,6 +1384,36 @@ export interface SetCurrentTranslationVersionInput {
  */
 export interface SetDocumentTagsInput {
   tag_ids: string[];
+}
+/**
+ * study_settings.rs :: StudySettingsRecord。
+ */
+export interface StudySettingsRecord {
+  /**
+   * 翻完自动生成学习版，默认开。
+   */
+  auto_generate: boolean;
+  /**
+   * 最后一次改的时间；没改过 null。
+   */
+  updated_at: string | null;
+}
+/**
+ * study.rs :: StudyVersionCreatedView。
+ */
+export interface StudyVersionCreatedView {
+  /**
+   * 学习版的译文版本编号。
+   */
+  version_id: string;
+  /**
+   * 从哪个译文版本生成的。
+   */
+  base_version_id: string;
+  /**
+   * 这次建的渲染任务，都成功就生成完了（几次分段翻译拼成的书会有几个）。
+   */
+  job_ids: string[];
 }
 /**
  * views.rs :: TagDeleteResultView。
@@ -1360,9 +1591,9 @@ export interface TranslationVersionView {
    */
   label: string;
   /**
-   * translate 整本翻译（书库翻译入口、新上传）/ retranslate 重新翻译（重试翻译阶段）/ backfill 升级时从已有任务回填。
+   * translate 整本翻译（书库翻译入口、新上传）/ retranslate 重新翻译（重试翻译阶段）/ backfill 升级时从已有任务回填 / study 学习版（POST …/study-version）。
    */
-  origin: "translate" | "retranslate" | "backfill";
+  origin: "translate" | "retranslate" | "backfill" | "study";
   /**
    * 只重翻一部分页时，其余页沿用的版本。
    */
@@ -1376,7 +1607,7 @@ export interface TranslationVersionView {
    */
   hidden: boolean;
   /**
-   * running：还有任务在排队或在跑。
+   * running：还有任务在排队或在跑。failed：有任务失败，而且它要翻的页还没有能读的译文；失败过、后来重做好了的是 succeeded（2026-12-26 起）。
    */
   status: "running" | "succeeded" | "failed" | "canceled";
   /**

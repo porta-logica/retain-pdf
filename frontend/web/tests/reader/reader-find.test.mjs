@@ -32,8 +32,8 @@ const REGIONS = [
 
 test("目录：标题块按顺序，译文优先，跨栏重复的去掉，带原文的页", () => {
   assert.deepEqual(readerOutline(REGIONS), [
-    { itemId: "p001-b0000", level: 1, page: 1, text: "第 15 章" },
-    { itemId: "p003-b0000", level: 2, page: 3, text: "15.1 从头算方法" },
+    { itemId: "p001-b0000", level: 1, page: 1, text: "第 15 章", original: "Chapter 15" },
+    { itemId: "p003-b0000", level: 2, page: 3, text: "15.1 从头算方法", original: "15.1 Ab initio" },
     { itemId: "p009-b0000", level: 2, page: 9, text: "15.2 Semiempirical" },
   ]);
   assert.deepEqual(readerOutline([REGIONS[1]]), [], "没有标题块就是空的");
@@ -148,9 +148,14 @@ test("搜索框：回车跳下一处、Shift+回车上一处，写「第 i / n �
   await act(async () => { render(); });
   const doc = dom.window.document;
   const input = await waitFor(() => doc.querySelector(".reader-finder-input"), "搜索框");
-  const key = async (k, shiftKey = false) => {
-    await act(async () => { input.dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: k, shiftKey, bubbles: true, cancelable: true })); });
+  const key = async (k, shiftKey = false, extra = {}) => {
+    await act(async () => { input.dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: k, shiftKey, bubbles: true, cancelable: true, ...extra })); });
   };
+  // 输入法在选字（2026-12-24）：回车上屏、Esc 取消候选都不归搜索框；Safari 上屏那一下 isComposing 是 false，只有 keyCode 229。
+  await key("Enter", false, { isComposing: true });
+  await key("Enter", false, { keyCode: 229 });
+  await key("Escape", false, { isComposing: true });
+  assert.deepEqual([jumps, closed], [[], 0], "输入法的按键被当成跳转或收起");
   assert.match(doc.querySelector(".reader-finder-count").textContent, /3 处，回车跳到第一处/);
   await key("Enter");
   await key("Enter");
@@ -160,6 +165,32 @@ test("搜索框：回车跳下一处、Shift+回车上一处，写「第 i / n �
   assert.equal(doc.querySelectorAll('.reader-finder-entry.is-hit[aria-current="true"]').length, 1);
   await key("Escape");
   assert.equal(closed, 1);
+  root.unmount();
+  dom.window.close();
+});
+
+test("⌘F 顺便说自己记过的里头有几处，点了带着这个词打开笔记；一处没有就不写", async () => {
+  const dom = makeDom("", { html: "<!doctype html><html><body><div id='root'></div></body></html>" });
+  const React = await import("react");
+  const { createRoot } = await import("react-dom/client");
+  const { act } = React;
+  const { ReaderFinder } = await import("../../../packages/reader/src/components/react-pdf/ReaderFinder.tsx");
+  const { ReaderProvider } = await import("../../../packages/reader/src/components/react-pdf/reader-context.tsx");
+  const opened = [];
+  const root = createRoot(dom.window.document.getElementById("root"));
+  const draw = (term) => act(async () => root.render(React.createElement(ReaderProvider, { value: { regions: [region("p001-b0001", 1, "barrier", "势垒")] }, hud: { currentPage: 1 } },
+    React.createElement(ReaderFinder, {
+      tab: "search", onTab: () => {}, onClose: () => {}, onJump: () => {}, query: term, onQuery: () => {}, term,
+      notes: { count: (word) => (word === "势垒" ? 2 : 0), open: (word) => opened.push(word) },
+    }))));
+  const line = () => dom.window.document.querySelector(".reader-finder-notes");
+  await draw("势垒");
+  await waitFor(line, "笔记里有几处");
+  assert.equal(line().textContent, "笔记里有 2 处");
+  await act(async () => { line().click(); });
+  assert.deepEqual(opened, ["势垒"]);
+  await draw("barrier");
+  assert.equal(line(), null);
   root.unmount();
   dom.window.close();
 });
@@ -241,7 +272,7 @@ test("屏够宽时左栏实占一栏（2026-11-28 照原型）：点书、Esc �
   assert.doesNotMatch(css.replace(/\/\*[\s\S]*?\*\//g, ""), /--reader-stage-left|reader-finder-pin|reader-bookmark-tree|reader-finder-switch|--warn/);
   const app = readFileSync(new URL("../../../packages/reader/src/ReaderAppReactPdf.tsx", import.meta.url), "utf8");
   assert.match(app, /const leftDocked = Boolean\(finder\) && finderState\.pinned;/);
-  assert.match(app, /compareFitsStage\(c\.shell\.shellWidth, sideDocked \|\| leftDocked \|\| tocDocked\)/, "左栏开着也算进放不放得下对照");
+  assert.match(app, /compareFitsStage\(c\.shell\.shellWidth, sideDocked \|\| leftDocked \|\| tocDocked \|\| notesRoom > 0\)/, "左栏开着也算进放不放得下对照");
   const finder = readFileSync(new URL("../../../packages/reader/src/app/use-reader-finder.ts", import.meta.url), "utf8");
   assert.match(finder, /const pinned = wide;/, "屏够宽就实占一栏，没有图钉");
 });

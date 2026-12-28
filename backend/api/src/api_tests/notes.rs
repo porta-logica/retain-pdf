@@ -72,6 +72,15 @@ async fn notes_are_pinned_to_the_page_listed_in_order_and_go_to_the_trash() {
     assert_eq!((changed["body"].as_str(), changed["point"].clone(), changed["item_id"].clone()), (Some("改过了"), Value::Null, Value::Null));
     assert_eq!(changed["selected_text"], "选中的一段", "not given, not changed");
 
+    // 标成重点：给了才改；不给的时候建出来不是重点，建的时候也能直接标
+    assert_eq!(changed["important"], false);
+    let (_, marked) = send(&state, "PATCH", &format!("{base}/{lower_id}"), Some(json!({"important": true}))).await;
+    assert_eq!((marked["data"]["important"].clone(), marked["data"]["body"].as_str()), (json!(true), Some("改过了")), "{marked}");
+    let (_, kept) = send(&state, "PATCH", &format!("{base}/{lower_id}"), Some(json!({"body": "又改了"}))).await;
+    assert_eq!(kept["data"]["important"], true);
+    let (_, again) = send(&state, "POST", &format!("/api/v1/documents/{other}/notes"), Some(json!({"pane": "source", "page": 1, "body": "x", "important": true}))).await;
+    assert_eq!(again["data"]["important"], true, "{again}");
+
     // 别的书上看不到、改不了、删不了
     let elsewhere = format!("/api/v1/documents/{other}/notes/{lower_id}");
     assert_eq!(send(&state, "PATCH", &elsewhere, Some(json!({"body": "x"}))).await.0, StatusCode::NOT_FOUND);
@@ -86,6 +95,57 @@ async fn notes_are_pinned_to_the_page_listed_in_order_and_go_to_the_trash() {
     let (_, listed) = send(&state, "GET", &base, None).await;
     assert_eq!(listed["data"]["notes"].as_array().unwrap().len(), 2);
     let _ = upper;
+}
+
+/// 改的时候带版本、旧正文（v56，2026-12-26）。
+#[tokio::test]
+async fn a_note_changed_elsewhere_is_not_overwritten_and_old_bodies_can_be_read() {
+    let state = test_state("reader-notes-versions");
+    let contract = contract(CONTRACT);
+    let document = seed_document(&state, b"a book with note versions");
+    let base = format!("/api/v1/documents/{document}/notes");
+    let (_, note) = send(&state, "POST", &base, Some(json!({"pane": "source", "page": 1, "body": "第一稿"}))).await;
+    let note = note["data"].clone();
+    let one = format!("{base}/{}", note["note_id"].as_str().unwrap());
+
+    let (status, versions) = send(&state, "GET", &format!("{one}/versions"), None).await;
+    assert_eq!((status, versions["data"].clone()), (StatusCode::OK, json!({"versions": []})));
+
+    let (status, second) = send(&state, "PATCH", &one, Some(json!({"body": "第二稿", "expected_revision": note["revision"]}))).await;
+    assert_eq!(status, StatusCode::OK, "{second}");
+    let second = second["data"].clone();
+    assert_ne!(second["revision"], note["revision"]);
+
+    let (status, refused) = send(&state, "PATCH", &one, Some(json!({"body": "另一台写的", "expected_revision": note["revision"]}))).await;
+    assert_eq!(status, StatusCode::CONFLICT, "{refused}");
+    let details = &refused["error"]["details"];
+    assert_exact_object_keys(details, &contract, "NoteChangedDetails", "conflict");
+    assert_eq!(details["reason"], "note_changed");
+    assert_note(&details["note"], &contract, "conflict.note");
+    assert_eq!(details["note"], second);
+
+    let (_, versions) = send(&state, "GET", &format!("{one}/versions"), None).await;
+    assert_exact_object_keys(&versions["data"], &contract, "NoteVersionListView", "versions");
+    let listed = versions["data"]["versions"].as_array().unwrap();
+    assert_eq!(listed.len(), 1);
+    assert_exact_object_keys(&listed[0], &contract, "NoteVersionSummary", "versions[0]");
+    assert_eq!((listed[0]["preview"].as_str(), listed[0]["chars"].as_u64(), &listed[0]["revision"]), (Some("第一稿"), Some(3), &note["revision"]));
+
+    let version = format!("{one}/versions/{}", listed[0]["version_id"].as_str().unwrap());
+    let (status, old) = send(&state, "GET", &version, None).await;
+    assert_eq!(status, StatusCode::OK, "{old}");
+    assert_exact_object_keys(&old["data"], &contract, "NoteVersionRecord", "version");
+    assert_eq!((old["data"]["body"].as_str(), &old["data"]["note_id"]), (Some("第一稿"), &note["note_id"]));
+
+    // 恢复就是写回去：版本回到原来那个
+    let restore = json!({"body": old["data"]["body"], "expected_revision": second["revision"]});
+    let (_, restored) = send(&state, "PATCH", &one, Some(restore)).await;
+    assert_eq!(restored["data"]["revision"], note["revision"]);
+
+    assert_eq!(send(&state, "GET", &format!("{one}/versions/nv-999"), None).await.0, StatusCode::NOT_FOUND);
+    let other = seed_document(&state, b"another book");
+    let elsewhere = format!("/api/v1/documents/{other}/notes/{}/versions", note["note_id"].as_str().unwrap());
+    assert_eq!(send(&state, "GET", &elsewhere, None).await.0, StatusCode::NOT_FOUND);
 }
 
 #[tokio::test]

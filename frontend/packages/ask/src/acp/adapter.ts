@@ -8,20 +8,13 @@
 import type { ContentBlock, SessionUpdate } from "@agentclientprotocol/sdk";
 
 import type { AskConfigOption, AskContext, AskPort, AskSession } from "../contract.js";
-import { normalizeConfigOptions, pendingConfig } from "./config.js";
-import { applySessionUpdate, closeOpenReasoning, emptyTurn, turnMemoryIds, turnSpeed, usageFromMeta, type AskPart, type AskTurn } from "./parts.js";
-import { historyText } from "./messages.js";
+import { applyDesiredConfig, needsReopen, normalizeConfigOptions } from "./config.js";
+import { ASK_CONNECTION_CLOSED } from "./errors.js";
+import { applySessionUpdate, closeOpenReasoning, emptyTurn, turnMemoryIds, turnSpeed, usageFromMeta, type AskTurn } from "./parts.js";
+import { historyText, toAssistantParts } from "./messages.js";
 import type { PermissionStore } from "./permissions.js";
 
 export { PermissionStore, type PendingPermission } from "./permissions.js";
-
-/** 一轮回答 → assistant-ui 的 content parts。 */
-export function toAssistantParts(parts: readonly AskPart[]) {
-  return parts.map((part) => {
-    if (part.type === "tool-call") return { ...part, args: part.args as never };
-    return part;
-  });
-}
 
 export type AcpChatOptions = {
   port: AskPort;
@@ -64,15 +57,6 @@ export function imageBlocks(message: RunOptions["messages"][number] | undefined)
   return blocks;
 }
 
-/** 这一问走到哪一步（等回答时的提示，2026-11-29）：connecting 在连 agent、开会话；asking 问出去了，还没回第一个字。 */
-export type AskPhase = "connecting" | "asking";
-
-/** 这项设置是不是开会话时定的（改了要重开会话）。 */
-function needsReopen(session: AskSession, configId: string): boolean {
-  const rule = session.reopenOnConfigChange;
-  return typeof rule === "function" ? rule(configId) : Boolean(rule);
-}
-
 /** assistant-ui 的 ChatModelAdapter：run 是 async generator，边收边吐当前这一轮的样子。 */
 export function createAcpChatAdapter(options: AcpChatOptions) {
   const now = options.now ?? (() => performance.now());
@@ -96,9 +80,9 @@ export function createAcpChatAdapter(options: AcpChatOptions) {
   const asked = new Map<string, AskContext | null>();
   // 正在开的会话（提前开和发问撞在一起时只开一个）。
   let opening: Promise<AskSession> | null = null;
-  let phase: AskPhase = "asking";
+  let phase: "connecting" | "asking" = "asking";
   const phaseListeners = new Set<() => void>();
-  const setPhase = (next: AskPhase) => {
+  const setPhase = (next: typeof phase) => {
     if (phase === next) return;
     phase = next;
     for (const listener of phaseListeners) listener();
@@ -122,19 +106,7 @@ export function createAcpChatAdapter(options: AcpChatOptions) {
       },
     );
     // 用户选过的模型、思考强度：新会话再设一次（agent 不认的值跳过，设不上也不挡着发问）。
-    let config = next.configOptions || [];
-    // 开会话时就定了的（reopenOnConfigChange）不用再设，别的再设一次。
-    if (next.setConfigOption) {
-      for (const [id, value] of pendingConfig(config, desired)) {
-        if (needsReopen(next, id)) continue;
-        try {
-          config = await next.setConfigOption(id, value);
-        } catch {
-          // 设不上就用 agent 现在的。
-        }
-      }
-    }
-    options.onConfig?.(config);
+    options.onConfig?.(await applyDesiredConfig(next, desired));
     return next;
   };
 
@@ -303,7 +275,7 @@ export function createAcpChatAdapter(options: AcpChatOptions) {
       if (failure) {
         const message = failure instanceof Error ? failure.message : String(failure);
         // 连接断了（agent 退出、桥用 1011 关）：扔掉这个会话，下一问重开（出处会再带一次）。
-        if (/close|closed|1011|disconnect|断/i.test(message)) {
+        if ((failure as { name?: string } | null)?.name === ASK_CONNECTION_CLOSED || /close|closed|1011|disconnect|断/i.test(message)) {
           session?.close();
           session = null;
         }

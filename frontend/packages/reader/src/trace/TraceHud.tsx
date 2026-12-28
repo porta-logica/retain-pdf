@@ -3,20 +3,26 @@
 import { useEffect, useLayoutEffect, useState, type ReactElement } from "react";
 import { createPortal } from "react-dom";
 import { Button } from "@retainpdf/ui";
-import { Play, X } from "lucide-react";
+import { CloseIcon, ITEM_ICON, PlayIcon, SMALL_ICON } from "@retainpdf/icons";
 
 import { useTraceState, type TranslationTrace } from "./use-translation-trace.js";
 
+/** 让开顶栏那一行；书页区窄时「已译 n / m 页」那组折到第二行（chrome.css 的 @container reader-stage 720px），要多让一行。 */
 const HUD_OFFSET = 58;
+const HUD_OFFSET_WRAPPED = 96;
+const WRAP_WIDTH = 720;
 
-/** 跟着书页区的顶边、水平居中（书页区挪了、窗口变了都跟着）；让开顶上实时译文的进度条（约 48px 高）。 */
-function useAnchor(shellEl: HTMLElement | null): { top: number; left: number } | null {
-  const [anchor, setAnchor] = useState<{ top: number; left: number } | null>(null);
+type Anchor = { top: number; left: number; maxWidth: number };
+
+/** 跟着书页区的顶边、水平居中（书页区挪了、窗口变了都跟着），不宽过书页区。 */
+function useAnchor(shellEl: HTMLElement | null): Anchor | null {
+  const [anchor, setAnchor] = useState<Anchor | null>(null);
   useLayoutEffect(() => {
     if (!shellEl) return;
     const measure = () => {
       const rect = shellEl.getBoundingClientRect();
-      setAnchor({ top: rect.top + HUD_OFFSET, left: rect.left + rect.width / 2 });
+      const offset = rect.width <= WRAP_WIDTH ? HUD_OFFSET_WRAPPED : HUD_OFFSET;
+      setAnchor({ top: rect.top + offset, left: rect.left + rect.width / 2, maxWidth: Math.min(720, rect.width - 24) });
     };
     measure();
     const observer = typeof ResizeObserver === "function" ? new ResizeObserver(measure) : null;
@@ -48,7 +54,7 @@ export function TraceHud({ trace, shellEl, total }: { trace: TranslationTrace; s
       role="status"
       aria-label="翻译过程"
       data-finished={state.finished ? "true" : undefined}
-      style={{ top: anchor.top, left: anchor.left }}
+      style={anchor}
     >
       <div className="reader-trace-hud-row">
         <span className="reader-trace-pulse" aria-hidden />
@@ -62,11 +68,11 @@ export function TraceHud({ trace, shellEl, total }: { trace: TranslationTrace; s
         {retries ? <span className="reader-trace-count" data-kind="retry" title="重交了几次">重交 {retries}</span> : null}
         {state.finished && !trace.replaying && trace.store.recorded().length ? (
           <>
-            <Button size="sm" variant="ghost" className="reader-trace-replay" onClick={() => trace.replay(1)} title="照原来的节奏再放一遍"><Play size={12} aria-hidden />回放</Button>
+            <Button size="sm" variant="ghost" className="reader-trace-replay" onClick={() => trace.replay(1)} title="照原来的节奏再放一遍"><PlayIcon {...SMALL_ICON} aria-hidden />回放</Button>
             <Button size="sm" variant="ghost" className="reader-trace-replay" onClick={() => trace.replay(4)} title="4 倍速回放">4×</Button>
           </>
         ) : null}
-        <Button className="reader-trace-icon" aria-label="收起翻译过程" title="收起（底栏「过程」再打开）" onClick={() => trace.setShown(false)}><X size={13} aria-hidden /></Button>
+        <Button className="reader-trace-icon" aria-label="收起翻译过程" title="收起（底栏「过程」再打开）" onClick={() => trace.setShown(false)}><CloseIcon {...ITEM_ICON} aria-hidden /></Button>
       </div>
       {state.thinking ? <div className="reader-trace-thinking" key={state.thinking}>{state.thinking}</div> : null}
     </div>,

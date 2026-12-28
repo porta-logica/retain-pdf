@@ -117,7 +117,7 @@ const lanShareState = {
   },
   save(state) {
     try {
-      fs.writeFileSync(lanShareState.file(), JSON.stringify({ enabled: Boolean(state.enabled), token: state.token || "" }), { mode: 0o600 });
+      fs.writeFileSync(lanShareState.file(), JSON.stringify({ enabled: Boolean(state.enabled), token: state.token || "", id: state.id || "" }), { mode: 0o600 });
     } catch (error) {
       logDesktopError(`[lan-share] failed to save state: ${error?.message || error}`);
     }
@@ -272,6 +272,13 @@ if (gotSingleInstanceLock) {
       },
       log: logDesktop,
       logError: logDesktopError,
+      // Mac 的 quitAndInstall 先关窗口再退出：不先标上，主窗口只会藏起来，程序退不掉、也就装不上。
+      onInstallStart: () => {
+        isQuitting = true;
+      },
+      onInstallFailed: () => {
+        isQuitting = false;
+      },
     });
     appContext = startDesktopApp();
     appUpdater.start();

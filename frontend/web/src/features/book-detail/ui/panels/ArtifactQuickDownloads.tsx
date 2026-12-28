@@ -1,14 +1,14 @@
 import { useCallback, useState } from "react";
 import {
-  Columns2,
-  FileDown,
-  FileType2,
-  Languages,
-  LoaderCircle,
-  PackageOpen,
-  Settings2,
-  SquareM,
-} from "lucide-react";
+  BundleIcon,
+  CompareIcon,
+  LoadingIcon,
+  MarkdownIcon,
+  SettingsIcon,
+  SourceIcon,
+  TranslatedIcon,
+  WordIcon,
+} from "@retainpdf/icons";
 
 import { Button, IconButton } from "@retainpdf/ui";
 import {
@@ -44,17 +44,17 @@ import {
 import { t } from "@/platform/i18n/index.js";
 
 const DOWNLOADS = [
-  { id: "source", label: t("book_detail.artifact_center_sections.original_pdf"), short: t("book_detail.artifactquickdownloads.original"), Icon: FileDown },
-  { id: "markdown", label: "Markdown", short: "MD", Icon: SquareM },
-  { id: "translated", label: t("book_detail.artifactquickdownloads.translate_pdf"), short: t("book_detail.artifactquickdownloads.translation"), Icon: Languages },
-  { id: "comparison", label: t("book_detail.artifact_classification.compare_with_pdf"), short: t("book_detail.artifactquickdownloads.comparison"), Icon: Columns2 },
-  { id: "word", label: t("book_detail.artifact_classification.word_layout_draft"), short: "Word", Icon: FileType2 },
+  { id: "source", label: t("book_detail.artifact_center_sections.original_pdf"), short: t("book_detail.artifactquickdownloads.original"), Icon: SourceIcon },
+  { id: "markdown", label: "Markdown", short: "MD", Icon: MarkdownIcon },
+  { id: "translated", label: t("book_detail.artifactquickdownloads.translate_pdf"), short: t("book_detail.artifactquickdownloads.translation"), Icon: TranslatedIcon },
+  { id: "comparison", label: t("book_detail.artifact_classification.compare_with_pdf"), short: t("book_detail.artifactquickdownloads.comparison"), Icon: CompareIcon },
+  { id: "word", label: t("book_detail.artifact_classification.word_layout_draft"), short: "Word", Icon: WordIcon },
 ] satisfies Array<{
   id: ArtifactQuickDownloadId;
   label: string;
   /** 图标下面的两三个字：光有图标看不出哪个是哪个。 */
   short: string;
-  Icon: typeof FileDown;
+  Icon: typeof SourceIcon;
 }>;
 
 export function ArtifactQuickDownloads({
@@ -97,9 +97,9 @@ export function ArtifactQuickDownloads({
   return (
     <section className="book-detail-quick-downloads" aria-label={t("book_detail.artifactquickdownloads.commonly_used_file_downloads")}>
       <header>
-        <PackageOpen aria-hidden="true" />
+        <BundleIcon aria-hidden="true" />
         <span>{t("book_detail.artifactquickdownloads.file_download")}</span>
-        {loading ? <LoaderCircle className="book-detail-quick-downloads-loader" aria-label={t("book_detail.artifactquickdownloads.reading_artifact")} /> : null}
+        {loading ? <LoadingIcon className="book-detail-quick-downloads-loader" aria-label={t("book_detail.artifactquickdownloads.reading_artifact")} /> : null}
         <IconButton
           id="book-detail-download-settings-btn"
           size="sm"
@@ -107,7 +107,7 @@ export function ArtifactQuickDownloads({
           className="book-detail-quick-downloads-settings"
           onClick={() => setSettingsOpen(true)}
         >
-          <Settings2 aria-hidden="true" />
+          <SettingsIcon aria-hidden="true" />
         </IconButton>
       </header>
       <TooltipProvider delayDuration={220}>
@@ -131,7 +131,7 @@ export function ArtifactQuickDownloads({
                       onClick={() => item && download(id, item)}
                     >
                       {downloading
-                        ? <LoaderCircle className="is-spinning" aria-hidden="true" />
+                        ? <LoadingIcon className="is-spinning" aria-hidden="true" />
                         : <Icon aria-hidden="true" />}
                       <span className="book-detail-quick-download-label" aria-hidden="true">{short}</span>
                     </button>

@@ -1,8 +1,11 @@
 mod cleanup;
 pub(crate) mod endpoints;
+mod http_server;
 mod idempotency;
 mod jobs;
 pub(crate) mod reader_layout_backfill;
+pub(crate) mod study_auto;
+mod panic_response;
 mod request_log;
 mod response_compression;
 mod response_headers;
@@ -20,6 +23,8 @@ pub use jobs::build_jobs_facade_from_state;
 pub(crate) use jobs::build_jobs_facade_with_launcher;
 pub use router::{build_app, build_simple_app};
 pub(crate) use router::registered_endpoints;
+#[cfg(test)]
+pub(crate) use router::build_app_with;
 pub(crate) use route_usage::render_prometheus as render_route_metrics;
 
 #[cfg(test)]
@@ -30,7 +35,7 @@ pub use jobs::stop_owned_workers_after_shutdown;
 pub use server::{run_servers, run_servers_with_shutdown, spawn_servers, RunningServers};
 pub use state::{build_state, AppState};
 #[cfg(test)]
-pub(crate) use state::{AgentLimits, DEFAULT_AGENT_DAILY_PAGES, DEFAULT_AGENT_JOB_MAX_PAGES};
+pub(crate) use state::{build_ask_sessions, AgentLimits, DEFAULT_AGENT_DAILY_PAGES, DEFAULT_AGENT_JOB_MAX_PAGES};
 
 pub fn build_model_requests_api_from_state(
     state: &AppState,

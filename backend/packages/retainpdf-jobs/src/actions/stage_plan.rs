@@ -53,6 +53,14 @@ impl JobResumePlan {
     }
 }
 
+/// 手机版（`render.phone`）不能重试、续跑、原地重排：按普通渲染重跑会得到一份整书译文，按手机版重跑会不声不响再花一次钱。
+const PHONE_LAYOUT_BLOCKED_REASON: &str =
+    "a phone layout cannot be resumed, retried or rendered again in place; make a new one from the book (this calls the model and costs money again)";
+
+pub(crate) fn phone_layout_blocked() -> AppError {
+    ActionBlockReason::PhoneLayoutUnsupported.conflict(PHONE_LAYOUT_BLOCKED_REASON)
+}
+
 fn blocked_error(code: Option<ActionBlockReason>, message: &str) -> AppError {
     code.unwrap_or(ActionBlockReason::ArtifactsMissing).conflict(message)
 }
@@ -94,6 +102,14 @@ fn stage_plan_with(
         plan.disabled_reason =
             "job is queued or running; cancel it before retrying a stage".to_string();
         plan.disabled_code = Some(ActionBlockReason::JobActive);
+        return plan;
+    }
+
+    if job.is_phone_layout() {
+        plan.can_retry = false;
+        plan.disabled_reason = PHONE_LAYOUT_BLOCKED_REASON.to_string();
+        plan.disabled_code = Some(ActionBlockReason::PhoneLayoutUnsupported);
+        plan.will_reuse.clear();
         return plan;
     }
 
@@ -141,6 +157,17 @@ pub(crate) fn resume_plan(job: &JobSnapshot, data_root: &Path) -> JobResumePlan 
             reason_code: Some(ActionBlockReason::JobActive),
         };
     }
+    if job.is_phone_layout() {
+        return JobResumePlan {
+            can_resume: false,
+            from_stage: None,
+            resume_workflow: None,
+            reuses_artifacts: Vec::new(),
+            reruns_stages: Vec::new(),
+            reason: Some(PHONE_LAYOUT_BLOCKED_REASON.to_string()),
+            reason_code: Some(ActionBlockReason::PhoneLayoutUnsupported),
+        };
+    }
     let availability = StageArtifactAvailability::from_job(job, data_root);
     if availability.translations_available {
         return JobResumePlan {
@@ -172,7 +199,11 @@ pub(crate) fn resume_plan(job: &JobSnapshot, data_root: &Path) -> JobResumePlan 
             reason_code: Some(ActionBlockReason::ModelExecutorUnsupported),
         };
     }
-    if availability.ocr_available && availability.translation_retry_requires_confirmation {
+    // 有请求发出去了没收到结果，重发可能重复计费：用自己 key 的要先确认。走订阅的重发不多扣用户的页额度（几次合起来不超过一次
+    // 跑完的价），多出来的成本我们担，直接续（2026-12-25 用户定）；请求日志坏了的照旧挡住。
+    let needs_confirmation = availability.translation_retry_requires_confirmation
+        && (!job.uses_subscription() || availability.translation_request_journal_corrupt);
+    if availability.ocr_available && needs_confirmation {
         return JobResumePlan {
             can_resume: false,
             from_stage: Some("translate".to_string()),

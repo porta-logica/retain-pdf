@@ -22,6 +22,8 @@ use retainpdf_data::credentials::{
 
 const VAULT_LOCK_NAME: &str = ".credentials.lock";
 const MANAGED_BY_LEGACY_JOB_IMPORT: &str = "legacy_job_import";
+/// 订阅开单拿到的单凭证（2026-12-04）：结算后由订阅模块删掉，见 `subscription/orders.rs`。写法和读凭据库的一方共用一份。
+pub(crate) use retainpdf_data::credentials::MANAGED_BY_SUBSCRIPTION_ORDER;
 static VAULT_ACCESS_LOCK: Lazy<RwLock<()>> = Lazy::new(|| RwLock::new(()));
 
 struct VaultFileLock {
@@ -373,7 +375,7 @@ pub fn delete_unreferenced_managed_credential(
     }
     let referenced_by_job = db
         .count_jobs_referencing_credential(credential_ref)
-        .map_err(|_| AppError::internal("credential reference usage cannot be determined"))?
+        .map_err(|error| AppError::storage("credential reference usage cannot be determined", error))?
         > 0;
     if referenced_by_job {
         return Ok(false);
@@ -383,6 +385,67 @@ pub fn delete_unreferenced_managed_credential(
     vault.revision = vault.revision.saturating_add(1);
     save_vault(data_root, &vault)?;
     Ok(true)
+}
+
+/// 建一条归 `owner` 管的凭据（订阅开单拿到的单凭证，`owner` 是 `subscription_order`，2026-12-04）。每次都新建，
+/// 不和别的凭据合并；用完由 [`delete_owned_credentials`] 删掉。返回凭据编号。
+pub(crate) fn create_owned_credential(
+    data_root: &Path,
+    kind: &str,
+    provider: &str,
+    label: &str,
+    secret: &str,
+    owner: &str,
+) -> Result<String, AppError> {
+    let kind = validate_kind(kind)?;
+    let provider = normalize_short_text("provider", provider, 128)?.to_ascii_lowercase();
+    let label = normalize_short_text("label", label, 256)?;
+    let secret = validate_secret(secret)?;
+    let _guard = VAULT_ACCESS_LOCK
+        .write()
+        .map_err(|_| AppError::internal("credential vault lock is poisoned"))?;
+    let _file_guard = acquire_vault_file_lock(data_root, true)?;
+    let mut vault = load_vault(data_root)?;
+    let credential_ref = next_credential_ref(&vault);
+    let timestamp = now_iso();
+    vault.credentials.insert(
+        credential_ref.clone(),
+        StoredCredential {
+            kind,
+            provider,
+            label,
+            secret,
+            revision: 1,
+            managed_by: Some(owner.to_string()),
+            created_at: timestamp.clone(),
+            updated_at: timestamp,
+        },
+    );
+    vault.revision = vault.revision.saturating_add(1);
+    save_vault(data_root, &vault)?;
+    Ok(credential_ref)
+}
+
+/// 删掉归 `owner` 管的这几条凭据（不管有没有任务还引用它：凭证已经作废，留着只会把凭据库撑满）。
+/// 不是它管的、已经没了的跳过。返回删了几条。
+pub(crate) fn delete_owned_credentials(data_root: &Path, refs: &[String], owner: &str) -> Result<usize, AppError> {
+    let _guard = VAULT_ACCESS_LOCK
+        .write()
+        .map_err(|_| AppError::internal("credential vault lock is poisoned"))?;
+    let _file_guard = acquire_vault_file_lock(data_root, true)?;
+    let mut vault = load_vault(data_root)?;
+    let mut removed = 0;
+    for credential_ref in refs {
+        if vault.credentials.get(credential_ref).is_some_and(|item| item.managed_by.as_deref() == Some(owner)) {
+            vault.credentials.remove(credential_ref);
+            removed += 1;
+        }
+    }
+    if removed > 0 {
+        vault.revision = vault.revision.saturating_add(1);
+        save_vault(data_root, &vault)?;
+    }
+    Ok(removed)
 }
 
 pub fn delete_credential(
@@ -407,7 +470,7 @@ pub fn delete_credential(
     } else {
         let referenced_by_job = db
             .count_jobs_referencing_credential(credential_ref)
-            .map_err(|_| AppError::internal("credential reference usage cannot be determined"))?
+            .map_err(|error| AppError::storage("credential reference usage cannot be determined", error))?
             > 0;
         referenced_by_job
     };
@@ -501,7 +564,10 @@ fn load_vault(data_root: &Path) -> Result<CredentialVault, AppError> {
             !is_valid_credential_ref(credential_ref)
                 || !is_valid_stored_secret(&item.secret)
                 || !is_valid_name(&item.kind)
-                || item.managed_by.as_deref().is_some_and(|value| value != MANAGED_BY_LEGACY_JOB_IMPORT)
+                || item
+                    .managed_by
+                    .as_deref()
+                    .is_some_and(|value| value != MANAGED_BY_LEGACY_JOB_IMPORT && value != MANAGED_BY_SUBSCRIPTION_ORDER)
         })
     {
         return Err(AppError::internal("credential vault is invalid"));
@@ -559,7 +625,8 @@ fn save_vault(data_root: &Path, vault: &CredentialVault) -> Result<(), AppError>
     result
 }
 
-fn prepare_vault_directory(data_root: &Path) -> Result<PathBuf, AppError> {
+/// 建好 `<数据目录>/secrets/`（700，不许是符号链接）；订阅的令牌和设备密钥也放在这里。
+pub(crate) fn prepare_vault_directory(data_root: &Path) -> Result<PathBuf, AppError> {
     let directory = vault_path(data_root)
         .parent()
         .ok_or_else(|| AppError::internal("credential vault path is invalid"))?

@@ -4,7 +4,7 @@
 // 最便宜的那个标「最省」。上下方向键换选项（选中跟着走），和系统单选一样只有选中那行能 Tab 到。
 // 模型来自设置里存了 key 的服务商（默认模型和「其他模型」各一行）。
 import { useRef, type KeyboardEvent } from "react";
-import { Check } from "lucide-react";
+import { DoneIcon } from "@retainpdf/icons";
 import { Button } from "@retainpdf/ui";
 import { BrandLogo } from "@/ui/icons/BrandLogo.jsx";
 import { modelLogoFor, vendorLogoForBaseUrl } from "@/platform/config/brand-logos.js";
@@ -45,6 +45,7 @@ export function RetranslateModelList({
   priceOf,
   currentModel = "",
   settingsModel = "",
+  settingsLabel = "",
 }: {
   options: readonly RetranslateModelOption[];
   value: string;
@@ -55,6 +56,8 @@ export function RetranslateModelList({
   currentModel?: string;
   /** 设置里的默认模型：什么都不选时用它，第一行写出来。 */
   settingsModel?: string;
+  /** 第一行整句换掉：设置里选的是「RetainPDF 订阅」，没有哪个模型可写。 */
+  settingsLabel?: string;
 }) {
   const listRef = useRef<HTMLDivElement | null>(null);
   if (options.length <= 1) return null;
@@ -95,7 +98,7 @@ export function RetranslateModelList({
         data-selected={selected ? "true" : undefined}
         onClick={() => onChange(option.value)}
       >
-        <span className="book-detail-model-radio" aria-hidden="true">{selected ? <Check /> : null}</span>
+        <span className="book-detail-model-radio" aria-hidden="true">{selected ? <DoneIcon /> : null}</span>
         <span className="book-detail-model-name">{label}</span>
         {option.value && currentModel && option.connection?.model === currentModel
           ? <span className="book-detail-model-tag is-current">{t("book_detail.retranslatemodellist.originally_we_used")}</span>
@@ -115,7 +118,7 @@ export function RetranslateModelList({
       data-retranslate-model-list="true"
       onKeyDown={move}
     >
-      {row(options.find((option) => option.value === KEEP_MODEL) || { value: KEEP_MODEL, label: "", connection: null }, settingsModel ? t("book_detail.retranslatemodellist.use_the_default_setting_in", { v0: settingsModel }) : t("book_detail.retranslate_model_list.default_model"))}
+      {row(options.find((option) => option.value === KEEP_MODEL) || { value: KEEP_MODEL, label: "", connection: null }, settingsLabel || (settingsModel ? t("book_detail.retranslatemodellist.use_the_default_setting_in", { v0: settingsModel }) : t("book_detail.retranslate_model_list.default_model"))}
       {groups.map((group) => (
         <div key={group.key} className="book-detail-model-group" role="presentation" data-model-group={group.label}>
           <div className="book-detail-model-group-head" aria-hidden="true">

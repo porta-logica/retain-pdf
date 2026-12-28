@@ -1,0 +1,401 @@
+/* 笔记面板（src/annotations/，2026-12-24）：右边停靠栏里一条流。只有黑白灰，唯一的颜色是高亮那根细黄线；
+ * 动作按钮鼠标移上去、键盘走到时才出。便签和图标按钮的底子在 ask-notes.css。 */
+.reader-annotation-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 7%, transparent);
+  background: var(--paper);
+}
+
+.reader-annotation-tools {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 44px;
+  padding: 0 8px 0 12px;
+}
+
+/* 看哪一种：一行，放不下横着滚。 */
+.reader-annotation-filters {
+  display: flex;
+  height: 30px;
+  padding: 0 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.reader-annotation-filter {
+  flex: none;
+  height: 22px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--ui-radius-pill, 999px);
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--ui-text-xs, 11px);
+  font-weight: 500;
+}
+
+.reader-annotation-filter:hover {
+  color: var(--ink);
+}
+
+.reader-annotation-filter[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+  color: var(--ink);
+}
+
+/* 列表自己滚，「记一笔」停在底下。 */
+.reader-annotations .reader-notes-panel-body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+}
+
+.reader-annotations-scroll {
+  --notes-head: 45px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 0 16px;
+}
+
+.reader-annotations-scroll[data-filters] {
+  --notes-head: 75px;
+}
+
+.reader-annotation-toolbar .ui-input {
+  flex: 1;
+  min-width: 0;
+  margin-right: 4px;
+}
+
+.reader-annotations .reader-note-icon[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+  color: var(--ink);
+}
+
+.reader-annotations .reader-note-icon:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.reader-annotation-list,
+.reader-annotation-list > li > ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 滚到某一页、某一条时，停在顶上那一行下面。 */
+.reader-annotation-list > li {
+  scroll-margin-top: var(--notes-head);
+}
+
+.reader-annotation-chapter {
+  margin: 0;
+  padding: 16px 16px 0;
+  color: var(--ink);
+  font-size: var(--ui-text-sm, 12px);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.reader-annotation-page {
+  position: sticky;
+  top: var(--notes-head);
+  z-index: 1;
+  display: block;
+  width: 100%;
+  padding: 10px 16px 4px 32px;
+  border: 0;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: var(--ui-text-xs, 11px);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  cursor: var(--cursor-pointer, pointer);
+}
+
+.reader-annotation-page:hover {
+  color: var(--ink);
+}
+
+/* 不在眼前的条目不排版（几百条时打开、滚动不卡）。 */
+.reader-annotation {
+  position: relative;
+  padding: 6px 16px 6px 32px;
+  font-size: var(--ui-text-sm, 12px);
+  line-height: 1.6;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 84px;
+}
+
+.reader-annotation[data-active="true"] {
+  background: var(--reader-row-hover);
+}
+
+/* 页边写的那个号码，说的是同一条。 */
+.reader-annotation-number {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 24px;
+  color: var(--muted);
+  font-size: var(--ui-text-xs, 11px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.75;
+  text-align: end;
+}
+
+/* 问过的那句、题干：点了就地展开。 */
+.reader-annotation-asked {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: var(--cursor-pointer, pointer);
+}
+
+.reader-annotation:not([data-open]) .reader-annotation-asked {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.reader-annotation-asked:hover {
+  background: transparent;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ink) 30%, transparent);
+  text-underline-offset: 3px;
+}
+
+.reader-annotation-answer {
+  padding-bottom: 6px;
+}
+
+.reader-annotation-fold {
+  height: 20px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--ui-text-xs, 11px);
+  font-weight: 400;
+}
+
+.reader-annotation-fold:hover {
+  background: transparent;
+  color: var(--ink);
+}
+
+.reader-annotation-copies {
+  padding: 6px 8px;
+}
+
+.reader-annotation-quote {
+  display: block;
+  width: 100%;
+  padding: 0 0 0 10px;
+  border: 0;
+  border-left: 2px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  border-radius: 0;
+  background: transparent;
+  color: color-mix(in srgb, var(--ink) 72%, var(--paper));
+  font: inherit;
+  text-align: left;
+  white-space: normal;
+  cursor: var(--cursor-pointer, pointer);
+}
+
+.reader-annotation[data-kind="highlight"] .reader-annotation-quote {
+  border-left-color: rgb(255, 212, 0);
+}
+
+.reader-annotation-quote:hover {
+  color: var(--ink);
+}
+
+.reader-annotation-quote > span {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.reader-annotation-body {
+  color: var(--ink);
+  cursor: text;
+}
+
+.reader-annotation-quote + .reader-annotation-body,
+.reader-annotation-quote + .reader-annotation-editor {
+  margin-top: 6px;
+}
+
+/* 面板自己滚，单条不再套一层滚动。 */
+.reader-annotation-body .reader-note-body {
+  max-height: none;
+  overflow: visible;
+}
+
+/* 页码后面、条目底下的「译文」。 */
+.reader-annotation-pane {
+  color: var(--muted);
+  font-size: var(--ui-text-xs, 11px);
+}
+
+.reader-annotation-important {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 8px;
+  color: var(--ink);
+  font-size: var(--ui-text-xs, 11px);
+}
+
+.reader-annotation-pane + .reader-annotation-date {
+  margin-left: 8px;
+}
+
+.reader-annotation-date {
+  color: color-mix(in srgb, var(--ink) 46%, transparent);
+  font-size: var(--ui-text-xs, 11px);
+  font-variant-numeric: tabular-nums;
+}
+
+.reader-annotation-page .reader-annotation-pane {
+  margin-left: 6px;
+}
+
+.reader-annotation-foot {
+  display: flex;
+  align-items: center;
+}
+
+/* 动作浮在这一条右下角，出来、收起都不占地方，字不跳（2026-12-25 以前底下常年空一行）。 */
+.reader-annotation-actions {
+  position: absolute;
+  right: 12px;
+  bottom: 4px;
+  display: flex;
+  border-radius: var(--ui-radius-sm, 6px);
+  background: var(--paper);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 9%, transparent);
+  opacity: 0;
+  transition: opacity var(--ui-motion-fast, 120ms) ease;
+}
+
+.reader-annotation:hover .reader-annotation-actions,
+.reader-annotation:focus-within .reader-annotation-actions {
+  opacity: 1;
+}
+
+/* 触屏没有悬停：排在条目底下，不盖字。 */
+@media (hover: none) {
+  .reader-annotation-actions {
+    position: static;
+    margin: 0 -6px 0 auto;
+    background: transparent;
+    box-shadow: none;
+    opacity: 1;
+  }
+}
+
+.reader-annotation-editor,
+.reader-annotation-composer {
+  display: grid;
+  gap: 6px;
+}
+
+.reader-annotation-editor {
+  padding-bottom: 6px;
+}
+
+/* 写字的地方：浅底、没有描边，光标在里面才出一根细边。字和看的时候一样大、在原处。 */
+:is(.reader-annotation-editor, .reader-annotation-composer) .note-editor {
+  max-height: 60vh;
+  padding: 4px 8px;
+  overflow-y: auto;
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius-sm, 6px);
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  font-size: var(--ui-text-sm, 12px);
+  line-height: 1.6;
+}
+
+:is(.reader-annotation-editor, .reader-annotation-composer) .note-editor:focus-within {
+  border-color: color-mix(in srgb, var(--ink) 28%, transparent);
+}
+
+/* 展开写的时候留三行的地方。 */
+.reader-annotation-composer[data-open] .note-editor { min-height: 68px; }
+
+/* 输入的地方和左栏的搜索框一个样子：浅底、没有描边，光标在里面才出一根细边。 */
+:is(.reader-annotations, .reader-quiz-card) .ui-input,
+:is(.reader-annotations, .reader-quiz-card) .ui-textarea {
+  padding-inline: 8px;
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius-sm, 6px);
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  box-shadow: none;
+}
+
+:is(.reader-annotations, .reader-quiz-card) .ui-input:focus,
+:is(.reader-annotations, .reader-quiz-card) .ui-textarea:focus {
+  border-color: color-mix(in srgb, var(--ink) 28%, transparent);
+  outline: none;
+}
+
+/* 触屏上留着组件库的 16px（小于它 iOS 会自动放大页面）。 */
+@media (hover: hover) {
+  .reader-annotation-toolbar .ui-input[type] { font-size: var(--ui-text-sm, 12px); }
+}
+
+.reader-annotation-composer {
+  flex: none;
+  padding: 8px 12px 12px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+.reader-annotation-composer-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: var(--ui-text-xs, 11px);
+}
+
+.reader-annotation-failure {
+  margin: 0;
+  color: var(--danger);
+  font-size: var(--ui-text-xs, 11px);
+  overflow-wrap: anywhere;
+}
+
+.reader-annotations-scroll > .reader-annotation-failure {
+  padding: 8px 16px;
+}
+
+.reader-annotations-empty {
+  margin: 8px 16px;
+  color: var(--muted);
+  font-size: var(--ui-text-sm, 12px);
+  line-height: 1.6;
+}

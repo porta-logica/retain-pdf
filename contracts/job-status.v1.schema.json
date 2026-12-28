@@ -498,6 +498,60 @@
         }
       }
     },
+    "StudyInput": {
+      "type": "object",
+      "description": "models/input/render.rs :: StudyInput。学习版（英语学习，2026-12-25）：把翻好的译文按词典换进一部分英文词，不调模型。",
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": [
+            "cet4",
+            "cet6",
+            "ielts"
+          ],
+          "default": "cet6",
+          "description": "STUDY_LEVELS：通用词从哪一档起换，这一档和更难的都换。cet4 四级起 / cet6 六级起 / ielts 雅思起"
+        },
+        "general": {
+          "type": "boolean",
+          "default": true,
+          "description": "换通用词（四六级、雅思等考试的词）。"
+        },
+        "terms": {
+          "type": "boolean",
+          "default": true,
+          "description": "换专业词。general、terms 不能都是 false。"
+        }
+      }
+    },
+    "PhoneInput": {
+      "type": "object",
+      "description": "models/input/render.rs :: PhoneInput。手机版选了哪几页（2026-12-26）：两份页码一一对应、从 1 开始、不重复，最多 6 页。只有后端自己写，客户端别带。",
+      "required": [
+        "document_pages",
+        "job_pages"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "document_pages": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "description": "书的第几页。"
+        },
+        "job_pages": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "description": "来源任务里的第几页；只翻了一部分页的书，和书的页码对不上。"
+        }
+      }
+    },
     "RenderInput": {
       "type": "object",
       "required": [
@@ -559,6 +613,22 @@
         },
         "engine": {
           "type": "string"
+        },
+        "study": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/StudyInput"
+            }
+          ],
+          "description": "学习版的设置，只能和 workflow=render 一起用；一般经 POST /documents/:document_id/study-version 建，不直接写它。重试的 overrides 不收它。"
+        },
+        "phone": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/PhoneInput"
+            }
+          ],
+          "description": "手机版选的页，只在 workflow=render 的任务里出现。只能经 POST /documents/:document_id/phone-layouts 建：POST /jobs、书的翻译入口、重试的 overrides 带了它一律 400。"
         }
       }
     },
@@ -1418,6 +1488,14 @@
             "integer",
             "null"
           ]
+        },
+        "repeated_text_pages": {
+          "type": "array",
+          "description": "识别打转、同一句话连着写了很多遍、被收成一遍的页（从 1 数，2026-12-27）：这几页识别得不好；没有就不出现这个键",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
         }
       }
     },
@@ -2441,6 +2519,18 @@
         "hold": {
           "$ref": "#/definitions/JobHoldView",
           "description": "AI 交的、超了按页额度挂着等用户同意（2026-12-02）；没挂着整个键不出现"
+        },
+        "study": {
+          "type": "boolean",
+          "description": "做学习版的任务（请求里有 render.study，2026-12-26）：翻完自动建的和手动点的都算，完成提示据此跳过；不是的话整个键不出现"
+        },
+        "phone_layout": {
+          "type": "boolean",
+          "description": "手机版任务（请求里有 render.phone，2026-12-26）：成品不是译文，完成提示别说翻译好了，也不算这本书最近一次翻译；不是的话整个键不出现"
+        },
+        "parent_job_id": {
+          "type": "string",
+          "description": "这是哪个任务的 OCR 子任务（{父任务}-ocr，2026-12-26）：失败、完成都由父任务说，完成提示据此跳过；单独的 OCR 任务、父任务不在了的整个键不出现"
         }
       }
     },

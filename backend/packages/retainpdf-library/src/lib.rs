@@ -8,6 +8,7 @@ mod api;
 mod ai_control;
 mod ask_compactions;
 mod ask_conversations;
+mod ask_live;
 mod ask_memories;
 mod ask_threads;
 mod ask_views;
@@ -21,10 +22,16 @@ mod library_refresh;
 mod media;
 mod merge;
 mod metadata_suggestions;
+mod highlights;
+mod ink;
 mod notes;
 mod ocr;
+mod phone_layout;
 mod reading;
 mod search;
+mod study;
+mod study_settings;
+mod study_words;
 mod tags;
 mod translate;
 mod translate_plan;
@@ -32,6 +39,15 @@ mod versions;
 mod views;
 
 // 门面：领域外只能用这里导出的东西，子模块都是私有的（见 BOUNDARIES.md「Domain Facades」）。
+pub use study_settings::{get_study_settings_view, patch_study_settings_view, PatchStudySettingsInput};
+pub use study_words::{
+    list_study_word_clicks_view, list_study_words_view, record_study_words_view, ListStudyWordClicksQuery, ListStudyWordsQuery,
+    RecordStudyWordsInput, StudyWordClickListView, StudyWordListView, MAX_STUDY_CLICKS, MAX_STUDY_SEEN,
+};
+/// 学习版的词的记录就是接口收、返回的形状。
+pub use retainpdf_data::db::{StudySettingsRecord, StudyWordClick, StudyWordSighting, StudyWordsRecorded};
+pub use phone_layout::{create_phone_layout, list_phone_layouts, CreatePhoneLayoutInput, PhoneLayoutCreatedView, PhoneLayoutListView, PhoneLayoutView};
+pub use study::{create_study_version, follow_with_study_version, CreateStudyVersionInput, StudyFollowUp, StudyVersionCreatedView};
 pub use api::{
     add_collection_documents_view, apply_document_metadata_suggestion_view, create_collection_view,
     create_document_metadata_suggestion_view, delete_collection_view, delete_document_view,
@@ -45,10 +61,11 @@ pub use api::{
     TranslationVersionView, TranslationVersionsQuery, TranslationVersionsView,
 };
 pub use ai_control::{
-    audit as audit_ai_control, control_invoke_view, control_list_view, control_read_view, control_revise_rejected,
+    audit as audit_ai_control, control_bind_book, control_cancel_result, control_job_view, control_resume_result, control_translate,
+    ControlJobCall, ControlTranslateRequest, control_invoke_view, control_uses_book, control_list_view, control_read_view, control_revise_rejected,
     control_revise_result, control_tools_view, control_write_view, ControlCaller, ControlImageView, ControlInvoke,
     ControlInvokeInput, ControlPathInput, ControlResultView, ControlReviseRequest, ControlToolView, ControlToolsView,
-    ControlTurnInput, ControlWriteInput,
+    ControlToolsQuery, ControlTurnInput, ControlWriteInput,
 };
 pub use ask_compactions::{create_ask_compaction_view, list_ask_compactions_view, AskSummarizer};
 pub use ask_conversations::{
@@ -56,6 +73,10 @@ pub use ask_conversations::{
     delete_ask_conversation_view, document_ask_messages_view, ensure_book_main_ask_conversation_view, ensure_main_ask_conversation_view,
     get_ask_conversation_view,
     list_ask_conversations_view, list_ask_messages_view, patch_ask_conversation_view, supersede_ask_messages_view,
+};
+pub use ask_live::{
+    checked_ask_prompt, AnswerAskRequestInput, AskLiveStore, AskPromptInput, AskSessionConnectionInput, OpenAskSessionInput, ResumeAskSessionInput,
+    SetAskConfigInput,
 };
 pub use ask_memories::{
     create_ask_memory_view, delete_ask_memory_view, get_ask_memory_view, get_ask_settings_view, list_ask_memories_view,
@@ -81,12 +102,24 @@ pub use book_export::export_book_folder;
 pub use book_export::FolderRefreshReport;
 pub use library_refresh::{spawn_library_refresh, LibraryRefreshDeps, LibraryRefreshReport, LibraryRefresher};
 pub use media::{open_document_file, DocumentFile};
+pub use highlights::{
+    create_highlight_view, delete_highlight_view, list_highlights_view, patch_highlight_view, CreateHighlightInput,
+    HighlightDeleteResultView, HighlightListView, HighlightRectInput, PatchHighlightInput, MAX_HIGHLIGHTS_PER_DOCUMENT,
+};
+/// 高亮的记录就是接口返回的形状。
+pub use retainpdf_data::db::{HighlightRect, HighlightRecord};
+pub use ink::{
+    change_ink_view, list_ink_view, InkChangesInput, InkPageView, ListInkQuery, MAX_INK_PAGE_POINTS, MAX_INK_PAGE_STROKES,
+    MAX_INK_STROKES_PER_DOCUMENT, MAX_INK_STROKE_POINTS, MAX_INK_UPSERTS, MAX_INK_UPSERT_POINTS,
+};
+/// 一笔的记录就是接口收、返回的形状。
+pub use retainpdf_data::db::{InkChanged, InkStroke};
 pub use notes::{
-    create_note_view, delete_note_view, list_notes_view, patch_note_view, CreateNoteInput, NoteDeleteResultView, NoteListView,
-    NotePointInput, PatchNoteInput,
+    create_note_view, delete_note_view, get_note_version_view, list_note_versions_view, list_notes_view, patch_note_view,
+    CreateNoteInput, NoteDeleteResultView, NoteListView, NotePointInput, NoteVersionListView, PatchNoteInput,
 };
 /// 笔记的记录就是接口返回的形状。
-pub use retainpdf_data::db::{NotePoint, NoteRecord};
+pub use retainpdf_data::db::{NotePoint, NoteRecord, NoteVersionRecord, NoteVersionSummary};
 pub use tags::{create_tag_view, delete_tag_view, list_tags_view, patch_tag_view, set_document_tags_view};
 pub use views::{
     AskAnchorInput, AskMessageInput, AskPointInput, AskThreadDeleteResultView, AskThreadListView, AskThreadView,

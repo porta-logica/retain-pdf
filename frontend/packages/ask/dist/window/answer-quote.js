@@ -4,22 +4,21 @@ import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-run
  * 问题气泡里开头那段引用画成引用框（UserText），其余照旧是纯文字。
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { Quote, X } from "lucide-react";
-import { Button } from "@retainpdf/ui";
+import { CloseIcon, QuoteIcon, SMALL_ICON } from "@retainpdf/icons";
+import { Button, plainFormulas, wholeFormulas } from "@retainpdf/ui";
 import { PendingStarters } from "./blocks.js";
+import { CITE } from "./copy-answer.js";
 import { ContextOfferBar, PendingContextBar } from "./conversation.js";
+import { QueueStrip } from "./queue-strip.js";
 import { AskQuestions } from "./ask-question.js";
 /** 引用最多带多少字（超出截断加「…」）。 */
 export const QUOTE_LIMIT = 600;
-const BLOCK_TAGS = "p, li, h1, h2, h3, h4, h5, h6, pre, blockquote, tr, div.katex-display";
-/** 选区里的字：公式换回 TeX（KaTeX 画出来的字会重复），段落之间换行，空白收拢，超长截断。 */
+const BLOCK_TAGS = "p, li, h1, h2, h3, h4, h5, h6, pre, blockquote, tr, div[data-tex]";
+/** 选区里的字：公式换回 TeX（KaTeX 画出来的字会重复，切到一半的算整个），出处角标不带，段落之间换行，空白收拢，超长截断。 */
 export function rangeText(range, doc = document) {
     const box = doc.createElement("div");
-    box.appendChild(range.cloneContents());
-    for (const math of Array.from(box.querySelectorAll(".katex"))) {
-        const tex = math.querySelector('annotation[encoding="application/x-tex"]')?.textContent?.trim();
-        math.replaceWith(doc.createTextNode(tex ? `$${tex}$` : math.textContent || ""));
-    }
+    box.appendChild(wholeFormulas(range).cloneContents());
+    plainFormulas(box, CITE);
     for (const block of Array.from(box.querySelectorAll(BLOCK_TAGS)))
         block.append(doc.createTextNode("\n"));
     const text = (box.textContent || "")
@@ -108,14 +107,14 @@ export function AnswerQuoteBar() {
     const [open, setOpen] = useState(false);
     if (!quote)
         return null;
-    return (_jsxs("div", { className: "ask-pending ask-reply-quote", "data-open": open ? "1" : "0", children: [_jsxs("div", { className: "ask-pending-chip", children: [_jsx(Quote, { size: 12, "aria-hidden": true }), _jsxs(Button, { className: "ask-pending-label", title: "\u770B\u5F15\u7684\u90A3\u6BB5", onClick: () => setOpen((value) => !value), children: ["\u5F15\u7528\u56DE\u7B54 \u00B7 ", [...quote].length, " \u5B57"] }), _jsx(Button, { className: "ask-icon ask-pending-clear", "aria-label": "\u4E0D\u5F15\u7528\u8FD9\u6BB5", title: "\u4E0D\u5F15\u7528\u8FD9\u6BB5", onClick: clear, children: _jsx(X, { size: 12, "aria-hidden": true }) })] }), open ? _jsx("blockquote", { className: "ask-reply-quote-text", children: quote }) : null] }));
+    return (_jsxs("div", { className: "ask-pending ask-reply-quote", "data-open": open ? "1" : "0", children: [_jsxs("div", { className: "ask-pending-chip", children: [_jsx(QuoteIcon, { ...SMALL_ICON, "aria-hidden": true }), _jsxs(Button, { className: "ask-pending-label", title: "\u770B\u5F15\u7684\u90A3\u6BB5", onClick: () => setOpen((value) => !value), children: ["\u5F15\u7528\u56DE\u7B54 \u00B7 ", [...quote].length, " \u5B57"] }), _jsx(Button, { className: "ask-icon ask-pending-clear", "aria-label": "\u4E0D\u5F15\u7528\u8FD9\u6BB5", title: "\u4E0D\u5F15\u7528\u8FD9\u6BB5", onClick: clear, children: _jsx(CloseIcon, { ...SMALL_ICON, "aria-hidden": true }) })] }), open ? _jsx("blockquote", { className: "ask-reply-quote-text", children: quote }) : null] }));
 }
 /**
  * 输入框上面：引用的回答、书上的出处（胶囊，放得下就并排一行，点开看的那段才占一整行），又选了一处的「换成 / 再加」，常问（一行，放不下横着滑）。
  * 2026-11-29 收紧：以前四样一层层竖着叠，小窗里输入区能占掉半个窗口。
  */
 export function ComposerBars() {
-    return (_jsxs("div", { className: "ask-composer-bars", children: [_jsx(AskQuestions, {}), _jsx(AnswerQuoteBar, {}), _jsx(PendingContextBar, {}), _jsx(ContextOfferBar, {}), _jsx(PendingStarters, {})] }));
+    return (_jsxs("div", { className: "ask-composer-bars", children: [_jsx(AskQuestions, {}), _jsx(QueueStrip, {}), _jsx(AnswerQuoteBar, {}), _jsx(PendingContextBar, {}), _jsx(ContextOfferBar, {}), _jsx(PendingStarters, {})] }));
 }
 /** 问题气泡里的字：开头的引用画成引用框。 */
 export function UserText({ text }) {

@@ -1,7 +1,7 @@
 // HTML 页照排版引擎的版面画（2026-11-28；版面是什么见 shared/data/render-layout.ts）：
 // 一页一个 SVG，viewBox 就是版面的 pt 坐标，缩放交给浏览器。先画盖原字的块（covers，填估出来的底色），
 // 再把每个字簇用 <text x y> 摆到它的 x 和基线上（SVG 的 text 本来就按基线定位），公式是 MathJax 的 SVG 塞进它的盒子
-// （宽 w、高 h + 深 d，按字号的 em；和引擎一样按非行间公式画、盒子底边在基线下 d）。
+// （宽 w、总高 h、基线以下 d，按字号的 em，h 已经含 d：顶在基线上 h - d、底边在基线下 d；和引擎一样按非行间公式画。layoutMathBox）。
 // 字体和引擎同一份（清单里的字体，按清单顺序当后备，浏览器逐字找，和引擎的 FontChain 一样）。
 // 每块一个 <g data-html-block>：动效挂在这上面；刚打开时按顺序浮出来。
 // 两个动效（2026-11-28 用户：「继续做下面的两个」——在版面层上试真正的动效）：
@@ -12,8 +12,8 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactElement } from "react";
 
 import { renderTexToSvg } from "../shared/content/markdown-math.js";
-import type { ReaderTextMark } from "../shared/content/reader-text-marks.js";
-import { layoutColor, type RenderLayoutLine, type RenderLayoutPage, type RenderLayoutSource } from "../shared/data/render-layout.js";
+import type { ReaderTextMark, ReaderTextMarks } from "../shared/content/reader-text-marks.js";
+import { layoutColor, layoutMathBox, type RenderLayoutLine, type RenderLayoutPage, type RenderLayoutSource } from "../shared/data/render-layout.js";
 import { RegionCanvas, type RegionPdfDocument } from "./RegionCanvas.js";
 import { FULL_PAGE } from "./region-image.js";
 
@@ -111,7 +111,7 @@ export function LayoutPageLayer({ page, width, height, fontFamily, arrivedAt, ch
    * 扩展标出来的几段（贡献表的 textMarks，书里的引用「图 2.1」）：和 PDF 文字层一样按一行的字找，
    * 画成带同样 class 和属性的 <g>（一块透明的框加一条点线），悬停、点了怎样照旧由扩展在书页外壳上接。
    */
-  textMarks?: (text: string) => readonly ReaderTextMark[];
+  textMarks?: ReaderTextMarks;
 }): ReactElement {
   const texList = useMemo(() => {
     const map = new Map<string, string | undefined>();
@@ -228,16 +228,16 @@ export function LayoutPageLayer({ page, width, height, fontFamily, arrivedAt, ch
               const key = `${lineIndex}:${itemIndex}`;
               if ("tex" in item) {
                 const svg = maths.get(item.tex);
-                const size = block.fontSize;
                 if (!svg) return null;
+                const box = layoutMathBox(item, line.baseline, block.fontSize);
                 return (
                   <svg
                     key={key}
                     className="reader-layout-math"
                     x={item.x}
-                    y={line.baseline - item.h * size}
-                    width={Math.max(0.01, item.w * size)}
-                    height={Math.max(0.01, (item.h + item.d) * size)}
+                    y={box.y}
+                    width={box.width}
+                    height={box.height}
                     viewBox={svg.viewBox}
                     preserveAspectRatio="none"
                     data-tex={item.tex}
@@ -259,7 +259,7 @@ export function LayoutPageLayer({ page, width, height, fontFamily, arrivedAt, ch
                 </text>
               );
               })}
-              {textMarks ? layoutMarkSpans(line, textMarks).map(({ mark, x0, x1 }, index) => (
+              {textMarks ? layoutMarkSpans(line, textMarks, page.index + 1).map(({ mark, x0, x1 }, index) => (
                 <g
                   key={`mark:${index}`}
                   className={mark.className}
@@ -323,10 +323,10 @@ function layoutRangeSpan(line: RenderLayoutLine, start: number, end: number): [n
 }
 
 /** 扩展的标记（textMarks）在一行里占哪儿。 */
-export function layoutMarkSpans(line: RenderLayoutLine, textMarks: (text: string) => readonly ReaderTextMark[]): { mark: ReaderTextMark; x0: number; x1: number }[] {
+export function layoutMarkSpans(line: RenderLayoutLine, textMarks: ReaderTextMarks, page: number): { mark: ReaderTextMark; x0: number; x1: number }[] {
   if (!line.items.length) return [];
   const { text } = layoutLineText(line);
-  return textMarks(text)
+  return textMarks(text, { page, pane: "translated" })
     .filter((mark) => mark.end > mark.start && mark.start >= 0 && mark.end <= text.length)
     .map((mark) => {
       const [x0, x1] = layoutRangeSpan(line, mark.start, mark.end);
@@ -349,7 +349,7 @@ export function LayoutPageHost({ source, page, width, height, fontFamily, arrive
   /** 底图的 PDF（读好了才有）。 */
   backgroundPdf: RegionPdfDocument | null;
   findTerm?: string;
-  textMarks?: (text: string) => readonly ReaderTextMark[];
+  textMarks?: ReaderTextMarks;
   /** 这一页还在取时整页盖上纸色（译文栏：不让底下的原文先露出来）。 */
   coverWhileLoading?: boolean;
 }): ReactElement | null {

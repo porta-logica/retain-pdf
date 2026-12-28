@@ -12,7 +12,7 @@
   align-items: center;
   gap: 6px;
   min-width: 0;
-  padding: 3px 6px;
+  padding: 4px 6px;
   border-radius: var(--ui-radius-sm, 6px);
   color: var(--muted);
   list-style: none;
@@ -68,7 +68,7 @@
 
 .ask-tool-detail {
   max-height: 16em;
-  margin: 2px 0 6px 25px;
+  margin: 2px 0 6px 24px;
   overflow: auto;
   padding: 6px 8px;
   border-radius: var(--ui-radius-sm, 6px);
@@ -78,6 +78,18 @@
   line-height: 1.5;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+/* 计划（TodoList）、子 agent（AgentStatus）：照搬的组件只管自己，占多宽、上下隔多少在这里定。 */
+.ask-plan {
+  gap: 8px;
+  max-width: none;
+  margin: 12px 0;
+}
+
+.ask-subagent {
+  display: flex;
+  margin: 8px 0;
 }
 
 /* 工具分组的标题：几种工具的图标 + 一个的写标题 + 次数。 */
@@ -112,6 +124,9 @@
   font-size: var(--ui-text-sm, 12px);
 }
 
+/* 写在页边时没有框，也不缩进。 */
+.ask-margin .ask-waiting { padding: 0; font-family: var(--font-sans); }
+
 .ask-waiting-step {
   animation: ask-waiting-step 260ms cubic-bezier(0.2, 0, 0, 1);
 }
@@ -123,7 +138,7 @@
 .ask-waiting-effort {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
   font-size: var(--ui-text-xs, 11px);
   font-weight: 600;
 }
@@ -202,7 +217,7 @@
 
 .ask-edit-diff {
   display: grid;
-  gap: 3px;
+  gap: 4px;
 }
 
 .ask-edit-path {
@@ -232,14 +247,14 @@
 }
 
 .ask-edit-line del {
-  border-radius: var(--ui-radius-sm, 4px);
+  border-radius: var(--ui-radius-sm, 6px);
   background: color-mix(in srgb, var(--danger) 14%, transparent);
   color: var(--ink);
   text-decoration-color: color-mix(in srgb, var(--danger) 70%, transparent);
 }
 
 .ask-edit-line ins {
-  border-radius: var(--ui-radius-sm, 4px);
+  border-radius: var(--ui-radius-sm, 6px);
   background: color-mix(in srgb, var(--ok) 16%, transparent);
   color: var(--ink);
   text-decoration: none;
@@ -255,3 +270,49 @@
 @media (prefers-reduced-motion: reduce) {
   .ask-edit-confirm { animation: none; }
 }
+
+/* 过程收成一行（window/process-group.tsx，2026-12-26）：「想了 12 秒，翻书 5 次 ›」，点开往下展开。 */
+.ask-process-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  height: auto;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: var(--ui-text-sm, 12px);
+  font-weight: 400;
+  text-align: left;
+  white-space: normal;
+  cursor: var(--cursor-pointer, pointer);
+}
+
+.ask-process-line:hover,
+.ask-process-line:focus-visible {
+  background: none;
+  color: var(--ink);
+}
+
+.ask-process-caret {
+  flex: none;
+  transition: transform var(--ui-motion-slow, 220ms) ease;
+}
+
+.ask-process-line[aria-expanded="true"] .ask-process-caret { transform: rotate(90deg); }
+
+.ask-process-body {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--ui-motion-slow, 220ms) ease;
+}
+
+.ask-process-body[data-open="0"] { grid-template-rows: 0fr; }
+
+.ask-process-body > div {
+  min-width: 0;
+  min-height: 0;
+}
+
+.ask-process-body[data-open="0"] > div { overflow: hidden; }

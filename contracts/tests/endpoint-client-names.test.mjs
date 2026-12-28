@@ -191,9 +191,19 @@ test("tag endpoints carry their client names", () => {
     ["PUT", "/api/v1/documents/:document_id/tags", "setDocumentTags", "json", undefined, "SetDocumentTagsInput", "DocumentRecord"],
   ]);
   assert.ok(documents.definitions.DocumentRecord.required.includes("tags"));
-  // 2026-11-24 起端点表最后登记书的文件下载（binary，不生成函数）。
+  // 2026-11-24 起登记书的文件下载（binary，不生成函数）；最后是生成学习版（2026-12-25）。
   assert.deepEqual(documents.endpoints.slice(28).map(({ method, path, client_name, transport, output }) => [method, path, client_name, transport, output]), [
     ["GET", "/api/v1/documents/:document_id/files/:name", undefined, "binary", undefined],
+    ["POST", "/api/v1/documents/:document_id/study-version", "createStudyVersion", "json", "StudyVersionCreatedView"],
+    // 手机版（2026-12-26）；前端接时加 client_name
+    ["POST", "/api/v1/documents/:document_id/phone-layouts", undefined, "json", "PhoneLayoutCreatedView"],
+    ["GET", "/api/v1/documents/:document_id/phone-layouts", undefined, "json", "PhoneLayoutListView"],
+    // 学习版的设置（2026-12-26）；前端接时加 client_name
+    ["GET", "/api/v1/study-settings", undefined, "json", "StudySettingsRecord"],
+    ["PATCH", "/api/v1/study-settings", undefined, "json", "StudySettingsRecord"],
+  ]);
+  assert.deepEqual(read("study-words.v1.schema.json").endpoints.filter((endpoint) => endpoint.client_name).map(({ method, path, client_name }) => [method, path, client_name]), [
+    ["POST", "/api/v1/documents/:document_id/study-words/events", "recordStudyWords"],
   ]);
   assert.equal(documents.definitions.ListDocumentsQuery.properties.tag_id.type, "string");
 });
@@ -261,5 +271,14 @@ test("auth session and upload endpoints", () => {
   ]);
   assert.deepEqual(table("uploads.v1.schema.json"), [
     ["POST", "/api/v1/uploads", undefined, "json", undefined, undefined, "UploadView"],
+  ]);
+});
+
+test("subscription.v1 endpoints carry the names the settings page uses", () => {
+  const table = read("subscription.v1.schema.json").endpoints.map(({ method, path, client_name, transport }) => [method, path, client_name, transport]);
+  assert.deepEqual(table, [
+    ["GET", "/api/v1/subscription", "getSubscription", "json"],
+    ["POST", "/api/v1/subscription/activate", "activateSubscription", "json"],
+    ["DELETE", "/api/v1/subscription", "deactivateSubscription", "json"],
   ]);
 });

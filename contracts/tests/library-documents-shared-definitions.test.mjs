@@ -17,7 +17,9 @@ const FROM_CREATE_JOB = [
   "JsonValue",
   "ModelConnection",
   "OcrInput",
+  "PhoneInput",
   "RenderInput",
+  "StudyInput",
   "RuntimeInput",
   "TranslationInput",
 ];

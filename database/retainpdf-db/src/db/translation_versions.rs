@@ -7,7 +7,7 @@ use anyhow::Result;
 use rusqlite::{params, OptionalExtension};
 
 use crate::models::domain::build_job_id;
-use crate::models::domain::now_iso;
+use crate::models::domain::{now_iso, TRANSLATION_VERSION_ORIGIN_STUDY};
 
 use crate::db::Db;
 
@@ -20,7 +20,7 @@ pub struct TranslationVersionRecord {
     pub document_id: String,
     /// 只重翻一部分页时，其余页沿用的版本。
     pub base_version_id: Option<String>,
-    /// translate（整本翻译）/ retranslate（重新翻译）/ backfill（迁移时从已有任务回填）。
+    /// translate（整本翻译）/ retranslate（重新翻译）/ backfill（迁移时从已有任务回填）/ study（学习版）。
     pub origin: String,
     /// 用户起的名字；空 = 由调用方按翻译设置生成。
     pub label: String,
@@ -43,6 +43,15 @@ fn version_from_row(row: &rusqlite::Row<'_>) -> rusqlite::Result<TranslationVers
         created_at: row.get(6)?,
         job_ids: Vec::new(),
     })
+}
+
+/// 一份做完的译文：哪个任务、什么时候做完的、在哪个版本、哪本书。
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FinishedTranslation {
+    pub job_id: String,
+    pub finished_at: String,
+    pub version_id: String,
+    pub document_id: String,
 }
 
 impl Db {
@@ -113,16 +122,74 @@ impl Db {
         Ok(out)
     }
 
-    /// 隐藏的版本里的任务：自动模式（逐页取最新）不用它们。
-    pub fn hidden_translation_version_jobs(&self, document_id: &str) -> Result<Vec<String>> {
+    /// 自动模式（逐页取最新）不用的任务：隐藏版本里的，和学习版（英语学习，译文里混着英文，用户选了才读）。
+    /// 手机版也不用：它重新分了页，和原书的页对不上，不是译文。
+    /// 学习版、手机版按任务自己的设置认：同步到另一台设备的任务可能还没有版本。
+    pub fn translation_version_jobs_not_in_auto(&self, document_id: &str) -> Result<Vec<String>> {
         let conn = self.connect()?;
         let mut statement = conn.prepare(
             "SELECT tvj.job_id FROM translation_version_jobs tvj
              JOIN translation_versions tv ON tv.version_id = tvj.version_id
-             WHERE tv.document_id = ?1 AND tv.hidden_at IS NOT NULL",
+             WHERE tv.document_id = ?1 AND tv.hidden_at IS NOT NULL
+             UNION
+             SELECT job_id FROM jobs
+             WHERE document_id = ?1 AND workflow = 'render'
+               AND CASE WHEN json_valid(request_json) THEN json_type(request_json, '$.render.study') = 'object'
+                        OR json_type(request_json, '$.render.phone') = 'object' END",
         )?;
         let jobs = statement.query_map(params![document_id], |row| row.get(0))?.collect::<rusqlite::Result<Vec<String>>>()?;
         Ok(jobs)
+    }
+
+    /// `since` 以后做完、还没有照它生成过学习版的译文，先做完的在前。
+    ///
+    /// 生成过的不管成没成都算（失败了不来回重试），译文后来又重排过、续跑过（完成时间变新）的算没生成过。书上还有任务在排队、在跑的先不列。
+    /// 隐藏的版本、学习版自己不列；别的设备同步来的任务没有版本，也不在里面。
+    pub fn translations_without_study_version(&self, since: &str) -> Result<Vec<FinishedTranslation>> {
+        let conn = self.connect()?;
+        let mut statement = conn.prepare(
+            "SELECT j.job_id, j.finished_at, tv.version_id, tv.document_id
+             FROM jobs j
+             JOIN translation_version_jobs tvj ON tvj.job_id = j.job_id
+             JOIN translation_versions tv ON tv.version_id = tvj.version_id
+             WHERE j.status = 'succeeded' AND j.finished_at >= ?1 AND tv.origin <> 'study' AND tv.hidden_at IS NULL
+               AND NOT EXISTS (SELECT 1 FROM jobs busy WHERE busy.document_id = tv.document_id AND busy.status IN ('queued', 'running'))
+               AND NOT EXISTS (
+                   SELECT 1 FROM translation_versions sv
+                   JOIN translation_version_jobs svj ON svj.version_id = sv.version_id
+                   JOIN jobs s ON s.job_id = svj.job_id
+                   WHERE sv.document_id = tv.document_id AND sv.origin = 'study' AND s.created_at >= j.finished_at
+                     AND CASE WHEN json_valid(s.request_json) THEN json_extract(s.request_json, '$.source.artifact_job_id') END = j.job_id)
+             ORDER BY j.finished_at, j.job_id",
+        )?;
+        let rows = statement.query_map(params![since], |row| {
+            Ok(FinishedTranslation { job_id: row.get(0)?, finished_at: row.get(1)?, version_id: row.get(2)?, document_id: row.get(3)? })
+        })?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    /// 最近一次生成学习版的任务（哪本书的都算）：自动生成时照它的难度。
+    pub fn latest_study_job(&self) -> Result<Option<String>> {
+        let conn = self.connect()?;
+        Ok(conn
+            .query_row(
+                "SELECT j.job_id FROM translation_versions tv
+                 JOIN translation_version_jobs tvj ON tvj.version_id = tv.version_id
+                 JOIN jobs j ON j.job_id = tvj.job_id
+                 WHERE tv.origin = 'study' ORDER BY j.created_at DESC, j.job_id DESC LIMIT 1",
+                [],
+                |row| row.get(0),
+            )
+            .optional()?)
+    }
+
+    /// 改一个版本的来源版本（学习版跟到新的译文上时用）。
+    pub fn set_translation_version_base(&self, version_id: &str, base_version_id: &str) -> Result<bool> {
+        let conn = self.connect()?;
+        Ok(conn.execute(
+            "UPDATE translation_versions SET base_version_id = ?1 WHERE version_id = ?2",
+            params![base_version_id, version_id],
+        )? > 0)
     }
 
     pub fn set_translation_version_label(&self, version_id: &str, label: &str) -> Result<bool> {
@@ -174,6 +241,15 @@ impl Db {
             .query_row("SELECT chosen_version_id FROM item_files WHERE file_id = ?1", params![document_id], |row| row.get(0))
             .optional()?
             .flatten())
+    }
+
+    /// 要整段中文译文的地方（全文索引、给 AI 读的书文件夹）按哪个版本读：当前版本；当前是学习版时用它的来源版本。
+    pub fn document_text_translation_version(&self, document_id: &str) -> Result<Option<String>> {
+        let Some(current) = self.document_current_translation_version(document_id)? else { return Ok(None) };
+        Ok(match self.get_translation_version(&current)? {
+            Some(version) if version.origin == TRANSLATION_VERSION_ORIGIN_STUDY => version.base_version_id,
+            _ => Some(current),
+        })
     }
 
     /// 选当前版本；`None` 回到自动。

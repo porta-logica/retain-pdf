@@ -9,7 +9,7 @@
 .reader-memory-note {
   margin: 0;
   color: var(--muted);
-  font-size: var(--ui-text-sm, 13px);
+  font-size: var(--ui-text-sm, 12px);
   line-height: 1.6;
 }
 
@@ -46,7 +46,7 @@
 .reader-memory-text {
   margin: 0 0 4px;
   color: var(--ink);
-  font-size: var(--ui-text-sm, 13px);
+  font-size: var(--ui-text-sm, 12px);
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
@@ -120,37 +120,6 @@
   white-space: nowrap;
 }
 
-.reader-ask-confirm {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 6px 8px;
-  color: var(--ink);
-  font-size: var(--ui-text-xs, 11px);
-}
-
-.reader-ask-confirm > span {
-  flex: 1 1 auto;
-}
-
-.reader-ask-confirm-yes,
-.reader-ask-confirm-no {
-  height: 24px;
-  padding: 0 8px;
-  border: 1px solid var(--line);
-  border-radius: var(--ui-radius-sm, 6px);
-  background: var(--paper);
-  color: var(--ink);
-  font-size: var(--ui-text-xs, 11px);
-  cursor: var(--cursor-pointer, pointer);
-}
-
-.reader-ask-confirm-yes {
-  border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
-  color: var(--accent);
-}
-
 .reader-ask-history {
   display: grid;
   gap: 2px;
@@ -163,16 +132,6 @@
   margin-top: 0;
   padding-top: 0;
   border-top: 0;
-}
-
-.reader-ask-history-head {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin: 0;
-  padding: 2px 8px 4px;
-  color: var(--muted);
-  font-size: var(--ui-text-xs, 11px);
 }
 
 .reader-ask-history-note {
@@ -196,7 +155,7 @@
   align-items: center;
   gap: 8px;
   margin: 0;
-  padding: 6px 14px;
+  padding: 6px 16px;
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: var(--ui-text-sm, 12px);
@@ -212,7 +171,7 @@
   flex: none;
   align-items: center;
   gap: 4px;
-  padding: 3px 10px;
+  padding: 4px 10px;
   border: 1px solid var(--line);
   border-radius: var(--ui-radius-pill, 999px);
   background: var(--paper);
@@ -224,8 +183,8 @@
 /* 对话读写出错（ReaderAskPanel 的 footer）。和提问窗自己的 .ask-error 一个样子。 */
 .reader-ask-error {
   margin: 8px 0;
-  padding: 0 14px;
+  padding: 0 16px;
   color: var(--danger, var(--ink));
-  font-size: var(--ui-text-sm, 13px);
+  font-size: var(--ui-text-sm, 12px);
   line-height: 1.6;
 }

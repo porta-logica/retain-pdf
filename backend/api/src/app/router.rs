@@ -14,8 +14,10 @@ mod accounts;
 mod ai;
 mod ai_control;
 mod ask_conversations;
+mod ask_sessions;
 mod collections;
 mod credentials;
+mod subscription;
 mod documents;
 mod fonts;
 mod runtime_assets;
@@ -28,6 +30,7 @@ mod metrics;
 mod model_requests;
 mod providers;
 mod public;
+mod study_words;
 mod tags;
 
 /// 登记表里的全部接口（`app/endpoints.rs`）：访问控制按它查谁能用，接口目录和接口清单快照也从这里汇总。
@@ -38,7 +41,9 @@ pub(crate) fn registered_endpoints() -> Vec<crate::app::endpoints::Endpoint> {
         ai::ENDPOINTS,
         ai_control::ENDPOINTS,
         ask_conversations::ENDPOINTS,
+        ask_sessions::ENDPOINTS,
         credentials::ENDPOINTS,
+        subscription::ENDPOINTS,
         providers::ENDPOINTS,
         ingestion::ENDPOINTS,
     ];
@@ -46,6 +51,7 @@ pub(crate) fn registered_endpoints() -> Vec<crate::app::endpoints::Endpoint> {
     tables.extend([
         documents::ENDPOINTS,
         collections::ENDPOINTS,
+        study_words::ENDPOINTS,
         tags::ENDPOINTS,
         glossaries::ENDPOINTS,
         fonts::ENDPOINTS,
@@ -59,13 +65,22 @@ pub(crate) fn registered_endpoints() -> Vec<crate::app::endpoints::Endpoint> {
 }
 
 pub fn build_app(state: AppState) -> Router {
+    build_app_with(state, Router::new())
+}
+
+/// `extra` 只给测试用（挂一个会 panic 的接口，看外面这些层兜不兜得住），正式的是空的。
+pub(crate) fn build_app_with(state: AppState, extra: Router<AppState>) -> Router {
     public::routes()
         .method_not_allowed_fallback(method_not_allowed)
         .merge(authenticated_api_routes(&state))
         .merge(model_requests::worker::routes())
+        .merge(extra)
         .fallback(unknown_route)
         // 大的 JSON 响应压缩（见 `response_compression.rs`）；文件出口、事件流不压。
         .layer(super::response_compression::json_compression_layer())
+        // 处理函数、认证这些里层 panic 了也回 500 信封（见 `panic_response.rs`）。放在用量计数、CORS、请求日志里面：
+        // 这个 500 照样计数、带 CORS 头，日志里有请求编号。
+        .layer(super::panic_response::catch_panic_layer())
         // 计端点使用量。挂在 CORS/Trace 之下、路由之上,这样能从 `MatchedPath`
         // 拿到路由模板而不是具体 URL。见 `route_usage`：删端点之前先量。
         .layer(middleware::from_fn(super::route_usage::record))
@@ -116,6 +131,7 @@ pub fn build_simple_app(state: AppState) -> Router {
     public::routes()
         .method_not_allowed_fallback(method_not_allowed)
         .fallback(unknown_route)
+        .layer(super::panic_response::catch_panic_layer())
         .layer(middleware::from_fn_with_state(state.clone(), auth::reject_foreign_host))
         .layer(cors_layer(&state.config.accounts, &state.config.origin_policy))
         // 请求日志和请求编号（见 `request_log.rs`）；编号在日志外面，span 建出来时编号已经定了。
@@ -132,13 +148,16 @@ fn authenticated_api_routes(state: &AppState) -> Router<AppState> {
         .merge(ai::routes())
         .merge(ai_control::routes())
         .merge(ask_conversations::routes())
+        .merge(ask_sessions::routes())
         .merge(credentials::routes())
+        .merge(subscription::routes())
         .merge(ingestion::routes())
         .merge(glossaries::routes())
         .merge(sync::routes())
         .merge(backups::routes())
         .merge(documents::routes())
         .merge(collections::routes())
+        .merge(study_words::routes())
         .merge(tags::routes())
         .merge(jobs::routes())
         .merge(providers::routes())

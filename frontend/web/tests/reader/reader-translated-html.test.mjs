@@ -98,11 +98,10 @@ test("引用标记画在版面上：和文字层一样的 class、属性，透�
 });
 
 test("没有译文 PDF 时：提问截图现下一份译文 PDF（不从屏幕截底下的原文）；引用预览用原文页加版面", () => {
-  const ask = read("src/ask/use-reader-ask.tsx");
-  assert.match(ask, /docs\.current\[pane\] \?\? \(pane === "translated" \? await loadTranslated\.current\?\.\(\) \?\? null : null\)/);
+  assert.match(read("src/pdf/capture-region.ts"), /docs\[pane\] \?\? \(pane === "translated" \? await docs\.loadTranslated\?\.\(\) \?\? null : null\)/);
+  assert.match(read("src/ask/use-ask-crop.tsx"), /captureRegion\(\{ \.\.\.docs\.current, loadTranslated: \(\) => loadTranslated\.current\?\.\(\)/);
   assert.match(read("src/ask/ReaderAskExtension.tsx"), /loadTranslatedPdf: api\.translatedPane\.loadPdf/);
-  const app = read("src/ReaderAppReactPdf.tsx");
-  assert.match(app, /translatedPdfLoad\.current\?\.url !== translatedPdfUrl/, "同一个地址只下一次");
+  assert.match(read("src/app/use-reader-pdf-assets.ts"), /\.current\?\.url !== url/, "同一个地址只下一次");
   const preview = read("src/components/react-pdf/ReaderXrefPreview.tsx");
   assert.match(preview, /pane === "translated" && !documents\.translated \? translatedLayout : null/);
   assert.match(preview, /<ZoomLayoutBlock layout=\{shown\.layout\}/);

@@ -48,6 +48,24 @@ pub struct ReaderRegionItemView {
     /// while translated.text carries the whole group's text.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub translated_block_text: Option<String>,
+    /// 学习版换进译文的英文词；别的版本不写。
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub study_words: Vec<ReaderStudyWordView>,
+}
+
+/// 学习版里的一个英文词（2026-12-25）。
+#[derive(Debug, Serialize, Clone, PartialEq)]
+pub struct ReaderStudyWordView {
+    /// 译文里写的那个词，例如 `extracted`。
+    pub word: String,
+    /// 原形，记点击、算次数用它。
+    pub lemma: String,
+    /// 这里原来的中文。
+    pub zh: String,
+    /// general（通用词）/ term（专业词）。
+    pub kind: String,
+    /// 在这一块自己的译文（有 `translated_block_text` 就是它，没有就是 `translated.text`）里的 `[start, end)`，按 UTF-16 码元。
+    pub range: [usize; 2],
 }
 
 #[derive(Debug, Serialize, Clone, PartialEq)]
@@ -426,6 +444,21 @@ pub struct JobResumePlanView {
     pub reason: Option<String>,
     /// `reason` 的机器可读版本，能续跑时为 null。取值见 [`ActionBlockReason`]。
     pub reason_code: Option<ActionBlockReason>,
+    /// 走「RetainPDF 订阅」的任务从翻译续跑要扣多少页额度；别的情况是 null。
+    pub subscription_charge: Option<ResumeSubscriptionCharge>,
+}
+
+/// 续跑要扣的页额度：减掉没做完的那几次已经扣的，合起来不超过一次跑完的价。
+#[derive(Debug, Serialize)]
+pub struct ResumeSubscriptionCharge {
+    /// 这次最多扣多少（全从本机缓存来、又没做完时更少）。
+    pub credits: i64,
+    /// 没做完的那几次已经扣了多少。
+    pub already_charged: i64,
+    /// 一次跑完的价。
+    pub full_price: i64,
+    /// 上一次还没结完，`already_charged` 先按 0 算；几秒后再取就准了。
+    pub settling: bool,
 }
 
 #[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Eq)]
@@ -473,6 +506,8 @@ pub enum ActionBlockReason {
     /// 这个任务已经续跑 / 重试出一个新任务，那个新任务还在排队或在跑：等它结束或先取消它。
     /// 409 的 `error.details.active_job_id` 是那个任务的编号（2026-11-24 起）。
     DerivedJobActive,
+    /// 手机版（`render.phone`）不能重试、续跑、原地重排，要再做就从书里重新建一个（2026-12-26 起）。
+    PhoneLayoutUnsupported,
 }
 
 impl ActionBlockReason {
@@ -490,6 +525,7 @@ impl ActionBlockReason {
             Self::NoOcrDispatch => "no_ocr_dispatch",
             Self::OcrDispatchUnsupported => "ocr_dispatch_unsupported",
             Self::DerivedJobActive => "derived_job_active",
+            Self::PhoneLayoutUnsupported => "phone_layout_unsupported",
         }
     }
 
@@ -686,6 +722,9 @@ pub struct NormalizationSummaryView {
     pub schema_version: String,
     pub page_count: Option<i64>,
     pub block_count: Option<i64>,
+    /// 识别打转、同一句话连着写了很多遍、被收成一遍的页（从 1 数）：这几页识别得不好。没有就不出现这个键。
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub repeated_text_pages: Vec<i64>,
 }
 
 #[derive(Debug, Serialize, Deserialize, Clone, Default, PartialEq, Eq)]
@@ -774,6 +813,18 @@ pub struct JobListItemView {
     /// AI 交的、超了额度挂着等用户同意（2026-12-02）；没挂着整个键不出现。
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub hold: Option<crate::views::JobHoldView>,
+    /// 做学习版的任务（请求里有 `render.study`，2026-12-26）：翻完自动建的和手动点的都算，
+    /// 完成提示据此跳过。不是的话整个键不出现。
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub study: bool,
+    /// 手机版任务（请求里有 `render.phone`，2026-12-26）：成品不是译文，完成提示别说「翻译好了」，也不算这本书最近一次翻译。
+    /// 不是的话整个键不出现。
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub phone_layout: bool,
+    /// 这是哪个任务的 OCR 子任务（`{父任务}-ocr`，2026-12-26）：失败、完成都由父任务说，完成提示据此跳过它。
+    /// 单独的 OCR 任务、父任务不在了的，整个键不出现。
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub parent_job_id: Option<String>,
 }
 
 /// 列表里那份**精简**失败信息。

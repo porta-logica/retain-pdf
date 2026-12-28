@@ -1,6 +1,6 @@
 //! 按本机配置拼「建翻译任务」的请求（`POST /api/v1/jobs`，契约 `create-job.v1`）。
 //!
-//! 命令行 `retainpdf translate` 用它（2026-11-30）；以后后端替 AI 交任务（控制树的 `translate`）也从这里拼，
+//! 命令行 `retainpdf translate` 用它（2026-11-30）；后端替 AI 交任务（控制树的 `jobs.translate`，2026-12-26）也从这里拼，
 //! 两边一样。网页、桌面版的拼法在前端 `features/ingest/domain/workflow/payload.ts`，这里只拼命令行能定的那几项，
 //! 别的交给后端的默认值。密钥照建任务的兼容写法内联（`translation.api_key`、OCR 的 token），后端收下导入凭据库、落库前清掉。
 
@@ -72,6 +72,57 @@ pub fn format_pages(pages: &[u32]) -> String {
 
 /// 拼请求。缺翻译密钥、要 token 的 OCR 缺 token 时报错，说清怎么配。
 pub fn translate_request(settings: &Settings, options: &TranslateOptions) -> Result<Value> {
+    let translation = translation_section(settings, options)?;
+    let ocr = ocr_section(settings, options)?;
+    let mut request = json!({
+        "workflow": if options.no_render { "translate" } else { "book" },
+        "ocr": Value::Object(ocr),
+        "translation": Value::Object(translation),
+    });
+    // 给书的入口（`POST /documents/{书}/translate`）时不带 source：原文由书自己的上传提供。
+    if !options.upload_id.trim().is_empty() {
+        request["source"] = json!({ "upload_id": options.upload_id });
+    }
+    Ok(request)
+}
+
+/// 请求的 `ocr` 一段：配置里的 OCR 服务商和 token，加上只识别哪些页。
+pub fn ocr_section(settings: &Settings, options: &TranslateOptions) -> Result<Map<String, Value>> {
+    let mut ocr = Map::new();
+    let provider = options.ocr_provider.as_deref().map(str::trim).filter(|id| !id.is_empty()).unwrap_or(&settings.ocr_provider);
+    ocr.insert("provider".into(), json!(provider));
+    if !options.pages.is_empty() {
+        ocr.insert("page_ranges".into(), json!(format_pages(&options.pages)));
+    }
+    if let Some(known) = ocr_provider(provider) {
+        // 当前这家用生效的 token（环境变量优先）；`--ocr` 临时换一家时用 credentials.toml 里那家自己的。
+        let token = if provider == settings.ocr_provider {
+            settings.ocr_token.as_deref()
+        } else {
+            settings.ocr_tokens.get(provider).map(String::as_str)
+        };
+        match token.map(str::trim).filter(|token| !token.is_empty()) {
+            Some(token) => match known.id.as_str() {
+                // GLM-OCR 没有专用字段，内联 key 放 options.credential；不给时后端借智谱翻译的 key。
+                "glm_ocr" => {
+                    ocr.insert("options".into(), json!({ "credential": token }));
+                }
+                id => {
+                    ocr.insert(format!("{id}_token"), json!(token));
+                }
+            },
+            None if known.id == "glm_ocr" => {}
+            None => bail!("OCR 服务商 {provider} 要 token：retainpdf config set ocr.{} <token>", known.token_key),
+        }
+        if known.id == "paddle" {
+            ocr.insert("paddle_api_url".into(), json!("https://paddleocr.aistudio-app.com"));
+        }
+    }
+    Ok(ocr)
+}
+
+/// 请求的 `translation` 一段：配置里的翻译服务商（密钥内联），加上这次翻译的选项。
+pub fn translation_section(settings: &Settings, options: &TranslateOptions) -> Result<Map<String, Value>> {
     let translation = &settings.translation;
     let Some(api_key) = translation.api_key.as_deref().map(str::trim).filter(|key| !key.is_empty()) else {
         bail!(
@@ -83,37 +134,6 @@ pub fn translate_request(settings: &Settings, options: &TranslateOptions) -> Res
     let model = options.model.as_deref().map(str::trim).filter(|model| !model.is_empty()).unwrap_or(&translation.model);
     if model.is_empty() || translation.base_url.is_empty() {
         bail!("翻译服务商 {} 没有模型或接口地址：retainpdf config show 看一下", translation.provider);
-    }
-
-    let mut ocr = Map::new();
-    let provider = options.ocr_provider.as_deref().map(str::trim).filter(|id| !id.is_empty()).unwrap_or(&settings.ocr_provider);
-    ocr.insert("provider".into(), json!(provider));
-    if !options.pages.is_empty() {
-        ocr.insert("page_ranges".into(), json!(format_pages(&options.pages)));
-    }
-    if let Some(known) = ocr_provider(provider) {
-        // 配置里只有一个 OCR token（当前服务商的）；换了服务商又没配那家的 token 就让后端报缺什么。
-        let token = settings.ocr_token.as_deref().map(str::trim).filter(|token| !token.is_empty());
-        let same_provider = provider == settings.ocr_provider;
-        match (token, same_provider) {
-            (Some(token), true) => match known.id.as_str() {
-                // GLM-OCR 没有专用字段，内联 key 放 options.credential；不给时后端借智谱翻译的 key。
-                "glm_ocr" => {
-                    ocr.insert("options".into(), json!({ "credential": token }));
-                }
-                id => {
-                    ocr.insert(format!("{id}_token"), json!(token));
-                }
-            },
-            _ if known.id == "glm_ocr" => {}
-            _ => bail!(
-                "OCR 服务商 {provider} 要 token：retainpdf config set ocr.provider {provider} 后用 retainpdf setup 填，\
-                 或 retainpdf config set ocr.{provider}_token <token>"
-            ),
-        }
-        if known.id == "paddle" {
-            ocr.insert("paddle_api_url".into(), json!("https://paddleocr.aistudio-app.com"));
-        }
     }
 
     let mut translation_input = Map::new();
@@ -128,29 +148,25 @@ pub fn translate_request(settings: &Settings, options: &TranslateOptions) -> Res
     if let Some(batch_size) = settings.translation_batch_size.filter(|size| *size > 0) {
         translation_input.insert("batch_size".into(), json!(batch_size));
     }
+    translation_options(&mut translation_input, options)?;
+    Ok(translation_input)
+}
+
+/// 这次翻译的选项（页、引擎、表格）写进 `translation` 一段；连接（模型、密钥）不管。
+pub fn translation_options(translation: &mut Map<String, Value>, options: &TranslateOptions) -> Result<()> {
     if !options.pages.is_empty() {
-        translation_input.insert("page_ranges".into(), json!(options.pages));
+        translation.insert("page_ranges".into(), json!(options.pages));
     }
     if let Some(engine) = options.engine.as_deref() {
         if !matches!(engine, "legacy" | "agent") {
             bail!("--engine 只能是 legacy 或 agent");
         }
-        translation_input.insert("engine".into(), json!(engine));
+        translation.insert("engine".into(), json!(engine));
     }
     if options.translate_tables {
-        translation_input.insert("tables".into(), json!("translate"));
+        translation.insert("tables".into(), json!("translate"));
     }
-
-    let mut request = json!({
-        "workflow": if options.no_render { "translate" } else { "book" },
-        "ocr": Value::Object(ocr),
-        "translation": Value::Object(translation_input),
-    });
-    // 给书的入口（`POST /documents/{书}/translate`）时不带 source：原文由书自己的上传提供。
-    if !options.upload_id.trim().is_empty() {
-        request["source"] = json!({ "upload_id": options.upload_id });
-    }
-    Ok(request)
+    Ok(())
 }
 
 #[cfg(test)]
@@ -225,6 +241,29 @@ mod tests {
         let options = TranslateOptions { engine: Some("fast".into()), ..Default::default() };
         let settings = settings_with(&[("providers.deepseek.api_key", "sk-1"), ("ocr.provider", "paddle"), ("ocr.paddle_token", "t")]);
         assert!(translate_request(&settings, &options).is_err());
+    }
+
+    /// `--ocr` 临时换一家：用那家自己的 token，不拿当前这家的去顶。
+    #[test]
+    fn another_ocr_provider_uses_its_own_token() {
+        let lines = [
+            ("providers.deepseek.api_key", "sk-1"),
+            ("ocr.provider", "mineru"),
+            ("ocr.mineru_token", "m-1"),
+            ("ocr.paddle_token", "p-1"),
+        ];
+        let with_ocr = |id: &str| TranslateOptions { ocr_provider: Some(id.into()), ..Default::default() };
+        let request = translate_request(&settings_with(&lines), &with_ocr("paddle")).unwrap();
+        assert_eq!(request["ocr"]["provider"], "paddle");
+        assert_eq!(request["ocr"]["paddle_token"], "p-1");
+        assert!(request["ocr"].get("mineru_token").is_none(), "{request}");
+
+        let settings = settings_with(&lines[..3]);
+        let error = translate_request(&settings, &with_ocr("paddle")).unwrap_err().to_string();
+        assert!(error.contains("ocr.paddle_token") && !error.contains("m-1"), "{error}");
+        // GLM-OCR 没配自己的 key 也能交（后端借智谱翻译的）。
+        let request = translate_request(&settings, &with_ocr("glm_ocr")).unwrap();
+        assert!(request["ocr"].get("options").is_none(), "{request}");
     }
 
     #[test]

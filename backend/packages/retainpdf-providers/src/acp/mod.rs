@@ -18,10 +18,12 @@ mod bridge;
 mod control;
 mod gate;
 mod install;
+pub(crate) mod live;
 mod openui;
 mod pi;
 mod registry;
 mod summarize;
+mod tool_titles;
 
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
@@ -354,6 +356,7 @@ fn builtin_process(
         program: PathBuf::from(&config.python_bin),
         args: vec!["-m".into(), registry::BUILTIN_AGENT_MODULE.into()],
         env,
+        env_remove: vec![],
         cwd: Some(cwd.to_path_buf()),
         scratch_dir: None,
     })
@@ -368,27 +371,58 @@ pub fn prepare_agent(
     query: &AcpConnectQuery,
     book: Option<&AskBook>,
 ) -> Result<(AgentProcess, SessionDefaults), AppError> {
+    check_agent_access(config, agent_id, headers)?;
+    agent_process(config, agent_id, query, book)
+}
+
+/// 这个请求能不能用这个 agent：不认识 404；起本机进程的（`retainpdf-pi` 起的也是本机装的 pi-acp、pi）要过闸门，不然 403。
+pub(crate) fn check_agent_access(config: &AcpConfig, agent_id: &str, headers: &HeaderMap) -> Result<(), AppError> {
+    if agent_id == BUILTIN_AGENT_ID {
+        return Ok(());
+    }
+    if agent_id != PI_AGENT_ID && !registry::is_local_agent(agent_id) {
+        return Err(AppError::not_found(format!("unknown agent {agent_id:?}")));
+    }
+    check_local_gate(config, headers)
+}
+
+/// 起哪个进程、会话开在哪儿。不查闸门：调用方先过 [`check_agent_access`]。
+pub(crate) fn agent_process(
+    config: &AcpConfig,
+    agent_id: &str,
+    query: &AcpConnectQuery,
+    book: Option<&AskBook>,
+) -> Result<(AgentProcess, SessionDefaults), AppError> {
     let cwd = agent_cwd(&config.data_root);
     let process = if agent_id == BUILTIN_AGENT_ID {
         builtin_process(config, query, &cwd, book)?
     } else if agent_id == PI_AGENT_ID {
-        // pi 起的是本机装的 pi-acp、pi：和本机 agent 同一道闸门
-        check_local_gate(config, headers)?;
         let process = pi::pi_process(config, query, &cwd, book)?;
         // pi-acp 不把 mcpServers 交给 pi，书由扩展自己读，不补 retainpdf mcp
         // pi-acp 报的选模型那一项去掉（模型是设置里存的连接），思考档位照转
         return Ok((process, SessionDefaults { cwd: Some(cwd), mcp_server: None, hide_model_option: true }));
-    } else if registry::is_local_agent(agent_id) {
-        check_local_gate(config, headers)?;
-        let launch = registry::resolve_local_agent(agent_id, &config.lookup())
-            .expect("is_local_agent checked")
-            .map_err(AppError::not_found)?;
-        AgentProcess { program: launch.program, args: launch.args, env: launch.env, cwd: Some(cwd.clone()), scratch_dir: None }
     } else {
-        return Err(AppError::not_found(format!("unknown agent {agent_id:?}")));
+        let launch = registry::resolve_local_agent(agent_id, &config.lookup())
+            .ok_or_else(|| AppError::not_found(format!("unknown agent {agent_id:?}")))?
+            .map_err(AppError::not_found)?;
+        let env_remove = hidden_env_for(agent_id, std::env::vars_os().map(|(key, _)| key));
+        AgentProcess { program: launch.program, args: launch.args, env: launch.env, env_remove, cwd: Some(cwd.clone()), scratch_dir: None }
     };
     Ok((process, session_defaults(config, &cwd)))
 }
+
+/// 本机 agent 起的时候不继承的环境变量（2026-12-03 用户定）。OpenCode 见到 `CLOUDFLARE_API_TOKEN` 就把 Cloudflare AI Gateway
+/// 的模型列进选择器，可它还要账户、网关编号，没配全一选就报「CloudflareAIGateway.configure requires accountId」；后端从开发者的
+/// shell 继承到这个变量时，用户在提问窗里会以为那是免费模型。去掉 `CLOUDFLARE_*` 后列表里只剩 OpenCode 真能用的（免费的 `opencode/…`、
+/// 用户在 OpenCode 里登录过的）。别的 agent 照旧全继承。
+fn hidden_env_for(agent_id: &str, keys: impl Iterator<Item = std::ffi::OsString>) -> Vec<String> {
+    if registry::registry_id_of(agent_id).as_deref() != Some(OPENCODE_REGISTRY_ID) {
+        return Vec::new();
+    }
+    keys.filter_map(|key| key.into_string().ok()).filter(|key| key.starts_with("CLOUDFLARE_")).collect()
+}
+
+const OPENCODE_REGISTRY_ID: &str = "opencode";
 
 /// 本机 agent 的闸门（整个后端 + 这次握手），`retainpdf-pi` 和代装也走它。
 fn check_local_gate(config: &AcpConfig, headers: &HeaderMap) -> Result<(), AppError> {

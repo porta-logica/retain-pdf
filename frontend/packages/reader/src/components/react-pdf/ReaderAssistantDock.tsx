@@ -21,9 +21,9 @@
  * 底）。不用 JS 量宽度 —— 量宽度要监听 resize、要处理首帧为 0，而这里没有任何
  * 需要 JS 才能表达的东西。
  */
-import { X } from "lucide-react";
-import { BAR_ICON } from "./bar-icon.js";
+import { BAR_ICON, CloseIcon, ITEM_ICON } from "@retainpdf/icons";
 import type { ReactElement } from "react";
+import { ReaderBarItem } from "./ReaderBarMore.js";
 import { useReaderContext } from "./reader-context.js";
 import { readerDockTabs, type ReaderDockTab } from "./reader-dock-tabs.js";
 import type { ReaderAssistantPanel } from "./reader-assistant-types.js";
@@ -64,6 +64,8 @@ export type ReaderAssistantDockProps = {
 export function ReaderPanelToggles(props: Pick<ReaderAssistantDockProps, "active" | "sourceOnly" | "onSelect" | "onClose"> & {
   /** 只画这几个（底栏工具里按扩展分开排）；不给是全部。 */
   tabs?: readonly ReaderDockTab[];
+  /** 图标后面写名字（在「⋯」里一行一个），用不了的原因写在名字底下。 */
+  named?: boolean;
 }): ReactElement {
   const ctx = useReaderContext();
   const { active } = props;
@@ -77,9 +79,10 @@ export function ReaderPanelToggles(props: Pick<ReaderAssistantDockProps, "active
         const disabled = needsJob && sourceOnly;
         const name = open ? `收起${label}` : `打开${label}`;
         return (
-          <button
+          <ReaderBarItem
             key={id}
-            type="button"
+            name={props.named ? label : undefined}
+            note={disabled ? "需打开任务阅读" : undefined}
             className="reader-panel-toggle"
             aria-label={name}
             aria-pressed={open}
@@ -88,7 +91,7 @@ export function ReaderPanelToggles(props: Pick<ReaderAssistantDockProps, "active
             onClick={() => (open ? onClose() : onSelect(id))}
           >
             <Icon className="reader-close-home-icon" {...BAR_ICON} aria-hidden />
-          </button>
+          </ReaderBarItem>
         );
       })}
     </>
@@ -132,7 +135,7 @@ export function ReaderAssistantDock(props: ReaderAssistantDockProps): ReactEleme
               disabled={disabled}
               onClick={onClick}
             >
-              <Icon size={15} strokeWidth={2.15} aria-hidden />
+              <Icon {...ITEM_ICON} aria-hidden />
               <span className="reader-assistant-dock-tab-label">{label}</span>
               {badge ? <span className="reader-assistant-dock-badge">{badge}</span> : null}
             </button>
@@ -146,7 +149,7 @@ export function ReaderAssistantDock(props: ReaderAssistantDockProps): ReactEleme
         title="关闭辅助面板"
         onClick={onClose}
       >
-        <X size={16} strokeWidth={2.25} aria-hidden />
+        <CloseIcon {...BAR_ICON} aria-hidden />
       </button>
     </header>
   );

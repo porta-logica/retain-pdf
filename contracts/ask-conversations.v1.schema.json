@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "retainpdf/contracts/ask-conversations/v1",
   "title": "阅读页提问的主对话、副对话和记忆（ask conversations）",
-  "description": "2026-11-26（数据库 v40）：一个全局主对话一直延续，副对话从主对话某条消息分出来、结束时结论回到主对话；每条消息记自己属于哪本书和结构化出处（任务、译文版本、页、块、选中的字），只追加；记忆分用户层和书层，带出处和状态（active / superseded / deleted），「让 AI 使用记忆」总开关（ask_settings，默认开）。主对话只能先归档再删。库是正本，agent 只负责回答。存在数据库（ask_conversations、ask_conversation_messages、ask_memories、ask_memories_fts），不同步。v39 的按书问答记录（ask-threads.v1）只读保留，不迁。生产者：backend/packages/retainpdf-library/src/ask_conversations.rs、ask_memories.rs（校验、上限、拼上下文）、ask_views.rs（请求和返回类型），database/retainpdf-db/src/db/ask_conversations.rs、ask_memories.rs（存取），backend/api/src/routes/ask_conversations.rs（处理函数）；backend/api/src/api_tests/ask_conversations.rs 钉键集合。消费者：@retainpdf/contracts/ask-conversations，阅读页的问答窗、记忆面板；自带 agent（backend/ask-agent 的 memory.py）调 context、memories。多用户模式下这批接口关闭（全局的数据没有归属）。成功响应包在 {code, message, data} 里，本契约描述 data 部分。端点的 client_name 是前端接的时候加的（2026-11-26），生成的请求函数在 frontend/packages/api/src/generated/ask-conversations.ts，有漂移检查。AcpMemoryNotice 不是接口返回，是 ACP 消息里的 _meta。详见 docs/api/16-AI/02-主对话和记忆.md。",
+  "description": "2026-11-26（数据库 v40）：一个全局主对话一直延续，副对话从主对话某条消息分出来、结束时结论回到主对话；每条消息记自己属于哪本书和结构化出处（任务、译文版本、页、块、选中的字），只追加；记忆分用户层和书层，带出处和状态（active / superseded / deleted），「让 AI 使用记忆」总开关（ask_settings，默认开）。主对话只能先归档再删。库是正本，agent 只负责回答。存在数据库（ask_conversations、ask_conversation_messages、ask_memories、ask_memories_fts），2026-12-24 起对话、消息、记忆进多设备同步（seq 只在本机有效；压缩摘要、设置不同步）。v39 的按书问答记录（ask-threads.v1）只读保留，不迁。生产者：backend/packages/retainpdf-library/src/ask_conversations.rs、ask_memories.rs（校验、上限、拼上下文）、ask_views.rs（请求和返回类型），database/retainpdf-db/src/db/ask_conversations.rs、ask_memories.rs（存取），backend/api/src/routes/ask_conversations.rs（处理函数）；backend/api/src/api_tests/ask_conversations.rs 钉键集合。消费者：@retainpdf/contracts/ask-conversations，阅读页的问答窗、记忆面板；自带 agent（backend/ask-agent 的 memory.py）调 context、memories。多用户模式下这批接口关闭（全局的数据没有归属）。成功响应包在 {code, message, data} 里，本契约描述 data 部分。端点的 client_name 是前端接的时候加的（2026-11-26），生成的请求函数在 frontend/packages/api/src/generated/ask-conversations.ts，有漂移检查。AcpMemoryNotice 不是接口返回，是 ACP 消息里的 _meta。详见 docs/api/16-AI/02-主对话和记忆.md。",
   "base_path": "/api/v1",
   "endpoints": [
     {
@@ -666,6 +666,23 @@
             "$ref": "#/definitions/AskSelectionRecord"
           },
           "description": "2026-11-27（v46）：一问带的另外几处出处（整理过的，按顺序），书页上每处也画「?」；第一处在 selection。没有是空数组（老消息、回答）。后端总是带上；契约里没列为必填。"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["streaming", "complete", "cancelled", "failed", "interrupted"],
+          "description": "2026-12-24（v51）：写完没有。streaming 正在答（后端托管的会话边答边存，还不是定稿）；cancelled 停掉的；failed 出错；interrupted 后端停了，答到一半；别的（问、以前的消息、前端自己追加的）都是 complete。后端总是带上；契约里没列为必填。"
+        },
+        "blocks": {
+          "type": ["array", "null"],
+          "items": { "type": "object" },
+          "description": "2026-12-24（v51）：回答的内容按出现的顺序（正文、思考、工具调用、计划、子 agent），每块是 ask-sessions.v1 的 AskBlock；text、thought 是从里面拼出来的。以前的消息、问是 null。后端总是带上；契约里没列为必填。"
+        },
+        "error": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["reason", "message"],
+          "properties": { "reason": { "type": "string" }, "message": { "type": "string" } },
+          "description": "2026-12-24（v51）：没答完的原因（ask-sessions.v1 的 AskTurnError）；没有 null。后端总是带上；契约里没列为必填。"
         }
       }
     },

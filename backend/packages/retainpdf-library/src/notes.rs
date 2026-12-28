@@ -2,7 +2,7 @@
 //! 这里校验请求、出错的说法。方案 docs/ops/planning/database-redesign/20261129-书库条目第5c步：阅读页笔记.md，契约 `reader-notes.v1`。
 
 use retainpdf_api_base::error::AppError;
-use retainpdf_data::db::{NewNote, NoteChanges, NoteCreated, NotePoint, NoteRecord};
+use retainpdf_data::db::{NewNote, NoteChanges, NoteCreated, NotePoint, NoteRecord, NoteUpdated, NoteVersionRecord, NoteVersionSummary};
 use serde::{Deserialize, Serialize};
 
 use crate::LibraryDeps;
@@ -42,6 +42,9 @@ pub struct CreateNoteInput {
     pub conversation_id: Option<String>,
     #[serde(default)]
     pub message_id: Option<String>,
+    /// 标成重点；不给是 false。
+    #[serde(default)]
+    pub important: bool,
 }
 
 /// `PATCH /documents/:document_id/notes/:note_id`：给了的才改；`translation_version_id`、`item_id`、`point` 给 null 是清掉。
@@ -62,6 +65,11 @@ pub struct PatchNoteInput {
     pub point: Option<Option<NotePointInput>>,
     #[serde(default)]
     pub selected_text: Option<String>,
+    #[serde(default)]
+    pub important: Option<bool>,
+    /// 改之前这条笔记的 `revision`；正文已经被别处改过就 409 `note_changed`、什么都不改。不给就直接改。
+    #[serde(default)]
+    pub expected_revision: Option<String>,
 }
 
 /// 字段在就是 `Some`（null 是 `Some(None)`），不在由 `#[serde(default)]` 给 `None`。
@@ -76,6 +84,12 @@ where
 #[derive(Debug, Serialize)]
 pub struct NoteListView {
     pub notes: Vec<NoteRecord>,
+}
+
+/// 一条笔记留着的旧正文，新的在前。
+#[derive(Debug, Serialize)]
+pub struct NoteVersionListView {
+    pub versions: Vec<NoteVersionSummary>,
 }
 
 #[derive(Debug, Serialize)]
@@ -167,6 +181,7 @@ pub fn create_note_view(deps: &LibraryDeps<'_>, document_id: &str, payload: &Cre
         body: checked_body(&payload.body)?,
         conversation_id: checked_id(payload.conversation_id.as_deref(), "conversation_id")?,
         message_id: checked_id(payload.message_id.as_deref(), "message_id")?,
+        important: payload.important,
     };
     match deps.db.create_note(&new, MAX_NOTES_PER_DOCUMENT)? {
         NoteCreated::Created(note) => Ok(note),
@@ -197,8 +212,34 @@ pub fn patch_note_view(deps: &LibraryDeps<'_>, document_id: &str, note_id: &str,
         item_id: payload.item_id.as_ref().map(|id| checked_id(id.as_deref(), "item_id")).transpose()?,
         point,
         selected_text: payload.selected_text.as_deref().map(str::trim).map(checked_selected_text).transpose()?,
+        important: payload.important,
+        expected_revision: payload.expected_revision.as_deref(),
     };
-    deps.db.update_note(document_id, note_id, &changes)?.ok_or_else(|| note_not_found(document_id, note_id))
+    match deps.db.update_note(document_id, note_id, &changes)? {
+        NoteUpdated::Updated(note) => Ok(note),
+        NoteUpdated::Missing => Err(note_not_found(document_id, note_id)),
+        NoteUpdated::BodyChanged(note) => Err(AppError::conflict_because_with(
+            "note_changed",
+            format!("note {note_id} was changed elsewhere; error.details.note is what it says now"),
+            serde_json::json!({ "note": note }),
+        )),
+    }
+}
+
+pub fn list_note_versions_view(deps: &LibraryDeps<'_>, document_id: &str, note_id: &str) -> Result<NoteVersionListView, AppError> {
+    let versions = deps.db.list_note_versions(document_id, note_id)?.ok_or_else(|| note_not_found(document_id, note_id))?;
+    Ok(NoteVersionListView { versions })
+}
+
+pub fn get_note_version_view(
+    deps: &LibraryDeps<'_>,
+    document_id: &str,
+    note_id: &str,
+    version_id: &str,
+) -> Result<NoteVersionRecord, AppError> {
+    deps.db
+        .get_note_version(document_id, note_id, version_id)?
+        .ok_or_else(|| AppError::not_found(format!("version not found on note {note_id}: {version_id}")))
 }
 
 pub fn delete_note_view(deps: &LibraryDeps<'_>, document_id: &str, note_id: &str) -> Result<NoteDeleteResultView, AppError> {

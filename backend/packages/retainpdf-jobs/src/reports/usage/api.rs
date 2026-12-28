@@ -60,7 +60,7 @@ pub fn document_usage_view(deps: &UsageApiDeps, document_id: &str) -> Result<Usa
     let jobs = deps
         .db
         .list_jobs_for_document(document_id, u32::MAX, 0)
-        .map_err(|error| AppError::internal(format!("list document jobs failed: {error:#}")))?;
+        .map_err(|error| AppError::storage("list document jobs failed", error))?;
     let assistant = read_ledger(&assistant_usage_ledger_path(&deps.data_root))
         .into_iter()
         .filter(|record| record.document_id == document_id)
@@ -77,7 +77,7 @@ pub fn all_usage_view(deps: &UsageApiDeps, owner: Option<&str>) -> Result<UsageS
         let ids = deps
             .db
             .job_ids_for_owner(owner)
-            .map_err(|error| AppError::internal(format!("list owned jobs failed: {error:#}")))?;
+            .map_err(|error| AppError::storage("list owned jobs failed", error))?;
         let ids: Vec<&str> = ids.iter().map(String::as_str).collect();
         return Ok(summarize_jobs_cached("all", &deps.db, &deps.output_root, &ids, Vec::new(), &PriceBook::load(&deps.data_root)));
     }
@@ -122,12 +122,14 @@ fn reference_runs(
     let jobs = deps
         .db
         .list_jobs_for_document(document_id, u32::MAX, 0)
-        .map_err(|error| AppError::internal(format!("list document jobs failed: {error:#}")))?;
+        .map_err(|error| AppError::storage("list document jobs failed", error))?;
     let enough = MIN_REFERENCE_PAGES.min(u64::from(document_pages)).max(1);
     let mut seen = std::collections::BTreeSet::new();
     Ok(jobs
         .iter()
         .filter(|job| job.status == JobStatusKind::Succeeded)
+        // 手机版也调模型、有用量，但它没翻译：按「整本」算进来会把估价带偏
+        .filter(|job| !job.is_phone_layout())
         .filter(|job| owned.is_none_or(|owned| owned.contains(&job.job_id)))
         .filter(|job| seen.insert(job.job_id.clone()))
         .map(|job| RunCandidate { job_id: job.job_id.clone(), pages: translated_pages(job.ocr_page_ranges(), document_pages) })
@@ -141,7 +143,7 @@ fn library_books(deps: &UsageApiDeps, owner: Option<&str>) -> Result<Vec<Vec<Run
         Some(owner) => Some(
             deps.db
                 .job_ids_for_owner(owner)
-                .map_err(|error| AppError::internal(format!("list owned jobs failed: {error:#}")))?
+                .map_err(|error| AppError::storage("list owned jobs failed", error))?
                 .into_iter()
                 .collect(),
         ),
@@ -150,7 +152,7 @@ fn library_books(deps: &UsageApiDeps, owner: Option<&str>) -> Result<Vec<Vec<Run
     let documents = deps
         .db
         .list_documents(u32::MAX, 0, None, None, None)
-        .map_err(|error| AppError::internal(format!("list documents failed: {error:#}")))?;
+        .map_err(|error| AppError::storage("list documents failed", error))?;
     let mut books = Vec::new();
     for document in documents {
         let runs = reference_runs(deps, &document.document_id, document.page_count, owned.as_ref())?;

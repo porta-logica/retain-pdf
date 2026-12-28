@@ -14,8 +14,12 @@ import {
   useReaderContributionsOf,
 } from "../extensions/registry.js";
 import type { ReaderApi } from "../extensions/types.js";
+import { marginLayer } from "../margin/MarginNotes.js";
+import { useRibbonLayer } from "../margin/PageRibbon.js";
 import type { ReaderReactController } from "../hooks/use-reader-react-controller.js";
 import type { ReaderTranslationVersions } from "../hooks/use-reader-version-compare.js";
+import type { JumpJournal } from "./use-jump-journal.js";
+import { notesFit } from "../pdf/notes-column.js";
 import type { PdfOutlineNode } from "../pdf/pdf-outline.js";
 import type { RegionHoverStore } from "../shared/state/region-hover-store.js";
 
@@ -32,7 +36,7 @@ export function useReaderContributionTable() {
 export type ReaderContributionTable = ReturnType<typeof useReaderContributionTable>;
 
 /** 右边只停一个：扩展的浮层刚贴到右边时，关掉停着的面板（Markdown）；面板刚打开时，扩展从 activePanel 看到、自己挪开
- * （提问窗变回浮动，见 use-reader-ask 的 dockTaken）。两头都只看「刚变」的那一下，后来的那个留下。 */
+ * （提问那一栏收起来，见 ask/use-ask-place）。两头都只看「刚变」的那一下，后来的那个留下。 */
 export function useRightDockSlot(reserveRight: number, assistantPanel: unknown, closeAssistant: () => void) {
   const before = useRef(reserveRight);
   useEffect(() => {
@@ -51,6 +55,7 @@ export function useReaderExtensionHost(
     regionHover,
     assistantPanel,
     closeAssistant,
+    openAssistant,
     visiblePdfMode,
     changeWorkspace,
     jumpToBlockIn,
@@ -59,12 +64,15 @@ export function useReaderExtensionHost(
     translatedPane,
     panelHost = null,
     goToPage,
+    notesPin: { kept: notesKept, set: setNotesPinned, hidden: notesHidden },
+    journal,
   }: {
     translationVersions: ReaderTranslationVersions;
     bookmarks: readonly PdfOutlineNode[];
     regionHover: RegionHoverStore;
     assistantPanel: ReaderAssistantPanel | null;
     closeAssistant: () => void;
+    openAssistant: ReaderApi["openPanel"];
     visiblePdfMode: ReaderApi["visibleMode"];
     changeWorkspace: ReaderApi["setWorkspace"];
     jumpToBlockIn: ReaderApi["jumpToBlock"];
@@ -74,15 +82,23 @@ export function useReaderExtensionHost(
     panelHost?: HTMLElement | null;
     /** 记足迹的跳页（app/use-jump-journal）；不给就是不记的 c.goToPage。 */
     goToPage?: ReaderApi["goToPage"];
+    /** 笔记钉在右边、取消（hooks/use-side-pins）；hidden 是笔记单子开着、先让开，这时按收起单子以后的宽度算放不放得下。 */
+    notesPin: { kept: boolean; set: (on: boolean) => void; hidden: number };
+    /** 足迹：扩展只看得到能回到哪、怎么回去。 */
+    journal?: Pick<JumpJournal, "history" | "step">;
   },
 ) {
   const { session, panes } = c;
   const pageNow = useRef(c.currentPage);
   pageNow.current = c.currentPage;
   const currentPage = useCallback(() => pageNow.current, []);
+  const back = journal?.history.back.at(-1) ?? null;
+  const step = journal?.step;
+  const trail = useMemo(() => ({ back, goBack: () => { step?.("back"); } }), [back, step]);
   const readerApi = useMemo<ReaderApi>(() => ({
     documentId: session.documentId || "",
     jobId: session.jobId,
+    title: session.title || "",
     versionId: translationVersions.readingVersionId || null,
     translationVersions: translationVersions.versions,
     regions: session.regions,
@@ -96,7 +112,10 @@ export function useReaderExtensionHost(
     liveTranslating: c.liveTranslationAvailable,
     activePanel: assistantPanel,
     closePanel: closeAssistant,
+    openPanel: openAssistant,
     panelHost,
+    notesPin: { on: c.shell.notesRoom > 0, kept: notesKept, fits: notesFit(c.shell.shellWidth + c.shell.notesRoom + notesHidden), set: setNotesPinned },
+    trail,
     visibleMode: visiblePdfMode,
     setWorkspace: changeWorkspace,
     jumpToBlock: jumpToBlockIn,
@@ -107,12 +126,20 @@ export function useReaderExtensionHost(
     currentPage,
     translatedPane,
   }), [
-    session.documentId, session.jobId, translationVersions, session.regions, session.readerMetadata, bookmarks, panes.hudNumPages,
-    c.viewStateKey, regionHover, c.goToPage, goToPage, c.sourceOnly, c.liveTranslationAvailable, assistantPanel, closeAssistant, visiblePdfMode, changeWorkspace,
-    jumpToBlockIn, c.shell.shellEl, c.panes.primaryPane, zoomDocuments, editBlock, panelHost, translatedPane,
+    session.documentId, session.jobId, session.title, translationVersions, session.regions, session.readerMetadata, bookmarks, panes.hudNumPages,
+    c.viewStateKey, regionHover, c.goToPage, goToPage, c.sourceOnly, c.liveTranslationAvailable, assistantPanel, closeAssistant, openAssistant, visiblePdfMode, changeWorkspace,
+    jumpToBlockIn, c.shell.shellEl, c.panes.primaryPane, zoomDocuments, editBlock, panelHost, translatedPane, c.shell.shellWidth, c.shell.notesRoom, notesKept, notesHidden, setNotesPinned, trail,
   ]);
   const { contributionStore, contributions, reserveRight } = table;
-  const pageLayers = useMemo(() => collectPageLayers(contributions), [contributions]);
+  // 几个扩展的旁注合成一列画在页边，一起编号。
+  const single = visiblePdfMode !== "compare";
+  // 对照时旁注钉在右边：两栏的都写在译文那一栏外面。
+  const pinned = c.shell.notesRoom > 0 && (single || panes.mountTranslated);
+  const ribbon = useRibbonLayer(c.viewStateKey, single);
+  const pageLayers = useMemo(
+    () => [...collectPageLayers(contributions), ...marginLayer(contributions, single, pinned), ...(ribbon ? [ribbon] : [])],
+    [contributions, single, pinned, ribbon],
+  );
   // 对照时左栏换成的那一份（对比版本扩展给的）。
   const compareVersion = useMemo(() => pickComparedDocument(contributions), [contributions]);
   // 扩展给的文字层标记（交叉引用……）。

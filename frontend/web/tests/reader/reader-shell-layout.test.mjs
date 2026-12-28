@@ -42,16 +42,11 @@ function declaration(files, selector, property) {
   return found;
 }
 
-test("根节点里只有中间工作区一行：顶栏、底栏都不占行（2026-11-28 下午），提问窗贴右边时上下都不用让", async () => {
+test("根节点里只有中间工作区一行：顶栏、底栏都不占行（2026-11-28 下午）", async () => {
   assert.equal(declaration(["react-pdf.css"], ".reader-react-root", "display"), "flex");
   assert.equal(declaration(["react-pdf.css"], ".reader-react-root", "flex-direction"), "column");
   assert.equal(declaration(["react-pdf.css"], ".reader-react-root", "--reader-topbar-h"), null, "顶栏又占一行了");
   assert.equal(declaration(["react-pdf.css"], ".reader-react-root", "--reader-bottombar-h"), null, "底栏又占一行了");
-  const metrics = await import("../../../packages/reader/src/app/shell-metrics.ts");
-  assert.equal(metrics.READER_TOPBAR_HEIGHT, undefined);
-  assert.equal(metrics.READER_BOTTOMBAR_HEIGHT, undefined);
-  assert.deepEqual(metrics.READER_DOCK_INSETS, { top: 0, bottom: 0 });
-  assert.match(read("src/ask/ReaderAskPanel.tsx"), /dockInsets=\{READER_DOCK_INSETS\}/);
 });
 
 test("中间工作区 flex: 1 撑满、自己裁掉溢出；书页区 flex: 1", () => {
@@ -65,7 +60,7 @@ test("中间工作区 flex: 1 撑满、自己裁掉溢出；书页区 flex: 1", 
 
 test("底栏浮在书页区底下（2026-11-28 下午）：透明层不接点击，左中右三颗胶囊接；书页区窄时合成一颗；横向滚动条、出错提示让出它", () => {
   assert.equal(declaration(["hud.css"], ".reader-bottombar", "position"), "absolute");
-  assert.equal(declaration(["hud.css"], ".reader-bottombar", "bottom"), "8px");
+  assert.equal(declaration(["hud.css"], ".reader-bottombar", "bottom"), "max(var(--reader-bar-edge, 12px), env(safe-area-inset-bottom, 0px))");
   assert.equal(declaration(["hud.css"], ".reader-bottombar", "pointer-events"), "none", "透明的那一层挡住了书页");
   for (const [selector, column] of [[".reader-bottombar-start", "1"], [".reader-bottombar-center", "2"], [".reader-bottombar-end", "3"]]) {
     assert.equal(declaration(["hud.css"], selector, "grid-column"), column, `${selector} 不在第 ${column} 列`);
@@ -78,11 +73,12 @@ test("底栏浮在书页区底下（2026-11-28 下午）：透明层不接点击
   assert.match(narrow, /\.reader-bottombar \{[^}]*pointer-events: auto;/, "合成一颗后接不到点击");
   // 和顶栏一样比窄屏停靠栏（30）低。
   assert.ok(Number(declaration(["hud.css"], ".reader-bottombar", "z-index")) < 30);
-  // 右缘竖条比两条栏低：底栏右边的快捷键说明往上弹时盖在竖条上，不是被它压住。
-  assert.ok(Number(declaration(["side-rail.css"], ".reader-side-rail", "z-index")) < Number(declaration(["hud.css"], ".reader-bottombar", "z-index")));
-  assert.equal(declaration(["react-pdf.css"], ".reader-react-root", "--reader-float-bottom-room"), "50px");
-  assert.equal(declaration(["react-pdf.css"], ".reader-pane-scrollbar", "bottom"), "var(--reader-float-bottom-room, 50px)", "横向滚动条压在底下胶囊底下");
-  assert.equal(declaration(["react-pdf.css"], ".reader-react-error", "bottom"), "calc(var(--reader-float-bottom-room, 50px) + 8px)");
+  // 右上角的胶囊、右边的尺子比两条栏低：底栏右边的快捷键说明往上弹时盖在它们上面；胶囊的单子盖住尺子。
+  assert.ok(Number(declaration(["ruler.css"], ".reader-ruler", "z-index")) < Number(declaration(["corner-menu.css"], ".reader-corner-menu", "z-index")));
+  assert.ok(Number(declaration(["corner-menu.css"], ".reader-corner-menu", "z-index")) < Number(declaration(["hud.css"], ".reader-bottombar", "z-index")));
+  assert.equal(declaration(["react-pdf.css"], ".reader-react-root", "--reader-float-bottom-room"), "56px");
+  assert.equal(declaration(["react-pdf.css"], ".reader-pane-scrollbar", "bottom"), "var(--reader-float-bottom-room, 56px)", "横向滚动条压在底下胶囊底下");
+  assert.equal(declaration(["react-pdf.css"], ".reader-react-error", "bottom"), "calc(var(--reader-float-bottom-room, 56px) + 8px)");
   assert.equal(declaration(["react-pdf.css"], ".reader-error-notice", "top"), "var(--reader-float-bar-room, 56px)", "出错提示压在页签上");
 });
 
@@ -117,11 +113,11 @@ test("浮着的顶栏读的时候藏着（2026-11-28 用户：停留时不显示
   assert.equal(reveal.isInRevealZone(200, 0), false, "书页中间动鼠标不该出来");
   assert.equal(reveal.isInRevealZone(130, 100), true, "按书页区的顶算，不按窗口");
   const tabs = read("src/components/react-pdf/ReaderWorkspaceTabs.tsx");
-  assert.match(tabs, /useTopBarReveal\(bar, mode\)/);
+  assert.match(tabs, /useTopBarReveal\(bar, `\$\{mode\} \$\{props\.study\?\.state \?\? ""\}`\)/);
   assert.match(tabs, /data-revealed=\{shown \? "true" : "false"\}/);
   const chrome = css("chrome.css");
   const hide = chrome.slice(chrome.indexOf("@media (hover: hover)"), chrome.indexOf("@media (prefers-reduced-motion: reduce)"));
-  assert.match(hide, /\[data-revealed="false"\]:not\(:has\(\.reader-bar-tools-popup, \.reader-live-strip\)\) > \.reader-workspace-start/, "返回没跟着藏，或者进度、▾ 开着也藏了");
+  assert.match(hide, /\[data-revealed="false"\]:not\(:has\(\.reader-bar-tools-popup, \.reader-live-strip:not\(\[data-quiet\]\)\)\) > \.reader-workspace-start/, "返回没跟着藏，或者进度、▾ 开着也藏了");
   assert.match(hide, /> \.reader-workspace-center \{\s*opacity: 0;\s*pointer-events: none;/);
   // 不能用 CSS 的 :focus-visible 留住：点过页签再按 1 / 2 / 3，浏览器把那颗按钮改算成 :focus-visible，顶栏就一直挂着。
   assert.doesNotMatch(hide, /focus-visible/);
@@ -132,7 +128,7 @@ test("浮着的顶栏读的时候藏着（2026-11-28 用户：停留时不显示
 
 test("页面结构：中间工作区（左栏、书页区、右边停靠栏）；浮着的顶栏、底栏都在书页区里；书页区里只有顶栏、目录、竖条、书页和它的加载、出错、底栏", () => {
   const app = read("src/ReaderAppReactPdf.tsx");
-  const order = ['<div className="reader-workspace">', "<ReaderFinderArea", '<div className="reader-stage">', "<ReaderWorkspaceTabs", "<ReaderCompareGrid", "<ReaderReactBoot", "<ReaderZoomHud", "<aside", 'className="reader-dock"', 'className="reader-dock-body"'];
+  const order = ['<div className="reader-workspace">', "<ReaderFinderArea", '<div className="reader-stage"', "<ReaderWorkspaceTabs", "<ReaderCompareGrid", "<ReaderReactBoot", "<ReaderZoomHud", "<aside", 'className="reader-dock"', 'className="reader-dock-body"'];
   let last = -1;
   for (const part of order) {
     const at = app.indexOf(part);
@@ -141,11 +137,14 @@ test("页面结构：中间工作区（左栏、书页区、右边停靠栏）�
   }
   // 「对照」后面的 ▾（ReaderBarTools place="compare"）跟着页签在书页区里，别的工具不放进来。
   // 「对照」后面的 ▾、底栏的画笔截图（ReaderBarTools place="compare" / "bottom"）跟着两条栏在书页区里，别的工具不放进来。
-  const stage = app.slice(app.indexOf('<div className="reader-stage">'), app.indexOf('className="reader-dock"'))
-    .replace('<ReaderBarTools place="compare" />', "").replace('<ReaderBarTools place="bottom" />', "");
+  const stage = app.slice(app.indexOf('<div className="reader-stage"'), app.indexOf('className="reader-dock"'))
+    .replace('<ReaderBarTools place="compare" />', "").replace(/<ReaderBarTools place="bottom"[^>]*\/>/, "")
+    // 手机底栏上单独那颗「提问」（2026-12-25）。
+    .replace('<ReaderBarTools place="side" only={BAR_ASK} />', "");
   assert.doesNotMatch(stage, /<ReaderBarTools/, "书页区里又放了别的工具");
   // 2026-11-28：提问窗贴右边也画进这一栏（和 Markdown 共用），停靠栏照它的宽度；不再另留空位。
-  assert.match(app, /style=\{!assistantOpen && reserveRight \? \(\{ "--reader-dock-width": `\$\{reserveRight\}px` \} as CSSProperties\) : undefined\}/, "提问窗贴右边时停靠栏和它一样宽");
+  assert.match(app, /const dockWidth = assistantOpen \? panelWidth : reserveRight;/);
+  assert.match(app, /style=\{dockWidth \? \(\{ "--reader-dock-width": `\$\{dockWidth\}px` \} as CSSProperties\) : undefined\}/, "提问窗贴右边时停靠栏和它一样宽");
   assert.match(app, /<div className="reader-dock-body" ref=\{setPanelHost\} \/>/, "面板画进停靠栏（api.panelHost）");
   assert.equal(declaration(["assistant-dock.css"], ".reader-dock", "width"), "var(--reader-ai-split-width)");
 });
@@ -159,36 +158,35 @@ test("书页区里的两条提示：按书页区居中（left: 50% + translateX(
   }
 });
 
-test("收口回黑白纸墨（2026-11-28）：左栏一进来收着、待改个数不用黄色；顶栏按钮一套平的 32px；底栏书签、收藏带轻字", () => {
+test("收口回黑白纸墨（2026-11-28）：左栏一进来收着、待改个数不用黄色；顶栏按钮一套平的 32px；底栏只留书签", () => {
   // 左栏：打开阅读页总是收着（上次钉住、开着也一样），点开关或 ⌘F 才展开。
   assert.match(read("src/app/use-reader-finder.ts"), /useState<ReaderFinderTab \| null>\(null\)/);
-  for (const selector of [".reader-finder-toggle-count", ".reader-finder-tab-count"]) {
+  for (const selector of [".reader-finder-tab-count"]) {
     assert.doesNotMatch(`${declaration(["finder.css"], selector, "background")} ${declaration(["finder.css"], selector, "color")}`, /--warn/, `${selector} 还是黄色`);
   }
-  // 顶栏：返回、左栏开关、面板按钮、下载、提问都是 32px 高、同一种圆角、透明底；没有描边、阴影、毛玻璃。
-  for (const selector of [".reader-close-home-btn", ".reader-panel-toggle", ".reader-download-trigger"]) {
+  // 顶栏：返回、左栏开关、面板按钮、提问都是 32px 高、同一种圆角、透明底；没有描边、阴影、毛玻璃。
+  for (const selector of [".reader-close-home-btn", ".reader-panel-toggle"]) {
     assert.equal(declaration(["chrome.css"], selector, "height"), "32px", `${selector} 高`);
     assert.equal(declaration(["chrome.css"], selector, "box-shadow"), null, `${selector} 还有阴影`);
     assert.equal(declaration(["chrome.css"], selector, "border"), "0");
   }
-  // 左栏开关（搜索）2026-11-28 挪到底栏左边：高照底栏 26px，圆角照顶栏按钮。
-  assert.equal(declaration(["hud.css"], ".reader-bottombar .reader-finder-toggle", "height"), "26px");
+  // 左栏开关（搜索）2026-11-28 挪到底栏左边：高照底栏（触屏大一圈，layout.css 的 --reader-bar-key），圆角照顶栏按钮。
+  assert.equal(declaration(["hud.css"], ".reader-bottombar .reader-finder-toggle", "height"), "var(--reader-bar-key, 28px)");
   assert.equal(declaration(["toolball.css"], ".reader-bar-tool", "height"), "32px");
   const radius = declaration(["chrome.css"], ".reader-close-home-btn", "border-radius");
   assert.equal(declaration(["finder.css"], ".reader-finder-toggle", "border-radius"), radius);
   assert.equal(declaration(["toolball.css"], ".reader-bar-tool", "border-radius"), radius);
   assert.doesNotMatch(css("chrome.css"), /backdrop-filter|min-height:\s*36px/, "顶栏还留着浮动胶囊的毛玻璃、36px 高");
-  // 底栏：书签紧挨着「收藏」入口；图标都是 16px（bar-icon.ts），按钮 26px 高。
+  // 底栏：书签；「收藏」「笔记」2026-12-24 并进右缘竖条的「批注」；图标都是 16px，按钮 28px 高。
   const bookmark = read("src/components/react-pdf/ReaderBookmarkControl.tsx");
-  assert.match(bookmark, /<BookmarkIcon filled=\{marked\} \/>\s*<\/button>\s*<ReaderFavoritesEntry scope=\{scope\} \/>/);
-  assert.match(bookmark, /aria-label="收藏"/);
-  assert.equal(declaration(["hud.css"], ".reader-bottombar svg", "width"), "16px");
-  assert.equal(declaration(["hud.css"], ".reader-bottombar .reader-react-hud-btn", "height"), "26px");
+  assert.match(bookmark, /<BookmarkMark filled=\{marked\} \/>/);
+  assert.doesNotMatch(bookmark, /aria-label="收藏"/, "底栏又多了一个收藏入口");
+  assert.doesNotMatch(read("src/ask/ReaderAskExtension.tsx"), /key: "notes"/, "底栏又多了一个笔记入口");
+  assert.equal(declaration(["hud.css"], ".reader-bottombar svg", "width"), null, "大小由图标自己的档定（@retainpdf/icons），样式不压");
+  assert.equal(declaration(["hud.css"], ".reader-bottombar .reader-react-hud-btn", "height"), "var(--reader-bar-key, 28px)");
 });
 
-test("顶栏、底栏只用图标（2026-11-28）：一个尺寸一种线宽（bar-icon.ts）、名字在 aria-label 里；页签 原文 / 对照 / 译文 是图标；提问 / Markdown / 下载在右缘竖条；对比版本在「对照」后面；底栏 搜索、书签、收藏、深色、缩放、画笔（笔色小点）、截图、帮助；目录不切书页左边", async () => {
-  const { BAR_ICON } = await import("../../../packages/reader/src/components/react-pdf/bar-icon.ts");
-  assert.deepEqual(BAR_ICON, { size: 16, strokeWidth: 1.75 });
+test("顶栏、底栏只用图标（2026-11-28）：一个尺寸一种线宽（bar-icon.ts）、名字在 aria-label 里；页签 原文 / 对照 / 译文 是图标；提问 / Markdown / 下载在右缘竖条；对比版本在「对照」后面；底栏 搜索、书签、深色、缩放、画笔（笔色小点）、截图、帮助；目录不切书页左边", async () => {
   const files = {
     tabs: "src/components/react-pdf/ReaderWorkspaceTabs.tsx",
     home: "src/components/react-pdf/ReaderCloseHome.tsx",
@@ -196,7 +194,7 @@ test("顶栏、底栏只用图标（2026-11-28）：一个尺寸一种线宽（b
     panels: "src/components/react-pdf/ReaderAssistantDock.tsx",
     tools: "src/components/react-pdf/ReaderBarTools.tsx",
     download: "src/components/react-pdf/ReaderDownloadActions.tsx",
-    zoom: "src/components/react-pdf/ReaderZoomHud.tsx",
+    zoom: "src/components/react-pdf/ReaderDisplayTools.tsx",
     bookmark: "src/components/react-pdf/ReaderBookmarkControl.tsx",
     help: "src/components/react-pdf/ReaderShortcutsHelp.tsx",
     ink: "src/extensions/builtin/ink.tsx",
@@ -211,33 +209,31 @@ test("顶栏、底栏只用图标（2026-11-28）：一个尺寸一种线宽（b
     assert.doesNotMatch(read(files[name]), /size=\{1[0-9]\} strokeWidth=|<svg /, `${name} 还有自己写尺寸的图标`);
   }
   const tabs = read(files.tabs);
-  assert.match(tabs, /\{ id: "source", label: "原文", Icon: FileText \}/);
-  assert.match(tabs, /\{id === "compare" \? props\.compareExtra : null\}/, "对比版本紧跟在「对照」后面");
+  assert.match(tabs, /\{ id: "source", label: "原文", Icon: SourceIcon \}/);
+  assert.match(tabs, /\{key === "compare" \? props\.compareExtra : null\}/, "对比版本紧跟在「对照」后面");
   assert.match(read("src/ReaderAppReactPdf.tsx"), /compareExtra=\{<ReaderBarTools place="compare" \/>\}/);
   assert.match(read("src/extensions/builtin/compare.tsx"), /place: "compare",/);
-  // 换掉的图标：提问是对话气泡、Markdown 是带字的书（不再是 M↓ 方框）、截图是取景框、帮助是圈里的问号、深色是半黑的圆。
-  assert.match(read("src/ask/ReaderAskExtension.tsx"), /Icon: MessageCircle,[\s\S]*Icon: Scan,/);
-  assert.match(read("src/extensions/builtin/markdown.tsx"), /Icon: BookText,/);
-  assert.match(read(files.help), /<CircleHelp \{\.\.\.BAR_ICON\} aria-hidden \/>/);
-  assert.match(read(files.zoom), /<Contrast \{\.\.\.BAR_ICON\} aria-hidden \/>/);
-  assert.match(read(files.ink), /<PenLine \{\.\.\.BAR_ICON\} \/>\s*<span className="reader-ink-dot"/, "画笔是钢笔图标加笔色小点");
-  assert.match(declaration(["side-rail.css"], ".reader-side-rail", "border-radius"), /--reader-tab-radius/, "右缘竖条和页签胶囊一个圆角");
-  assert.doesNotMatch(read(files.download), /ChevronDown|reader-download-trigger-caret/, "下载只是一个图标");
-  assert.doesNotMatch(css("toc-minimap.css"), /reader-react-scroll-shell/, "目录不再切书页左边");
+  // 图标按用途从 @retainpdf/icons 拿（长什么样、多大在那里定，见 reader-icons.test.mjs）。
+  assert.match(read("src/ask/ReaderAskExtension.tsx"), /Icon: AskIcon,[\s\S]*Icon: CropIcon,/);
+  assert.match(read("src/extensions/builtin/markdown.tsx"), /Icon: MarkdownIcon,/);
+  assert.match(read(files.help), /<HelpIcon \{\.\.\.BAR_ICON\} aria-hidden \/>/);
+  assert.match(read(files.zoom), /<DocDarkIcon \{\.\.\.BAR_ICON\} aria-hidden \/>/);
+  assert.match(read(files.ink), /<InkIcon \{\.\.\.BAR_ICON\} \/>\s*<span className="reader-ink-dot"/, "画笔是钢笔图标加笔色小点");
+  assert.match(declaration(["corner-menu.css"], ".reader-corner-menu", "border-radius"), /--reader-tab-radius/, "右上角的胶囊和页签胶囊一个圆角");
+  assert.doesNotMatch(css("toc.css"), /reader-react-scroll-shell/, "目录不再切书页左边");
 });
 
-test("书页区右缘的竖条（2026-11-28 用户：顶栏右边的 AI 回答 / Markdown、下载挪到右侧，悬浮）：浮在书页区右边竖着居中，不占栏；面板按钮在上、一道细线、下载在下，下载往左弹", () => {
+test("书页区右上角的胶囊（2026-12-26，以前是右缘一条竖着的图标）：提问、笔记在外面，别的面板、待改的译文和下载在「⋯」里往下弹；收着也留在 DOM 里", () => {
   const app = read("src/ReaderAppReactPdf.tsx");
-  const stage = app.slice(app.indexOf('<div className="reader-stage">'), app.indexOf("<ReaderCompareGrid"));
-  assert.match(stage, /<ReaderSideRail active=\{assistantPanel\} \/>/, "在书页区里");
-  const rail = read("src/components/react-pdf/ReaderSideRail.tsx");
-  assert.match(rail, /<ReaderBarTools place="side" active=\{active\} \/>\s*<span className="reader-side-rail-sep" aria-hidden \/>\s*<ReaderDownloadActions \/>/);
-  const block = css("side-rail.css").slice(css("side-rail.css").indexOf(".reader-side-rail {"));
-  const rule = block.slice(0, block.indexOf("}"));
-  assert.match(rule, /position:\s*absolute;[\s\S]*top:\s*50%;[\s\S]*right:\s*14px;/, "浮在右缘、竖着居中");
-  assert.match(rule, /flex-direction:\s*column/);
-  assert.equal(declaration(["side-rail.css"], ".reader-side-rail .reader-bar-tools .reader-bar-tool", "width"), "30px");
-  assert.match(css("side-rail.css"), /\.reader-side-rail \.reader-download-menu,[^{]*\{[^}]*right:\s*calc\(100% \+ 10px\)/, "下载菜单往左弹");
-  assert.match(read("styles/entry.css"), /@import "\.\/side-rail\.css" layer\(pages\);/);
-  assert.doesNotMatch(css("side-rail.css"), /#[0-9a-f]{3,6}\b|--accent|--warn|--blue/i, "不用彩色");
+  const stage = app.slice(app.indexOf('<div className="reader-stage"'), app.indexOf("<ReaderCompareGrid"));
+  assert.match(stage, /<ReaderCornerMenu active=\{assistantPanel\} margins=\{visiblePdfMode !== "compare" && !book\.on\} issues=\{\{ count: issueNav\.issues\.length,/, "在书页区里");
+  const menu = read("src/components/react-pdf/ReaderCornerMenu.tsx");
+  assert.match(menu, /<ReaderBarTools place="side" active=\{active\} \/>\s*<\/ReaderBarPart\.Provider>\s*\{issues\?\.count \? \([\s\S]*?译文待改 \$\{issues\.count\} 处[\s\S]*?\) : null\}\s*<span className="reader-corner-sep" aria-hidden \/>\s*<ReaderDownloadActions \/>/);
+  assert.match(menu, /hidden=\{!open\}/);
+  assert.equal(declaration(["corner-menu.css"], ".reader-corner-menu", "top"), "var(--reader-bar-edge, 12px)");
+  assert.equal(declaration(["corner-menu.css"], ".reader-corner-menu", "right"), "var(--reader-bar-edge, 12px)");
+  assert.equal(declaration(["corner-menu.css"], ".reader-corner-menu", "height"), "var(--reader-bar-height, 36px)", "和左上的返回一样高");
+  assert.equal(declaration(["corner-menu.css"], ".reader-corner-menu .reader-bar-tools .reader-bar-tool", "width"), "var(--reader-bar-key, 28px)");
+  assert.match(read("styles/entry.css"), /@import "\.\/corner-menu\.css" layer\(pages\);/);
+  assert.doesNotMatch(css("corner-menu.css"), /#[0-9a-f]{3,6}\b|--accent|--warn|--blue/i, "不用彩色");
 });
